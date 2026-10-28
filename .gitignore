@@ -1,0 +1,15 @@
+# Source datasets and downloaded papers remain local. The research code re-downloads them.
+/research_audit_2026-10-27/data/
+/research_audit_2026-10-27/documentation/
+/research_audit_2026-10-27/literature/
+/research_audit_2026-10-27/.deps/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Derived inventories can be regenerated from the source files.
+/research_audit_2026-10-27/audit/all_download_attempts.json
+/research_audit_2026-10-27/audit/ipeds_schemas.json
+/research_audit_2026-10-27/audit/ipeds_variable_dictionary.csv
+/research_audit_2026-10-27/audit/sevis_archive_inventory.json
+/research_audit_2026-10-27/audit/*.txt

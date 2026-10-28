@@ -1,0 +1,326 @@
+[
+  {
+    "file": "data/ipeds/2024/ef2024a.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2024A.zip",
+    "kind": "data",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:15.598490+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/ef2024a_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2024A_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:15.598603+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/f2324_f1a.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2324_F1A.zip",
+    "kind": "data",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:15.598759+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/f2324_f1a_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2324_F1A_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:15.598870+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/f2324_f2.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2324_F2.zip",
+    "kind": "data",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:15.598923+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/f2324_f2_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2324_F2_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:16.170607+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/ic2024_ay.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2024_AY.zip",
+    "kind": "data",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:16.172614+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2024/ic2024_ay_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2024_AY_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2024,
+    "retrieved_utc": "2026-10-28T06:20:16.172937+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/c2025_a.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/C2025_A.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.172972+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/c2025_a_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/C2025_A_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.173102+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/ef2025a.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2025A.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.695978+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/ef2025a_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2025A_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.699660+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/f2425_f1a.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2425_F1A.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.699896+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/f2425_f1a_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2425_F1A_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.699965+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/f2425_f2.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2425_F2.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:16.700650+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/f2425_f2_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/F2425_F2_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.217972+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/flags2025.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2025.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.218019+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/flags2025_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2025_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.218177+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/hd2025.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2025.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.220509+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/hd2025_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2025_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.223971+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/ic2025_ay.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2025_AY.zip",
+    "kind": "data",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.740832+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "data/ipeds/2025/ic2025_ay_dict.zip",
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2025_AY_Dict.zip",
+    "kind": "dictionary",
+    "file_year": 2025,
+    "retrieved_utc": "2026-10-28T06:20:17.753704+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "documentation/policy/stem_list_2012.pdf",
+    "url": "https://downloads.regulations.gov/ICEB-2015-0002-0010/content.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:17.759608+00:00",
+    "status": "not_downloaded",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "documentation/policy/stem_list_2016.pdf",
+    "url": "https://www.ice.gov/sites/default/files/documents/Document/2016/stem-list.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:17.761857+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://www.ice.gov/sites/default/files/documents/Document/2016/stem-list.pdf",
+    "status": "downloaded",
+    "bytes": 279399,
+    "sha256": "95e6b1fdd0fb57855971072d83d449f9de714f71428b3f2f19afb0c524fa521d"
+  },
+  {
+    "file": "documentation/policy/stem_final_rule_2016.pdf",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2016-03-11/pdf/2016-04828.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:17.764946+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://www.govinfo.gov/content/pkg/FR-2016-03-11/pdf/2016-04828.pdf",
+    "status": "downloaded",
+    "bytes": 687461,
+    "sha256": "22604b39291cbb9877a2d379044a3fcf59c164d8805900893a11421844ce871c"
+  },
+  {
+    "file": "documentation/policy/stem_additions_2022.pdf",
+    "url": "https://public-inspection.federalregister.gov/2022-01188.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:17.842424+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://public-inspection.federalregister.gov/2022-01188.pdf",
+    "status": "downloaded",
+    "bytes": 274118,
+    "sha256": "f2eef97c1995adfba8bb98f58f3ac821148c16de2f4d058e42d1183de09c5703"
+  },
+  {
+    "file": "documentation/policy/cip_help_2020.pdf",
+    "url": "https://nces.ed.gov/ipeds/cipcode/Files/CIP_Help_Document_2020.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:17.958344+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://nces.ed.gov/ipeds/cipcode/Files/CIP_Help_Document_2020.pdf",
+    "status": "downloaded",
+    "bytes": 4354845,
+    "sha256": "a4a5db5fe34e86a6804ed3dbf885827693519814fc631cded2726cba4a951baf"
+  },
+  {
+    "file": "literature/clemens_2026.pdf",
+    "url": "https://docs.iza.org/dp18933.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.272947+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://docs.iza.org/dp18933.pdf",
+    "status": "downloaded",
+    "bytes": 1385082,
+    "sha256": "4971fea1ffee4244ee9a4b97bee391cb1d9946449a05cc32773fe3e6d8a37d5d"
+  },
+  {
+    "file": "literature/beine_peri_raux_2023.pdf",
+    "url": "https://orbilu.uni.lu/bitstream/10993/57289/1/published%20version%20BPR%202023.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.273927+00:00",
+    "status": "not_downloaded",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>"
+  },
+  {
+    "file": "literature/international_student_enrollments_selectivity_2020.pdf",
+    "url": "https://docs.iza.org/dp13730.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.482719+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://docs.iza.org/dp13730.pdf",
+    "status": "downloaded",
+    "bytes": 822704,
+    "sha256": "f11a8e4898f2369906ce98235afe5baec69d5cd789cce072030a441b5b9e2d82"
+  },
+  {
+    "file": "literature/kim_2024.pdf",
+    "url": "https://edworkingpapers.com/sites/default/files/ai24-1040.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.571488+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://edworkingpapers.com/sites/default/files/ai24-1040.pdf",
+    "status": "downloaded",
+    "bytes": 1246343,
+    "sha256": "dfb14a0a5e8adc825b79298babcec75d70230c58ac7ac48f365e5a32799c6b90"
+  },
+  {
+    "file": "literature/kwon_lee_monras_2026.pdf",
+    "url": "https://econ-papers.upf.edu/papers/1940.pdf",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.787472+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://econ-papers.upf.edu/papers/1940.pdf",
+    "status": "downloaded",
+    "bytes": 1136595,
+    "sha256": "f70a730cb00fb74de17dd7dcbdcdfb40141fce3978e169e123bfee8435884569"
+  },
+  {
+    "file": "literature/bound_et_al_appendix.pdf",
+    "url": "https://www.aeaweb.org/articles/materials/12059",
+    "kind": "source_document",
+    "file_year": null,
+    "retrieved_utc": "2026-10-28T06:20:18.844344+00:00",
+    "content_type": "application/pdf",
+    "resolved_url": "https://www.aeaweb.org/content/file?id=11446",
+    "status": "downloaded",
+    "bytes": 1412021,
+    "sha256": "c78049b5ee68c24967f99746594e8811fd7623366983d4de2b1a464b12fd86e6"
+  }
+]

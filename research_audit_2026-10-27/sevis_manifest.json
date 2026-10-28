@@ -1,0 +1,58 @@
+[
+  {
+    "file": "data/sevis/clean_OPT_Observatory_data_and_docs_Jan26_update.zip",
+    "url": "https://drive.google.com/file/d/1HTGVCRpnr8vUu2X31-efCcFdhgsEFU7y/view",
+    "bytes": 1994296136,
+    "sha256": "a311472c263803e65acced6ffdc87872d2bf66a8667ff5ac2ae886dfd539b273",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.737609+00:00"
+  },
+  {
+    "file": "data/sevis/annual_opt_stem_cpt_2007_2024.pdf",
+    "url": "https://www.ice.gov/doclib/sevis/btn/2024/TotalNumberAnnualOPT_STEM_OPT_CPT_AuthorizationsWithEmpStartDatesDuringIndicatedCY2007_2024.pdf",
+    "bytes": 128086,
+    "sha256": "bf28a8f36de8f5d9d0108c4bc96240cfb4cc0c75869909549434aa06de0e3bae",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.738327+00:00"
+  },
+  {
+    "file": "data/sevis/sevis_by_numbers_2024.pdf",
+    "url": "https://www.ice.gov/doclib/sevis/btn/25_0605_2024-sevis-btn.pdf",
+    "bytes": 1391792,
+    "sha256": "07849aa8267a14e0c5a2ca48d048230e562240652f8f87ad413b6e1a8ea089d4",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.739236+00:00"
+  },
+  {
+    "file": "documentation/sevis/README.md",
+    "url": "https://raw.githubusercontent.com/Institute-for-Progress/OPT-observatory/main/README.md",
+    "bytes": 6275,
+    "sha256": "3685c639ee27940d52f6bf102ef180dfe83f34f110c2b202d5d8e042ed615edc",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.739434+00:00"
+  },
+  {
+    "file": "documentation/sevis/data_dictionary.md",
+    "url": "https://raw.githubusercontent.com/Institute-for-Progress/OPT-observatory/main/data/data_dictionary.md",
+    "bytes": 21727,
+    "sha256": "6b9b21475bd5b05faaaf6a39ec1d3a01f84ff9029bb0fa753f0f0ef0b63d33c0",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.739667+00:00"
+  },
+  {
+    "file": "documentation/sevis/data_processing.md",
+    "url": "https://raw.githubusercontent.com/Institute-for-Progress/OPT-observatory/main/data/data_processing.md",
+    "bytes": 27538,
+    "sha256": "392123341ddf9e69327f8babd7f3a2abd3095fff77a3b6b24d95608718849547",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.739817+00:00"
+  },
+  {
+    "file": "documentation/sevis/repository_tree.json",
+    "url": "https://api.github.com/repos/Institute-for-Progress/OPT-observatory/git/trees/main?recursive=1",
+    "bytes": 5899,
+    "sha256": "c4e83c6fd92916c7c00595b4e8b35a95f18b1602a446fb59fa09a10de8823c75",
+    "status": "downloaded",
+    "audited_utc": "2026-10-28T06:21:11.739931+00:00"
+  }
+]
