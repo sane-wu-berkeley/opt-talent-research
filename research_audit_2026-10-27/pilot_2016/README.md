@@ -42,6 +42,8 @@ The script requires the locally downloaded IPEDS ZIPs and the 2012/2016 DHS PDFs
 - `national_relative_trend.csv`: the descriptive ratio series.
 - `observed_cell_decomposition_2012_2019.csv`: endpoint accounting.
 
+The November 22 [replication access note](replication_access_note.md) records the separate search for the exact published package and the acquisition of official 2003–2009 NCES files.
+
 ## Next research gate
 
 1. Obtain and read the complete [Amuedo-Dorantes and Shih (2026)](https://www.aeaweb.org/articles?id=10.1257/pandp.20261100) methods and [replication files](https://www.openicpsr.org/openicpsr/project/248186/version/V1/view). The deposit catalog confirms a 2003–2023 study period and lists `1_program.do` and annual IPEDS files, but downloading a file redirected to ICPSR login in this audit. The full article also required publisher access. The present pilot does **not** reproduce their 14–15% estimate.

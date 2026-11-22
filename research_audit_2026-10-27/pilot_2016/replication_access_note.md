@@ -1,0 +1,9 @@
+# Replication access check — November 22, 2026
+
+The exact Amuedo-Dorantes–Shih (2026) replication deposit is [openICPSR project 248186, version V1](https://www.openicpsr.org/openicpsr/project/248186/version/V1/view). Its catalog lists `1_program.do`, annual Stata `.dta` files, and a 2003–2023 study period. The project download failed for the user with an openICPSR site error. Individual downloads redirected to an ICPSR login in our access check. Searches of the authors' sites, GitHub, OSF/Zenodo, publisher and research indexes did not verify an independent mirror of the **exact** code and processed files. Absence from this focused search is not proof that no mirror exists.
+
+An [AEA materials ZIP](https://www.aeaweb.org/articles/materials/25230) was checked directly. It contains only two author disclosure PDFs, not replication materials. It should not be substituted for the ICPSR project.
+
+The **underlying public IPEDS Completions source files** are available from the [official NCES data center](https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx). We already had 2010–2024 locally. On November 22, 2026 we downloaded and CRC-checked the 2003–2009 `CYYYY_A.zip` files and dictionaries from NCES, completing local public-source coverage for the replication catalog's stated 2003–2023 period. The [source manifest](nces_2003_2009_source_manifest.csv) records each URL, byte size and SHA-256 hash. These are NCES ZIPs, **not** the authors' processed `.dta` files. The analysis script and exact sample/variable construction remain unavailable until the ICPSR package or authors' code can be accessed.
+
+The 2016 pilot panel remains scoped to 2010–2019 master's completions. Older source files were acquired for replication feasibility and have not yet been harmonized across the 2000/2010 CIP revisions.
