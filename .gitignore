@@ -14,3 +14,12 @@ __pycache__/
 /research_audit_2026-10-27/audit/sevis_archive_inventory.json
 /research_audit_2026-10-27/audit/*.txt
 /research_audit_2026-10-27/pilot_2016/masters_program_panel_2010_2019.csv.gz
+
+# Empirical pipeline inputs and intermediate panels
+*.csv
+*.csv.gz
+*.parquet
+*.dta
+*.zip
+*.duckdb*
+.venv/

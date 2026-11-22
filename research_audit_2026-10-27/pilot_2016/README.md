@@ -46,7 +46,7 @@ The November 22 [replication access note](replication_access_note.md) records th
 
 ## Next research gate
 
-1. Obtain and read the complete [Amuedo-Dorantes and Shih (2026)](https://www.aeaweb.org/articles?id=10.1257/pandp.20261100) methods and [replication files](https://www.openicpsr.org/openicpsr/project/248186/version/V1/view). The deposit catalog confirms a 2003–2023 study period and lists `1_program.do` and annual IPEDS files, but downloading a file redirected to ICPSR login in this audit. The full article also required publisher access. The present pilot does **not** reproduce their 14–15% estimate.
+1. The user has supplied `1_program.do`; its exact specification and missing dependencies are recorded in the [replication program audit](../replication_program_audit.md). The remaining author-prepared eligibility workbooks and full article are still needed for an exact replication. The present pilot does **not** reproduce their 14–15% estimate.
 2. Resolve the 2011/2012 eligibility changes, confirm the 2016 school and program universe, and audit UNITID continuity and code switching. Pre-specify a stable-incumbent and an all-observed-cell sample.
 3. Test conditional pre-trends and inference at the level of policy exposure; compare broad-field awards and institutional market shares. Proceed to a causal model only if these checks support it.
 4. For the distinctive timing and welfare question, seek linked recommendation, application, decision, offer and actual-start dates. Public IPEDS aggregates cannot supply those dates.
