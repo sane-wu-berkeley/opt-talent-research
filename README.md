@@ -1,18 +1,18 @@
 # OPT, university financing, and international talent
 
-Research materials for a proposed economics study of Optional Practical Training (OPT), university financing, and the timing of student, university, and employer decisions. The current stage is a literature review and public-data feasibility audit. It does not report a causal estimate or revise the existing manuscript.
+Research materials for a proposed economics study of Optional Practical Training (OPT), university financing, and the timing of student, university, and employer decisions. The independent empirical reconstruction covers national degree completions from 2004 to 2024 and institutions from 2010 to 2024. Read the [benchmark and identification report](research_audit_2026-10-27/benchmark_and_identification_report.md) and [reproduction guide](scripts/README.md).
 
 Start with the [research audit overview](research_audit_2026-10-27/README.md), then read the [literature review](research_audit_2026-10-27/literature_review.md), [data feasibility audit](research_audit_2026-10-27/data_feasibility_audit.md), and [empirical design assessment](research_audit_2026-10-27/empirical_design_review.md).
 
 ## Data and reproducibility
 
-The raw IPEDS, Open Doors, and OPT Observatory datasets are intentionally excluded from Git. They are approximately 2.3 GB compressed in the local working folder, and the OPT archive expands to about 24.9 GB. Their provenance, hashes, and download outcomes are recorded in the manifests and [download inventory](research_audit_2026-10-27/audit/download_inventory.csv).
+The raw IPEDS, Open Doors, and OPT Observatory datasets are intentionally excluded from Git. They are approximately 2.3 GB compressed in the local working folder, and the OPT archive expands to about 24.9 GB. Their provenance, hashes, and download outcomes are recorded in the manifests and [selected archive inventory](research_audit_2026-10-27/tables/source_members.md).
 
 The Python scripts in `research_audit_2026-10-27/` download the available public files and validate their containers, coverage, and selected fields. Run them from a separate working copy with network access and adequate disk space. Review endpoint errors in the manifests; several catalog-listed recent files could not be retrieved during the October 27, 2026 audit. Source URLs may change. The public SEVIS archive has documented limitations for employer-period matching from FY2015 and contains no 2023–2026 annual files.
 
 ## Research status
 
-The strongest feasible immediate pilot uses IPEDS program-level completions around the 2016 STEM OPT policy package, with attention to institutional reallocation and pre-policy financial exposure. Recent studies already examine related reforms and outcomes, so this is a replication and design-screening step. A causal study of authorization uncertainty requires linked application, decision, offer, and financing dates that are unavailable in the acquired public records.
+The 2016 master’s event study shows a differential increase in 2015. The analysis supports descriptive work on program growth and institutional reallocation. A causal study of authorization uncertainty requires linked application, decision, offer, and financing dates that are unavailable in the acquired public records.
 
 The 2026 university OPT fee is a proposed rule, not an observed implementation. Its proposed $70,000 initial and $30,000 subsequent charges differ from the separate H-1B payment and from hypothetical $100,000 scenarios in earlier work. See the [official proposed rule](https://www.govinfo.gov/content/pkg/FR-2026-10-08/html/2026-20660.htm).
 

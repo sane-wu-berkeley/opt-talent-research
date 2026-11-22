@@ -6,6 +6,10 @@ manifest={}
 def load(year, stem, wanted):
     p=IPEDS/str(year)/(stem+'.zip')
     p.parent.mkdir(parents=True,exist_ok=True)
+    gap=p.with_suffix('.unavailable')
+    if not p.exists() and gap.exists():
+        manifest[stem]=['unavailable',gap.read_text().strip(),'']
+        return None
     if not p.exists():
         tmp=p.with_suffix('.partial')
         for attempt in range(2):
@@ -15,7 +19,9 @@ def load(year, stem, wanted):
             if b'404' in result.stderr: break
         tmp.unlink(missing_ok=True)
         if not p.exists():
-            manifest[stem]=['unavailable',result.stderr.decode().strip() or 'invalid archive',''];return None
+            reason=result.stderr.decode().strip() or 'invalid archive'
+            gap.write_text(reason)
+            manifest[stem]=['unavailable',reason,''];return None
     with zipfile.ZipFile(p) as z:
         files=[n for n in z.namelist() if n.lower().endswith('.csv')]
         rv=[n for n in files if '_rv.' in n.lower()]

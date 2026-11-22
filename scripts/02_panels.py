@@ -4,7 +4,7 @@ from common import *
 from ipeds_io import load,manifest
 
 m=pd.read_parquet(DATA/'eligibility.parquet')
-counts=[];national=[];recs=[];covs=[];base=[]
+counts=[];national=[];recs=[];covs=[];base=[];unmapped=[];literal=[]
 out=DATA/'school';out.mkdir(exist_ok=True)
 forms={
 'f1a':['F1B01','F1D01','F1D02','F1C011','F1H02','F1A01','F1B05 F1B06 F1B07','F1C111 F1C121 F1C131'],
@@ -42,6 +42,7 @@ for y in range(2004,2025):
     d['level']=d.rawlevel.replace({10:9,17:9,18:9,19:9})
     d=d[d.level.isin([3,5,7,9,12,15])].copy()
     padded=(d.cip.str.len()==7)&(d.cip.str.strip()=='99')
+    literal.append([y,int(padded.sum()),bool(padded.any())])
     d['cip']=d.cip.str.strip()
     detail=d[d.cip.str.fullmatch(r'\d{2}\.\d{4}')].copy()
     keys=['UNITID','cip','rawlevel','major']
@@ -54,6 +55,9 @@ for y in range(2004,2025):
         recs.append([y,v,delta.count(),int((delta.dropna()!=0).sum()),delta.abs().sum(),(chk._merge=='left_only').sum(),(chk._merge=='right_only').sum()])
     detail['vintage']=2000 if y<2010 else 2010 if y<2020 else 2020
     detail=detail.merge(m,on=['vintage','cip'],how='left',validate='m:1',indicator=True)
+    missed=detail[detail._merge=='left_only'].groupby('cip').agg(rows=('major','size'),awards=('total','sum')).reset_index()
+    if len(missed):
+        missed.insert(0,'year',y);missed['cip']='CIP '+missed.cip;unmapped.append(missed)
     counts.append([y,manifest[stem][1],len(detail),detail.UNITID.nunique(),int((detail._merge=='left_only').sum()),int(padded.sum()),int(d.loc[padded & (d.level==7)&(d.major==1),'total'].sum()),int(detail.loc[(detail.level==7)&(detail.major==2),'total'].sum()),int(detail[['nr','total']].isna().any(axis=1).sum())])
     detail=detail.drop(columns='_merge');detail['year']=y
     # Preserve raw doctorate categories and major order. Combined benchmark computed downstream.
@@ -65,7 +69,7 @@ for y in range(2004,2025):
     flag=load(y,f'flags{y}',{'UNITID','IDX_F','PRCH_F','IMP_F','PRCH_C'})
     if flag is not None: hd=hd.merge(flag,how='left',on='UNITID',validate='1:1')
     cc=next((c for c in ['C21BASIC','C18BASIC','C15BASIC','CCBASIC'] if c in hd),None)
-    hd['carnegie']=numeric(hd,cc);hd['carnegie_source']=cc
+    hd['carnegie']=numeric(hd,cc).where(numeric(hd,cc)>0);hd['carnegie_source']=cc
     cv=hd.merge(finances(y),on='UNITID',how='outer',validate='1:1');cv['year']=y;covs.append(cv)
     first=detail[detail.major==1].copy()
     if 2012<=y<=2014:
@@ -81,7 +85,9 @@ baseline['pre_stem']=baseline.eligible_total/baseline.total.where(baseline.total
 cv=pd.concat(covs,ignore_index=True).merge(baseline[['pre_nr','pre_stem']],on='UNITID',how='left',validate='m:1')
 cv.to_parquet(DATA/'covariates.parquet',index=False)
 coverage=pd.DataFrame(counts,columns=['year','release','detail rows','schools','unmapped rows','padded rows','padded MA awards (first)','second MA awards','missing counts'])
-table('panel_coverage',coverage,'Includes both major orders and the six benchmark degree-level codes. The padded rows enter a literal length filter for six years, and fail a 20-year balance requirement. Removing them changes the balanced sample by zero rows.')
+table('panel_coverage',coverage,'Includes both major orders and the available benchmark degree-level codes. Literal seven-character filtering admits the padded aggregate row in '+', '.join(str(y) for y,n,flag in literal if flag)+'. It fails the 20-year balance requirement. Trimming the padded total restores the independent school-level reconciliation.')
+if unmapped: table('unmapped_codes',pd.concat(unmapped),'Observed source labels without a matching six-digit NCES vintage entry. Kept for reconciliation and left unassigned in policy analyses. Award counts include both major orders.')
+assert sum(flag for y,n,flag in literal if y<=2023)<20
 table('reconciliation',pd.DataFrame(recs,columns=['year','measure','paired','discrepant','sum abs gap','detail only','total only']),'Compares counts within UNITID × harmonized level × major order. Missing keys are counted separately.')
 table('finance_coverage',cv.groupby('year')[['UNITID','core_revenues','core_expenses','tuition','instruction','endowment','current_assets','carnegie','pre_nr','pre_stem']].count().reset_index(),'Nonmissing school-level values before regression filters. Current assets are a GASB balance-sheet measure and include noncash assets. No comparable unrestricted cash series is available.')
 table('source_members',pd.DataFrame([[k,*v] for k,v in sorted(manifest.items())],columns=['archive','member','release or error','SHA-256']),'Archive and selected release. Single available identifies one member with no RV suffix. Missing inputs do not create zero rows.')

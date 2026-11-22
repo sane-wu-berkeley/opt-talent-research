@@ -93,3 +93,9 @@ NCES supplies directed crosswalk rows. We retain explicit moves and unchanged pa
 '\n\n## Observed reversals across dated lists (2010 code)\n\n'+', '.join(sorted(m.loc[m.reversal & (m.vintage==2010),'cip']))+
 '\n\n## Deleted codes and official reporting instructions\n\n'+deleted.to_markdown(index=False,disable_numparse=True)+
 '\n\n## Explicit six-digit moves\n\n'+moved[['from_year','source','to_year','target']].to_markdown(index=False,disable_numparse=True)+'\n')
+
+v00=m[m.vintage==2000]
+family_rule=(v00.cip.str[:2].isin(['11','14','15','26','27','29','40','41']) & ~v00.cip.str.startswith('11.06')) | v00.cip.isin(['51.1401','52.1304'])
+uncertain=v00.loc[family_rule!=v00.s08,['cip','c10','cohort']].copy()
+with (AUD/'eligibility_crosswalk_audit.md').open('a') as f:
+    f.write('\n## April family language versus the September enumeration\n\nApplying the April rule at the family level to the full CIP 2000 dictionary yields '+str(int(family_rule.sum()))+' codes. The September numerical list identifies '+str(int(v00.s08.sum()))+'. Below are all disagreements. The independent benchmark follows the September enumeration. The [national benchmark sensitivity](tables/list_definition_sensitivity.md) drops these lineages from each side. The [archived ICE list](https://www.faegredrinker.com/webfiles/stemlist.pdf) also confirms the full code 15.0000 for Engineering Technology, General.\n\n'+uncertain.to_markdown(index=False,disable_numparse=True)+'\n')

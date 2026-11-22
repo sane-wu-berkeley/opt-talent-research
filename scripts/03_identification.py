@@ -123,7 +123,30 @@ def balanced_benchmark():
                 if est:out.append([major,level,cohort,int(treated.sum()),len(est),np.mean(est),np.linalg.norm(np.mean(influences,axis=0))])
     table('balanced_not_yet_did',pd.DataFrame(out,columns='majors level cohort treated post_years estimate se'.split()),'20-year balanced harmonized field panel, 2004–2023. Mean of seven group-time DiDs for nonresident awards, baseline −1, using available never and not-yet-listed controls. Field influence contributions are averaged before computing the SE. This is an independent benchmark with documented policy lists and weights.')
 
+
+def list_sensitivity():
+    source=pd.read_parquet(DATA/'national.parquet')
+    m=pd.read_parquet(DATA/'eligibility.parquet')
+    a=source[(source.year<=2019)&(source.level.isin([5,7,9]))].copy()
+    a['vintage']=np.where(a.year<2010,2000,2010)
+    a=a.merge(m,on=['cip','vintage'],validate='m:1')
+    a=a[(~a.ambiguous)&(~a.reversal)&(a.c10!='')&~((a.level==5)&(a.field=='51.1401'))]
+    broad=(a.c00.str[:2].isin(['11','14','15','26','27','29','40','41'])&~a.c00.str.startswith('11.06'))|a.c00.isin(['51.1401','52.1304'])
+    results=[]
+    for sample,d in [('all fields',a),('omit disputed',a[broad==a.s08])]:
+        for level,b in d.groupby('level'):
+            p=b.pivot_table(index=['field','cohort'],columns='year',values='nr',aggfunc='sum')
+            for event in (2008,2011,2012,2016):
+                years=list(range(event-4,min(event+6,2019)+1)); z=np.arcsinh(p[years].dropna())
+                diff=z.loc[:,event:].mean(axis=1)-z[event-1]
+                g=z.index.get_level_values('cohort')
+                x=diff[g==(2008 if event==2016 else event)];c=diff[g==0]
+                if min(len(x),len(c))>=2:
+                    results.append([sample,level,event,len(x),len(c),x.mean()-c.mean(),np.sqrt(x.var()/len(x)+c.var()/len(c))])
+    table('list_definition_sensitivity',pd.DataFrame(results,columns='sample level event treated comparison estimate se'.split()),'Combined majors. Equal-weight national asinh nonresident awards, matched event windows. Omit disputed drops every lineage where the literal April family rule and September enumeration differ.')
+
 if __name__=='__main__':
+    list_sensitivity()
     balanced_benchmark()
     national_models()
     school_cells()
