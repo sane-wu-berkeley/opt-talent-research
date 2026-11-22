@@ -1,0 +1,7 @@
+eligible_2016,cell_status,school_code_cells,nonresident_awards_2012,nonresident_awards_2019,change
+False,both_years,20829,47079.0,48643.0,1564.0
+False,observed_2012_only,4361,6057.0,0.0,-6057.0
+False,observed_2019_only,8864,0.0,9750.0,9750.0
+True,both_years,6843,34492.0,55686.0,21194.0
+True,observed_2012_only,744,2062.0,0.0,-2062.0
+True,observed_2019_only,3305,0.0,24421.0,24421.0

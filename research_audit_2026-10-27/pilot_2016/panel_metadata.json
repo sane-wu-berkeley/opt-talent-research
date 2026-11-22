@@ -1,0 +1,37 @@
+{
+  "source_2012": "https://www.ice.gov/sites/default/files/documents/Document/2014/stem-list.pdf",
+  "source_2016": "https://www.ice.gov/sites/default/files/documents/stem-list-archived.pdf",
+  "source_hashes": {
+    "2012": "8200189d28f6844c0d2a77c48a47d19573c491c365019fcdccb570dc36cc5282",
+    "2016": "95e6b1fdd0fb57855971072d83d449f9de714f71428b3f2f19afb0c524fa521d"
+  },
+  "ipeds_zip_hashes": {
+    "2010": "7e03b5d00481b1c6e5566ad8df4f4221349b83fca8a868939657616f21a6b9fd",
+    "2011": "0c7b5d2140b0ee3b4df609aebc15350a74bf72cfd98b90b36a521ab6a284f9a4",
+    "2012": "55f061f3b781bc9511918330bdfa5314007eb85efb2c00de02c878f40552d550",
+    "2013": "9ba4203df229dfd857cfad2efd91f47521f36e232a8bcfd10886dc35831a2294",
+    "2014": "7e04c402ce870a9073e99aafc13eae1ae07d9d97eecf36689d9c42db1996d4c8",
+    "2015": "c1d54e7b5896ca3db2a5fadca00c149f76f2d2189e57749e8f4db716a266b489",
+    "2016": "7213f0b6521e9e1161acd6be867c4510b0256655c53c42f7f24fb4acdd3d4b4b",
+    "2017": "616eabf28a7e94beaf975d35d5f3aa5a446cc26195e5c5dcd1e8de68c0a69df4",
+    "2018": "24d100007bc3ff4a20aa43e447e8dac564db7118e81be264d803e694968cc9e3",
+    "2019": "ee267e2204f9bc8e356eee2bfe9496d8f764ae95ca9f14b850d4699c3e8df77e"
+  },
+  "extraction": {
+    "2012_explicit_codes": 422,
+    "2012_related_codes": 220,
+    "2016_explicit_related_codes": 220,
+    "outside_core_symmetric_difference": 0,
+    "2016_core_series": [
+      "14",
+      "26",
+      "27",
+      "40"
+    ]
+  },
+  "panel_rows": 359706,
+  "panel_unique_institutions": 2427,
+  "panel_unique_cipcodes": 1147,
+  "nonresident_is_f1": false,
+  "note": "IPEDS counts awards, not unique graduates. Eligibility is fixed to the 2016 rule. The 2012 list is not the correct contemporaneous classification for 2010\u20132011; prior reforms require separate flags."
+}

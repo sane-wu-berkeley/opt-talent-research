@@ -47,3 +47,7 @@ The downloaded records are source material, not a finished harmonized panel. Scr
 ## Next decision gate
 
 First reproduce the closest published reform result, finish dated STEM/CIP mapping, and determine whether institutional reallocation is economically important beyond recoding and existing findings. In parallel, assess access to linked authorization and employment records for the distinctive timing mechanism. Revise the paper only after that evidence clarifies which contribution is defensible.
+
+## Pilot update, November 22, 2026
+
+The first 2016 measurement pilot is in [pilot_2016/README.md](pilot_2016/README.md). It builds the 2010–2019 master's completions panel, verifies the 2012 and 2016 STEM lists, and records national trend and observed school–program-cell diagnostics. These descriptive results are not a replication of the published causal estimate.
