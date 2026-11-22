@@ -44,7 +44,7 @@ The script requires the locally downloaded IPEDS ZIPs and the 2012/2016 DHS PDFs
 
 ## Next research gate
 
-1. Obtain and read the complete [Amuedo-Dorantes and Shih (2026)](https://www.aeaweb.org/articles?id=10.1257/pandp.20261100) methods and replication files. The publisher record establishes the result, but full-text and package access remain unresolved. The present pilot does **not** reproduce their 14–15% estimate.
+1. Obtain and read the complete [Amuedo-Dorantes and Shih (2026)](https://www.aeaweb.org/articles?id=10.1257/pandp.20261100) methods and [replication files](https://www.openicpsr.org/openicpsr/project/248186/version/V1/view). The deposit catalog confirms a 2003–2023 study period and lists `1_program.do` and annual IPEDS files, but downloading a file redirected to ICPSR login in this audit. The full article also required publisher access. The present pilot does **not** reproduce their 14–15% estimate.
 2. Resolve the 2011/2012 eligibility changes, confirm the 2016 school and program universe, and audit UNITID continuity and code switching. Pre-specify a stable-incumbent and an all-observed-cell sample.
 3. Test conditional pre-trends and inference at the level of policy exposure; compare broad-field awards and institutional market shares. Proceed to a causal model only if these checks support it.
 4. For the distinctive timing and welfare question, seek linked recommendation, application, decision, offer and actual-start dates. Public IPEDS aggregates cannot supply those dates.
