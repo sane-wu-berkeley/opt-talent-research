@@ -1,0 +1,72 @@
+# Icpsr event studies
+
+Annual bachelor’s and master’s estimates. Negative event times are adjacent-year placebo changes under legacy csdid defaults. Post periods use baseline year −1. Intervals can be formed as ATT ± 1.96 × SE.
+
+| Design      | Level   | Outcome    | Event time   | ATT     | SE     |
+|:------------|:--------|:-----------|:-------------|:--------|:-------|
+| V1 as coded | 5       | nra_t      | -4           | 0.0166  | 0.0591 |
+| V1 as coded | 5       | domestic_t | -4           | 0.015   | 0.0338 |
+| V1 as coded | 5       | total_t    | -4           | 0.0159  | 0.0358 |
+| V1 as coded | 5       | nra_t      | -3           | -0.0466 | 0.0473 |
+| V1 as coded | 5       | domestic_t | -3           | 0.0273  | 0.0321 |
+| V1 as coded | 5       | total_t    | -3           | 0.0259  | 0.0322 |
+| V1 as coded | 5       | nra_t      | -2           | -0.049  | 0.0483 |
+| V1 as coded | 5       | domestic_t | -2           | -0.0389 | 0.0346 |
+| V1 as coded | 5       | total_t    | -2           | -0.0384 | 0.0328 |
+| V1 as coded | 5       | nra_t      | -1           | 0.003   | 0.0462 |
+| V1 as coded | 5       | domestic_t | -1           | 0.0523  | 0.0234 |
+| V1 as coded | 5       | total_t    | -1           | 0.0521  | 0.0237 |
+| V1 as coded | 5       | nra_t      | 0            | 0.0814  | 0.0543 |
+| V1 as coded | 5       | domestic_t | 0            | 0.0126  | 0.0288 |
+| V1 as coded | 5       | total_t    | 0            | 0.0173  | 0.0286 |
+| V1 as coded | 5       | nra_t      | 1            | 0.1127  | 0.0536 |
+| V1 as coded | 5       | domestic_t | 1            | 0.078   | 0.0298 |
+| V1 as coded | 5       | total_t    | 1            | 0.0827  | 0.0303 |
+| V1 as coded | 5       | nra_t      | 2            | 0.1901  | 0.0538 |
+| V1 as coded | 5       | domestic_t | 2            | 0.1241  | 0.0293 |
+| V1 as coded | 5       | total_t    | 2            | 0.1269  | 0.0293 |
+| V1 as coded | 5       | nra_t      | 3            | 0.2066  | 0.0595 |
+| V1 as coded | 5       | domestic_t | 3            | 0.1421  | 0.0318 |
+| V1 as coded | 5       | total_t    | 3            | 0.1454  | 0.0322 |
+| V1 as coded | 5       | nra_t      | 4            | 0.3015  | 0.0615 |
+| V1 as coded | 5       | domestic_t | 4            | 0.2053  | 0.0391 |
+| V1 as coded | 5       | total_t    | 4            | 0.2126  | 0.0397 |
+| V1 as coded | 5       | nra_t      | 5            | 0.3553  | 0.0683 |
+| V1 as coded | 5       | domestic_t | 5            | 0.2493  | 0.0422 |
+| V1 as coded | 5       | total_t    | 5            | 0.2596  | 0.0428 |
+| V1 as coded | 5       | nra_t      | 6            | 0.4221  | 0.0745 |
+| V1 as coded | 5       | domestic_t | 6            | 0.3068  | 0.0493 |
+| V1 as coded | 5       | total_t    | 6            | 0.3215  | 0.0499 |
+| V1 as coded | 7       | nra_t      | -4           | 0.0161  | 0.0499 |
+| V1 as coded | 7       | domestic_t | -4           | -0.0261 | 0.0348 |
+| V1 as coded | 7       | total_t    | -4           | -0.0433 | 0.0346 |
+| V1 as coded | 7       | nra_t      | -3           | -0.0093 | 0.054  |
+| V1 as coded | 7       | domestic_t | -3           | 0.0033  | 0.0339 |
+| V1 as coded | 7       | total_t    | -3           | 0.0034  | 0.0338 |
+| V1 as coded | 7       | nra_t      | -2           | -0.0003 | 0.0458 |
+| V1 as coded | 7       | domestic_t | -2           | 0.041   | 0.0343 |
+| V1 as coded | 7       | total_t    | -2           | 0.0431  | 0.0323 |
+| V1 as coded | 7       | nra_t      | -1           | 0.0077  | 0.0508 |
+| V1 as coded | 7       | domestic_t | -1           | 0.0275  | 0.0339 |
+| V1 as coded | 7       | total_t    | -1           | 0.0423  | 0.0356 |
+| V1 as coded | 7       | nra_t      | 0            | 0.0525  | 0.0423 |
+| V1 as coded | 7       | domestic_t | 0            | 0.0265  | 0.036  |
+| V1 as coded | 7       | total_t    | 0            | 0.0438  | 0.0329 |
+| V1 as coded | 7       | nra_t      | 1            | 0.1349  | 0.0516 |
+| V1 as coded | 7       | domestic_t | 1            | 0.0691  | 0.043  |
+| V1 as coded | 7       | total_t    | 1            | 0.0771  | 0.0399 |
+| V1 as coded | 7       | nra_t      | 2            | 0.1657  | 0.0532 |
+| V1 as coded | 7       | domestic_t | 2            | 0.0813  | 0.0459 |
+| V1 as coded | 7       | total_t    | 2            | 0.0931  | 0.0432 |
+| V1 as coded | 7       | nra_t      | 3            | 0.1701  | 0.0578 |
+| V1 as coded | 7       | domestic_t | 3            | 0.1488  | 0.0536 |
+| V1 as coded | 7       | total_t    | 3            | 0.1517  | 0.0494 |
+| V1 as coded | 7       | nra_t      | 4            | 0.2955  | 0.0633 |
+| V1 as coded | 7       | domestic_t | 4            | 0.1523  | 0.058  |
+| V1 as coded | 7       | total_t    | 4            | 0.1758  | 0.0542 |
+| V1 as coded | 7       | nra_t      | 5            | 0.3531  | 0.0687 |
+| V1 as coded | 7       | domestic_t | 5            | 0.2384  | 0.0568 |
+| V1 as coded | 7       | total_t    | 5            | 0.2609  | 0.0541 |
+| V1 as coded | 7       | nra_t      | 6            | 0.3803  | 0.0734 |
+| V1 as coded | 7       | domestic_t | 6            | 0.2661  | 0.0621 |
+| V1 as coded | 7       | total_t    | 6            | 0.2621  | 0.0613 |

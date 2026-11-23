@@ -13,3 +13,7 @@ The runner uses the repository-relative paths in `common.py` and caps numerical-
 The local `data/benchmark` directory contains the unique-key national and school degree panels, raw-level and major-order inputs, dated crosswalk edges and eligibility flags, annual school partitions, financial covariates and complete regression outputs. Source, processed and legacy inventory CSVs remain local. Compact tables and vector figures are Git deliverables. The local panels can be opened with DuckDB or pandas. Revised and provisional release selection, overlap checks, scope, and treatment exclusions are documented in the [report](../research_audit_2026-10-27/benchmark_and_identification_report.md).
 
 The historical interpretation in Stage 05 describes the audited release. On newer releases, inspect estimates, coverage, and the narrative before using or citing the report.
+
+## ICPSR V1 comparison
+
+After placing project 248186 V1 in the ignored ICPSR directory, run `python scripts/icpsr_inputs.py` followed by `python scripts/icpsr_estimates.py`. These verify count outcomes and treatment assignments and produce the [replication comparison](../research_audit_2026-10-27/icpsr_v1_replication.md). The optional `icpsr_native.py` runner requires a licensed Stata installation.

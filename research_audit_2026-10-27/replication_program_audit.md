@@ -1,5 +1,7 @@
 # Audit of `1_program.do`
 
+**Update after receipt of V1.** The inputs listed below have been recovered. The [completed comparison](icpsr_v1_replication.md) supersedes the preliminary dependency assessment and verifies how the merge assigns cohorts.
+
 Prepared November 22, 2026. This note records what the supplied replication program actually does. It is an audit of the code, not a successful execution or a reproduction of the paper's estimates.
 
 ## Provenance and scope

@@ -4,6 +4,8 @@ Research materials for a proposed economics study of Optional Practical Training
 
 Start with the [research audit overview](research_audit_2026-10-27/README.md), then read the [literature review](research_audit_2026-10-27/literature_review.md), [data feasibility audit](research_audit_2026-10-27/data_feasibility_audit.md), and [empirical design assessment](research_audit_2026-10-27/empirical_design_review.md).
 
+The [ICPSR V1 replication check](research_audit_2026-10-27/icpsr_v1_replication.md) compares the deposited panels, four eligibility workbooks and benchmark estimates with the historical reconstruction.
+
 ## Data and reproducibility
 
 The raw IPEDS, Open Doors, and OPT Observatory datasets are intentionally excluded from Git. They are approximately 2.3 GB compressed in the local working folder, and the OPT archive expands to about 24.9 GB. Their provenance, hashes, and download outcomes are recorded in the manifests and [selected archive inventory](research_audit_2026-10-27/tables/source_members.md).
