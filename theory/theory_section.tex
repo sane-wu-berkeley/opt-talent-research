@@ -1,0 +1,616 @@
+% ======================================================================
+%  theory_section.tex  --  Model section (main text)
+%  OPT, university financing, and the timing of international
+%  human-capital investment.  Proofs: appendix_proofs.tex
+%  Notation: notation_table.tex.  Calibration: calibration_map.yaml
+% ======================================================================
+
+\section{A Model of Sequential Investment, Upfront Fees, and Institutional Supply}
+\label{sec:model}
+
+The model is built to discipline four facts from Section~\ref{sec:facts}:
+(F1) with historical eligibility timing, OPT eligibility raises nonresident
+completions while the domestic response is small and imprecise;
+(F2) the mid-2010s master's surge appears in 2015 and is concentrated in
+continuing institution--program cells;
+(F3) the top financial-capacity quartile's share of nonresident master's
+awards in established STEM fields fell from 38.3\% to 34.3\% between 2014
+and 2019 even as its count rose; and (F4) the October~8, 2026 proposed rule
+would require schools to pay \$70{,}000 for initial OPT and \$30{,}000 for any
+subsequent OPT, including the STEM extension, \emph{before} the designated
+school official (DSO) enters the OPT recommendation in SEVIS.
+
+The central object is the \emph{date} at which a payment is due relative to
+the dates at which (i) a job match exists, (ii) work authorization arrives,
+and (iii) match quality becomes verifiable. Three frictions make that date
+matter: student liquidity, limited employer pledgeability, and the
+impossibility of contracting with an employer who has not yet been met.
+The model separates these frictions from the ordinary price effect of a
+fee, and it nests the duration reforms (2008/2011/2012 entry; 2016
+extension) and the 2026 fee in one set of thresholds, so that the elasticities
+estimated from the former can be used---with a known bias---to score the
+latter.
+
+% ----------------------------------------------------------------------
+\subsection{Environment}
+\label{sec:env}
+
+Money is measured in thousands of 2024 dollars and time within the work
+window in months. There are three sets of agents.
+
+\paragraph{Students.} A mass of prospective nonresident master's students
+$i$ is characterized by $\omega_i=(q_i,L_i,\gamma_i,V^0_i)$: match
+productivity $q_i$, liquid wealth $L_i$ available for tuition and fees,
+constant absolute risk aversion $\gamma_i\ge0$, and an outside option
+$V^0_i$ (another destination or no degree). A student who enrolls at $u$
+pays tuition $T_u$ at $t=1$; her \emph{residual liquidity} at the fee date is
+$\ell_{iu}\equiv L_i-T_u$. A U.S. degree is worth $R_i$ to her even without
+U.S. work. Her flow outside wage during the work window is $w^0_i$.
+
+\paragraph{Universities.} University $u$ has instructional capacity
+$\bar N_u$ (cost of expanding it convex, with elasticity $\eta_u$), a
+prestige or selectivity objective summarized by a quality floor
+$\underline q_u$, a tuition margin $m_u=T_u-c_u$ per nonresident seat,
+tuition dependence $\phi_u$ (tuition share of core revenue), and a usable
+fee-support budget $B_u$ (endowment payout plus borrowing capacity that can
+be committed to fee payments). It chooses at $t=1$ a per-student fee
+support $b_u\ge0$ subject to $b_u\,N^{\mathrm{OPT}}_u\le B_u$.
+
+\paragraph{Employers.} Employer $j$ derives flow output net of non-wage
+costs $x_{ij}=y_{ij}-c_{ij}$ from student $i$; the flow \emph{match surplus}
+is $z_{ij}=x_{ij}-w^0_i$, increasing in $q_i$. The employer has an intended
+start date $d_j$ and a hiring deadline $\bar D_j$ after which the offer
+lapses, and incurs a sunk hiring cost $K_{ij}$. At the end of the work window
+the match has continuation value $\Gamma_{ij}(H)$ (principally the value of a
+change of status to H-1B), nondecreasing in authorized duration $H$. Because
+each student matches with at most one employer, we write $z_i$, $d_i$,
+$K_i$, $\Gamma_i$ for the pair $(i,j(i))$.
+
+% ----------------------------------------------------------------------
+\subsection{Timing}
+\label{sec:timing}
+
+\begin{description}
+\item[$t=1$ (Enrollment).] Universities choose $b_u$ and capacity; students
+choose whether and where to enroll, pay $T_u$, and study. Tuition is sunk.
+
+\item[$t=2$ (Recommendation and fee gate).] With probability $o_i$ the
+student holds a job offer. To obtain the DSO recommendation the fee $F$
+must be paid in cash, financed by student, university, and employer
+contributions $(a_i,b_{iu},e_{ij})\ge0$:
+\begin{equation}\label{eq:finance}
+a_i+b_{iu}+e_{ij}\ \ge\ F,\qquad a_i\le \ell_{iu},\qquad
+b_{iu}\le b_u,\qquad e_{ij}\le o_i\,\hat P_{ij}(\mathcal I_2).
+\end{equation}
+If no employment authorization document (EAD) is ever issued, a fraction
+$\rho\in[0,1]$ of the fee is refunded to the payers. Delay is never refunded.
+The expected net fee is
+\begin{equation}\label{eq:Fe}
+F^{e}\equiv F\,[1-(1-p)\rho].
+\end{equation}
+
+\item[$t=3$ (Authorization and matching).] With probability $p$ the EAD
+arrives at date $\tau=\mu_\tau+\sigma_\tau\varepsilon$, where $\varepsilon$ has
+a symmetric unimodal density $\psi$, mean zero and unit variance; with
+probability $1-p$ authorization fails. Time is measured from the filing date
+that follows the recommendation.
+
+\item[$t=4$ (Production or outside option).] The match produces from
+$\max\{\tau,d_i\}$ to $H$ if $\tau\le D_i$, where
+$D_i\equiv\min\{\bar D_i,\hat\tau_i\}$ is the effective deadline and
+$\hat\tau_i$ solves $S_i(\hat\tau_i)=0$. Otherwise it dissolves and the
+student takes her outside option.
+\end{description}
+
+\noindent For a STEM-eligible student the extension fee $F_2$ is due at a
+second recommendation near month $H_1$, when the match has been running and
+its quality is known (Corollary~\ref{cor:extension}).
+
+% ----------------------------------------------------------------------
+\subsection{Match surplus}
+\label{sec:surplus}
+
+The realized surplus of the match, net of both parties' outside options, is
+\begin{equation}\label{eq:S-general}
+S_i(\tau)=\int_{\max\{\tau,d_i\}}^{H} e^{-rt}\,[y_i(t)-c_i(t)-w^0_i]\,dt
++e^{-rH}\Gamma_i(H)-K_i .
+\end{equation}
+
+\begin{assumption}[Stationary flows within the window]\label{ass:flows}
+Flows are constant, $y_i(t)-c_i(t)-w^0_i=z_i>0$, and discounting within the
+work window is negligible ($rH\approx0$).
+\end{assumption}
+
+\noindent Under Assumption~\ref{ass:flows}, for $\tau\le D_i$,
+\begin{equation}\label{eq:S}
+S_i(\tau)=z_i\,[H-\max\{\tau,d_i\}]+\Gamma_i(H)-K_i ,
+\end{equation}
+and $S_i(D_i)\ge0$ by construction of $D_i$. The payoff is flat in $\tau$
+before the start date (early authorization has no value) and falls at rate
+$z_i$ afterwards. This kink, together with the deadline, is what makes
+processing \emph{dispersion}, not only its mean, costly. The reference code
+solves the exact discounted version \eqref{eq:S-general}; all signs in
+Proposition~\ref{prop:separation} are checked there under $r>0$.
+
+Let $k_d=(d_i-\mu_\tau)/\sigma_\tau$ and $k_D=(D_i-\mu_\tau)/\sigma_\tau$ be the
+standardized start date and deadline, $\Pi_i=\Psi(k_D)$ the probability that
+an issued EAD arrives in time, and
+\begin{equation}\label{eq:Lambda}
+\Lambda_i\equiv\mathbb E\big[(\tau-d_i)^+\mathbf 1\{\tau\le D_i\}\big]
+=\sigma_\tau\int_{k_d}^{k_D}(e-k_d)\,\psi(e)\,de
+\end{equation}
+the expected months lost to delay. Expected months worked are
+$\bar M_i=p\,[\Pi_i(H-d_i)-\Lambda_i]$, and expected surplus at $t=2$ is
+\begin{equation}\label{eq:Sbar}
+\boxed{\ \bar S_i=z_i\,\bar M_i+p\,\Pi_i\,[\Gamma_i(H)-K_i]\ }.
+\end{equation}
+With normal $\varepsilon$,
+$\Lambda_i=\sigma_\tau\{\varphi(k_d)-\varphi(k_D)-k_d[\Phi(k_D)-\Phi(k_d)]\}$,
+so $\bar S_i$ is available in closed form.
+
+\paragraph{Continuation value.} We write
+$\Gamma_i(H)=G_i\,[1-(1-\lambda_i)^{n(H)}]$, where $n(H)$ is the number of
+H-1B cap seasons reachable within the window (one for $H=12$, two for
+$H=29$, three for $H=36$), $\lambda_i$ is the per-season selection
+probability, and $G_i$ is the present value of the H-1B employment surplus.
+Under the wage-weighted selection rule in effect for the FY2027 cap season,
+$\lambda_i$ is increasing in the offered wage level, so $\partial^2\Gamma_i/
+\partial H\,\partial q_i>0$. A change of status from F-1 inside the United
+States is outside the scope of the separate \$100{,}000 H-1B payment under
+USCIS guidance, so $\Gamma_i$ is the value of the fee-exempt pathway. That
+payment is a scenario parameter in the calibration because its legal status
+is in litigation.
+
+% ----------------------------------------------------------------------
+\subsection{Contracting frictions}
+\label{sec:frictions}
+
+\begin{lemma}[Pledgeable employer contribution]\label{lem:pledge}
+Suppose (a) after authorization the worker may change employers and the
+wage is renegotiated to the Nash split $(\beta,1-\beta)$ of the then-current
+surplus, so no advance can be recovered from the worker's share beyond a
+legally enforceable amount $\kappa$ (repayment agreements are limited, and
+STEM OPT wages must be commensurate with those of similarly situated U.S.
+workers); (b) between $t=2$ and the start date the worker reneges with
+probability $\varrho$, in which case the employer's advance is lost (the fee
+is paid through the school to the Treasury and is not transferable); and
+(c) refunds of the fee accrue to payers pro rata. Then the largest cash
+advance employer $j$ will make at $t=2$ is
+\begin{equation}\label{eq:pledge}
+\hat P_{i}(\mathcal I_2)=\frac{(1-\varrho)(1-\beta)\bar S_i+\kappa}{1-(1-p)\rho}
+\ \equiv\ \theta_i\,\bar S_i ,
+\end{equation}
+and $\hat P_i<\bar S_i$ whenever $\kappa<[\beta+\varrho(1-\beta)]\bar S_i-(1-p)\rho\bar S_i$.
+With no offer at $t=2$ ($o_i=0$), $\hat P_i=0$.
+\end{lemma}
+
+The pledgeable amount is below expected surplus for three separate reasons:
+the worker's share is inalienable, offers cannot be enforced before the start
+date, and the information available at $t=2$ is the employer's forecast, not
+verified match output. The last reason makes $\theta$ depend on the
+information set. At the extension recommendation (month $\approx H_1$) the
+reneging risk has passed and match quality is observed, so
+$\theta(\mathcal I_3)\ge\theta(\mathcal I_2)$.
+
+\begin{lemma}[Participation rule]\label{lem:participation}
+Let $\tilde F=F-b_u$ be the cash the pair must raise and
+$\tilde F^{e}=\tilde F[1-(1-p)\rho]$. Under Nash bargaining at $t=2$ with
+the ex post split in Lemma~\ref{lem:pledge} and $\varrho=\kappa=0$, a
+student-employer pair with an offer ($o_i=1$) participates if and only if
+\begin{align}
+&\text{(V1)}\quad \bar S_i\ \ge\ \tilde F^{e}, \label{eq:V1}\\
+&\text{(L1)}\quad \min\{\ell_{iu},\,\beta\bar S_i/[1-(1-p)\rho]\}+\theta_i\bar S_i\ \ge\ \tilde F . \label{eq:L1}
+\end{align}
+A student without an offer ($o_i=0$) pays the fee before the employer exists.
+Ex post bargaining treats the fee as sunk, and she participates if and only if
+\begin{align}
+&\text{(V0)}\quad \beta\,\bar S_i\ \ge\ \tilde F^{e}, \label{eq:V0}\\
+&\text{(L0)}\quad \ell_{iu}\ \ge\ \tilde F . \label{eq:L0}
+\end{align}
+\end{lemma}
+
+\noindent Conditions (V1)--(V0) are value margins, (L1)--(L0) are liquidity
+margins, and the gap between (V1) and (V0) is a hold-up wedge. When the
+conditions hold, the student's anticipated $t=2$ payoff is
+$\Phi_i=\beta(\bar S_i-\tilde F^{e})$ if $o_i=1$ and
+$\Phi_i=\beta\bar S_i-\tilde F^{e}$ if $o_i=0$; otherwise $\Phi_i=0$. At $t=1$
+she enrolls at the best feasible $u$ if
+$R_i+\mathbb E[\Phi_i]-T_u\ge V^0_i$.
+
+% ----------------------------------------------------------------------
+\subsection{Equilibrium}
+\label{sec:eq}
+
+Universities are organized into programs $\mathfrak p$. Short run, tuition
+is predetermined, and enrollment in program $\mathfrak p$ of university $u$
+is
+\begin{equation}\label{eq:queue}
+N_{\mathfrak p}=\min\{A_{\mathfrak p},\ \bar N_{\mathfrak p}\},
+\end{equation}
+where $A_{\mathfrak p}$ is the mass of admissible applicants
+($q\ge\underline q_u$) for whom $\mathfrak p$ is the best feasible option. Let
+$g_{\mathfrak p}=\ln(A_{\mathfrak p}/\bar N_{\mathfrak p})$ be the
+\emph{queue gap}: $g>0$ means the program is rationed (it has a queue);
+$g<0$ means it has slack. Long run, rationed programs expand capacity with
+elasticity $\eta_u$ to their excess demand, and new programs open when
+expected enrollment covers a fixed cost.
+
+\begin{definition}
+Given policy $\mathcal G=(F,F_2,\rho,H,p,\mu_\tau,\sigma_\tau)$, an
+equilibrium consists of enrollment choices, fee-support policies $b_u$,
+program enrollments satisfying \eqref{eq:queue}, financing contributions
+satisfying \eqref{eq:finance}, and participation decisions satisfying
+Lemma~\ref{lem:participation}, such that each agent's choice is optimal given
+the others'.
+\end{definition}
+
+% ----------------------------------------------------------------------
+\subsection{Results}
+\label{sec:results}
+
+\subsubsection{A timing-irrelevance benchmark}
+
+\begin{proposition}[Timing irrelevance]\label{prop:irrelevance}
+Suppose (C1) the fee obligation can be contracted ex ante with the eventual
+employer, or repayment from the match is fully enforceable ($\kappa$
+unrestricted, $\varrho=0$); (C2) liquidity does not bind ($\ell_{iu}\ge F$
+for all $i$, or students borrow at the market rate against future
+earnings); and (C3) students are risk neutral or fully insured. Then the
+equilibrium allocation (enrollment, the participation set, and matches)
+depends on a fee schedule only through its expected present value $F^{e}$.
+In particular it is invariant to (i) the payment date, (ii) the statutory
+payer (student, university, or employer), and (iii) any state contingency
+with the same expected value. Statutory incidence is undone by wages and
+tuition.
+\end{proposition}
+
+The benchmark isolates the \emph{price effect} of a fee: matches with
+$0\le\bar S_i<F^{e}$ are excluded under every design with the same expected
+value. Because the fee is a transfer to the Treasury, those matches are a
+global welfare loss but not a timing distortion. Everything below concerns
+departures from (C1)--(C3).
+
+\subsubsection{Timing-induced exclusion and selection}
+
+Define the price-exclusion set $\mathcal E^{P}=\{i:\bar S_i<\tilde F^{e}\}$
+and the timing-exclusion set
+$\mathcal E^{T}=\{i:\bar S_i\ge\tilde F^{e}\ \text{and $i$ does not
+participate}\}$.
+
+\begin{proposition}[Timing-induced exclusion and adverse selection]\label{prop:exclusion}
+Under Lemma~\ref{lem:participation}:
+\begin{enumerate}[(a)]
+\item \emph{Destroyed matches.} $\mathcal E^{T}=\mathcal E^{T,L}_1\cup
+\mathcal E^{T,L}_0\cup\mathcal E^{T,H}_0$, with
+\begin{align*}
+\mathcal E^{T,L}_1&=\{o_i=1,\ \bar S_i\ge\tilde F^{e},\ \ell_{iu}+\theta_i\bar S_i<\tilde F\},\\
+\mathcal E^{T,L}_0&=\{o_i=0,\ \beta\bar S_i\ge\tilde F^{e},\ \ell_{iu}<\tilde F\},\\
+\mathcal E^{T,H}_0&=\{o_i=0,\ \tilde F^{e}\le\bar S_i<\tilde F^{e}/\beta\}.
+\end{align*}
+Every match in $\mathcal E^{T}$ has strictly positive surplus net of the
+expected fee. The timing loss $\int_{\mathcal E^T}\bar S_i\,dG$ is strictly
+positive whenever liquidity binds on a set of positive measure or $\beta<1$
+with $o_i=0$. For each $\bar S$ with $\bar S\ge\tilde F^{e}$, the conditional
+probability of timing exclusion is increasing in $F$ and decreasing in
+$\theta$, the offer-in-hand probability, and $b_u$. The total excluded set
+$\mathcal E^P\cup\mathcal E^T$ is increasing in $F$.
+
+\item \emph{Productivity composition.} Compare the fee with a uniform
+reduction $\Delta$ in returns, $\bar S_i\mapsto\bar S_i-\Delta$, chosen to
+exclude the same mass. The productivity distribution of participants under
+the fee is first-order stochastically dominated by that under the return
+reduction, strictly if liquidity or hold-up binds for a positive mass above
+the return-reduction threshold.
+
+\item \emph{Wealth composition.} If $\ell_{iu}$ is independent of $q_i$ (or
+negatively affiliated with it), the residual-liquidity distribution of
+participants under the fee first-order dominates that under the equal-mass
+return reduction.
+
+\item \emph{Distinguishing signature.} Conditional on $\bar S_i$, the
+participation probability under the fee is nondecreasing in $\ell_{iu}$ and
+responds to $F$ only for $\ell_{iu}<\tilde F$. Under a return reduction it
+is independent of $\ell_{iu}$.
+\end{enumerate}
+\end{proposition}
+
+Part (b) does not require independence of wealth and productivity. Among all
+equal-mass subsets of applicants, the upper set in $q$ is FOSD-maximal, and
+the return reduction selects exactly that set. A fee with binding liquidity
+selects on $\ell$ as well. Part (c) does need a condition on the joint
+distribution, and we report it as an assumption with a sensitivity bound in
+the calibration (parameter \texttt{corr\_q\_L}).
+
+\begin{remark}[Endogenous recommendation timing]\label{rem:waiting}
+Post-completion OPT may be requested up to 60 days after the program end
+date. A student without an offer can therefore wait for one before obtaining
+the recommendation. Waiting raises $o_i$ at the cost of a later start
+(a higher effective $\mu_\tau-d_i$). Under a large upfront fee the option to
+wait becomes valuable, so part of the hold-up and liquidity exclusion in
+$\mathcal E^T$ turns into delay cost. The calibration's grid for $o$ spans
+this response; a model with endogenous timing would make $o$ a function of
+$F$ and the offer-arrival rate.
+\end{remark}
+
+\begin{corollary}[The extension fee is paid from a verified match]\label{cor:extension}
+At the extension recommendation the liquidity margin becomes
+$\ell'_{i}+\theta(\mathcal I_3)\bar S^{\mathrm{ext}}_i\ge F_2$, where
+$\ell'_i=\ell_{iu}-a_i+s_i\,w_i\,H_1$ includes savings from OPT earnings and
+$\bar S^{\mathrm{ext}}_i=z_iH_2+\Gamma_i(H)-\Gamma_i(H_1)$. Since
+$\theta(\mathcal I_3)\ge\theta(\mathcal I_2)$, $\ell'_i\ge\ell_{iu}-a_i$,
+and the hold-up wedge is absent (the employer exists), a dollar of
+subsequent fee excludes weakly fewer matches than a dollar of initial fee.
+\end{corollary}
+
+\subsubsection{Duration, fee, mean delay, and processing uncertainty}
+
+\begin{proposition}[Separating $H$, $F$, $\mu_\tau$, and $\sigma_\tau$]\label{prop:separation}
+Under Assumption~\ref{ass:flows}:
+\begin{enumerate}[(a)]
+\item \emph{Duration.} $\partial\bar S_i/\partial H=p\,\Pi_i\,[z_i+\Gamma_i'(H)]>0$.
+A longer window leaves the cash requirement unchanged, relaxes (L1) through
+$\theta_i\bar S_i$ and (V0) through $\beta\bar S_i$, and lowers the share of
+the window lost to delay, $\Lambda_i/[\Pi_i(H-d_i)]$.
+
+\item \emph{Fee.} $\partial\bar S_i/\partial F=0$. A dollar of fee moves the
+value margin (V1) by $1-(1-p)\rho$, the liquidity margins (L1)--(L0) by $1$,
+and the hold-up margin (V0) by $[1-(1-p)\rho]/\beta$.
+
+\item \emph{Mean delay.}
+$\partial\bar S_i/\partial\mu_\tau=-p\,[f_\tau(D_i)\,S_i(D_i)+z_i\Pr(d_i<\tau\le D_i)]<0$,
+where $f_\tau$ is the density of $\tau$.
+
+\item \emph{Pure uncertainty.} Holding $\mu_\tau$ fixed,
+\begin{equation}\label{eq:dS-dsigma}
+\frac{\partial\bar S_i}{\partial\sigma_\tau}
+=-p\Big[\,S_i(D_i)\,\psi(k_D)\,\frac{k_D}{\sigma_\tau}
++z_i\int_{k_d}^{k_D}e\,\psi(e)\,de\Big],
+\end{equation}
+which is strictly negative whenever $\mu_\tau\le(d_i+D_i)/2$: the mean
+processing time falls before the midpoint of the start-date--deadline
+window. The first term is deadline truncation; the second is the start-date
+kink. With $p=1$ and no binding deadline, the certainty equivalent
+$CE_i(\sigma_\tau)$ of the student's share is strictly decreasing in
+$\sigma_\tau$ for every $\gamma_i\ge0$.
+
+\item \emph{Enrollment.} The enrollment response to a policy change $x$ is
+\begin{equation}\label{eq:margins}
+\frac{dN}{dx}=\underbrace{h_V\,\frac{\partial(\bar S-\tilde F^{e})}{\partial x}}_{\text{value margin}}
++\underbrace{h_L\,\frac{\partial(\ell+o\,\theta\bar S-\tilde F)}{\partial x}}_{\text{liquidity margin}}
++\underbrace{h_H\,\frac{\partial(\beta\bar S-\tilde F^{e})}{\partial x}}_{\text{hold-up margin}}
++\underbrace{h_E\,\frac{\partial\,\mathbb E[\Phi]}{\partial x}}_{\text{enrollment margin}},
+\end{equation}
+where $h_\cdot\ge0$ are the densities of applicants at each margin. The ratio
+of liquidity to value loadings is $1/[1-(1-p)\rho]\ge1$ for $F$ and
+$o\,\theta<1$ for $H$, $\mu_\tau$, and $\sigma_\tau$.
+\end{enumerate}
+\end{proposition}
+
+The condition in part (d) carries real content. When processing is slow
+relative to hiring deadlines ($\mu_\tau>(d_i+D_i)/2$, and in particular when
+$\mu_\tau>D_i$), most authorizations arrive too late, and the deadline
+indicator is convex in $\tau$ over the relevant range. Greater dispersion then
+raises the probability of an early arrival that saves the match, so
+$\partial\bar S_i/\partial\sigma_\tau$ can be positive. The reference code
+confirms this reversal in the high-friction corner of the grid ($\mu_\tau=5$,
+$D_i=2.5$). Whether uncertainty or delay is the binding cost is therefore an
+empirical question about filing dates relative to start dates and offer
+deadlines. The answer determines whether processing reforms should target
+the mean or the variance of processing time.
+
+\begin{corollary}[Extrapolating duration elasticities understates a fee]\label{cor:extrapolation}
+Let a duration change raise expected surplus by $\Delta V$, and let
+$F^\sharp$ satisfy $F^\sharp[1-(1-p)\rho]=\Delta V$, so that the two policies
+move the value margin by equal amounts. If $h_L+h_H>0$, then
+$|dN/dF^\sharp|>dN/d(\Delta V)$. A fee score that applies the duration
+semi-elasticity to $F^{e}$ is therefore a lower bound on the fee's
+enrollment effect, and the gap grows with the mass of applicants at the
+liquidity and hold-up margins.
+\end{corollary}
+
+Corollary~\ref{cor:extrapolation} links the empirical and policy halves of the
+paper. The duration elasticities in Section~\ref{sec:facts} (2008/2011/2012
+entry: $H$ from 12 to 29 months; 2016: $H$ from 29 to 36 months) identify
+$h_V$ and $h_E$ jointly with $z_i$. They do not identify $h_L$ or $h_H$, which
+the 2026 fee activates for the first time. The calibration therefore bounds
+$h_L$ and $h_H$ through the liquidity and offer-timing grids.
+
+\subsubsection{Institutional reallocation and domestic spillovers}
+
+Partition universities into groups $k\in\{W,M\}$: top financial capacity
+($W$) and the rest ($M$). Let $G_k$ be the enrollment-weighted distribution
+of queue gaps $g_{\mathfrak p}$ in group $k$, $\varepsilon_k=G_k(0)$ the share
+of slack capacity, and $\delta_k=\Delta\ln A_k$ the shift in admissible
+demand.
+
+\begin{proposition}[Institutional reallocation and fee reversal]\label{prop:reallocation}
+\begin{enumerate}[(a)]
+\item \emph{Expansion.} For a small common expansion $\delta>0$ with fixed
+capacity, $\Delta\ln N_k=\varepsilon_k\,\delta+o(\delta)$. The share
+$s_W=N_W/(N_W+N_M)$ falls if and only if $\varepsilon_W\delta_W<\varepsilon_M
+\delta_M$, so a sufficient condition is $\varepsilon_W<\varepsilon_M$ and
+$\delta_W\le\delta_M$. With capacity responses, $\varepsilon_k$ is replaced by
+$\varepsilon^{LR}_k=\varepsilon_k+(1-\varepsilon_k)\eta_k$, and
+\begin{equation}\label{eq:share-moment}
+\frac{\Delta\ln N_W}{\Delta\ln N_M}=\frac{\varepsilon^{LR}_W\,\delta_W}{\varepsilon^{LR}_M\,\delta_M}.
+\end{equation}
+
+\item \emph{Fee.} For any contraction $\delta_k\le0$, exactly,
+\begin{equation}\label{eq:fee-loss}
+-\Delta\ln N_k=\mathbb E_{G_k}\big[\,|\delta_k|\,\mathbf 1\{g<0\}
++(|\delta_k|-g)^+\,\mathbf 1\{g\ge0\}\,\big]\ \le\ |\delta_k|.
+\end{equation}
+Rationed programs refill from their queues and lose enrollment only when the
+shock exceeds the queue. If $G_W$ first-order dominates $G_M$ (top programs
+are more rationed) and $\delta_M\le\delta_W\le0$, then $s_W$ weakly rises,
+strictly if either ordering is strict on slack programs: the fee reverses the
+expansion's reallocation. The demand ordering
+$\delta_M\le\delta_W$ holds when the applicant pool at $M$ has more mass at
+the liquidity and hold-up margins of Proposition~\ref{prop:exclusion}, or
+when $b_W\ge b_M$ because $B_W>B_M$.
+
+\item \emph{Composition at rationed programs.} At programs with $g\ge
+|\delta_k|$, enrollment is unchanged but the admitted class is drawn deeper
+into the queue. Mean residual liquidity rises, and mean productivity falls
+whenever excluded applicants are replaced by lower-ranked admissible ones.
+
+\item \emph{Domestic spillover.} Suppose domestic and nonresident students
+share capacity in rationed programs (crowd-out rate $\varsigma\ge0$) and
+that nonresident demand opens new programs, each enrolling $\bar n^D$ domestic
+students. Then
+\begin{equation}\label{eq:domestic}
+\Delta N^D=\bar n^D\,\Delta\mathcal N^{\mathrm{new}}-\varsigma\sum_{\mathfrak p:\,g\ge0}\Delta N^{I*}_{\mathfrak p},
+\end{equation}
+where $\Delta N^{I*}$ is the nonresident demand shift in rationed programs. The
+sign is ambiguous. The spillover is zero when program-creation gains offset
+crowd-out at rationed programs, which reconciles a large nonresident response
+with a domestic response near zero.
+\end{enumerate}
+\end{proposition}
+
+Two cautions shape how we use Proposition~\ref{prop:reallocation}. First,
+the identification report finds that interactions of eligibility with
+baseline financial capacity and tuition dependence have intervals that
+include zero. The model therefore treats the 38.3\%$\to$34.3\% share shift as
+a calibration target for $\varepsilon^{LR}_W/\varepsilon^{LR}_M$, and the
+finance interactions as moment inequalities, not as evidence that budgets
+caused the shift. Second, part (b) is a prediction for the 2026 rule. It is
+falsifiable once the rule takes effect: top-capacity shares should rise and
+nonresident composition at rationed programs should shift toward wealthier
+students.
+
+\subsubsection{Welfare ranking of fee designs}
+
+We compare designs that raise the same expected revenue $R$ per
+participating recommendation (static scoring at fixed participation):
+\begin{enumerate}[(i)]
+\item \textbf{U}: upfront fee $F_U$ at $t=2$, refund $\rho$ on non-issuance;
+$R=F_U[1-(1-p)\rho]$.
+\item \textbf{D}: deferred payroll charge $f$ per month worked, withheld at
+source; $R=f\,\bar M_i$. Feasible if $f\le\bar f\le\min_i z_i$, so revenue
+capacity is $\bar R_D=\bar f\,\bar M$.
+\item[(iii-a)] \textbf{E}: employer pays $F_E$ at the start of employment,
+conditional on authorization and start; the obligation attaches per employer.
+$R=F_E\,p\,\Pi$.
+\item[(iii-b)] \textbf{P}: the university pays $F_U$ at $t=2$ from $B_u$ and
+an ex ante tuition surcharge on all its F-1 entrants.
+\item[(iv)] \textbf{Q}: upfront $F_Q$ with refund $\rho$ on non-issuance and
+pro rata refund $r(\tau)=\min\{(\tau-d)^+/(H-d),1\}\mathbf 1\{\tau\le D\}+
+\mathbf 1\{\tau>D\}$ on delay; $R=F_Q[1-(1-p)\rho-p\,\mathbb E\,r(\tau)]$.
+\end{enumerate}
+Global welfare counts all agents. The fee is a transfer, so
+$W^G=\int[\bar S_i-RP_i]\,\mathbf 1\{i\in\mathcal P\}\,dG$, where $RP_i$ is
+the student's risk premium and $\mathcal P$ the participation set. U.S.-resident
+welfare is
+\begin{equation}\label{eq:WUS}
+W^{US}=\int_{\mathcal P}\big[(1-\beta)\bar S_i+\zeta_i+\iota_i\,R\big]\,dG
++\sum_u m_u N_u ,
+\end{equation}
+where $\zeta_i$ collects fiscal and spillover externalities net of
+displacement of U.S. workers, $\iota_i$ is the share of the fee economically
+borne by the (foreign) student, and $m_u$ is the tuition margin. Payments by
+U.S. employers and universities are domestic transfers and net out.
+
+\begin{proposition}[Welfare ranking]\label{prop:welfare}
+\begin{enumerate}[(a)]
+\item \emph{Global welfare, $R\le\bar R_D$.} $\mathcal P^{U}\subseteq
+\mathcal P^{E}\subseteq\mathcal P^{D}$ and
+$RP^{D}_i\le RP^{E}_i\le RP^{U}_i$; the last inequality requires
+$S_i(\tau)\ge F_E$ for $\tau\le D_i$. Hence $W^G(D)\ge W^G(E)\ge W^G(U)$,
+strictly if $\mathcal E^T$ has positive measure or $\gamma_i\sigma_\tau>0$ on a
+set of positive measure. Pooling satisfies $W^G(P)\ge W^G(U)$, with equality
+at universities whose $B_u$ cannot cover their recommendations.
+
+\item \emph{Revenue capacity.} For $R>\bar R_D$, D is infeasible; the hybrid
+that collects $\bar R_D$ by payroll and $R-\bar R_D$ through E weakly
+dominates U.
+
+\item \emph{Delay refunds.} $F_Q>F_U$, so Q tightens the liquidity margin,
+while it dampens payoff dispersion among producing matches when the per-month
+refund $F_Q/(H-d)$ is below $z_i$. $W^G(Q)\ge W^G(U)$ if and only if
+\begin{equation}\label{eq:Q-condition}
+\int_{\mathcal P^Q\cap\mathcal P^U}\![RP^U_i-RP^Q_i]\,dG
++\int_{\mathcal P^Q\setminus\mathcal P^U}\![\bar S_i-RP^Q_i]\,dG\ \ge\
+\int_{\mathcal P^U\setminus\mathcal P^Q}\![\bar S_i-RP^U_i]\,dG .
+\end{equation}
+Q is the only design that makes the government's revenue fall with its own
+processing delays, so it also gives the agency an incentive to reduce
+$\mu_\tau$ and $\sigma_\tau$; this channel is outside the model.
+
+\item \emph{U.S.-resident welfare.} For unconstrained pairs with offers,
+$\iota_i=\beta$ under U, D, and E. Under U with $o_i=0$, the sunk fee is
+borne entirely by the student ($\iota_i=1$). Hence
+$W^{US}(D)\ge W^{US}(U)$ if and only if
+\begin{equation}\label{eq:US-condition}
+\int_{\mathcal P^D\setminus\mathcal P^U}\![(1-\beta)\bar S_i+\zeta_i+\beta R]\,dG
++\Delta\!\sum_u m_uN_u
+\ \ge\ (1-\beta)\,R\!\int_{\mathcal P^U\cap\{o=0\}}\!dG .
+\end{equation}
+The upfront design can be preferred from a U.S.-resident standpoint only
+through the hold-up incidence it imposes on students without offers, and
+only if the matches and enrollment it destroys are worth less to U.S.
+residents than that extracted incidence.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Screening non-bona-fide participation]\label{rem:screening}
+The rule's stated rationale is accountability. Suppose a share $\phi^{nb}$
+of recommendations have private value $v^{nb}>0$ to the participant but no
+productive match. An upfront fee screens such cases only through ability and
+willingness to pay: it retains those with $v^{nb}\ge F^{e}$ and
+$\ell\ge F$, and it excludes bona fide matches in $\mathcal E^T$. A payroll
+charge (D) or an employer obligation at start (E) collects only from
+reported employment, so it screens on the margin that defines a bona fide
+match. The welfare comparisons in Proposition~\ref{prop:welfare} extend with
+the social cost of retained non-bona-fide cases subtracted from each design.
+\end{remark}
+
+% ----------------------------------------------------------------------
+\subsection{Mapping the model to public moments}
+\label{sec:calibration}
+
+Table~\ref{tab:calib} lists every structural parameter, its source, and its
+role. {\sloppy The machine-readable version (\texttt{theory/calibration\_map.yaml})
+gives each target's file path, table row, point estimate, and standard
+error, and the low, baseline, and high values of every sensitivity grid.
+Four principles govern the mapping.
+
+\begin{enumerate}
+\item \emph{One target per moment, from its own table.} Nonresident and
+domestic duration effects come from the historical-timing rows of
+\texttt{icpsr\_pooled.md} (0.1667, SE 0.0405; 0.0509, SE 0.0308; all award
+levels). Master's-level rows (0.1913; 0.0514) and the 2016 duration contrast
+in \texttt{masters\_benchmark\_summary.md} (0.0592, SE 0.0494) are
+degree-consistent alternatives and an overidentifying check. The model
+predicts the ratio of the 2016 effect to the entry effect from
+$\Delta\bar S(29\to36)/\Delta\bar S(12\to29)$.
+
+\item \emph{The 2015 jump does not identify $H$.} The 2015 coefficient
+(0.161, SE 0.031; \texttt{count\_event\_study.md}) precedes the May 2016
+rule, so it cannot be a response to the 24-month window. We use it, together
+with \texttt{cell\_accounting.md} (11{,}507 of 12{,}604 additional awards in
+continuing cells in 2015; 20{,}213 of 37{,}363 by 2019), to discipline
+short- versus long-run supply: the slack share $\varepsilon_k$ versus
+program entry. \texttt{trend\_sensitivity.md} bounds how much of the later
+contrast can be attributed to duration.
+
+\item \emph{Institutional moments are descriptive targets.} From
+\texttt{institution\_shares.md},
+$\Delta\ln N_W/\Delta\ln N_{-W}=\ln(20427/14660)/\ln(39104/23611)=0.658$
+calibrates $\varepsilon^{LR}_W/\varepsilon^{LR}_M$ through
+\eqref{eq:share-moment}. The finance interactions in
+\texttt{finance\_interactions.md} enter as inequalities that the simulated
+interactions must satisfy.
+
+\item \emph{Unobservables are bounded, not estimated.} Residual liquidity
+$\ell$, the offer-in-hand probability $o$, pledgeability $\theta$ (through
+$\varrho$, $\kappa$, $\beta$), risk aversion $\gamma$, the hiring deadline
+$D-d$, and processing dispersion $\sigma_\tau$ are swept over low, baseline,
+and high friction regimes. Public data impose a lower bound on $L_i$, since
+the I-20 requires documented liquid funds for the first year of attendance,
+and a validation target for revenue: at baseline participation the model
+must reproduce the rule's static range of \$8.4--16.5 billion per year.
+\end{enumerate}
+\par}
+
+\input{calibration_table}

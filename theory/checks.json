@@ -1,0 +1,363 @@
+{
+  "low_friction": [
+    {
+      "check": "Sbar closed form = quadrature",
+      "pass": true,
+      "detail": "1100.202 vs 1100.202"
+    },
+    {
+      "check": "Lemma 1: theta < 1",
+      "pass": true,
+      "detail": "theta = 0.494"
+    },
+    {
+      "check": "Prop 1: participation invariant to timing/payer",
+      "pass": true,
+      "detail": "shares [1.0, 1.0, 1.0]"
+    },
+    {
+      "check": "Prop 2(a): timing exclusion > 0",
+      "pass": true,
+      "detail": "E^T = 0.195, E^P = 0.0000, loss/applicant = 262.2"
+    },
+    {
+      "check": "Prop 2(b): q under fee FOSD-dominated",
+      "pass": true,
+      "detail": "mean q fee 0.056 vs return-cut 0.341"
+    },
+    {
+      "check": "Prop 2(c): ell under fee FOSD-dominates (corr=0)",
+      "pass": true,
+      "detail": "median ell fee 93.8 vs 80.5"
+    },
+    {
+      "check": "Prop 3(a): dSbar/dH > 0",
+      "pass": true,
+      "detail": "17.49 per month (incl. H-1B season step at 36->37: none)"
+    },
+    {
+      "check": "Prop 3(c): dSbar/dmu < 0",
+      "pass": true,
+      "detail": "-4.417"
+    },
+    {
+      "check": "Prop 3(d): dSbar/dsigma < 0 on grid with mu <= (d+D)/2; analytic = numeric",
+      "pass": true,
+      "detail": "max derivative on grid 0.000"
+    },
+    {
+      "check": "Prop 3(d): sign robust to r > 0 (exact discounting)",
+      "pass": true,
+      "detail": "dSbar = [-4.62, -10.65]"
+    },
+    {
+      "check": "Prop 3(d): CE falls in sigma (truncated case, numeric)",
+      "pass": true,
+      "detail": "dCE = [-1.06, -1.29, -12.84, -22.18]"
+    },
+    {
+      "check": "Prop 3(d): RP rises in gamma",
+      "pass": true,
+      "detail": "RP(RRA=1,2,4) = [43.0, 175.4, 354.5]"
+    },
+    {
+      "check": "Cor 2: |dlnN(fee F#)| > dlnN(duration 29->36), equal value shift",
+      "pass": true,
+      "detail": "dV = 261.5, F# = 266.8; duration +0.0656 vs fee -0.1818 (s_e = 744.7)"
+    },
+    {
+      "check": "Illustrative: rule dlnN vs duration-elasticity extrapolation",
+      "pass": true,
+      "detail": "model -0.094 vs extrapolated -0.024"
+    },
+    {
+      "check": "Prop 4(a): expansion lowers s_W",
+      "pass": true,
+      "detail": "Delta s_W = -0.0431 for common delta = 0.44"
+    },
+    {
+      "check": "Prop 4(b): fee raises s_W (model-derived delta_W >= delta_M)",
+      "pass": true,
+      "detail": "delta_W = -0.068, delta_M = -0.097, Delta s_W = +0.0116"
+    },
+    {
+      "check": "Prop 4(a): local ratio dlnN_W/dlnN_M = eps ratio",
+      "pass": true,
+      "detail": "0.655 vs 0.658"
+    },
+    {
+      "check": "Prop 5(a): W^G(D) >= W^G(E) >= W^G(U) (participation)",
+      "pass": true,
+      "detail": "U 1228.1  E 1490.3  D 1490.3; R = 68.6, Rbar_D = 431.5"
+    },
+    {
+      "check": "Prop 5(a): CE^D >= CE^E >= CE^U (o=1)",
+      "pass": true,
+      "detail": "368.58, 368.58, 368.58"
+    },
+    {
+      "check": "Prop 5(b): payroll capacity of 12-month OPT vs $70k (regime-dependent, informational)",
+      "pass": true,
+      "detail": "Rbar_D(H=12) = 116.6 vs R = 68.6 -> D feasible"
+    },
+    {
+      "check": "Prop 5(c): Q needs more cash than U",
+      "pass": true,
+      "detail": "F_Q = 70.2 vs F_U = 70.0; W^G(Q) = 1227.2"
+    },
+    {
+      "check": "Prop 5(d): U.S.-resident comparison evaluated",
+      "pass": true,
+      "detail": "W^US U 730.5 vs D 881.0"
+    },
+    {
+      "check": "Validation: DHS static range",
+      "pass": true,
+      "detail": "8.41B, 16.48B"
+    },
+    {
+      "check": "Overid: predicted 2016 effect within M5 95% CI",
+      "pass": true,
+      "detail": "value ratio 0.555 -> predicted 0.093; M5 = 0.0592 [-0.038, 0.156]"
+    }
+  ],
+  "baseline": [
+    {
+      "check": "Sbar closed form = quadrature",
+      "pass": true,
+      "detail": "611.446 vs 611.488"
+    },
+    {
+      "check": "Lemma 1: theta < 1",
+      "pass": true,
+      "detail": "theta = 0.469"
+    },
+    {
+      "check": "Prop 1: participation invariant to timing/payer",
+      "pass": true,
+      "detail": "shares [1.0, 1.0, 1.0]"
+    },
+    {
+      "check": "Prop 2(a): timing exclusion > 0",
+      "pass": true,
+      "detail": "E^T = 0.475, E^P = 0.0000, loss/applicant = 411.1"
+    },
+    {
+      "check": "Prop 2(b): q under fee FOSD-dominated",
+      "pass": true,
+      "detail": "mean q fee -0.002 vs return-cut 0.756"
+    },
+    {
+      "check": "Prop 2(c): ell under fee FOSD-dominates (corr=0)",
+      "pass": true,
+      "detail": "median ell fee 46.2 vs 30.4"
+    },
+    {
+      "check": "Prop 3(a): dSbar/dH > 0",
+      "pass": true,
+      "detail": "10.90 per month (incl. H-1B season step at 36->37: none)"
+    },
+    {
+      "check": "Prop 3(c): dSbar/dmu < 0",
+      "pass": true,
+      "detail": "-122.359"
+    },
+    {
+      "check": "Prop 3(d): dSbar/dsigma < 0 on grid with mu <= (d+D)/2; analytic = numeric",
+      "pass": true,
+      "detail": "max derivative on grid 0.000"
+    },
+    {
+      "check": "Prop 3(d): sign robust to r > 0 (exact discounting)",
+      "pass": true,
+      "detail": "dSbar = [-85.27, -72.54]"
+    },
+    {
+      "check": "Prop 3(d): CE falls in sigma (truncated case, numeric)",
+      "pass": true,
+      "detail": "dCE = [-67.52, -52.4, -41.43, -9.59]"
+    },
+    {
+      "check": "Prop 3(d): RP rises in gamma",
+      "pass": true,
+      "detail": "RP(RRA=1,2,4) = [74.1, 150.0, 223.4]"
+    },
+    {
+      "check": "Cor 2: |dlnN(fee F#)| > dlnN(duration 29->36), equal value shift",
+      "pass": true,
+      "detail": "dV = 149.7, F# = 155.9; duration +0.0693 vs fee -0.2335 (s_e = 454.7)"
+    },
+    {
+      "check": "Illustrative: rule dlnN vs duration-elasticity extrapolation",
+      "pass": true,
+      "detail": "model -0.219 vs extrapolated -0.039"
+    },
+    {
+      "check": "Prop 4(a): expansion lowers s_W",
+      "pass": true,
+      "detail": "Delta s_W = -0.0431 for common delta = 0.44"
+    },
+    {
+      "check": "Prop 4(b): fee raises s_W (model-derived delta_W >= delta_M)",
+      "pass": true,
+      "detail": "delta_W = -0.184, delta_M = -0.216, Delta s_W = +0.0196"
+    },
+    {
+      "check": "Prop 4(a): local ratio dlnN_W/dlnN_M = eps ratio",
+      "pass": true,
+      "detail": "0.655 vs 0.658"
+    },
+    {
+      "check": "Prop 5(a): W^G(D) >= W^G(E) >= W^G(U) (participation)",
+      "pass": true,
+      "detail": "U 455.1  E 866.2  D 866.2; R = 67.2, Rbar_D = 178.7"
+    },
+    {
+      "check": "Prop 5(a): CE^D >= CE^E >= CE^U (o=1)",
+      "pass": true,
+      "detail": "126.54, 151.36, 151.37"
+    },
+    {
+      "check": "Prop 5(b): payroll capacity of 12-month OPT vs $70k (regime-dependent, informational)",
+      "pass": true,
+      "detail": "Rbar_D(H=12) = 47.9 vs R = 67.2 -> hybrid D+E needed"
+    },
+    {
+      "check": "Prop 5(c): Q needs more cash than U",
+      "pass": true,
+      "detail": "F_Q = 86.3 vs F_U = 70.0; W^G(Q) = 426.9"
+    },
+    {
+      "check": "Prop 5(d): U.S.-resident comparison evaluated",
+      "pass": true,
+      "detail": "W^US U 268.2 vs D 502.4"
+    },
+    {
+      "check": "Validation: DHS static range",
+      "pass": true,
+      "detail": "8.41B, 16.48B"
+    },
+    {
+      "check": "Overid: predicted 2016 effect within M5 95% CI",
+      "pass": true,
+      "detail": "value ratio 0.551 -> predicted 0.092; M5 = 0.0592 [-0.038, 0.156]"
+    }
+  ],
+  "high_friction": [
+    {
+      "check": "Sbar closed form = quadrature",
+      "pass": true,
+      "detail": "65.167 vs 65.191"
+    },
+    {
+      "check": "Lemma 1: theta < 1",
+      "pass": true,
+      "detail": "theta = 0.391"
+    },
+    {
+      "check": "Prop 1: participation invariant to timing/payer",
+      "pass": true,
+      "detail": "shares [0.662, 0.662, 0.662]"
+    },
+    {
+      "check": "Prop 2(a): timing exclusion > 0",
+      "pass": true,
+      "detail": "E^T = 0.618, E^P = 0.3342, loss/applicant = 73.3"
+    },
+    {
+      "check": "Prop 2(b): q under fee FOSD-dominated",
+      "pass": true,
+      "detail": "mean q fee 1.160 vs return-cut 2.076"
+    },
+    {
+      "check": "Prop 2(c): ell under fee FOSD-dominates (corr=0)",
+      "pass": true,
+      "detail": "median ell fee 24.5 vs 8.1"
+    },
+    {
+      "check": "Prop 3(a): dSbar/dH > 0",
+      "pass": true,
+      "detail": "1.31 per month (incl. H-1B season step at 36->37: none)"
+    },
+    {
+      "check": "Prop 3(c): dSbar/dmu < 0",
+      "pass": true,
+      "detail": "-39.856"
+    },
+    {
+      "check": "Prop 3(d): dSbar/dsigma < 0 on grid with mu <= (d+D)/2; analytic = numeric",
+      "pass": true,
+      "detail": "max derivative on grid 0.000"
+    },
+    {
+      "check": "Prop 3(d) hypothesis fails (mu > (d+D)/2): dispersion raises Sbar (reported, not a failure)",
+      "pass": true,
+      "detail": "mu = 5.0, (d+D)/2 = 1.75; dSbar(r>0) = [17.39, 41.2], dCE = [0.28, 1.94, 5.57, 2.38]"
+    },
+    {
+      "check": "Prop 3(d): RP rises in gamma",
+      "pass": true,
+      "detail": "RP(RRA=1,2,4) = [11.9, 18.6, 24.8]"
+    },
+    {
+      "check": "Cor 2: |dlnN(fee F#)| > dlnN(duration 29->36), equal value shift",
+      "pass": true,
+      "detail": "dV = 15.8, F# = 16.5; duration +0.0719 vs fee -0.2268 (s_e = 51.3)"
+    },
+    {
+      "check": "Illustrative: rule dlnN vs duration-elasticity extrapolation",
+      "pass": true,
+      "detail": "model -0.567 vs extrapolated -0.342"
+    },
+    {
+      "check": "Prop 4(a): expansion lowers s_W",
+      "pass": true,
+      "detail": "Delta s_W = -0.0431 for common delta = 0.44"
+    },
+    {
+      "check": "Prop 4(b): fee raises s_W (model-derived delta_W >= delta_M)",
+      "pass": true,
+      "detail": "delta_W = -0.394, delta_M = -0.399, Delta s_W = +0.0219"
+    },
+    {
+      "check": "Prop 4(a): local ratio dlnN_W/dlnN_M = eps ratio",
+      "pass": true,
+      "detail": "0.655 vs 0.658"
+    },
+    {
+      "check": "Prop 5(a): W^G(D) >= W^G(E) >= W^G(U) (participation)",
+      "pass": true,
+      "detail": "U 54.5  E 95.1  D 95.1; R = 11.3, Rbar_D = 11.3"
+    },
+    {
+      "check": "Prop 5(a): CE^D >= CE^E >= CE^U (o=1)",
+      "pass": true,
+      "detail": "8.34, 13.12, 13.12"
+    },
+    {
+      "check": "Prop 5(b): payroll capacity of 12-month OPT vs $70k (regime-dependent, informational)",
+      "pass": true,
+      "detail": "Rbar_D(H=12) = 3.4 vs R = 67.2 -> hybrid D+E needed"
+    },
+    {
+      "check": "Prop 5(c): Q needs more cash than U",
+      "pass": true,
+      "detail": "F_Q = 61.6 vs F_U = 11.8; W^G(Q) = 13.1"
+    },
+    {
+      "check": "Prop 5(d): U.S.-resident comparison evaluated",
+      "pass": true,
+      "detail": "W^US U 32.8 vs D 53.2"
+    },
+    {
+      "check": "Validation: DHS static range",
+      "pass": true,
+      "detail": "8.41B, 16.48B"
+    },
+    {
+      "check": "Overid: predicted 2016 effect within M5 95% CI",
+      "pass": true,
+      "detail": "value ratio 0.533 -> predicted 0.089; M5 = 0.0592 [-0.038, 0.156]"
+    }
+  ]
+}

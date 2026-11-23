@@ -1,0 +1,82 @@
+% ======================================================================
+%  notation_table.tex  --  Notation (code names match model_reference.py
+%  and calibration_map.yaml)
+% ======================================================================
+\section{Notation}
+\label{app:notation}
+
+{\small
+\begin{longtable}{@{}p{0.13\textwidth}p{0.50\textwidth}p{0.13\textwidth}p{0.16\textwidth}@{}}
+\caption{Notation}\label{tab:notation}\\
+\toprule
+Symbol & Definition & Units & Code name\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Definition & Units & Code name\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Timing and policy}}\\
+$t\in\{1,2,3,4\}$ & Enrollment; recommendation and fee gate; authorization and matching; production & -- & --\\
+$F,\ F_2$ & Initial and subsequent (incl.\ STEM extension) OPT fee & \$k & \texttt{F1}, \texttt{F2}\\
+$\rho$ & Refund share if no EAD is issued & share & \texttt{rho}\\
+$\chi=1-(1-p)\rho$ & Expected non-refunded share of a cash fee & share & \texttt{chi}\\
+$F^{e}=\chi F$ & Expected net fee & \$k & --\\
+$b_u,\ B_u$ & University fee support per recommendation; usable budget & \$k & \texttt{b\_W}, \texttt{b\_M}\\
+$\tilde F=F-b_u,\ \tilde F^{e}$ & Cash the pair must raise; its expected net value & \$k & --\\
+$H,\ H_1,\ H_2$ & Authorized duration; initial; extension & months & \texttt{H}, \texttt{H1}\\
+\multicolumn{4}{@{}l}{\emph{Authorization process}}\\
+$p$ & Probability an EAD is issued & prob. & \texttt{p}\\
+$\tau=\mu_\tau+\sigma_\tau\varepsilon$ & EAD date from I-765 receipt; $\varepsilon\sim\psi$ (normal in code) & months & \texttt{mu}, \texttt{sigma}\\
+$d_i$ & Intended start date & months & \texttt{d}\\
+$\bar D_i,\ D_i$ & Hiring deadline; effective deadline $\min\{\bar D_i,\hat\tau_i\}$ & months & \texttt{D\_minus\_d}\\
+$k_d,\ k_D$ & Standardized start date and deadline & -- & --\\
+$\Pi_i=\Psi(k_D)$ & Pr(issued EAD arrives by deadline) & prob. & \texttt{Pi()}\\
+$\Lambda_i$ & Expected months lost to delay, $\mathbb E[(\tau-d)^+\mathbf 1\{\tau\le D\}]$ & months & \texttt{Lambda\_normal()}\\
+$\bar M_i$ & Expected months worked, $p[\Pi(H-d)-\Lambda]$ & months & \texttt{months\_worked()}\\
+\multicolumn{4}{@{}l}{\emph{Students}}\\
+$q_i$ & Match productivity & index & \texttt{pop.q}\\
+$L_i,\ \ell_{iu}$ & Liquid wealth; residual liquidity $L_i-T_u$ at $t=2$ & \$k & \texttt{pop.ell}\\
+$\gamma_i$ & CARA coefficient ($=\mathrm{RRA}/W_{ref}$) & 1/\$k & \texttt{gamma}\\
+$V^0_i,\ R_i$ & Outside option; value of the degree without U.S.\ work & \$k & \texttt{c\_e}, \texttt{s\_e}\\
+$w^0_i$ & Home-country outside flow wage & \$k/month & \texttt{w0\_ratio}\\
+$o_i$ & Offer in hand at $t=2$ & $\{0,1\}$ & \texttt{o}\\
+$\Phi_i$ & Anticipated $t=2$ payoff & \$k & \texttt{expected\_Phi()}\\
+$CE_i,\ RP_i$ & Certainty equivalent; risk premium & \$k & \texttt{CE()}\\
+\multicolumn{4}{@{}l}{\emph{Employers and matches}}\\
+$x_{ij}=y_{ij}-c_{ij}$ & Flow output net of non-wage costs & \$k/month & --\\
+$z_i$ & Flow match surplus, $x-w^0$; $w-w^0=\beta z$ & \$k/month & \texttt{z}\\
+$K_i$ & Sunk hiring cost & \$k & \texttt{K\_months}\\
+$\Gamma_i(H)$ & Continuation value, $G[1-(1-\lambda)^{n(H)}]$ & \$k & \texttt{Gamma()}\\
+$\lambda_i,\ n(H),\ G_i$ & H-1B selection prob.\ per season; seasons reachable; PV of H-1B surplus & --, --, \$k & \texttt{lam1}\\
+$S_i(\tau),\ \bar S_i$ & Realized surplus; expected surplus at $t=2$ & \$k & \texttt{S\_of\_tau()}, \texttt{S\_bar()}\\
+$\beta$ & Worker's Nash share & share & \texttt{beta}\\
+$\varrho$ & Reneging probability before start & prob. & \texttt{varrho}\\
+$\kappa$ & Enforceable repayment from worker & \$k & \texttt{kappa}\\
+$\hat P_i=\theta_i\bar S_i$ & Pledgeable employer cash advance & \$k & \texttt{theta()}\\
+$\mathcal I_t$ & Information set at $t$ & -- & --\\
+\multicolumn{4}{@{}l}{\emph{Universities and supply}}\\
+$T_u,\ c_u,\ m_u$ & Tuition; marginal cost; margin per nonresident seat & \$k & \texttt{m\_u}\\
+$\phi_u$ & Tuition dependence (tuition/core revenue) & share & --\\
+$\bar N_{\mathfrak p},\ A_{\mathfrak p},\ N_{\mathfrak p}$ & Capacity; admissible demand; enrollment $\min\{A,\bar N\}$ & students & --\\
+$g_{\mathfrak p}$ & Queue gap $\ln(A/\bar N)$ & log & --\\
+$G_k,\ \varepsilon_k$ & Gap distribution in group $k$; slack share $G_k(0)$ & --, share & \texttt{eps\_M}, \texttt{eps\_ratio}\\
+$\delta_k$ & Log shift in admissible demand & log & --\\
+$\eta_u$ & Long-run capacity elasticity & -- & --\\
+$\underline q_u$ & Quality floor (prestige) & index & --\\
+$s_W$ & Top-capacity share of nonresident awards & share & --\\
+$\varsigma,\ \bar n^D$ & Domestic crowd-out rate; domestic enrollees per new program & --, students & --\\
+\multicolumn{4}{@{}l}{\emph{Welfare and designs}}\\
+U, D, E, P, Q & Upfront; deferred payroll; employer at start; university-pooled; delay refund & -- & \texttt{design}\\
+$R$ & Expected revenue per participant (equal-revenue scoring) & \$k & \texttt{R}\\
+$f,\ \bar f,\ \bar R_D$ & Payroll charge per month; its cap; payroll revenue capacity & \$k & \texttt{fbar\_share}\\
+$\mathcal P,\ \mathcal E^P,\ \mathcal E^T$ & Participation; price-exclusion; timing-exclusion sets & -- & \texttt{participates()}\\
+$W^G,\ W^{US}$ & Global and U.S.-resident welfare & \$k & \texttt{welfare()}\\
+$\iota_i$ & Student's economic incidence share of the fee & share & --\\
+$\zeta_i$ & U.S. externality net of displacement & \$k & \texttt{zeta\_share}\\
+$\phi^{nb},\ v^{nb}$ & Share and private value of non-bona-fide cases & --, \$k & --\\
+$h_V,h_L,h_H,h_E$ & Densities at the value, liquidity, hold-up, enrollment margins & -- & --\\
+\end{longtable}
+}

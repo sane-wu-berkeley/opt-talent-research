@@ -1,0 +1,403 @@
+% ======================================================================
+%  appendix_proofs.tex  --  Proofs for Section \ref{sec:model}
+% ======================================================================
+
+\section{Proofs}
+\label{app:proofs}
+
+Throughout, $\tau=\mu_\tau+\sigma_\tau\varepsilon$ with $\varepsilon$ having a
+symmetric unimodal density $\psi$ and distribution function $\Psi$. We write
+$\mu,\sigma$ for $\mu_\tau,\sigma_\tau$, suppress the index $i$ where no
+confusion arises, and let $A=\{\text{EAD issued}\}\cap\{\tau\le D\}$ be the
+event that the match produces. Write $\chi\equiv1-(1-p)\rho\in(0,1]$ for the
+expected share of a cash fee that is not refunded.
+
+\subsection{Preliminaries}
+
+\paragraph{Closed form for $\bar S$.} By \eqref{eq:S},
+$S(\tau)\mathbf 1\{\tau\le D\}=[z(H-d)+\Gamma-K]\mathbf 1\{\tau\le D\}
+-z(\tau-d)^+\mathbf 1\{\tau\le D\}$. Taking expectations conditional on
+issuance and multiplying by $p$ gives
+$\bar S=p\{\Pi[z(H-d)+\Gamma-K]-z\Lambda\}=z\bar M+p\Pi(\Gamma-K)$, which is
+\eqref{eq:Sbar}. The change of variables $\tau=\mu+\sigma e$ gives
+\eqref{eq:Lambda}. For the normal case,
+$\int_a^b(e-a)\varphi(e)\,de=[\varphi(a)-\varphi(b)]-a[\Phi(b)-\Phi(a)]$.
+
+\paragraph{Convex order.} For random variables $X,Y$ with equal means,
+$Y\ge_{cx}X$ if $\mathbb E\,v(Y)\ge\mathbb E\,v(X)$ for every convex $v$.
+We use three standard facts: (i) if $X$ is a mean-preserving spread of $Y$
+then $\mathbb E\,u(X)\le\mathbb E\,u(Y)$ for concave $u$; (ii) for a random
+variable $m$ and constants $b'>b\ge0$, $a+b'm\ge_{cx}a'+bm$ whenever the
+means coincide (a rescaling about the mean is a spread); (iii) convex order
+is preserved under mixtures with common mixing weights.
+
+\subsection{Proof of Lemma~\ref{lem:pledge}}
+
+Fix a pair with an offer at $t=2$. By (a), whatever the contributions at
+$t=2$, once the EAD is issued the wage is renegotiated so that the worker
+receives $\beta S(\tau)$ and the employer $(1-\beta)S(\tau)$. The only
+departure from this split the employer can enforce is a transfer of at most
+$\kappa$ from the worker. The employer's expected recovery from the match at
+$t=2$ is therefore $(1-\varrho)[(1-\beta)\bar S+\kappa]$. We absorb the factor
+$(1-\varrho)$ on $\kappa$ into the definition of $\kappa$, which is the
+expected enforceable amount.
+
+By (b), with probability $\varrho$ the worker reneges and the employer
+recovers nothing. By (c), a cash advance $e$ costs the employer $e\,\chi$ in
+expectation. The employer advances $e$ if and only if
+$e\,\chi\le(1-\varrho)(1-\beta)\bar S+\kappa$, which gives \eqref{eq:pledge}.
+Then $\hat P<\bar S$ if and only if
+$(1-\varrho)(1-\beta)\bar S+\kappa<\chi\bar S$, that is,
+$\kappa<[\beta+\varrho(1-\beta)-(1-p)\rho]\,\bar S$. If $o_i=0$ there is no
+counterparty, so $\hat P=0$. \qed
+
+\subsection{Proof of Lemma~\ref{lem:participation}}
+
+\emph{Case $o_i=1$.} The pair can obtain the recommendation if and only if there
+exist $a\in[0,\ell]$ and $e\in[0,\hat P]$ with $a+e\ge\tilde F$ such that
+both parties are willing. The employer is willing to advance any
+$e\le\hat P$ (Lemma~\ref{lem:pledge}). The student's ex post payoff is
+$\beta S(\tau)$ regardless of contributions, so she is willing to advance
+cash $a$ if and only if $a\chi\le\beta\bar S$. Feasibility is therefore
+$\min\{\ell,\beta\bar S/\chi\}+\hat P\ge\tilde F$, which is (L1). Joint
+willingness requires the sum of the parties' maximal expected
+contributions to cover the expected net fee. The enforceable repayment
+$\kappa$ raises the employer's willingness by $\kappa$ and lowers the
+student's by the same amount, so it cancels from the joint condition, which is
+$[\beta+(1-\varrho)(1-\beta)]\bar S\ge\tilde F^{e}$. With $\varrho=0$ this is
+(V1). For $\varrho>0$, (V1) is replaced by this inequality, and the
+calibration code uses the general form. $\kappa$ matters only for
+feasibility, through $\hat P$ in (L1).
+Whenever both conditions hold, Nash bargaining at $t=2$ over the split of
+contributions, given transferable utility, yields
+$\Phi=\beta(\bar S-\tilde F^{e})$.
+
+\emph{Case $o_i=0$.} No employer exists at $t=2$, so $e=0$ and the student
+alone must raise $\tilde F$, which is (L0). When she later matches, the fee
+is sunk and the ex post split gives her $\beta\bar S$ in expectation, so she
+is willing to pay if and only if $\beta\bar S\ge\tilde F\chi$, which is (V0).
+Her payoff is $\Phi=\beta\bar S-\tilde F^{e}$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:irrelevance}}
+
+Under (C1), either the eventual employer is a party at $t=2$ or the student's
+repayment from the match is enforceable. In both cases $\hat P$ can be set
+to cover any shortfall, so (L1) holds and the hold-up case $o_i=0$ does not
+arise: the fee is never sunk relative to bargaining. Under (C2), (L0) and
+(L1) hold for every $i$. The participation rule then reduces to (V1),
+$\bar S_i\ge\tilde F^{e}$, which depends on the schedule only through its
+expected value.
+
+Under (C3), any two schedules with the same expected value give every party
+the same expected utility. Statutory incidence is irrelevant because, with
+transferable utility and unconstrained transfers, bargaining sets the
+contribution split, and hence wages, so that each party receives its
+bargaining share of $\bar S_i-\tilde F^{e}$ whoever writes the check.
+Anticipated payoffs $\Phi_i=\beta(\bar S_i-\tilde F^{e})^+$ therefore depend
+on the policy only through $F^{e}$, and so do applicant pools $A_u$ and
+enrollments \eqref{eq:queue}. A university grant $b_u$ financed by tuition
+is offset by the tuition change and leaves the allocation unaffected. \qed
+
+\subsection{Proof of Proposition~\ref{prop:exclusion}}
+
+\emph{(a)} Under the benchmark of Proposition~\ref{prop:irrelevance}, with
+the same expected fee, the participation set is
+$\{\bar S\ge\tilde F^{e}\}$. Lemma~\ref{lem:participation} adds (L1) for
+$o=1$, and (V0) and (L0) for $o=0$. The complement of the actual
+participation set within $\{\bar S\ge\tilde F^{e}\}$ is exactly the union
+displayed. For $o=0$, (V0) fails with (V1) holding precisely on
+$\tilde F^{e}\le\bar S<\tilde F^{e}/\beta$. Each element satisfies
+$\bar S\ge\tilde F^{e}>0$.
+
+The loss $\int_{\mathcal E^T}\bar S\,dG$ is positive when the union has
+positive measure, which happens under either stated condition.
+
+The measure of $\mathcal E^T$ itself need not be monotone in $F$: as $F$
+rises, some matches leave $\mathcal E^T$ for $\mathcal E^P$. Fix $\bar S\ge
+\tilde F^{e}$. The conditional probability of timing exclusion is
+$o\,\Pr(\ell<\tilde F-\theta\bar S\mid\bar S)+(1-o)\{\mathbf 1[\beta\bar S<
+\tilde F^{e}]+\mathbf 1[\beta\bar S\ge\tilde F^{e}]\Pr(\ell<\tilde F\mid\bar S)\}$.
+Each term is nondecreasing in $\tilde F$, so the probability is increasing in
+$F$; it is decreasing in $\theta$ through the first term, in $o$ because the
+first term is no larger than the second (as $\theta\bar S\ge0$), and in $b_u$
+because $\tilde F=F-b_u$. The union $\mathcal E^P\cup\mathcal E^T$ is the
+complement of the participation set, and every participation condition
+tightens in $F$, so the union is increasing in $F$.
+
+\emph{(b)} Let $\mathcal P_F$ be the fee's participation set and
+$\mathcal P_\Delta=\{q\ge q_\Delta\}$ the return-reduction set. The latter
+is an upper set in $q$ because $\bar S$ is increasing in $q$ and a uniform
+return reduction does not interact with $\ell$ or $o$. Let $g$ be the
+density of $q$ and $\lambda(q)=\Pr(i\in\mathcal P_F\mid q)\in[0,1]$.
+Equal mass gives $\int_{q_\Delta}^\infty g=\int\lambda g\equiv M$.
+
+For $x<q_\Delta$, $\Pr_\Delta(q\ge x)=1\ge\Pr_F(q\ge x)$. For
+$x\ge q_\Delta$,
+$M\Pr_F(q\ge x)=\int_x^\infty\lambda g\le\int_x^\infty g=M\Pr_\Delta(q\ge x)$.
+Hence $\Pr_\Delta(q\ge x)\ge\Pr_F(q\ge x)$ for all $x$, which is FOSD. The
+inequality is strict at some $x$ if $\lambda<1$ on a set of positive measure
+in $[q_\Delta,\infty)$, which is the stated condition. No restriction on the
+joint distribution of $(q,\ell)$ is used.
+
+\emph{(c)} Under independence the distribution of $\ell$ in
+$\mathcal P_\Delta$ equals its population distribution $H_\ell$. In
+$\mathcal P_F$, for $o=1$ the conditional distribution of $\ell$ given
+$q$ is $H_\ell$ truncated below at $\tilde F-\theta\bar S(q)$; for $o=0$
+it is truncated below at $\tilde F$, or is empty if (V0) fails.
+Truncating from below raises the distribution in FOSD, and mixtures over $q$
+of FOSD-higher distributions are FOSD-higher. Under negative affiliation,
+conditioning on the low-$q$ participants that $\mathcal P_F$ adds relative
+to $\mathcal P_\Delta$ shifts $\ell$ further up, which reinforces the result.
+
+\emph{(d)} Immediate from (L1)--(L0): conditional on $\bar S$, they are
+monotone in $\ell$ and slack when $\ell\ge\tilde F$. A return reduction
+enters only through $\bar S$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:extension}}
+
+At the extension recommendation the employer exists and has observed output,
+so the hold-up case does not arise and $\varrho=0$. Lemma~\ref{lem:pledge}
+applies with $\bar S$ replaced by the continuation surplus
+$\bar S^{\mathrm{ext}}$ and $\theta(\mathcal I_3)\ge\theta(\mathcal I_2)$.
+Liquidity is $\ell'=\ell-a+s\,w\,H_1\ge\ell-a$. The set of $(\ell,\bar S)$
+satisfying the extension constraints for a fee $F_2$ therefore contains the
+set satisfying the initial constraints for the same nominal amount, scaled by
+the corresponding surplus. \qed
+
+\subsection{Proof of Proposition~\ref{prop:separation}}
+
+\emph{(a)} From \eqref{eq:Sbar}, $\partial\bar M/\partial H=p\Pi$ and
+$\partial[p\Pi(\Gamma-K)]/\partial H=p\Pi\Gamma'$. Neither $\Pi$ nor $\Lambda$
+depends on $H$ because $D<H$. The cash requirement $\tilde F$ is independent
+of $H$. Since $\theta$ in \eqref{eq:pledge} is independent of $H$ for
+$\kappa=0$, and $\theta\bar S$ is increasing in $\bar S$ for any $\kappa\ge0$,
+(L1) is relaxed. (V0) is relaxed because $\beta\bar S$ rises. Finally
+$\Lambda/[\Pi(H-d)]$ is decreasing in $H$.
+
+\emph{(b)} $\bar S$ does not contain $F$. The left-hand sides of
+(V1), (L1)--(L0), and (V0) do not contain $F$; the right-hand sides are
+$\tilde F\chi$, $\tilde F$, and $\tilde F\chi$ (compared with $\beta\bar S$).
+Expressing (V0) in units of $\bar S$ gives loading $\chi/\beta$.
+
+\emph{(c)} Write $f_\tau(t)=\psi((t-\mu)/\sigma)/\sigma$. Then
+$\partial\Pi/\partial\mu=-f_\tau(D)$ and, integrating by parts with
+$\partial f_\tau/\partial\mu=-\partial f_\tau/\partial t$,
+\[
+\frac{\partial\Lambda}{\partial\mu}=-\int_d^D(t-d)\frac{\partial f_\tau}{\partial t}\,dt
+=-(D-d)f_\tau(D)+\Pr(d<\tau\le D).
+\]
+Hence
+$\partial\bar S/\partial\mu=p\{-f_\tau(D)[z(H-d)+\Gamma-K]+z(D-d)f_\tau(D)
+-z\Pr(d<\tau\le D)\}=-p[f_\tau(D)S(D)+z\Pr(d<\tau\le D)]$. Both terms are
+nonnegative and the second is positive.
+
+\emph{(d)} Write $\bar S=p\int_{-\infty}^{k_D}S(\mu+\sigma e)\psi(e)\,de$ with
+$k_D=(D-\mu)/\sigma$. Differentiating in $\sigma$ (Leibniz),
+\[
+\frac{\partial\bar S}{\partial\sigma}=p\Big[S(D)\psi(k_D)\frac{\partial k_D}{\partial\sigma}
++\int_{-\infty}^{k_D}S'(\mu+\sigma e)\,e\,\psi(e)\,de\Big],
+\]
+with $\partial k_D/\partial\sigma=-k_D/\sigma$ and $S'(t)=-z\mathbf 1\{t>d\}$,
+which gives \eqref{eq:dS-dsigma}.
+
+Suppose $\mu\le(d+D)/2$. Then $k_D>0$ and $k_D\ge-k_d$. The first bracketed
+term is nonnegative because $S(D)\ge0$ and $k_D>0$. For the second term, if
+$k_d\ge0$ the integrand is nonnegative on $[k_d,k_D]$. If $k_d<0$, symmetry of
+$\psi$ gives $\int_{k_d}^{k_D}e\psi=\int_{-k_d}^{k_D}e\psi\ge0$ because
+$k_D\ge-k_d$. The integral is strictly positive unless $k_d=k_D$, which is
+excluded, so $\partial\bar S/\partial\sigma<0$.
+
+For the certainty-equivalent claim with $p=1$ and $D=\infty$, the student's
+share is $X=\beta g(\tau)$ with $g(\tau)=c-z(\tau-d)^+$ concave and
+nonincreasing. For $\sigma'>\sigma$, $\tau_{\sigma'}$ is a mean-preserving
+spread of $\tau_\sigma$ (location-scale family, common mean). For CARA
+$u$, $u\circ\beta g$ is concave, so
+$\mathbb E\,u(\beta g(\tau_{\sigma'}))<\mathbb E\,u(\beta g(\tau_\sigma))$ by
+fact (i); the inequality is strict because $g$ is strictly concave at $d$
+and $\psi$ has full support. Hence $CE$ is strictly decreasing in $\sigma$.
+
+With truncation ($D<\infty$) or $p<1$ the payoff has a downward jump at
+$D$ and is no longer concave, so we do not claim a general result for $CE$.
+The reference code evaluates $CE$ exactly by quadrature and verifies
+$\partial CE/\partial\sigma<0$, and $\partial RP/\partial\gamma>0$, on every
+point of the calibration grid. For normal $\varepsilon$ and $\mu\le d$ (that
+is, $k_d\ge0$), the Arrow--Pratt risk premium
+$\frac{\gamma}{2}\beta^2z^2\,\mathrm{Var}[(\tau-d)^+]$ is increasing in $\sigma$.
+To see this, write $\mathrm{Var}[(\tau-d)^+]=\sigma^2v(\nu)$ with
+$\nu=(\mu-d)/\sigma\le0$ and $v(\nu)=\mathrm{Var}[(\nu+Z)^+]$, $Z\sim N(0,1)$.
+Differentiating, $v'(\nu)=2\,\mathbb E[(\nu+Z)^+]\,[1-\Phi(\nu)]>0$. Since
+$\mu$ is fixed, $\partial\nu/\partial\sigma=-\nu/\sigma$, so
+$\partial(\sigma^2v)/\partial\sigma=\sigma[2v(\nu)-\nu v'(\nu)]>0$ because
+$v>0$ and $-\nu v'\ge0$.
+
+\emph{(e)} Enrollment counts students for whom enrollment is optimal at
+$t=1$ and, for OPT-motivated enrollees, participation is feasible.
+Differentiating the measure of this set under smooth densities gives
+\eqref{eq:margins}, with $h_V,h_L,h_H,h_E$ the densities on the boundaries
+defined by (V1), (L1)--(L0), (V0), and the enrollment inequality. The
+loadings follow from (a)--(d). For $F$, the liquidity margin moves by
+$-1$ and the value margin by $-\chi$, a ratio of $1/\chi$. For
+$x\in\{H,\mu,\sigma\}$, the liquidity margin moves by
+$o\,\theta\,\partial\bar S/\partial x$ and the value margin by
+$\partial\bar S/\partial x$, a ratio of $o\theta<1$, because
+$\theta\le(1-\beta)/\chi$ for $\kappa=0$ and $o\le1$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:extrapolation}}
+
+By \eqref{eq:margins}, the duration change contributes
+$h_V\Delta V+h_L\,o\,\theta\Delta V+h_H\beta\Delta V+h_E\,\Delta\mathbb E\Phi_H$.
+The fee contributes, in absolute value,
+$h_V\Delta V+h_L F^\sharp+h_H\Delta V+h_E|\Delta\mathbb E\Phi_F|$.
+Since $F^\sharp=\Delta V/\chi\ge\Delta V>o\theta\Delta V$ and
+$\Delta V>\beta\Delta V$, the fee's liquidity and hold-up terms are strictly
+larger whenever $h_L+h_H>0$. For the enrollment term,
+$|\Delta\mathbb E\Phi_F|\ge\beta\Delta V$, because students without offers
+bear the whole fee, while $\Delta\mathbb E\Phi_H=\beta\Delta V$ for
+participants. \qed
+
+\subsection{Proof of Proposition~\ref{prop:reallocation}}
+
+\emph{(a)} For program $\mathfrak p$ with gap $g$ and fixed capacity, a log
+demand shift $\delta$ changes $\ln N$ by
+\[
+\Delta\ln N_{\mathfrak p}=\begin{cases}\min\{\delta,-g\}&g<0,\\ \min\{g+\delta,0\}&g\ge0.\end{cases}
+\]
+For $\delta>0$ small, programs with $g<-\delta$ grow by $\delta$, rationed
+programs do not grow, and programs with $g\in[-\delta,0)$ grow by $-g<\delta$.
+So $\Delta\ln N_k=\delta G_k(0)+O(\delta\,[G_k(0)-G_k(-\delta)])=
+\varepsilon_k\delta+o(\delta)$, using continuity of $G_k$ at $0$. The
+aggregate log change is the share-weighted average, so
+$\Delta\ln s_W=(1-s_W)(\Delta\ln N_W-\Delta\ln N_M)$, which is negative if
+and only if $\varepsilon_W\delta_W<\varepsilon_M\delta_M$. If rationed
+programs expand capacity by $\eta_k\delta$, they contribute
+$(1-\varepsilon_k)\eta_k\delta$, which gives $\varepsilon^{LR}_k$ and
+\eqref{eq:share-moment}.
+
+\emph{(b)} For $\delta\le0$ the formula above gives $\Delta\ln
+N_{\mathfrak p}=\delta$ if $g<0$ and $-(|\delta|-g)^+$ if $g\ge0$.
+Integrating over $G_k$ gives \eqref{eq:fee-loss}, and each term is at most
+$|\delta|$. The loss function $\ell(g,\delta)\equiv-\Delta\ln N_{\mathfrak
+p}$ is nonincreasing in $g$ and nonincreasing in $\delta$. If $G_W$
+first-order dominates $G_M$ and $\delta_W\ge\delta_M$, then
+\[
+\mathbb E_{G_W}\ell(g,\delta_W)\le\mathbb E_{G_W}\ell(g,\delta_M)\le
+\mathbb E_{G_M}\ell(g,\delta_M),
+\]
+so $\Delta\ln N_W\ge\Delta\ln N_M$ and $s_W$ weakly rises. It rises
+strictly if either inequality is strict, for instance if $\delta_W>\delta_M$
+on a set of slack programs of positive measure, or if $G_W$ puts positive
+mass on queues that absorb a shock which $G_M$'s programs do not. The demand
+ordering follows from Proposition~\ref{prop:exclusion}(a): the excluded
+share $x_k$ of admissible applicants is increasing in the mass of group $k$'s
+pool at the liquidity and hold-up margins, and decreasing in $b_k$. Then
+$\delta_k=\ln(1-x_k)$.
+
+\emph{(c)} A rationed program with $g\ge|\delta|$ admits the next applicants
+in its queue. Those excluded are, by Proposition~\ref{prop:exclusion}(a),
+low-$\ell$ applicants; their replacements are admissible and feasible, so the
+admitted class has (weakly) higher $\ell$ and, under ranking by $q$, (weakly)
+lower $q$.
+
+\emph{(d)} In rationed programs, an increase $\Delta N^{I*}$ in nonresident
+demand displaces $\varsigma\Delta N^{I*}$ domestic students. In slack
+programs, domestic enrollment is unaffected except through program entry.
+Each new program enrolls $\bar n^D$ domestic students. Summing gives
+\eqref{eq:domestic}. \qed
+
+\subsection{Proof of Proposition~\ref{prop:welfare}}
+
+\emph{Revenue equivalence.} By construction each design raises $R$ per
+participant. For risk-neutral students all designs share the value condition
+$\bar S\ge R$: under D, $\mathbb E[S-f\,m(\tau)\mathbf 1_A]=\bar S-f\bar M$;
+under E, $\mathbb E[(S-F_E)\mathbf 1_A]=\bar S-F_Ep\Pi$. Designs differ only
+through the liquidity and hold-up constraints and through risk.
+
+\emph{(a) Participation.} Under D and E nothing is paid before the match
+produces, so (L1), (L0), and (V0) do not apply. Because the obligation
+attaches to the producing match, it is not sunk at the bargaining stage and
+is shared by Nash bargaining, so $\Phi=\beta(\bar S-R)$ for all $i$. Hence
+$\mathcal P^U\subseteq\mathcal P^E$ and $\mathcal P^U\subseteq\mathcal P^D$
+under risk neutrality, with $\mathcal P^E=\mathcal P^D=\{\bar S\ge R\}$.
+With risk aversion the sets are defined by $CE\ge0$, and the nesting follows
+from the risk ranking below.
+
+\emph{(a) Risk, D versus E.} Let $m=H-\max\{\tau,d\}$ be months worked on
+$A$. The student's shares are
+$X_D=\beta[(z-f)m+\Gamma-K]\mathbf 1_A$ and
+$X_E=\beta[zm+\Gamma-K-F_E]\mathbf 1_A$, with equal means because
+$F_E=f\,\mathbb E[m\mid A]$. Conditional on $A$ both are affine in $m$ with
+slopes $\beta z>\beta(z-f)\ge0$ and equal conditional means, so
+$X_E\mid A\ge_{cx}X_D\mid A$ by fact (ii). Off $A$ both are zero. By fact
+(iii), $X_E\ge_{cx}X_D$, hence $RP^E\ge RP^D$.
+
+\emph{(a) Risk, E versus U.} For a pair with an offer, the student's share
+under U is $X_U=\beta[S\mathbf 1_A-F_U+\rho F_U\mathbf 1\{\text{no EAD}\}]$,
+and $\mathbb E X_U=\mathbb E X_E$. Write $X_U=X_E+Y$, where
+$Y=\beta(F_E-F_U)\mathbf 1_A-\beta F_U\mathbf 1\{\text{EAD},\tau>D\}
+-\beta(1-\rho)F_U\mathbf 1\{\text{no EAD}\}$ and $\mathbb E Y=0$. Since
+$F_Ep\Pi=F_U\chi$ and $p\Pi\le1-(1-p)\le\chi$, we have $F_E\ge F_U$, so
+$Y>0$ on $A$ and $Y<0$ off $A$.
+
+If $S(\tau)\ge F_E$ on $\{\tau\le D\}$, then $X_E\ge0$ on $A$ and $X_E=0$
+off $A$. Hence $\bar Y(x)\equiv\mathbb E[Y\mid X_E=x]$ is nondecreasing: it
+equals a negative constant at $x=0$ (a mixture of the two off-$A$ values)
+and $\beta(F_E-F_U)>0$ for $x>0$. For convex $v$,
+$v(X_E+Y)-v(X_E)\ge v'(X_E)Y$, so
+$\mathbb E[v(X_U)-v(X_E)]\ge\mathbb E[v'(X_E)\bar Y(X_E)]\ge
+\mathbb E[v'(X_E)]\,\mathbb E[\bar Y(X_E)]=0$, by Chebyshev's association
+inequality for the nondecreasing functions $v'$ and $\bar Y$. Thus
+$X_U\ge_{cx}X_E$, and $RP^U\ge RP^E$ for every concave utility.
+
+\emph{(a) Welfare.} $W^G=\int_{\mathcal P}(\bar S-RP)$. Larger
+participation sets add matches with $\bar S-RP\ge R\ge0$ net of the fee,
+which is a transfer, and lower risk premia raise the integrand. Strictness
+follows if $\mathcal E^T$ has positive measure, or if risk premia differ on a
+positive-measure set, which requires $\gamma\sigma>0$. For P, the
+university's payment is inframarginal at $t=2$ wherever $B_u$ covers its
+recommendations, so participation there is $\{\bar S\ge0\}\supseteq
+\mathcal P^U$; elsewhere it coincides with U.
+
+\emph{(b)} D requires $f\le\bar f$, so its maximal revenue is $\bar f\bar M$.
+In the hybrid, the payroll part is collected as under D and the remainder is
+an obligation at start as under E. Neither is paid before the match produces,
+so the argument in (a) applies.
+
+\emph{(c)} Equal revenue gives
+$F_Q=R/[\chi-p\,\mathbb E r(\tau)]>R/\chi=F_U$. The cash requirement rises,
+so by Proposition~\ref{prop:exclusion}(a) the liquidity margins exclude
+weakly more students under Q. On $A$, the student's net share under Q has
+slope $-\beta[z-F_Q/(H-d)]$ in $\tau$ for $\tau>d$, compared with $-\beta z$
+under U. If $F_Q/(H-d)<z$, the refund therefore dampens dispersion within
+$A$. A general convex-order ranking of $X_Q$ and $X_U$ is not available,
+because the non-issuance state receives a different transfer under the two
+designs. We therefore state the comparison as the exact welfare identity
+\eqref{eq:Q-condition}, and the reference code evaluates both sides with
+exact risk premia on the calibration grid. The identity follows by writing
+$W^G(Q)-W^G(U)$ over the three sets $\mathcal P^Q\cap\mathcal P^U$,
+$\mathcal P^Q\setminus\mathcal P^U$, and $\mathcal P^U\setminus\mathcal P^Q$.
+
+\emph{(d)} From \eqref{eq:WUS}, the U.S.-resident value of the fee is
+$\iota R$ per participant, since only the foreign-borne part is a net
+transfer to U.S. residents. For pairs with offers, bargaining sets
+$\iota=\beta$ under U, D, and E. When liquidity binds under U with an offer,
+the split depends on contributions; we adopt $\iota=\beta$ as a
+normalization and the code reports the alternative. For $o=0$ under U the fee
+is sunk before bargaining, so $\iota=1$. Then
+\[
+W^{US}(D)-W^{US}(U)=\int_{\mathcal P^D\setminus\mathcal P^U}[(1-\beta)\bar S+\zeta+\beta R]
++\int_{\mathcal P^U}(\iota^D-\iota^U)R+\Delta\sum_u m_uN_u .
+\]
+With $\iota^D-\iota^U=-(1-\beta)$ on $\{o=0\}$ and $0$ otherwise, this is
+\eqref{eq:US-condition}. \qed
+
+\subsection{Proof of Remark~\ref{rem:screening}}
+
+A non-bona-fide case participates under U if and only if $v^{nb}\ge F^{e}$
+and $\ell\ge F$. Under D and E it produces no payroll and no start, so it
+generates no collection, and the screen operates through the reporting
+requirement rather than the price. Its participation under D or E depends on
+enforcement of reported employment, a parameter
+(\texttt{enforcement\_nb}) in the calibration. Subtracting the social cost of
+retained cases from each $W^G$ and $W^{US}$ preserves the rankings in
+Proposition~\ref{prop:welfare} whenever enforcement under D or E is at least
+as effective as the price screen under U for the cases U retains. \qed

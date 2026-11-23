@@ -1,0 +1,516 @@
+# =====================================================================
+# calibration_map.yaml
+# Machine-readable parameter and moment map for the theory in
+# theory/theory_section.tex.  Read by theory/model_reference.py.
+#
+# Units: money in thousands of 2024 USD ($k); time in months.
+# Conventions:
+#   role: policy      -> set by statute / proposed rule (no estimation)
+#         target      -> matched to an audited moment (see `moments`)
+#         public      -> read directly from a named public source
+#         bounded     -> unobservable; swept over the sensitivity grid
+#         derived     -> computed from other entries (formula given)
+#   regimes: every bounded parameter has low_friction / baseline /
+#            high_friction values; `grid` lists extra values for sweeps.
+#   status: ok | TO_FILL (GPT pulls from the named public file) |
+#           VERIFY (value from a secondary source; confirm in primary)
+# Paths are relative to the repository root.
+# =====================================================================
+
+meta:
+  version: "2026-11-22"
+  model_section: theory/theory_section.tex
+  proofs: theory/appendix_proofs.tex
+  reference_code: theory/model_reference.py
+  money_units: "thousand 2024 USD"
+  time_units: months
+  audit_tables_root: research_audit_2026-10-27/tables
+
+# ---------------------------------------------------------------------
+# 1. Policy parameters (statute / proposed rule)
+# ---------------------------------------------------------------------
+policy:
+  F1:
+    symbol: F
+    description: Initial OPT fee per F-1 student, paid by the school before the DSO enters the SEVIS recommendation
+    value: 70.0
+    role: policy
+    source: "FR 2026-10-08, ICE, RIN 1653-AB01, docket ICEB-2026-0100; proposed 8 CFR 214.13(i)(1)"
+    url: https://www.govinfo.gov/content/pkg/FR-2026-10-08/html/2026-20660.htm
+    status: ok
+  F2:
+    symbol: F_2
+    description: Subsequent OPT fee (another pre-completion OPT, post-completion OPT, or STEM OPT extension)
+    value: 30.0
+    role: policy
+    source: "FR 2026-10-08, proposed 8 CFR 214.13(i)(2); Sec. V.A and VII.A.5"
+    status: ok
+  fee_timing:
+    description: Fee due before the DSO recommendation, hence before I-765 filing and before any EAD; full payment required before recommendation (periodic school payments allowed)
+    model_date: t2
+    status: ok
+  rho:
+    symbol: rho
+    description: Refund share if no EAD is received (SEVP case-by-case discretion; final, not appealable; no refund once an EAD is received; delay not refunded)
+    role: bounded
+    low_friction: 1.0
+    baseline: 1.0
+    high_friction: 0.5
+    grid: [0.0, 0.5, 1.0]
+    status: ok
+  pass_through:
+    description: Schools may pass the obligation to F-1 students, all students, or employers; revenue goes to the Treasury as miscellaneous receipts
+    status: ok
+  effective_date_rule: "60 days after final rule publication; applies to recommendations dated on or after that date"
+  H:
+    symbol: H
+    description: Authorized work duration in months
+    regimes:
+      no_stem: 12
+      stem_2008_2016: 29      # 12 + 17-month STEM extension
+      stem_post_2016: 36      # 12 + 24-month STEM extension
+    status: ok
+  H1: {value: 12, description: "Initial post-completion OPT"}
+  H2_pre2016: {value: 17}
+  H2_post2016: {value: 24}
+  i765_premium_processing_fee:
+    value: 1.780
+    guarantee_months: 1.4    # 30 business days
+    description: Market price for (near) eliminating processing delay; revealed-preference bound on the value of mu_tau and sigma_tau
+    source: "USCIS Form I-907 fee for (c)(3)(A)-(C), effective March 1, 2026 (university ISSO notices)"
+    status: VERIFY
+  h1b_100k_payment:
+    description: Separate $100k H-1B payment. USCIS guidance (Oct 20, 2025) excludes approved change of status from F-1 inside the U.S.; legal status in litigation
+    applies_to_change_of_status: false
+    scenario_flag: [false, true]
+    status: VERIFY
+
+# ---------------------------------------------------------------------
+# 2. Authorization process: p, tau ~ mu + sigma * eps (eps ~ N(0,1))
+#    Clock starts at I-765 receipt (filing after the recommendation).
+# ---------------------------------------------------------------------
+process:
+  p:
+    symbol: p
+    description: Probability an EAD is issued for a recommended OPT application
+    role: public
+    source: "USCIS, Form I-765 receipts/approvals/denials by eligibility category, (c)(3)(B) and (c)(3)(C), quarterly"
+    low_friction: 0.98
+    baseline: 0.96
+    high_friction: 0.92
+    status: TO_FILL
+  mu_tau:
+    symbol: mu_tau
+    description: Mean months from I-765 receipt to EAD decision
+    role: public
+    source: "USCIS processing-times tool, I-765 'Based on a request by a qualified F-1 academic student [(c)(3)]'"
+    snapshots:
+      - {date: "2026-07-15", p50_months: 3.5, p93_months: 5.5, provenance: third-party reading of the USCIS tool, status: VERIFY}
+      - {date: "2026-11-01", p80_months: 5.0, provenance: third-party reading of the USCIS tool, status: VERIFY}
+    fit_rule: "mu = p50; sigma = (p93 - p50)/1.476 or (p80 - p50)/0.8416"
+    low_friction: 2.5
+    baseline: 3.5
+    high_friction: 5.0
+    status: VERIFY
+  sigma_tau:
+    symbol: sigma_tau
+    description: Dispersion (s.d.) of processing time, months; sensitivity-grid parameter
+    role: bounded
+    low_friction: 0.75
+    baseline: 1.5       # between 1.36 (p93 fit) and 1.78 (p80 fit)
+    high_friction: 2.5
+    grid: [0.5, 0.75, 1.0, 1.36, 1.5, 1.78, 2.0, 2.5, 3.0]
+    status: ok
+  d:
+    symbol: d
+    description: Intended start date, months after I-765 receipt (filing allowed from 90 days before to 60 days after program end)
+    role: bounded
+    low_friction: 3.0
+    baseline: 2.0
+    high_friction: 1.0
+    status: ok
+  D_minus_d:
+    symbol: D - d
+    description: Months an employer holds an offer past the intended start date (hiring deadline)
+    role: bounded
+    low_friction: 6.0
+    baseline: 3.0
+    high_friction: 1.5
+    status: ok
+
+# ---------------------------------------------------------------------
+# 3. Match surplus primitives
+# ---------------------------------------------------------------------
+surplus:
+  w:
+    symbol: w
+    description: Monthly OPT-equivalent wage, entry level (OEWS wage levels I-II), CS/EE master's occupations
+    role: public
+    source: "DOL OFLC LCA (H-1B) disclosure data and PERM data; SOC 15-1252, 15-1211, 15-2051, 17-2071; wage levels I-II; master's-required jobs"
+    baseline: 9.0
+    low_friction: 10.5
+    high_friction: 7.5
+    distribution_by_q: "map q to DOL wage-level quantiles (I..IV) within SOC"
+    status: TO_FILL
+  w0_over_w:
+    symbol: w^0 / w
+    description: Home-country outside flow wage as a share of the U.S. wage (PPP-adjusted)
+    role: bounded
+    low_friction: 0.15
+    baseline: 0.25
+    high_friction: 0.40
+    status: ok
+  beta:
+    symbol: beta
+    description: Worker's Nash bargaining share of match surplus
+    role: bounded
+    low_friction: 0.5
+    baseline: 0.5
+    high_friction: 0.5
+    grid: [0.3, 0.5, 0.7]
+    status: ok
+  z:
+    symbol: z
+    description: Flow match surplus, $k per month
+    role: derived
+    formula: "z = (w - w0) / beta   # worker's flow gain w - w0 equals beta * z"
+  K_months_of_wage:
+    symbol: K
+    description: Sunk hiring/onboarding cost, in months of wage
+    role: bounded
+    low_friction: 0.5
+    baseline: 1.0
+    high_friction: 2.0
+    status: ok
+  r_annual:
+    symbol: r
+    description: Annual discount rate (used only in the exact discounted check and in G)
+    baseline: 0.05
+  h1b:
+    n_seasons_by_H: {12: 1, 29: 2, 36: 3}
+    lambda_level1:
+      symbol: lambda
+      description: Per-season selection probability at wage level I under FY2027 weighted selection (entries = wage level 1..4)
+      role: public
+      source: "USCIS H-1B cap registration and selection counts by fiscal year; FY2027 weighted-selection final rule (FR 2025-12-29, 2025-23853)"
+      low_friction: 0.20
+      baseline: 0.15
+      high_friction: 0.10
+      status: TO_FILL
+    weighted_rule: "lambda(L) = 1 - (1 - lambda_1)^L for entries L in {1,2,3,4}  (approximation; replace with simulated weighted draw)"
+    G_years: 6
+    G_formula: "G = z_h1b * annuity(6 years, r) with z_h1b = z (same flow)"
+    status: ok
+
+# ---------------------------------------------------------------------
+# 4. Financing frictions
+# ---------------------------------------------------------------------
+financing:
+  o:
+    symbol: o
+    description: Probability the student holds a job offer at the DSO recommendation (t=2)
+    role: bounded
+    low_friction: 0.6
+    baseline: 0.4
+    high_friction: 0.2
+    status: ok
+  varrho:
+    symbol: varrho
+    description: Probability the student reneges on the offer before start (employer advance lost)
+    role: bounded
+    low_friction: 0.05
+    baseline: 0.10
+    high_friction: 0.25
+    status: ok
+  kappa:
+    symbol: kappa
+    description: Enforceable repayment from worker to employer ($k); limited by stay-or-pay restrictions and STEM OPT commensurate-wage rule
+    role: bounded
+    low_friction: 10.0
+    baseline: 0.0
+    high_friction: 0.0
+    grid: [0.0, 5.0, 10.0]
+    status: ok
+  theta:
+    symbol: theta
+    role: derived
+    formula: "theta = ((1 - varrho) * (1 - beta) + kappa / Sbar) / (1 - (1 - p) * rho)"
+  liquidity:
+    symbol: ell
+    description: Residual liquidity after tuition at t=2, lognormal; I-20 requires documented liquid funds >= first-year cost of attendance, so L >= COA_1 (lower bound on L, not on ell)
+    role: bounded
+    distribution: lognormal
+    median:
+      low_friction: 60.0
+      baseline: 25.0
+      high_friction: 10.0
+    sd_log:
+      low_friction: 1.0
+      baseline: 1.0
+      high_friction: 1.0
+    alt_target: "Pr(ell >= 70) in {0.50, 0.15, 0.03}"
+    public_discipline:
+      - "Open Doors: primary source of funding (personal and family share) for graduate students -- supporting-materials archive"
+      - "IPEDS: tuition and fees, cost of attendance by institution (sets T_u and COA_1)"
+    status: ok
+  corr_q_L:
+    symbol: corr(q, ln L)
+    description: Gaussian-copula correlation between productivity and liquidity (Prop. 2(c) condition)
+    role: bounded
+    low_friction: 0.3
+    baseline: 0.0
+    high_friction: -0.2
+    status: ok
+  b_u:
+    symbol: b_u
+    description: University fee support per OPT recommendation ($k)
+    role: bounded
+    scenarios:
+      pass_through_all: {W: 0.0, M: 0.0}
+      top_absorbs: {W: 70.0, M: 0.0}
+      partial: {W: 35.0, M: 0.0}
+    B_u_proxy: "IPEDS endowment x payout (0.045) + unrestricted reserves; GASB current assets include noncash items -- treat as upper bound"
+    status: ok
+  savings_rate_opt:
+    symbol: s
+    description: Share of OPT wages saved before the extension recommendation (Cor. 1)
+    role: bounded
+    low_friction: 0.3
+    baseline: 0.2
+    high_friction: 0.1
+
+# ---------------------------------------------------------------------
+# 5. Preferences
+# ---------------------------------------------------------------------
+preferences:
+  RRA:
+    symbol: RRA
+    description: Relative risk aversion at reference wealth; gamma = RRA / W_ref
+    role: bounded
+    low_friction: 1.0
+    baseline: 2.0
+    high_friction: 4.0
+  W_ref:
+    description: Reference wealth for converting RRA to CARA ($k)
+    baseline: 200.0
+  gamma:
+    symbol: gamma
+    role: derived
+    formula: "gamma = RRA / W_ref"
+
+# ---------------------------------------------------------------------
+# 6. Institutional supply (Prop. 4)
+# ---------------------------------------------------------------------
+supply:
+  queue_gap:
+    description: Enrollment-weighted distribution of g = ln(A/Nbar) by group, normal(m_k, s_k); eps_k = Phi(-m_k/s_k)
+    s_k: 0.5
+    eps_W_over_eps_M_target: 0.658     # from moment M9 via eq. (share-moment) with delta_W = delta_M
+    eps_M:
+      low_friction: 0.95
+      baseline: 0.95
+      high_friction: 0.95
+    eps_W:
+      role: derived
+      formula: "eps_W = 0.658 * eps_M"
+    m_k_formula: "m_k = -s_k * Phi^{-1}(eps_k)"
+  capacity_elasticity_eta:
+    symbol: eta
+    description: Long-run capacity response of rationed programs; set 0 to attribute the share moment to slack only
+    baseline: 0.0
+    grid: [0.0, 0.25, 0.5]
+  short_run_intensive_share:
+    description: Share of the 2014-15 nonresident gain in continuing cells (moment M8); disciplines the short-run slack share
+    value: 0.913
+  long_run_intensive_share:
+    description: Share of the 2014-19 nonresident gain in continuing cells (moment M8)
+    value: 0.541
+  domestic:
+    varsigma:
+      symbol: varsigma
+      description: Domestic crowd-out per nonresident in rationed programs
+      role: bounded
+      grid: [0.0, 0.25, 0.5]
+      baseline: 0.25
+    n_D_new_over_n_I_new:
+      description: Domestic per nonresident award growth in newly observed cells, 2014-19 (descriptive)
+      value: 1.145   # 20761 / 18128
+    inequality: "simulated domestic semi-elasticity in [-0.009, 0.111] (moment M2 95% CI)"
+  tuition_margin_m_u:
+    symbol: m_u
+    description: Tuition margin per nonresident master's student ($k, program total)
+    role: public
+    source: "IPEDS tuition and fees (out-of-state / private) minus instructional expenses per FTE"
+    baseline: 20.0
+    grid: [10.0, 20.0, 40.0]
+    status: TO_FILL
+
+# ---------------------------------------------------------------------
+# 7. Welfare and design (Prop. 5)
+# ---------------------------------------------------------------------
+welfare:
+  zeta_share_of_wages:
+    symbol: zeta
+    description: U.S.-resident externality per OPT month (fiscal + spillover net of displacement), share of the wage; F-1 nonresident aliens are generally FICA-exempt
+    role: bounded
+    low_friction: 0.30
+    baseline: 0.15
+    high_friction: 0.0
+  payroll_capacity_share:
+    symbol: fbar / z
+    description: Maximal payroll charge as a share of flow surplus (design D)
+    role: bounded
+    low_friction: 0.75
+    baseline: 0.5
+    high_friction: 0.25
+  iota_constrained_o1:
+    description: Student incidence share for liquidity-constrained pairs with offers under U (normalization beta; alternative = contribution share)
+    baseline: beta
+    alternative: contribution_share
+  non_bona_fide:
+    phi_nb: {baseline: 0.02, grid: [0.0, 0.02, 0.05]}
+    v_nb: {baseline: 40.0, grid: [20.0, 40.0, 80.0]}
+    enforcement_nb: {baseline: 0.8, grid: [0.5, 0.8, 1.0]}
+
+# ---------------------------------------------------------------------
+# 8. Audited moments (every target points to its own table and row)
+# ---------------------------------------------------------------------
+moments:
+  M1_nra_entry_all_levels:
+    file: research_audit_2026-10-27/tables/icpsr_pooled.md
+    row: {Design: "V1 historical timing", Level: 12, Outcome: nra_t}
+    estimate: 0.1667
+    se: 0.0405
+    fields: 1036
+    use: target
+    maps_to: "value + enrollment margins (h_V, h_E) for Delta H = 12 -> 29 (Prop. 3(a), eq. margins)"
+    note: "Level 12 = all award levels pooled in the deposit coding (confirm code in ICPSR documentation)"
+  M2_domestic_entry_all_levels:
+    file: research_audit_2026-10-27/tables/icpsr_pooled.md
+    row: {Design: "V1 historical timing", Level: 12, Outcome: domestic_t}
+    estimate: 0.0509
+    se: 0.0308
+    ci95: [-0.009, 0.111]
+    use: inequality
+    maps_to: "Prop. 4(d): Delta N^D / N^D within CI"
+  M3_total_all_levels_NOT_USED:
+    file: research_audit_2026-10-27/tables/icpsr_pooled.md
+    row: {Design: "V1 historical timing", Level: 12, Outcome: total_t}
+    estimate: 0.0603
+    se: 0.0300
+    use: excluded
+    note: "Aggregate of M1 and M2; excluded to avoid mixing aggregate and subgroup moments"
+  M4_nra_entry_masters:
+    file: research_audit_2026-10-27/tables/icpsr_pooled.md
+    row: {Design: "V1 historical timing", Level: 7, Outcome: nra_t}
+    estimate: 0.1913
+    se: 0.0580
+    use: alternative_target
+    maps_to: "degree-consistent replacement for M1 in master's-only calibration"
+  M4b_domestic_entry_masters:
+    file: research_audit_2026-10-27/tables/icpsr_pooled.md
+    row: {Design: "V1 historical timing", Level: 7, Outcome: domestic_t}
+    estimate: 0.0514
+    se: 0.0417
+    use: alternative_inequality
+  M5_duration_2016_masters:
+    file: research_audit_2026-10-27/tables/masters_benchmark_summary.md
+    row: {event: 2016, design: duration}
+    estimate: 0.0592
+    se: 0.0494
+    use: overidentification
+    maps_to: "predicted ratio M5/M1 = dSbar(29->36) / dSbar(12->29) under common semi-elasticity"
+  M6_entry_by_cohort_masters:
+    file: research_audit_2026-10-27/tables/masters_benchmark_summary.md
+    rows:
+      - {event: 2008, design: entry, estimate: 0.1006, se: 0.0669}
+      - {event: 2011, design: entry, estimate: 0.3227, se: 0.0895}
+      - {event: 2012, design: entry, estimate: 0.3115, se: 0.1417}
+    use: heterogeneity_check
+  M7_jump_2015_count:
+    file: research_audit_2026-10-27/tables/count_event_study.md
+    rows:
+      - {Coefficient: event2015, estimate: 0.1611, se: 0.0315}
+      - {Coefficient: event2016, estimate: 0.3381, se: 0.0544}
+    use: supply_discipline
+    note: "Precedes the May 2016 rule: NOT used to identify H. Interpreted as a demand shock absorbed on the intensive margin (with M8); see trend_sensitivity.md"
+  M7b_trend_sensitivity:
+    file: research_audit_2026-10-27/tables/trend_sensitivity.md
+    rows:
+      - {fraction_of_2015_drift: 0.00, estimate: 0.3998, se: 0.0590}
+      - {fraction_of_2015_drift: 0.25, estimate: 0.2387, se: 0.0446}
+      - {fraction_of_2015_drift: 0.50, estimate: 0.0776, se: 0.0497}
+      - {fraction_of_2015_drift: 0.75, estimate: -0.0836, se: 0.0702}
+    use: bound
+  M8_cell_accounting:
+    file: research_audit_2026-10-27/tables/cell_accounting.md
+    rows:
+      - {base: 2014, end: 2015, outcome: nr, national_change: 12604, continuing: 11507, new_observed: 1254, last_observed: 157}
+      - {base: 2014, end: 2019, outcome: nr, national_change: 37363, continuing: 20213, new_observed: 18128, last_observed: 978}
+      - {base: 2014, end: 2019, outcome: other, national_change: 23251, continuing: 5294, new_observed: 20761, last_observed: 2804}
+    use: supply_discipline
+    derived:
+      short_run_intensive_share: 0.913   # 11507/12604
+      long_run_intensive_share: 0.541    # 20213/37363
+  M9_institution_shares:
+    file: research_audit_2026-10-27/tables/institution_shares.md
+    rows:
+      - {dimension: capacity, group: high, year: 2014, group_nr: 14660, all_nr: 38271, share_nr: 0.3831, share_other: 0.3218}
+      - {dimension: capacity, group: high, year: 2019, group_nr: 20427, all_nr: 59531, share_nr: 0.3431, share_other: 0.3269}
+      - {dimension: tuition_dependence, group: high, year: 2014, group_nr: 3909, all_nr: 38271, share_nr: 0.1021}
+      - {dimension: tuition_dependence, group: high, year: 2019, group_nr: 7286, all_nr: 59531, share_nr: 0.1224}
+      - {dimension: tuition_dependence, group: low, year: 2014, group_nr: 14643, all_nr: 38271, share_nr: 0.3826}
+      - {dimension: tuition_dependence, group: low, year: 2019, group_nr: 21457, all_nr: 59531, share_nr: 0.3604}
+    use: target
+    derived:
+      dlnN_capacity_high: 0.3318
+      dlnN_capacity_rest: 0.5045
+      ratio_capacity_high_to_rest: 0.658
+      ratio_tuitiondep_high_to_rest: 1.486
+    maps_to: "eps_W / eps_M via eq. (share-moment); descriptive, not causal"
+  M10_finance_interactions:
+    file: research_audit_2026-10-27/tables/finance_interactions.md
+    rows:
+      - {window: post, dimension: capacity, outcome: anr, estimate: 0.0079, ci95: [-0.0193, 0.0351]}
+      - {window: post, dimension: tuition_dependence, outcome: anr, estimate: 0.0263, ci95: [-0.0099, 0.0626]}
+      - {window: post, dimension: capacity, outcome: aother, estimate: 0.0147, ci95: [-0.0106, 0.0399]}
+      - {window: post, dimension: tuition_dependence, outcome: aother, estimate: -0.0052, ci95: [-0.0389, 0.0286]}
+    use: inequality
+    maps_to: "simulated per-SD interactions must lie within these CIs"
+  M11_dhs_static_scoring:
+    source: "FR 2026-10-08, Sec. VII.A"
+    participants_avg_2022_2024: 157494
+    low: {OPT: 88374, STEM: 74088, annual_transfer_billion: 8.4}
+    high: {OPT: 194554, STEM: 95384, annual_transfer_billion: 16.5}
+    primary_annual_transfer_billion: 12.4
+    use: validation
+    check: "70 * OPT + 30 * STEM (in $k) reproduces 8.41 and 16.48 billion"
+
+# ---------------------------------------------------------------------
+# 9. Counterfactuals GPT should run (all on the three regimes + grids)
+# ---------------------------------------------------------------------
+counterfactuals:
+  scenarios:
+  - id: CF0_baseline
+    policy: {F1: 0.0, F2: 0.0, H: 36}
+  - id: CF1_rule_as_proposed
+    policy: {F1: 70.0, F2: 30.0, H: 36, rho: rho, b_u: pass_through_all}
+  - id: CF1b_top_absorbs
+    policy: {F1: 70.0, F2: 30.0, H: 36, b_u: top_absorbs}
+  - id: CF2_equal_revenue_deferred
+    design: D
+    note: "payroll per month worked; check R <= Rbar_D; else hybrid D+E (Prop. 5(b))"
+  - id: CF3_employer_at_start
+    design: E
+  - id: CF4_delay_refund
+    design: Q
+  - id: CF5_duration_equivalent
+    note: "fee F_sharp with the same value-margin effect as the 2016 extension; reports Cor. 2 bias"
+  outputs:
+    - enrollment (nonresident MA, by group W/M)
+    - share s_W
+    - timing-exclusion mass and loss (E^T), price-exclusion mass (E^P)
+    - composition (mean q, mean ell) of participants
+    - revenue (static and dynamic)
+    - W^G and W^US by design
+    - domestic spillover vs M2 CI

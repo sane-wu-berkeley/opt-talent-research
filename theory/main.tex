@@ -1,0 +1,43 @@
+% Standalone build of the theory section:  latexmk -pdf main.tex
+% In the paper, \input{theory/theory_section} and the appendix files and drop
+% the stub Section "facts" below (the paper's empirical section carries the label).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable}
+\usepackage{enumerate}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{OPT, Upfront Fees, and the Timing of International Human-Capital Investment:\\
+Theory Section and Appendix}
+\date{Draft, November 22, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Empirical facts (summary for standalone build)}\label{sec:facts}
+(F1) With historical eligibility timing, the pooled nonresident effect is 0.1667 (SE 0.0405)
+and the domestic effect 0.0509 (SE 0.0308), all award levels
+(\texttt{icpsr\_pooled.md}). (F2) Nonresident master's awards in eligible fields jump
+0.161 log points (SE 0.031) in 2015, with 11{,}507 of 12{,}604 additional awards in
+continuing cells (\texttt{count\_event\_study.md}, \texttt{cell\_accounting.md}).
+(F3) The top capacity quartile's share fell from 38.3\% to 34.3\% between 2014 and 2019
+(\texttt{institution\_shares.md}). (F4) The proposed rule of October~8, 2026 sets fees of
+\$70{,}000 and \$30{,}000 (RIN 1653-AB01).
+
+\input{theory_section}
+
+\appendix
+\input{appendix_proofs}
+\input{notation_table}
+
+\end{document}

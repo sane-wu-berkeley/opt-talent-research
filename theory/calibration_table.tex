@@ -1,0 +1,52 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Parameters, sources, and sensitivity regimes}\label{tab:calib}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Parameter & Role & Low friction & Baseline & High friction & Status\\
+\midrule
+$F$ & policy & 70 & 70 & 70 & ok\\
+$F_2$ & policy & 30 & 30 & 30 & ok\\
+$\rho$ & bounded & 1 & 1 & 0.5 & ok\\
+$p$ & public & 0.98 & 0.96 & 0.92 & TO\_FILL\\
+$\mu_\tau$ & public & 2.5 & 3.5 & 5 & VERIFY\\
+$\sigma_\tau$ & bounded & 0.75 & 1.5 & 2.5 & ok\\
+$d$ & bounded & 3 & 2 & 1 & ok\\
+$D-d$ & bounded & 6 & 3 & 1.5 & ok\\
+$w$ & public & 10.5 & 9 & 7.5 & TO\_FILL\\
+$w^0/w$ & bounded & 0.15 & 0.25 & 0.4 & ok\\
+$\beta$ & bounded & 0.5 & 0.5 & 0.5 & ok\\
+$K/w$ & bounded & 0.5 & 1 & 2 & ok\\
+$o$ & bounded & 0.6 & 0.4 & 0.2 & ok\\
+$\varrho$ & bounded & 0.05 & 0.1 & 0.25 & ok\\
+$\kappa$ & bounded & 10 & 0 & 0 & ok\\
+$\mathrm{corr}(q,\ln L)$ & bounded & 0.3 & 0 & -0.2 & ok\\
+$s$ & bounded & 0.3 & 0.2 & 0.1 & ok\\
+RRA & bounded & 1 & 2 & 4 & ok\\
+$\zeta/w$ & bounded & 0.3 & 0.15 & 0 & ok\\
+$\bar f/z$ & bounded & 0.75 & 0.5 & 0.25 & ok\\
+median $\ell$ & bounded & 60 & 25 & 10 & ok\\
+$\lambda$ (level I) & public & 0.2 & 0.15 & 0.1 & TO\_FILL\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Targets and checks (file in \texttt{research\_audit\_2026-10-27/tables/})}}\\
+\multicolumn{2}{@{}l}{M1\_nra\_entry\_all\_levels} & \multicolumn{2}{r}{0.1667 (0.0405)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: target}\\
+\multicolumn{2}{@{}l}{M2\_domestic\_entry\_all\_levels} & \multicolumn{2}{r}{0.0509 (0.0308)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: inequality}\\
+\multicolumn{2}{@{}l}{M3\_total\_all\_levels\_NOT\_USED} & \multicolumn{2}{r}{0.0603 (0.03)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: excluded}\\
+\multicolumn{2}{@{}l}{M4\_nra\_entry\_masters} & \multicolumn{2}{r}{0.1913 (0.058)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: alternative\_target}\\
+\multicolumn{2}{@{}l}{M4b\_domestic\_entry\_masters} & \multicolumn{2}{r}{0.0514 (0.0417)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: alternative\_inequality}\\
+\multicolumn{2}{@{}l}{M5\_duration\_2016\_masters} & \multicolumn{2}{r}{0.0592 (0.0494)} & \multicolumn{2}{l}{\texttt{masters\_benchmark\_summary.md}: overidentification}\\
+\multicolumn{2}{@{}l}{M6\_entry\_by\_cohort\_masters} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{masters\_benchmark\_summary.md}: heterogeneity\_check}\\
+\multicolumn{2}{@{}l}{M7\_jump\_2015\_count} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{count\_event\_study.md}: supply\_discipline}\\
+\multicolumn{2}{@{}l}{M7b\_trend\_sensitivity} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{trend\_sensitivity.md}: bound}\\
+\multicolumn{2}{@{}l}{M8\_cell\_accounting} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{cell\_accounting.md}: supply\_discipline}\\
+\multicolumn{2}{@{}l}{M9\_institution\_shares} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{institution\_shares.md}: target}\\
+\multicolumn{2}{@{}l}{M10\_finance\_interactions} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{finance\_interactions.md}: inequality}\\
+\multicolumn{2}{@{}l}{M11\_dhs\_static\_scoring} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{FR 2026-10-08, Sec. VII.A}: validation}\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\vspace{0.5em}
+\emph{Notes:} Money in thousands of 2024 dollars; time in months. ``Role'' as defined in
+\texttt{calibration\_map.yaml}. TO\_FILL entries are read by the empirical team from the named public
+source; VERIFY entries come from secondary readings of official sources. Moments marked
+\emph{excluded} are listed to document that aggregate and subgroup estimates are not mixed.
+\end{minipage}
+\end{table}
