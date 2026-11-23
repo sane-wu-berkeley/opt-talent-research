@@ -8,7 +8,7 @@ The [ICPSR V1 replication check](research_audit_2026-10-27/icpsr_v1_replication.
 
 ## Data and reproducibility
 
-The raw IPEDS, Open Doors, and OPT Observatory datasets are intentionally excluded from Git. They are approximately 2.3 GB compressed in the local working folder, and the OPT archive expands to about 24.9 GB. Their provenance, hashes, and download outcomes are recorded in the manifests and [selected archive inventory](research_audit_2026-10-27/tables/source_members.md).
+The [private research snapshot](https://github.com/sane-wu-berkeley/opt-talent-research/releases/tag/research-snapshot-2026-11-22) contains the source data, derived panels, ICPSR V1 files, and supporting materials available on November 22, 2026. The [collaborator handoff](COLLABORATION.md) explains where to start and how to restore the data. The repository keeps large files out of Git history. The [archive inventory](research_audit_2026-10-27/tables/source_members.md) identifies the selected IPEDS releases.
 
 The Python scripts in `research_audit_2026-10-27/` download the available public files and validate their containers, coverage, and selected fields. Run them from a separate working copy with network access and adequate disk space. Review endpoint errors in the manifests; several catalog-listed recent files could not be retrieved during the October 27, 2026 audit. Source URLs may change. The public SEVIS archive has documented limitations for employer-period matching from FY2015 and contains no 2023–2026 annual files.
 
