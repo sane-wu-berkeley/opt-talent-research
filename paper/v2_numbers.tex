@@ -1,0 +1,353 @@
+% ======================================================================
+%  v2_numbers.tex -- every number the manuscript takes from the v2 data
+%  extraction (theory/v2/data_extraction_spec.md) and the v2 simulation.
+%
+%  HOW TO UPDATE (empirical team)
+%   * Each value is stored once:   \setv{key}{value}{digits}
+%       value  = plain number (no commas, no $, no %); digits = decimals shown.
+%     Provisional placeholders use  \setvp{...}  and print in red.
+%     Replace \setvp by \setv as each value is computed.  When no \setvp
+%     remains, red disappears everywhere, including computed totals.
+%   * Text values: \setvt{key}{text} (final), \setvtp{key}{text} (provisional).
+%   * Units are stated in the comment above each block.  Percentages are
+%     stored as percent (31 = 31 percent).  Money is thousands of 2024 USD.
+%   * Do NOT add totals, ratios or break-even shares: the manuscript computes
+%     them from the components below (\Vsum, \Vratio, \Vphistar, \Vexpr).
+%   * Run  python paper/check_v2_numbers.py  to list undefined keys used in
+%     the text and every value still provisional.
+% ======================================================================
+\makeatletter
+\newif\ifvprovisional
+\vprovisionalfalse
+\definecolor{provcolor}{RGB}{190,30,30}
+
+% ---- storage ----------------------------------------------------------
+\newcommand\vtwo@store[4]{%
+  \@namedef{vtwo@v@#1}{#2}\@namedef{vtwo@d@#1}{#3}\@namedef{vtwo@p@#1}{#4}}
+\newcommand\setv[3]{\vtwo@store{#1}{#2}{#3}{0}}
+\newcommand\setvp[3]{\vtwo@store{#1}{#2}{#3}{1}\global\vprovisionaltrue}
+\newcommand\setvt[2]{\vtwo@store{#1}{#2}{t}{0}}
+\newcommand\setvtp[2]{\vtwo@store{#1}{#2}{t}{1}\global\vprovisionaltrue}
+
+% ---- access -----------------------------------------------------------
+% \Vraw{key}      raw value, expandable (for use inside \Vexpr and pgfplots)
+% \V{key}         formatted value with the stored number of decimals
+% \Vabs{key}      absolute value, formatted
+% \Vexpr{e}{d}    any l3fp expression of raw values, rounded to d decimals
+% \Vsum{d}{k1,k2} sum of the listed values, each rounded to d decimals first
+% \Vratio{a}{b}{d} ratio of two values as displayed, rounded to d decimals
+% \Vphistar{L}{D}{c} break-even non-bona fide share (percent), eq. (phistar)
+% \Vif{cond}{yes}{no} wording that depends on the numbers
+\newcommand\Vraw[1]{\csname vtwo@v@#1\endcsname}
+\newcommand\vtwo@undef[1]{\textcolor{provcolor}{\textbf{??#1??}}%
+  \PackageWarning{v2numbers}{Undefined value `#1'}}
+\newcommand\vtwo@print[2]{%
+  \pgfmathprintnumber[fixed,fixed zerofill,precision=#2,1000 sep={\mathord{,}}]{#1}}
+\newcommand\vtwo@colorif[1]{\if1\csname vtwo@p@#1\endcsname\color{provcolor}\fi}
+\newcommand\V[1]{%
+  \ifcsname vtwo@v@#1\endcsname
+    \begingroup\vtwo@colorif{#1}%
+      \edef\vtwo@dig{\csname vtwo@d@#1\endcsname}%
+      \if t\vtwo@dig\csname vtwo@v@#1\endcsname
+      \else\vtwo@print{\csname vtwo@v@#1\endcsname}{\vtwo@dig}\fi
+    \endgroup
+  \else\vtwo@undef{#1}\fi}
+\newcommand\Vabs[1]{%
+  \ifcsname vtwo@v@#1\endcsname
+    \begingroup\vtwo@colorif{#1}%
+      \edef\vtwo@tmp{\fpeval{abs(\csname vtwo@v@#1\endcsname)}}%
+      \vtwo@print{\vtwo@tmp}{\csname vtwo@d@#1\endcsname}%
+    \endgroup
+  \else\vtwo@undef{#1}\fi}
+\newcommand\Vexpr[2]{%
+  \begingroup\ifvprovisional\color{provcolor}\fi
+    \edef\vtwo@tmp{\fpeval{round(#1,#2)}}\vtwo@print{\vtwo@tmp}{#2}%
+  \endgroup}
+\newcommand\Vsum[2]{%
+  \begingroup\ifvprovisional\color{provcolor}\fi
+    \def\vtwo@acc{0}%
+    \@for\vtwo@k:=#2\do{%
+      \edef\vtwo@acc{\fpeval{\vtwo@acc+round(\csname vtwo@v@\vtwo@k\endcsname,#1)}}}%
+    \vtwo@print{\vtwo@acc}{#1}%
+  \endgroup}
+\newcommand\Vratio[3]{%
+  \begingroup\ifvprovisional\color{provcolor}\fi
+    \edef\vtwo@tmp{\fpeval{round(
+      round(\Vraw{#1},\csname vtwo@d@#1\endcsname)/
+      round(\Vraw{#2},\csname vtwo@d@#2\endcsname),#3)}}%
+    \vtwo@print{\vtwo@tmp}{#3}%
+  \endgroup}
+\newcommand\Vphistar[3]{\Vexpr{100*\Vraw{#1}/(\Vraw{#1}+(#3)*\Vraw{#2})}{0}}
+\newcommand\Vif[3]{%
+  \begingroup\ifvprovisional\color{provcolor}\fi
+    \ifnum\fpeval{(#1)?1:0}=1 #2\else #3\fi
+  \endgroup}
+\newcommand\authornote[1]{\textcolor{provcolor}{[#1]}}
+\makeatother
+
+% ======================================================================
+%  A. POLICY AND PRIOR FACTS (final)
+% ======================================================================
+% Proposed fees, nominal and in 2024 dollars (CPI-U, Oct 2026 / 2024 avg), $k
+\setv{pol/fee-init-nom}{70}{0}
+\setv{pol/fee-sub-nom}{30}{0}
+\setv{pol/fee-init-real}{65.1}{1}
+\setv{pol/fee-sub-real}{27.9}{1}
+% DHS static scoring of annual transfers, $ billion (FR 2026-10-08, Sec. VII.A)
+\setv{pol/dhs-low}{8.4}{1}
+\setv{pol/dhs-primary}{12.4}{1}
+\setv{pol/dhs-high}{16.5}{1}
+% H-1B selection probability per season at wage levels I and II, percent
+% (DHS weighted-selection rule projections)
+\setv{h1b/lambda-one}{15.3}{1}
+\setv{h1b/lambda-two}{30.6}{1}
+% PERM offered wage, median monthly, $k (earlier wage source, for comparison)
+\setv{lca/perm-p50}{10.5}{1}
+% Shares of 2019 nonresident master's awards in 2008-eligible fields, percent
+% (Table tab:capacity; mid = Q1+Q2+Q3)
+\setv{inst/share19-top}{34.31}{2}
+\setv{inst/share19-mid}{46.44}{2}
+\setv{inst/share19-unc}{19.25}{2}
+
+% ======================================================================
+%  B. DATA INPUTS (data_extraction_spec.md, Tasks 1--9)
+% ======================================================================
+% Task 1. SEVIS offer timing, master's post-completion OPT spells FY2006--14
+%   spells: count; offer-low = Pr(first employer start <= OPT start), percent;
+%   offer-high = Pr(first employer start <= OPT start + 30 days), percent;
+%   no-employer: percent of spells with no employer; gap-auth: median days
+%   program end -> OPT start; gap-emp: median days OPT start -> first employer;
+%   piw-*: percent without employment at program end who start within 1/2/5 months
+\setvp{sevis/spells}{350000}{0}
+\setvp{sevis/offer-low}{31}{0}
+\setvp{sevis/offer-high}{54}{0}
+\setvp{sevis/no-employer}{12}{0}
+\setvp{sevis/gap-auth}{38}{0}
+\setvp{sevis/gap-emp}{24}{0}
+\setvp{sevis/piw-one}{22}{0}
+\setvp{sevis/piw-two}{38}{0}
+\setvp{sevis/piw-five}{61}{0}
+% Task 2. I-20 liquidity buffer (personal + other funds - tuition - living), $k
+%   buffer-ge-fee: percent of students with buffer >= initial real fee
+\setvp{sevis/buffer-p25}{12}{0}
+\setvp{sevis/buffer-p50}{34}{0}
+\setvp{sevis/buffer-p75}{71}{0}
+\setvp{sevis/buffer-ge-fee}{19}{0}
+% Task 3. CPT and H-1B change of status
+%   cpt-schools: number of schools with day-one CPT share >= 50 percent (latest year)
+%   cpt-students: percent of master's students enrolled at those schools
+%   cpt-any: percent of master's students with any CPT authorization
+%   cos-twelve / cos-stem: percent of spells requesting H-1B change of status,
+%   without / with a later STEM extension
+\setvp{sevis/cpt-schools}{60}{0}
+\setvp{sevis/cpt-students}{4.0}{1}
+\setvp{sevis/cpt-any}{18}{0}
+\setvp{sevis/cos-twelve}{28}{0}
+\setvp{sevis/cos-stem}{47}{0}
+% Task 4. H-1B LCA entry wages, levels I--II, monthly $k (2024), four STEM SOCs;
+%   nonstem-p50: median for the non-STEM comparison SOCs
+\setvp{lca/stem-p25}{7.1}{1}
+\setvp{lca/stem-p50}{8.6}{1}
+\setvp{lca/stem-p75}{10.4}{1}
+\setvp{lca/nonstem-p50}{6.0}{1}
+% Task 5. IPEDS tuition semi-elasticity of nonresident graduate enrollment,
+%   percent change per $1,000 of real tuition: fe = spec 1, es = spec 3,
+%   iv = spec 4.  lambda = program market share used to map eta to s, percent.
+%   markup-ratio = implied markup s/(1-Lambda) over observed two-year margin.
+\setvp{ipeds/eta-fe}{-0.9}{1}
+\setvp{ipeds/eta-es}{-1.1}{1}
+\setvp{ipeds/eta-iv}{-1.6}{1}
+\setvp{ipeds/lambda}{30}{0}
+\setvp{ipeds/markup-ratio}{9}{0}
+% Task 6. USCIS (c)(3) processing percentiles (months) and approval rates (percent)
+\setvp{uscis/p50}{2.1}{1}
+\setvp{uscis/p80}{3.0}{1}
+\setvp{uscis/p93}{3.6}{1}
+\setvp{uscis/approve-opt}{97.3}{1}
+\setvp{uscis/approve-stem}{98.3}{1}
+\setvtp{uscis/retrieved}{November 2026}
+% Task 8. Average federal + state income tax at LCA wages, percent
+\setvp{tax/avg}{19}{0}
+% Task 9. Shares of nonresident master's awards in 2008-eligible fields, percent,
+%   2014 and 2019, by control, Carnegie group, and program nonresident share
+%   (hinr = programs in which nonresidents earn at least 75 percent of awards).
+%   Each block sums to 100 within a year.
+\setvp{inst/public-14}{41.0}{1}
+\setvp{inst/public-19}{37.9}{1}
+\setvp{inst/nonprofit-14}{56.3}{1}
+\setvp{inst/nonprofit-19}{58.2}{1}
+\setvp{inst/forprofit-14}{2.7}{1}
+\setvp{inst/forprofit-19}{3.9}{1}
+\setvp{inst/doc-14}{72.5}{1}
+\setvp{inst/doc-19}{66.8}{1}
+\setvp{inst/masters-14}{21.9}{1}
+\setvp{inst/masters-19}{26.4}{1}
+\setvp{inst/other-14}{5.6}{1}
+\setvp{inst/other-19}{6.8}{1}
+\setvp{inst/hinr-14}{18.4}{1}
+\setvp{inst/hinr-19}{27.9}{1}
+\setvp{inst/lonr-14}{81.6}{1}
+\setvp{inst/lonr-19}{72.1}{1}
+%   Unclassified group, 2019: percent of its awards in cells first observed
+%   after 2014, and percent at for-profit institutions
+\setvp{inst/unc-newcell}{44}{0}
+\setvp{inst/unc-forprofit}{9}{0}
+
+% ======================================================================
+%  C. SIMULATION OUTPUTS (v2 model; theory/v2/parameters_v2.yaml)
+%     Evaluated at beta = 0.8, xi = 0.75, lambda_w = 0.5 unless the key
+%     says otherwise.  Anchors: A = (offer-high, 0.75 x buffer-p50),
+%     B = (midpoint, 0.50 x buffer-p50), C = (offer-low, 0.25 x buffer-p50).
+% ======================================================================
+% Frontier anchors: percent of exposed graduates losing OPT access; percent
+%   change in enrollment; enrollment change with the filing date held fixed
+\setvp{sim/access-A}{24}{0}
+\setvp{sim/access-B}{32}{0}
+\setvp{sim/access-C}{42}{0}
+\setvp{sim/enroll-A}{-9}{0}
+\setvp{sim/enroll-B}{-13}{0}
+\setvp{sim/enroll-C}{-17}{0}
+\setvp{sim/enroll-fixed-A}{-15}{0}
+\setvp{sim/enroll-fixed-B}{-21}{0}
+\setvp{sim/enroll-fixed-C}{-27}{0}
+% Enrollment change if the fee is valued through the duration semi-elasticity
+\setvp{sim/duration-B}{-3}{0}
+% Logit scale implied by fitting the historical entry response instead ($k)
+\setvp{sim/s-duration-fit}{368.5}{1}
+% Waiting at anchor B: percent of graduates without an offer who delay filing;
+%   mean months of delay; joint surplus forgone per waiter ($k); percent of
+%   timing exclusions in the hold-up band; percent excluded on price
+\setvp{sim/wait-share-B}{46}{0}
+\setvp{sim/wait-months-B}{1.6}{1}
+\setvp{sim/delay-cost-B}{9.5}{1}
+\setvp{sim/holdup-share-B}{7}{0}
+\setvp{sim/price-excl-B}{0.4}{1}
+% Schools at anchor B, by group (top = capacity Q4, mid = Q1--Q3, unc =
+%   unclassified): percent of programs absorbing the fee; change in nonresident
+%   tuition ($k per student); percent change in nonresident enrollment
+\setvp{sim/absorb-top}{41}{0}
+\setvp{sim/absorb-mid}{12}{0}
+\setvp{sim/absorb-unc}{6}{0}
+\setvp{sim/tuition-top}{3.1}{1}
+\setvp{sim/tuition-mid}{-1.8}{1}
+\setvp{sim/tuition-unc}{-2.4}{1}
+\setvp{sim/enroll-top}{-6.3}{1}
+\setvp{sim/enroll-mid}{-15.2}{1}
+\setvp{sim/enroll-unc}{-19.6}{1}
+% Incidence of the expected fee, percent borne by graduates and employers
+%   (schools = remainder, computed)
+\setvp{sim/incid-stu}{71}{0}
+\setvp{sim/incid-emp}{17}{0}
+% CPT substitution: percentage points of the OPT access loss offset if
+%   10 / 25 / 50 percent of excluded graduates re-enroll at day-one CPT
+%   programs; percent of fee receipts lost at 50 percent
+\setvp{sim/cpt-ten}{0.8}{1}
+\setvp{sim/cpt-quarter}{2.0}{1}
+\setvp{sim/cpt-half}{4.1}{1}
+\setvp{sim/cpt-rev-half}{9}{0}
+% Out-of-sample predictions (asinh points): holdout entry (outcomes through
+%   2014), full-window master's entry, 2016 duration
+\setvp{sim/pred-holdout}{0.112}{3}
+\setvp{sim/pred-full}{0.118}{3}
+\setvp{sim/pred-2016}{0.048}{3}
+% Timing risk at the USCIS median: percent of authorized graduates who miss
+%   the deadline at sigma = 0.75 / 1.5 / 2.5 months; enrollment change (points)
+%   relative to sigma = 0.75
+\setvp{sim/miss-low}{0.0}{1}
+\setvp{sim/miss-mid}{2.7}{1}
+\setvp{sim/miss-high}{12.3}{1}
+\setvp{sim/risk-enroll-mid}{-0.4}{1}
+\setvp{sim/risk-enroll-high}{-2.2}{1}
+% Welfare at anchor B, $k per prospective student, policy minus no fee.
+%   w/<horizon>/<beta>/<component>; horizon opt = OPT window, h1b = with H-1B
+%   continuation; components: stu = graduates, emp = employers net of
+%   replacement, sch = schools, dom = domestic students, fe = income tax not
+%   collected (enter as negative), rev = fee receipts
+\setvp{w/opt/b75/stu}{-66}{0}
+\setvp{w/opt/b75/emp}{-11}{0}
+\setvp{w/opt/b75/sch}{-4}{0}
+\setvp{w/opt/b75/dom}{0}{0}
+\setvp{w/opt/b75/fe}{-6}{0}
+\setvp{w/opt/b75/rev}{45}{0}
+\setvp{w/opt/b80/stu}{-68}{0}
+\setvp{w/opt/b80/emp}{-9}{0}
+\setvp{w/opt/b80/sch}{-4}{0}
+\setvp{w/opt/b80/dom}{0}{0}
+\setvp{w/opt/b80/fe}{-6}{0}
+\setvp{w/opt/b80/rev}{45}{0}
+\setvp{w/opt/b85/stu}{-70}{0}
+\setvp{w/opt/b85/emp}{-7}{0}
+\setvp{w/opt/b85/sch}{-4}{0}
+\setvp{w/opt/b85/dom}{0}{0}
+\setvp{w/opt/b85/fe}{-6}{0}
+\setvp{w/opt/b85/rev}{45}{0}
+\setvp{w/h1b/b75/stu}{-106}{0}
+\setvp{w/h1b/b75/emp}{-19}{0}
+\setvp{w/h1b/b75/sch}{-4}{0}
+\setvp{w/h1b/b75/dom}{0}{0}
+\setvp{w/h1b/b75/fe}{-14}{0}
+\setvp{w/h1b/b75/rev}{45}{0}
+\setvp{w/h1b/b80/stu}{-110}{0}
+\setvp{w/h1b/b80/emp}{-15}{0}
+\setvp{w/h1b/b80/sch}{-4}{0}
+\setvp{w/h1b/b80/dom}{0}{0}
+\setvp{w/h1b/b80/fe}{-14}{0}
+\setvp{w/h1b/b80/rev}{45}{0}
+\setvp{w/h1b/b85/stu}{-114}{0}
+\setvp{w/h1b/b85/emp}{-11}{0}
+\setvp{w/h1b/b85/sch}{-4}{0}
+\setvp{w/h1b/b85/dom}{0}{0}
+\setvp{w/h1b/b85/fe}{-14}{0}
+\setvp{w/h1b/b85/rev}{45}{0}
+% Employer row with H-1B continuation at beta = 0.8 and xi = 0.5 / 0.9
+\setvp{w/xi50/emp}{-30}{0}
+\setvp{w/xi90/emp}{-6}{0}
+% Designs at equal net revenue (anchor B, with continuation, beta = 0.8).
+%   d/<design>/mult = rate multiplier on the proposed schedule;
+%   netrev = receipts less fiscal externality ($k per prospective student);
+%   wtp-g / wtp-us = willingness to pay to avoid the policy, omega = 1 / 0;
+%   enroll = enrollment per 100 no-fee enrollees.
+%   Designs: U upfront (proposed), D deferred payroll (hybrid where needed),
+%   E employer obligation at start, P university pool, Q delay refund.
+\setvp{d/U/mult}{1.00}{2}
+\setvp{d/U/netrev}{39.0}{1}
+\setvp{d/U/wtp-g}{81.0}{1}
+\setvp{d/U/wtp-us}{13.0}{1}
+\setvp{d/U/enroll}{87}{0}
+\setvp{d/D/mult}{0.45}{2}
+\setvp{d/D/netrev}{39.0}{1}
+\setvp{d/D/wtp-g}{43.0}{1}
+\setvp{d/D/wtp-us}{10.0}{1}
+\setvp{d/D/enroll}{99}{0}
+\setvp{d/E/mult}{0.46}{2}
+\setvp{d/E/netrev}{39.0}{1}
+\setvp{d/E/wtp-g}{44.0}{1}
+\setvp{d/E/wtp-us}{10.5}{1}
+\setvp{d/E/enroll}{99}{0}
+\setvp{d/P/mult}{0.47}{2}
+\setvp{d/P/netrev}{39.0}{1}
+\setvp{d/P/wtp-g}{47.0}{1}
+\setvp{d/P/wtp-us}{14.0}{1}
+\setvp{d/P/enroll}{97}{0}
+\setvp{d/Q/mult}{1.07}{2}
+\setvp{d/Q/netrev}{39.0}{1}
+\setvp{d/Q/wtp-g}{84.0}{1}
+\setvp{d/Q/wtp-us}{13.2}{1}
+\setvp{d/Q/enroll}{86}{0}
+% Payroll capacity of the work window, $k per filing: 12-month and 36-month OPT
+\setvp{d/rbar-twelve}{48}{0}
+\setvp{d/rbar-thirtysix}{180}{0}
+% U.S.-resident ranking, eq. (us-rank), $k per prospective student:
+%   fe-diff = FE_U - FE_D; lus-diff = L^US_U - L^US_D
+%   (foreign-incidence difference is computed from these and the WTP rows)
+\setvp{d/fe-diff}{5.0}{1}
+\setvp{d/lus-diff}{4.8}{1}
+% Break-even fraud share inputs: surplus lost per bona fide applicant to U's
+%   timing exclusion and delay relative to D or E ($k); extra share of
+%   non-bona fide filers screened out by the cash test (fraction), when their
+%   cash matches bona fide graduates, is halved, or is doubled
+\setvp{fr/LT-D}{36}{0}
+\setvp{fr/LT-E}{35}{0}
+\setvp{fr/delta-same}{0.65}{2}
+\setvp{fr/delta-poor}{0.75}{2}
+\setvp{fr/delta-rich}{0.45}{2}

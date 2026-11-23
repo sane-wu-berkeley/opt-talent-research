@@ -1,0 +1,36 @@
+% Standalone build of Sections 3-4 and Appendix A (the full paper is main.tex).
+% From paper/:  pdflatex model_v2_standalone && bibtex model_v2_standalone && pdflatex model_v2_standalone (x2)
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,mathtools}
+\usepackage{threeparttable}
+\usepackage[authoryear,round]{natbib}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor,xfp,pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sbar}{\bar S}
+\newcommand{\bysame}{\leavevmode\rule[.5ex]{3em}{.4pt}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\input{v2_numbers}
+\begin{document}
+\begin{center}{\large\bfseries Paying before the Job Offer: model and calibration\par}\end{center}
+\setcounter{section}{2}
+\input{sections/model_v2}
+\input{sections/calibration_v2}
+\section*{Labels defined elsewhere in the paper}
+\label{sec:designs}\label{sec:quant}\label{sec:quant-cpt}\label{sec:quant-frontier}%
+\label{tab:finance}\label{fig:frontier}\label{sec:evidence}%
+Sections~2, 5 and 6, Figure~2 and Table~14 of \texttt{main.tex}.
+\bibliographystyle{aer}
+\bibliography{refs}
+\clearpage\appendix
+\input{sections/proofs_v2}
+\end{document}

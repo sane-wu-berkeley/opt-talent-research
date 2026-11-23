@@ -1,0 +1,298 @@
+% ======================================================================
+%  sections/model_v2.tex -- streamlined model (revision 2)
+%  Drop-in replacement for sections/model.tex.  Proofs and the standard
+%  comparative statics are in sections/proofs_v2.tex (Appendix A).
+%  Uses macros from main.tex: \E, \ind, \Sbar.
+% ======================================================================
+\section{A model of collection before the job offer}\label{sec:model}
+
+The proposed rule collects a fee at the school's recommendation. Under
+current practice, that is often before the graduate has a job offer and
+always before any employer has been bound to hire. This section asks what
+the date of collection changes when the amount does not. The answer turns
+on two parties who are missing at that date. There is no employer to share
+the fee in later wage bargaining, and no employer to advance cash against
+the match. Section~\ref{sec:model-collection} isolates these two
+channels. Section~\ref{sec:model-waiting} lets graduates respond by waiting
+for an offer. Section~\ref{sec:model-schools} lets schools, the statutory
+payers, choose how much of the fee to pass on and how to price
+enrollment. Section~\ref{sec:model-designs} evaluates collection designs by
+their marginal value of public funds.
+Appendix~\ref{app:proofs} contains the proofs and the comparative statics
+in duration, mean processing time and processing dispersion that underlie
+the calibration.
+
+% ----------------------------------------------------------------------
+\subsection{Environment}\label{sec:model-env}
+
+A graduate $i$ completes a master's program at date $0$. Her type is
+$(q_i,\ell_i)$: match productivity and the cash she can raise at the
+recommendation date, after tuition. Recommendation and filing may occur
+from three months before program end until the 60-day post-completion
+window closes. Without a filing by then the graduate must leave the United
+States, so the outside option is normalized to zero.
+
+An employer who hires $i$ generates expected surplus $\Sbar_i$ net of both
+parties' outside options. $\Sbar_i$ already integrates over the
+authorization risk: issuance probability $p$, processing time
+$\tau=\mu_\tau+\sigma_\tau\varepsilon$, the planned start date, and the
+employer's latest acceptable start date (Appendix~\ref{app:timing}). Wages
+split realized surplus by Nash bargaining with worker share $\beta$. I
+calibrate $\beta\in[0.75,0.85]$, which corresponds to a firm-level labor
+supply elasticity between three and about six \citep{card2018firms}.
+
+The fee $F$ is due in cash before the recommendation. A school may pay
+$b\le F$ itself; the remainder $f\equiv F-b$ must be raised by the graduate
+or by an employer. If no employment authorization is issued, a share $\rho$
+is refunded, so the expected retained share is $\chi=1-(1-p)\rho$. Delay is
+never refunded.
+
+\begin{lemma}[Pledgeable advance]\label{lem:advance}
+Suppose the wage is renegotiated to the Nash split once the worker is
+authorized and mobile, the worker can renege on an accepted offer before
+starting with probability $\varrho$, and repayment beyond the employer's own
+share is enforceable only up to $\kappa$. Then an identified employer
+advances at most
+\begin{equation}
+\widehat P_i=\theta_i\Sbar_i,\qquad
+\theta_i=\frac{(1-\varrho)(1-\beta)}{\chi}+\frac{\kappa}{\chi\Sbar_i}.\label{eq:advance}
+\end{equation}
+An employer that has not yet been identified advances nothing.
+\end{lemma}
+
+The employer can pledge only its own rent. A high worker share therefore
+makes employers poor financiers: at $\beta=0.8$ and $\varrho=0.1$, an employer
+can advance about 18 cents per dollar of expected surplus.
+
+% ----------------------------------------------------------------------
+\subsection{Collection before the offer}\label{sec:model-collection}
+
+Let $O_i\in\{0,1\}$ indicate an offer in hand at the recommendation date.
+Compare the proposed schedule, \emph{pre-offer collection}, with a
+\emph{post-offer collection} schedule that collects the same expected amount
+$\chi f$ from the match once an employer is identified and work begins.
+
+\begin{proposition}[Two missing parties]\label{prop:missing}
+For a graduate with $\Sbar_i\ge\chi f$:
+\begin{enumerate}
+\item[(a)] Post-offer collection never excludes her.
+\item[(b)] Pre-offer collection with an offer in hand excludes her if and only if
+$\min\{\ell_i,\beta\Sbar_i/\chi\}+\theta_i\Sbar_i<f$.
+\item[(c)] Pre-offer collection without an offer excludes her if and only if
+\[
+\underbrace{\ell_i<f}_{\text{missing co-financier}}
+\qquad\text{or}\qquad
+\underbrace{\beta\Sbar_i<\chi f}_{\text{missing co-bearer}} .
+\]
+\item[(d)] A graduate without an offer who participates bears the full expected
+charge $\chi f$. Under post-offer collection she bears $\beta\chi f$, and
+the employer bears $(1-\beta)\chi f$ through the bargained wage.
+\item[(e)] If the eventual employer could be bound before the fee is due, or
+repayment from the match were fully enforceable, and cash did not bind, the
+two schedules would produce the same participation and payoffs.
+\end{enumerate}
+\end{proposition}
+
+Part (c) is the core of the paper. The second condition is a hold-up
+problem in the sense of \citet{grout1984investment}: a fee paid before the
+employer exists is sunk when the wage is bargained, so the graduate weighs
+the whole fee against her share of surplus. Unlike a training cost
+\citep{acemoglu1999structure}, the investment is mandated, and the
+party that cannot be charged is not yet known. The first condition is a
+credit constraint on human-capital investment \citep{lochner2011nature},
+made sharper by timing. The same graduate who could not borrow against an
+uncertain future job could finance the fee with an employer at her side.
+
+With $\beta$ in the empirical range, the two channels differ greatly in
+size. The hold-up band $\chi f\le\Sbar_i<\chi f/\beta$ has relative width
+$(1-\beta)/\beta\in[0.18,0.33]$. For graduates in high-surplus occupations
+it contains little mass. The missing co-financier affects every graduate
+without an offer whose cash is below $f$. This is why the calibration
+measures offer timing and cash directly (Section~\ref{sec:calib-data}).
+
+% ----------------------------------------------------------------------
+\subsection{Waiting for an offer}\label{sec:model-waiting}
+
+A graduate without an offer at the earliest filing date can file then or
+wait up to $w$ months for one. If an offer arrives during the wait, which
+happens with probability $\pi_w$, she files jointly with the employer.
+Otherwise she files alone at the end of the window, or leaves. Waiting has a
+cost. Authorization that could have been in hand when an offer arrived
+must now be obtained afterward, which pushes back the start of work. Write
+$\Sbar^{w}_i$ for expected surplus after waiting, computed as $\Sbar_i$
+with mean processing time raised by the lost lead time $\lambda_ww$,
+$\lambda_w\in[0,1]$, and write $\Sbar^{w0}_i\le\Sbar^w_i$ for the same
+quantity when no offer has arrived and search continues after filing. The
+expected surplus forgone by waiting is
+$C^w_i\equiv\Sbar_i-\pi_w\Sbar^w_i-(1-\pi_w)\Sbar^{w0}_i\ge0$.
+
+\begin{proposition}[Filing date]\label{prop:waiting}
+\begin{enumerate}
+\item[(a)] Without a fee, every graduate files at the earliest date.
+\item[(b)] With a fee and $\ell_i\ge f$, suppose filing alone at the end of the
+window would still be worthwhile. A graduate without an offer then waits if
+and only if
+\begin{equation}
+\pi_w(1-\beta)\chi f\ \ge\ \beta\,C^w_i .\label{eq:wait}
+\end{equation}
+The left side is the expected hold-up wedge removed by finding an employer
+before paying. The right side is her share of the surplus lost to delay. If
+filing alone at the end would not be worthwhile, waiting is more attractive
+still.
+\item[(c)] With a fee and $\ell_i<f$, filing immediately is infeasible. She
+waits, and participates with probability $\pi_w$ if
+$\min\{\ell_i,\beta\Sbar^w_i/\chi\}+\theta_i\Sbar^w_i\ge f$.
+\item[(d)] Relative to a model with a fixed filing date, the fee's exclusion
+falls by $\pi_w$ times the mass of cash-short graduates without an offer.
+It is replaced by the delay cost $C^w_i$ for those who wait.
+\end{enumerate}
+\end{proposition}
+
+Part (a) rationalizes current behavior: graduates request OPT early because
+waiting costs time and, without a fee, gains nothing. Part (c) matters
+quantitatively: a model with a fixed filing date treats every cash-short
+graduate without an offer as excluded. With waiting, the fee
+operates partly as a tax on time. The size of that tax depends on how
+quickly offers arrive after graduation, which the SEVIS records measure
+(Section~\ref{sec:calib-data}). The fee also gives a new incentive to
+substitute curricular practical training, which the proposal leaves
+outside its scope. Section~\ref{sec:quant-cpt} bounds this margin.
+
+% ----------------------------------------------------------------------
+\subsection{Schools as statutory payers}\label{sec:model-schools}
+
+Under the proposal the school owes the fee. Each school chooses how much of
+it to absorb and what to charge for enrollment. Consider a program facing a
+pool of $M_u$ prospective students with logit demand
+$A_u=M_u\Lambda(x_u)$, where $x_u=(v_u-T_u-c^e)/s$, $\Lambda(x)=e^x/(1+e^x)$,
+$v_u$ is the expected value of the program including the OPT option, $T_u$
+is tuition, and $s$ is the dispersion of tastes. The program's marginal
+instructional cost is $c_u$, and $k_u$ is the expected fee cost it bears per
+enrollee. If its seats are not rationed, it chooses $T_u$ to maximize
+$(T_u-c_u-k_u)A_u$.
+
+\begin{proposition}[University incidence]\label{prop:schools}
+For a program whose seats are not rationed:
+\begin{enumerate}
+\item[(a)] Maximized profit depends on $v_u-c_u-k_u$ only and rises one for one
+with enrollment: $\partial\Pi^*_u/\partial v_u=-\partial\Pi^*_u/\partial k_u=A^*_u$.
+\item[(b)] Tuition passes through a fraction $\Lambda^*_u$ of a change in student
+value and a fraction $1-\Lambda^*_u$ of a change in the school's cost.
+\item[(c)] Let $r_u$ be the share of enrollees who would request OPT if it were
+free, and $\Delta v_u$ the expected private loss of an enrollee when the fee is
+passed on. The school absorbs the fee rather than passing it on if and only
+if
+\begin{equation}
+\Delta v_u\ >\ \chi F\,r_u .\label{eq:absorb}
+\end{equation}
+When a passed-on fee excludes no one, $\Delta v_u=\chi F r_u[o\beta+(1-o)]\le
+\chi F r_u$, with strict inequality when some graduates have offers, because
+only a passed-on fee can be shared with employers. When it excludes
+graduates, each excluded graduate loses her whole share $\beta\Sbar_i$, which
+can far exceed $\chi F$, and the inequality can reverse.
+\item[(d)] Absorption raises tuition by $(1-\Lambda^*_u)\chi F r_u$ per enrollee,
+collected at entry. The remaining $\Lambda^*_u\chi F r_u$ per enrollee comes
+out of the program's margin, and the cash is due at recommendation. It must
+be covered by the operating margin or by resources the school can commit,
+$B_u$. A program whose students would gain from absorption but whose margin
+and $B_u$ fall short passes the fee on.
+\end{enumerate}
+A program with a queue at a tuition below the market-clearing level keeps
+its enrollment as long as the queue covers the excluded applicants, and its
+incidence is zero. A program that sets tuition to clear its seats instead
+bears the whole fee through lower tuition.
+\end{proposition}
+
+Part (c) is a test schools can run with
+their own data. A school whose graduates mostly hold offers early should
+pass the fee on, because part of it then falls on employers. A school whose
+graduates are cash-short and search after graduation should absorb it,
+because the fee would otherwise destroy matches its students value above
+the fee. Part (d) explains why the schools that should absorb are often
+those that cannot: tuition-dependent programs serve the graduates for whom
+absorption is most valuable and have the least committable funds. Absorption
+also turns the fee into a tuition surcharge paid at entry. That is when
+I-20 rules require documented funds, so a school-financed fee moves the
+liquidity requirement to a date at which it is observed. Seat rationing,
+queue refilling and reallocation across institutions are treated in
+Appendix~\ref{app:queues}.
+
+% ----------------------------------------------------------------------
+\subsection{Collection designs and the value of public funds}\label{sec:model-designs}
+
+The fee raises revenue and, by the rule's account, deters filings without a
+bona fide job. I evaluate each collection design $d$ by the cost to the
+affected parties of a dollar of net government revenue, the marginal value
+of public funds of the fee \citep{hendren2020unified}:
+\begin{equation}
+\mathrm{MVPF}_d(\omega)=\frac{\omega\,\Delta U^{\rm stu}_d+\Delta\Pi^{\rm emp}_d+\Delta\Pi^{\rm sch}_d+\Delta U^{\rm dom}_d}
+{\mathcal R_d-\mathrm{FE}_d}.\label{eq:mvpf}
+\end{equation}
+The numerator is the willingness to pay to avoid the policy:
+students' losses with welfare weight $\omega\in[0,1]$ on foreign students,
+employers' losses net of replacement hiring, schools' lost profit, and any
+effect on domestic students and workers. The denominator is fee receipts
+$\mathcal R_d$ less the fiscal externality $\mathrm{FE}_d$, the loss of
+other government revenue (chiefly income tax on OPT wages that are not
+replaced). Designs with a lower MVPF raise revenue more cheaply. I report
+$\omega=1$ (global) and $\omega=0$ (U.S. residents).
+
+Employers' losses net of replacement are central. When an OPT match fails,
+the vacancy is often filled by another worker \citep{doran2022effects}. Let
+$\xi\in[0,1]$ be the share of the employer's surplus recovered through
+replacement, so the employer's loss from an excluded match is
+$(1-\xi)(1-\beta)\Sbar_i$. The fiscal externality scales the same way.
+
+Let a share $\phi$ of filings be non-bona fide. They produce no match, carry
+social cost $c^{nb}$ per filing, and have private value $v^{nb}$ to the filer.
+A payroll-based or start-contingent charge collects only from reported
+employment. The 90-day unemployment limit forces a non-bona fide filer to
+report employment, so under a deferred design she pays the same expected
+charge but without a cash test. An upfront fee adds a cash test. It excludes
+non-bona fide filers with $v^{nb}\ge\chi f$ but $\ell<f$, together with bona
+fide graduates in the timing-exclusion set of
+Proposition~\ref{prop:missing}.
+
+\begin{proposition}[Collection designs]\label{prop:designs}
+Compare upfront collection (U) with deferred collection from producing
+matches (D), with rates set so that both raise the same net revenue
+$\mathcal R_d-\mathrm{FE}_d$ and the deferred rate is within the payroll
+capacity of the work window. At equal net revenue, the MVPF ranking is the
+ranking of willingness to pay.
+\begin{enumerate}
+\item[(a)] With $\omega=1$ and $\phi=0$, $\mathrm{MVPF}_D\le\mathrm{MVPF}_U$,
+strictly if timing exclusion or delay has positive mass.
+\item[(b)] With $\omega=0$, $\mathrm{MVPF}_D\le\mathrm{MVPF}_U$ if and only if
+\begin{equation}
+(\mathrm{FE}_U-\mathrm{FE}_D)+(\mathcal L^{US}_U-\mathcal L^{US}_D)\ \ge\
+\mathcal R^{\rm for}_U-\mathcal R^{\rm for}_D ,\label{eq:us-rank}
+\end{equation}
+where $\mathcal L^{US}_d$ is U.S.-resident surplus destroyed (employers net of
+replacement, schools, domestic parties) and $\mathcal R^{\rm for}_d$ is the
+part of receipts borne by foreign graduates. The right side is driven by
+graduates without offers, who bear $(1-\beta)$ more of each dollar under U.
+\item[(c)] With $\omega=1$, zero weight on $v^{nb}$, and equal charges per
+filing, U has the lower total social cost if and only if $\phi\ge\phi^*$,
+where
+\begin{equation}
+\phi^*=\frac{\mathcal L^T}{\mathcal L^T+c^{nb}\,\Delta^{nb}},\qquad
+\Delta^{nb}=\Pr(v^{nb}\ge\chi f,\ \ell<f).\label{eq:phistar}
+\end{equation}
+Here $\mathcal L^T$ is the surplus lost per bona fide applicant to U's timing
+exclusion and delay relative to D, and $\Delta^{nb}$ is the extra share of
+non-bona fide filers that U screens out.
+\end{enumerate}
+\end{proposition}
+
+Part (c) makes the rule's accountability rationale quantitative without
+measuring fraud. An upfront fee screens by cash, not by whether a job is
+real. If non-bona fide filers have the same cash distribution as bona fide
+graduates, the test removes both groups in the same proportion. It then pays
+only if $\phi c^{nb}$ exceeds $(1-\phi)$ times the surplus of the bona fide
+matches it destroys, scaled by the shares screened. The screen is targeted
+only if non-bona fide filers are poorer than bona fide graduates. I report
+$\phi^*$ as a function of $c^{nb}$ so readers can apply their own view of
+the cost of fraud. Risk is handled separately: I report how
+processing dispersion changes the probability of losing a match, rather than
+certainty equivalents over multi-year payoffs
+(Appendix~\ref{app:timing}).

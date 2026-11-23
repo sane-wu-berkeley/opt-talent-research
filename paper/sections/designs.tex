@@ -1,58 +1,160 @@
-\section{Financing designs and the cost of uncertain timing}\label{sec:designs}
+\section{Collection designs and the value of public funds}\label{sec:designs}
 
-Changing when a government collects a fee can change both the number of payers and the amount they owe. I first compare contracts designed to collect the same expected amount from a comparable recommendation. I then scale both the initial and subsequent charge by a common factor until total receipts per original entrant equal the amount under the proposed upfront schedule. For the baseline economy the revenue target is \$36,461. A design that preserves a larger taxable base can achieve that target at a lower rate.
+The fee raises revenue and, by the proposal's account, holds schools accountable for filings
+without a bona fide job. This section compares five ways of collecting it on both grounds,
+using the marginal value of public funds of Section~\ref{sec:model-designs}: the willingness
+to pay of affected parties per dollar of net government revenue. All comparisons are at
+anchor B with H-1B continuation and $\beta=0.8$.
 
-\subsection{Collecting after employment, through the school, or through escrow}
+\subsection{Five ways to collect}\label{sec:designs-list}
 
-Under deferred payroll collection a monthly charge begins only when the graduate starts working. If the first twelve months cannot support the required expected charge, an employer obligation at the job start covers the residual. The individual payroll cap is the smaller of available flow surplus and the regime-specific payroll capacity. Under a simple employer-at-start charge, successful hiring triggers the entire initial obligation. These arrangements share a risk-neutral participation threshold, since neither requires a named firm to advance funds before the graduate files. Their realized student payoffs differ: payroll spreads collections across months actually worked. A graduate who starts late and works fewer months pays less under the payroll component.
+\emph{Upfront collection} (U) is the proposal: the full fee is due before the recommendation,
+with a refund only if no authorization is issued. \emph{Deferred payroll collection} (D)
+withholds a charge from each month worked, so nothing is due until a match produces.
+\emph{An employer obligation at start} (E) charges the employer when work begins, and the
+obligation attaches to each employer. \emph{A university pool} (P) has the school pay at
+recommendation and recover the cost through tuition at entry. \emph{Delay refunds} (Q) keep
+upfront payment but refund the fee in proportion to working months lost to processing, and in
+full if the hiring deadline passes.
 
-The university pool moves the liability to enrollment. Within each institution group, an upfront tuition surcharge balances the expected fees of all enrolled students who subsequently seek initial and renewal recommendations. Students who never use OPT help finance classmates who do. With fixed expected charges per recommendation, the baseline pool retains 93.9 enrollees and raises \$83,818 per original entrant. Its surcharge averages \$89,221 per current enrollee. Access to funding for the surcharge is a substantive assumption. Students unable to finance the full cost of attendance may lose access at admission instead. At equal aggregate receipts, the required fee multiplier is considerably smaller and the pool retains 97.55 enrollees.
+Each alternative is scaled to raise the same net revenue as the proposal: fee receipts less
+the income tax lost when matches fail. A design that preserves more matches has a larger base
+and needs a lower rate. Payroll collection is limited by what a work window can carry. A
+12-month OPT window can carry \$\V{d/rbar-twelve} thousand per filing, which
+\Vif{\Vraw{d/rbar-twelve}<\Vraw{pol/fee-init-real}}{falls short of}{covers} the initial fee
+of \$\V{pol/fee-init-real} thousand; a 36-month STEM window can carry
+\$\V{d/rbar-thirtysix} thousand. For graduates without the STEM extension, D therefore
+collects the remainder at the start of employment, as E does (Proposition~\ref{prop:designs}).
 
-\begin{table}[htbp]\centering
-\caption{Financing alternatives at baseline aggregate receipts}\label{tab:designs}
-{\small\begin{tabular}{lrrrrr}\toprule
-& Fee & \multicolumn{2}{c}{Enrollment per 100} & \multicolumn{2}{c}{Welfare gain over upfront}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Collection & multiplier & At fixed rate$^a$ & Matched & Global CE & U.S.\\\midrule
-Upfront, full pass-through & 1.0000 & 77.13 & 77.13 & 0.00 & 0.00\\
-Tuition-financed pool & .4189 & 93.94 & 97.55 & 473.24 & 369.80\\
-Deferred payroll / hybrid & .4136 & 97.06 & 98.81 & 498.82 & 358.58\\
-Employer obligation at start & .4136 & 97.06 & 98.81 & 498.81 & 358.58\\
-Prefunded employer escrow & 1.4112 & 73.07 & 72.39 & $-97.87$ & $-78.38$\\
-Delay-contingent refund & 1.0657 & 76.62 & 76.15 & $-14.83$ & $-16.45$\\\bottomrule
-\end{tabular}}
-\notes{Matched receipts are \$36,461 per original no-fee entrant. Welfare gains use thousands of 2024 dollars and the continuation-inclusive valuation. $^a$Fixed rate means equal expected receipts per comparable recommendation before enrollment changes.}
-\end{table}
-
-Scaling both deferred charges to 41.36 percent of their original rates achieves the upfront revenue target (Table~\ref{tab:designs}). It retains 98.81 students per 100 original enrollees. A job-start charge retains the same enrollment, while the global risk-adjusted gains over upfront collection differ slightly because of the payment profile. The gain for U.S. residents is smaller than the gain in global match welfare. Under upfront collection a graduate who pays before bargaining bears the entire charge in the no-offer state. Removing that exposure can return part of the improvement to a foreign student. Equal aggregate revenue is a meaningful budget constraint; it does not imply equal private incidence.
-
-A prefunded employer escrow has another economic implication. Suppose a named employer must post the full start-contingent charge before the school can recommend; the Treasury receives it only when employment starts, and principal is released back to the employer if the job fails. There is no interest cost or binding employer cash limit in this experiment. A continuing employer can finance the renewal on the same success-contingent terms. An applicant without an early sponsor cannot open the initial escrow even if willing to work later. Offer probabilities, wages, and preference parameters are held at their calibrated values. This specification isolates the identity of the party available to post security. An escrow furnished by a third-party guarantor available to job seekers would be a different contract.
-
-At baseline, matching revenue under prefunded escrow requires a multiplier of 1.4112 and retains 72.39 students. This is fewer than under ordinary upfront collection because the latter allows a sufficiently liquid graduate to proceed without a named employer. Across the three regimes (Appendix Table~\ref{tab:escrow}), the trade-off turns on how often an employer is available when the school must recommend. In the low-friction economy, where early offers are more common, escrow retains 81.66 per 100 at the matched target. The high-friction counterpart is 61.85. A requirement that the Treasury receive payment only upon employment can thus have markedly different implications depending on whether the employer must also be in place before authorization. Employer liquidity costs or an endogenous response of early offers could move these results further.
-
-Revenue matching also changes the interpretation of differences across regimes. Deferred payroll retains 98.38 per 100 in the low-friction economy and 98.99 in the high-friction economy. The university pool retains 96.64 and 97.94, respectively. The high-friction upfront policy raises only \$11,333 per original student because so few can file. Matching that small revenue target after moving collection to employment requires only 14.44 percent of the original payroll schedule. The somewhat higher retention under deferral in that regime reflects its lower revenue target. A comparison requiring all three economies to raise the low-friction target of \$65,557 would ask a different fiscal question.
-
-\subsection{Refunds and delay risk}
-
-A delay-contingent contract reimburses part of the initial fee when an approved case loses working months and its full delay component when the hiring deadline passes. Such insurance is valuable to a student who can post the initial charge. At the original expected take per recommendation, however, the cash demanded at filing rises to pay for expected refunds. Baseline enrollment falls slightly below that under ordinary upfront collection. At matched aggregate receipts the refund design retains 76.15 per 100, compared with 77.13 upfront. In the high-friction economy the evaluated proportional rates through three times the initial schedule did not bracket the revenue target for this design. This numerical result leaves open the possibility of other rates, refund formulas, or government financing.
-
-To measure the independent role of uncertainty, I keep the fee design, the mean date, the offer process, and the preference parameters fixed. The risk experiment increases within-regime dispersion from 0.75 to 1.5 or 2.5 months with a common no-fee enrollment normalization. It therefore measures the incidence of a timing spread under a given fee, rather than the difference between a fast economy and one that also has lower income or less borrowing capacity.
+\subsection{The cost of a dollar of revenue}\label{sec:designs-mvpf}
 
 \begin{table}[htbp]\centering
-\caption{Cost of dispersion at a common mean processing time}\label{tab:uncertain}
-{\small\begin{tabular}{lrrrrrr}\toprule
-Regime & $\sigma_\tau$ & Enrollment & Student CE & Firm & School & Treasury\\\midrule
-Low & 1.50 & $-0.04$ & $-0.47$ & $-0.85$ & $-0.001$ & $-0.03$\\
-Low & 2.50 & $-0.17$ & $-4.76$ & $-4.14$ & $-0.007$ & $-0.15$\\
-Baseline & 1.50 & $-0.69$ & $-29.43$ & $-9.20$ & $-0.028$ & $-0.65$\\
-Baseline & 2.50 & $-2.99$ & $-72.72$ & $-38.56$ & $-0.121$ & $-2.86$\\
-High & 1.50 & $-1.88$ & $-2.00$ & $-6.20$ & $-0.076$ & $-0.86$\\
-High & 2.50 & $-2.68$ & $-2.68$ & $-8.73$ & $-0.108$ & $-1.24$\\\bottomrule
-\end{tabular}}
-\notes{Changes relative to $\sigma_\tau=0.75$ months within each regime under the proposed fees. Enrollment is per 100 original students. Monetary changes are thousands of 2024 dollars per original student, including H-1B continuation. The timing location remains 1.2 months in the low regime and 2.1 months in the other regimes.}
+\begin{threeparttable}
+\caption{Collection designs at equal net revenue}\label{tab:mvpf}
+\begin{tabular}{lrrrrrrr}\toprule
+& Rate & Net & \multicolumn{2}{c}{Global ($\omega=1$)} & \multicolumn{2}{c}{U.S. ($\omega=0$)} & Enroll-\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Design & multiplier & revenue & WTP & MVPF & WTP & MVPF & ment\\\midrule
+U: Upfront (proposed) & \V{d/U/mult} & \V{d/U/netrev} & \V{d/U/wtp-g} & \Vratio{d/U/wtp-g}{d/U/netrev}{2} & \V{d/U/wtp-us} & \Vratio{d/U/wtp-us}{d/U/netrev}{2} & \V{d/U/enroll}\\
+D: Deferred payroll & \V{d/D/mult} & \V{d/D/netrev} & \V{d/D/wtp-g} & \Vratio{d/D/wtp-g}{d/D/netrev}{2} & \V{d/D/wtp-us} & \Vratio{d/D/wtp-us}{d/D/netrev}{2} & \V{d/D/enroll}\\
+E: Employer at start & \V{d/E/mult} & \V{d/E/netrev} & \V{d/E/wtp-g} & \Vratio{d/E/wtp-g}{d/E/netrev}{2} & \V{d/E/wtp-us} & \Vratio{d/E/wtp-us}{d/E/netrev}{2} & \V{d/E/enroll}\\
+P: University pool & \V{d/P/mult} & \V{d/P/netrev} & \V{d/P/wtp-g} & \Vratio{d/P/wtp-g}{d/P/netrev}{2} & \V{d/P/wtp-us} & \Vratio{d/P/wtp-us}{d/P/netrev}{2} & \V{d/P/enroll}\\
+Q: Delay refund & \V{d/Q/mult} & \V{d/Q/netrev} & \V{d/Q/wtp-g} & \Vratio{d/Q/wtp-g}{d/Q/netrev}{2} & \V{d/Q/wtp-us} & \Vratio{d/Q/wtp-us}{d/Q/netrev}{2} & \V{d/Q/enroll}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Anchor B with H-1B continuation, $\beta=0.8$, $\xi=0.75$. The rate
+multiplier scales the initial and subsequent charges so that each design raises the net
+revenue of the proposal. Net revenue is fee receipts less income tax not collected. WTP is
+affected parties' willingness to pay to avoid the policy, in thousands of 2024 dollars per
+prospective student, with weight $\omega$ on foreign graduates. MVPF is WTP divided by net
+revenue. Enrollment is per 100 without a fee.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-In the baseline economy, changing dispersion from 0.75 to 2.5 months costs an additional 2.99 enrollees per 100. Some authorized graduates would already have been ready before the planned start, so earlier decisions offer limited upside. Later decisions can now miss the hiring deadline. Employers lose \$38,559 per original entrant. Risk-averse students lose \$72,723 in certainty-equivalent terms, including changes in exposure to continuation opportunities. The school's operating loss is \$121 because financing risk at recommendation feeds back into enrollment at an earlier date. Federal receipts fall by \$2,857 as fewer graduates pursue authorization. Timing risk can thus affect a university with no direct liability for the lost vacancy and an employer with no direct liability for tuition.
+Table~\ref{tab:mvpf} reports the cost of a dollar of net revenue under each design. Counting
+everyone ($\omega=1$), upfront collection costs affected parties
+\$\Vratio{d/U/wtp-g}{d/U/netrev}{2} per dollar. Deferred payroll collection raises the same
+net revenue at \Vexpr{100*\Vraw{d/D/mult}}{0} percent of the proposed rates and costs
+\$\Vratio{d/D/wtp-g}{d/D/netrev}{2}. The ranking follows from
+Proposition~\ref{prop:designs}(a): a charge that falls due only when a match produces excludes
+no one for lack of cash or of an employer, so its cost is the transfer itself plus a price
+distortion. An employer obligation at start costs \$\Vratio{d/E/wtp-g}{d/E/netrev}{2}. It
+differs from payroll collection only in that its charge does not fall when a late start
+shortens the work window.
 
-The relatively small additional effect of dispersion in the high-friction regime has a selection explanation. Many prospective matches have already failed the financing test. Changing the distribution of authorization dates can alter payoffs only for those who are still exposed to the authorization draw or whose prior enrollment decision responds. More uncertainty is consequently not a uniform tax on all graduates. Reducing dispersion and offering bridge financing target different points in the sequence, and their gains cannot be read by multiplying one average processing time by an average wage.
+For U.S. residents alone ($\omega=0$), the fee paid by foreign graduates is a gain, and
+upfront collection costs \$\Vratio{d/U/wtp-us}{d/U/netrev}{2} per dollar against
+\$\Vratio{d/D/wtp-us}{d/D/netrev}{2} for deferred collection. The comparison is the condition
+in~\eqref{eq:us-rank}. Deferred collection preserves \$\V{d/fe-diff} thousand of income tax and
+\$\V{d/lus-diff} thousand of U.S.-resident surplus per prospective student. It also lets
+foreign graduates without offers shift part of the fee to employers, which moves
+\$\Vexpr{\Vraw{d/fe-diff}+\Vraw{d/lus-diff}-(\Vraw{d/U/wtp-us}-\Vraw{d/D/wtp-us})}{1}
+thousand of incidence from foreign graduates to U.S. residents. On net, deferred collection is
+\Vif{\Vraw{d/D/wtp-us}<=\Vraw{d/U/wtp-us}}{the cheaper source of revenue for U.S. residents as
+well}{the more expensive source of revenue for U.S. residents, though the cheaper one for the
+world}. The university pool turns the fee into a tuition surcharge at entry, when students'
+documented funds are observed. Where the surcharge applies to all students, domestic students
+share it. Delay refunds require a higher face amount, \V{d/Q/mult} times the proposed fee, to
+fund the refunds, which tightens the cash constraint the refunds were meant to soften.
+
+\subsection{Accountability and the break-even fraud share}\label{sec:designs-fraud}
+
+Upfront collection has one advantage the other designs lack: it screens out filers who cannot
+pay. If some filings do not correspond to a bona fide job, that screen has value.
+Proposition~\ref{prop:designs}(c) gives the share of non-bona fide filings above which upfront
+collection has the lower social cost. When non-bona fide filers hold the same cash as bona
+fide graduates, the screen removes an additional \Vexpr{100*\Vraw{fr/delta-same}}{0} percent
+of them relative to deferred collection. It also destroys \$\V{fr/LT-D} thousand of surplus per bona fide applicant
+through timing exclusion and delay.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.8\linewidth,height=6.2cm,xmin=0,xmax=500,ymin=0,ymax=100,
+  xlabel={Social cost per non-bona fide filing, $c^{nb}$ (\$1,000)},
+  ylabel={Break-even share $\phi^*$ (percent)},
+  legend style={draw=none,fill=none,font=\footnotesize,at={(0.98,0.98)},anchor=north east},
+  tick label style={font=\footnotesize},label style={font=\small},
+  every axis plot/.append style={line width=0.9pt,samples=126,domain=0:500}]
+\addplot[black] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-same})};
+\addplot[black,dashed] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-poor})};
+\addplot[black,dotted] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-rich})};
+\legend{Same cash as bona fide graduates,Half the cash,Twice the cash}
+\node[font=\footnotesize,anchor=south east] at (axis cs:490,36) {Upfront collection preferred above};
+\node[font=\footnotesize,anchor=south west] at (axis cs:12,3) {Deferred collection preferred below};
+\ifvprovisional
+\node[text=provcolor,opacity=0.3,font=\bfseries\LARGE,rotate=12] at (rel axis cs:0.27,0.56) {PROVISIONAL};
+\fi
+\end{axis}
+\end{tikzpicture}
+\caption{Break-even share of non-bona fide filings}\label{fig:phistar}
+\figurenotes{Smallest share of non-bona fide filings at which upfront collection (U) has a
+lower social cost than deferred payroll collection (D), as a function of the social cost of
+each non-bona fide filing, from equation~\eqref{eq:phistar}. The three curves vary the cash of
+non-bona fide filers relative to bona fide graduates. Anchor B, equal charges per filing.}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\begin{threeparttable}
+\caption{Break-even share of non-bona fide filings (percent)}\label{tab:phistar}
+\begin{tabular}{rcccc}\toprule
+& \multicolumn{3}{c}{Upfront versus deferred payroll} & Upfront versus\\
+\cmidrule(lr){2-4}
+Cost per filing & Same cash & Half the cash & Twice the cash & employer at start\\\midrule
+\$25,000 & \Vphistar{fr/LT-D}{fr/delta-same}{25} & \Vphistar{fr/LT-D}{fr/delta-poor}{25} & \Vphistar{fr/LT-D}{fr/delta-rich}{25} & \Vphistar{fr/LT-E}{fr/delta-same}{25}\\
+\$100,000 & \Vphistar{fr/LT-D}{fr/delta-same}{100} & \Vphistar{fr/LT-D}{fr/delta-poor}{100} & \Vphistar{fr/LT-D}{fr/delta-rich}{100} & \Vphistar{fr/LT-E}{fr/delta-same}{100}\\
+\$250,000 & \Vphistar{fr/LT-D}{fr/delta-same}{250} & \Vphistar{fr/LT-D}{fr/delta-poor}{250} & \Vphistar{fr/LT-D}{fr/delta-rich}{250} & \Vphistar{fr/LT-E}{fr/delta-same}{250}\\
+\$500,000 & \Vphistar{fr/LT-D}{fr/delta-same}{500} & \Vphistar{fr/LT-D}{fr/delta-poor}{500} & \Vphistar{fr/LT-D}{fr/delta-rich}{500} & \Vphistar{fr/LT-E}{fr/delta-same}{500}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Equation~\eqref{eq:phistar}. Upfront collection has the lower social
+cost when the share of non-bona fide filings exceeds the entry. Cash columns scale the cash
+of non-bona fide filers relative to bona fide graduates. Anchor B, equal charges per filing.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Figure~\ref{fig:phistar} and Table~\ref{tab:phistar} report the threshold. If non-bona fide
+filers hold the same cash as bona fide graduates, upfront collection is preferable only if
+more than \Vphistar{fr/LT-D}{fr/delta-same}{100} percent of filings lack a bona fide job at a
+social cost of \$100,000 each, or more than \Vphistar{fr/LT-D}{fr/delta-same}{500} percent at
+\$500,000. The threshold falls if such filers are poorer than bona fide graduates, because
+the cash test then targets them, and rises if they are richer. A cash test screens on wealth,
+not on whether a job is real, so it removes bona fide and non-bona fide filers alike. A
+screen attached to the job would collect only from reported employment: payroll records, an
+employer's start-date obligation, or verification of the work the authorization was granted
+for. It would therefore remove non-bona fide filers without excluding graduates who simply
+have not yet found an employer.
+
+\subsection{Delay refunds and processing}\label{sec:designs-delay}
+
+Refunding the fee for months lost to processing insures graduates against the agency's
+delays and makes the government's receipts fall when processing slows. Both are attractive.
+At equal net revenue, however, the refunds must be financed by a higher face amount due at
+recommendation, which excludes more graduates without an offer or the cash. In the central
+calibration the delay refund costs \$\Vratio{d/Q/wtp-g}{d/Q/netrev}{2} per dollar of net
+revenue, \Vif{\Vraw{d/Q/wtp-g}>\Vraw{d/U/wtp-g}}{more}{less} than upfront collection without
+refunds. Processing reforms serve the same goal without raising the cash due at
+recommendation: the deadline risk in Section~\ref{sec:quant-risk} falls with the dispersion
+of processing times, and a payroll-based charge already stops when work does.
 \FloatBarrier

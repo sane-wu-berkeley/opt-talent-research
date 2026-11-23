@@ -1,0 +1,225 @@
+% ======================================================================
+%  sections/proofs_v2.tex -- Appendix A (revision 2)
+%  Proofs of Section 3 and the comparative statics moved out of the main
+%  text.  Replaces sections/proofs.tex.
+% ======================================================================
+\section{Proofs and comparative statics}\label{app:proofs}
+
+Throughout, $\chi=1-(1-p)\rho$, $f=F-b$, and a type participates when its
+condition holds with equality.
+
+\subsection{Collection before the offer}
+
+\paragraph{Proof of Lemma~\ref{lem:advance}.} After authorization the
+worker can move, so any wage below her Nash share is renegotiated up to it.
+An employer that advances cash $e$ therefore recovers at most its own share
+$(1-\beta)$ of realized surplus plus the enforceable amount $\kappa$. With
+probability $\varrho$ the worker reneges before starting and the employer
+recovers nothing; the fee itself is paid to the Treasury through the school
+and is not transferable. Refunds are returned pro rata, so the advance costs
+$e\chi$ in expectation. The employer advances $e$ if and only if
+$e\chi\le(1-\varrho)(1-\beta)\Sbar+\kappa$. An employer that has not been
+identified has no claim to recover against. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:missing}.} (a) Under post-offer
+collection nothing is due before the match produces. The expected charge
+$\chi f$ is deducted from surplus, and the remainder is split by
+bargaining. Participation therefore requires only $\Sbar\ge\chi f$.
+
+(b) With an identified employer, the graduate can advance at most $\ell$ in
+cash, and is willing to advance at most $\beta\Sbar/\chi$ because her ex post
+share is $\beta S$ whatever she paid. The employer advances at most
+$\theta\Sbar$ (Lemma~\ref{lem:advance}). The fee can be raised if and only if
+the sum of the two caps is at least $f$. Joint willingness,
+$[\beta+(1-\varrho)(1-\beta)]\Sbar\ge\chi f$, reduces to $\Sbar\ge\chi f$ at
+$\varrho=0$; $\kappa$ is a transfer between the parties and cancels.
+
+(c) With no identified employer, $e=0$, so the graduate must raise $f$
+alone, which requires $\ell\ge f$. Once she matches, the fee is sunk and
+bargaining gives her $\beta S$, so she pays if and only if $\beta\Sbar\ge\chi f$.
+
+(d) Follows from (c) and from the Nash split of $S-\chi f$ under post-offer
+collection.
+
+(e) If the employer can be bound ex ante, the case $O=0$ does not arise. If
+repayment is fully enforceable, $\kappa$ can be set so that $\theta\Sbar\ge f$.
+If cash does not bind, $\ell\ge f$. In each case only $\Sbar\ge\chi f$
+remains, and with transferable utility the split of the expected charge
+is set by bargaining, not by the statutory payer. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:waiting}.} By
+Proposition~\ref{prop:timing}(c), $\Sbar$ is strictly decreasing in mean
+processing time, so $\Sbar^{w0}\le\Sbar^w\le\Sbar$.
+
+(a) Without a fee, filing immediately yields $\beta\Sbar$ and waiting yields
+$\pi_w\beta\Sbar^w+(1-\pi_w)\beta\Sbar^{w0}\le\beta\Sbar$.
+
+(b) Filing immediately yields $V_N=\beta\Sbar-\chi f$. If she waits and an offer
+arrives, she files jointly and receives $\beta(\Sbar^w-\chi f)$. If none arrives
+and filing alone remains worthwhile, she receives $\beta\Sbar^{w0}-\chi f$.
+Hence
+\[
+V_W-V_N=\pi_w(1-\beta)\chi f-\beta\big[\Sbar-\pi_w\Sbar^w-(1-\pi_w)\Sbar^{w0}\big]
+=\pi_w(1-\beta)\chi f-\beta C^w .
+\]
+If filing alone at the end would not be worthwhile, $V_W$ is weakly higher
+than this expression assumes.
+
+(c) Filing immediately is infeasible because $\ell<f$. Waiting yields a
+positive value whenever an offer arrives and the joint cash condition of
+Proposition~\ref{prop:missing}(b) holds at $\Sbar^w$.
+
+(d) Under a fixed filing date, a cash-short graduate without an offer is
+excluded with probability one. With waiting, she participates with
+probability $\pi_w$ when the joint cash condition holds, and incurs
+$C^w$. \qed
+
+\subsection{Schools as statutory payers}
+
+\paragraph{Proof of Proposition~\ref{prop:schools}.} Write $m=T-c-k$ for the
+margin and $y=v-c-k$. Then $x=(y-m-c^e)/s$ and profit is
+$\Pi=m\,M\Lambda((y-m-c^e)/s)$, which depends on $(y,m)$ only. Its maximum
+$\Pi^*(y)$ therefore depends on $v-c-k$ only. Using $\Lambda'=\Lambda(1-\Lambda)$,
+the first-order condition is $M\Lambda-mM\Lambda(1-\Lambda)/s=0$, so
+$m^*=s/(1-\Lambda^*)$. By the envelope theorem,
+$d\Pi^*/dy=m^*M\Lambda^*(1-\Lambda^*)/s=M\Lambda^*=A^*$, which proves (a).
+
+For (b), differentiate $G\equiv m(1-\Lambda(x))-s=0$ with $dx=(dy-dm)/s$:
+$(1-\Lambda)dm-m\Lambda(1-\Lambda)(dy-dm)/s=0$, so
+$dm/dy=(m\Lambda/s)/(1+m\Lambda/s)$. Substituting $m^*\Lambda/s=\Lambda/(1-\Lambda)$
+gives $dm/dy=\Lambda$. Since $T=m+c+k$ and $dy/dv=1$, $dT/dv=\Lambda$. Since
+$dy/dk=-1$, $dT/dk=1-dm/dy=1-\Lambda$.
+
+For (c), absorbing the fee leaves student value at its no-fee level $v^0$ and
+raises the school's cost by $k=\chi F r$. Passing it on leaves $k=0$ and
+lowers value to $v^0-\Delta v$. By (a), profit is increasing in
+$y=v-c-k$, so the school absorbs if and only if
+$v^0-c-\chi F r>v^0-\Delta v-c$. When the passed-on fee excludes no one, each
+requester loses $\beta\chi F$ with an offer and $\chi F$ without one, by
+Proposition~\ref{prop:missing}(d). Hence
+$\Delta v=r\chi F[o\beta+(1-o)]\le r\chi F$. An excluded graduate instead
+loses $\beta\Sbar_i$.
+
+For (d), apply (b) to $dk=\chi F r$. The school's cash outlay at recommendation
+is $\chi F r$ per enrollee, of which $(1-\Lambda)\chi F r$ was collected as
+higher tuition at entry.
+
+For rationed programs, if tuition is below the clearing level, enrollment
+equals capacity as long as the remaining admissible applicants exceed it,
+so neither tuition nor enrollment changes. If tuition clears the market,
+$v-T$ is fixed by $A(v-T)=\bar N$, so $dT=dv$ and the school bears the full
+change in value. \qed
+
+The proposition assumes a homogeneous applicant pool within a program. With
+heterogeneous $\Delta v_i$, aggregate demand is no longer a function of a
+single index. Condition~\eqref{eq:absorb} then holds with $\Delta v$
+replaced by its demand-weighted mean at the margin. The quantitative model
+computes the school's choice directly.
+
+\subsection{Collection designs}
+
+\paragraph{Proof of Proposition~\ref{prop:designs}.} At equal net revenue the
+denominators of \eqref{eq:mvpf} coincide, so the ranking is the ranking of
+numerators. Each private payment of the fee is a transfer to the
+government. For design $d$, the global numerator ($\omega=1$) equals gross
+receipts $\mathcal R_d$ plus surplus destroyed $\mathcal L_d$, through
+exclusion, delay, and the fiscal-externality-relevant loss of wages. Equal net
+revenue gives $\mathcal R_U-\mathcal R_D=\mathrm{FE}_U-\mathrm{FE}_D$.
+
+(a) Hence
+$\mathrm{WTP}_U-\mathrm{WTP}_D=(\mathrm{FE}_U-\mathrm{FE}_D)+(\mathcal L_U-\mathcal L_D)$.
+Under D nothing is paid before production, so there is no timing exclusion
+and no incentive to wait. Equal net revenue requires a weakly lower expected
+charge under D, so its price exclusion is weakly smaller. Hence
+$\mathcal L_U\ge\mathcal L_D$. Fewer lost matches also mean less lost tax,
+so $\mathrm{FE}_U\ge\mathrm{FE}_D$. Strictness follows when either loss
+set has positive mass.
+
+(b) With $\omega=0$, the numerator counts U.S.-resident losses: receipts not
+borne by foreign graduates, $\mathcal R_d-\mathcal R^{\rm for}_d$, plus
+$\mathcal L^{US}_d$. Using equal net revenue,
+$\mathrm{WTP}^{US}_U-\mathrm{WTP}^{US}_D=(\mathrm{FE}_U-\mathrm{FE}_D)
+-(\mathcal R^{\rm for}_U-\mathcal R^{\rm for}_D)+(\mathcal L^{US}_U-\mathcal L^{US}_D)$,
+which is nonnegative if and only if \eqref{eq:us-rank} holds. By
+Proposition~\ref{prop:missing}(d), a participant without an offer bears the
+whole charge under U and the share $\beta$ under D.
+
+(c) Let a share $\phi$ of filings be non-bona fide, with zero welfare weight on
+$v^{nb}$ and social cost $c^{nb}$ per participating case. With equal
+charges, the two designs apply the same value test to such filers, and U adds
+the cash test. U therefore removes an extra share $\Delta^{nb}$ of them, at a
+saving of $\phi c^{nb}\Delta^{nb}$ per filing. It loses $(1-\phi)\mathcal L^T$
+on bona fide filings. U is preferred if and only if
+$\phi c^{nb}\Delta^{nb}\ge(1-\phi)\mathcal L^T$, which rearranges to
+$\phi\ge\phi^*$. \qed
+
+\subsection{Authorization timing}\label{app:timing}
+
+Given issuance, $\tau=\mu_\tau+\sigma_\tau\varepsilon$ with symmetric unimodal
+density $\psi$. A match with planned start $d$, latest acceptable start
+$D<H$, flow surplus $z$, continuation value $\Gamma(H)$ and hiring cost $K$
+has realized surplus $S(\tau)=z[H-\max(d,\tau)]+\Gamma(H)-K$ if $\tau\le D$
+and zero otherwise. With $k_x=(x-\mu_\tau)/\sigma_\tau$, $\Pi=\Psi(k_D)$ and
+$\Lambda^\tau=\E[(\tau-d)^+\ind\{\tau\le D\}]$,
+\begin{equation}
+\Sbar=z\,p\{\Pi(H-d)-\Lambda^\tau\}+p\Pi[\Gamma(H)-K],\qquad
+\Lambda^\tau=\sigma_\tau\{\varphi(k_d)-\varphi(k_D)-k_d[\Phi(k_D)-\Phi(k_d)]\}
+\end{equation}
+in the normal case.
+
+\begin{proposition}[Duration, mean delay and dispersion]\label{prop:timing}
+At a fixed deadline:
+\begin{enumerate}
+\item[(a)] $\partial\Sbar/\partial H=p\Pi[z+\Gamma'(H)]>0$ away from discrete changes in H-1B seasons.
+\item[(b)] $\partial\Sbar/\partial F=0$: the fee enters only the participation conditions.
+\item[(c)] $\partial\Sbar/\partial\mu_\tau=-p\{S(D)f_\tau(D)+z\Pr(d<\tau\le D)\}<0$.
+\item[(d)] $\partial\Sbar/\partial\sigma_\tau=-p\big[S(D)\psi(k_D)k_D/\sigma_\tau+z\int_{k_d}^{k_D}e\psi(e)de\big]$,
+which is negative when $\mu_\tau\le(d+D)/2$ and can be positive when
+$\mu_\tau>D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (b) are immediate. For (c), $\partial_\mu f_\tau=-\partial_\tau f_\tau$,
+so $\partial_\mu\Pi=-f_\tau(D)$ and, integrating by parts,
+$\partial_\mu\Lambda^\tau=-(D-d)f_\tau(D)+\Pr(d<\tau\le D)$; combine terms. For
+(d), differentiate $p\int_{-\infty}^{k_D}S(\mu+\sigma e)\psi(e)de$. The moving
+endpoint gives the first term and the integrand the second. If
+$\mu\le(d+D)/2$, then $k_D>0$ and $k_D\ge-k_d$, so by symmetry
+$\int_{k_d}^{k_D}e\psi\ge0$. If $\mu>D$, both endpoints are negative and the
+integral is negative.
+\end{proof}
+
+The reported timing risk is $1-\Pi$, the probability that an issued
+authorization arrives after the deadline. By (d), its response to
+$\sigma_\tau$ has the sign of $-k_D$.
+
+\subsection{Queues and reallocation across institutions}\label{app:queues}
+
+Program $j$ enrolls $N_j=\min(A_j,\bar N_j)$. Let $g_j=\ln(A_j/\bar N_j)$ and
+let $G_k$ be the distribution of $g$ in group $k$. A log demand shift $\delta$
+changes log enrollment by $h(g,\delta)=\min(g+\delta,0)-\min(g,0)$.
+
+\begin{proposition}[Queue absorption]\label{prop:queues}
+The group response $r_k=\E_{G_k}h(g,\delta_k)$ has slope $G_k(0)$ at
+$\delta=0$. For contractions, $-h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\ge0\}$
+is decreasing in $g$ and in $\delta$. If $G_W$ first-order dominates $G_M$ and
+$\delta_W\ge\delta_M$, the top group's share weakly rises.
+\end{proposition}
+
+\begin{proof}
+Dominated convergence gives the slope. The loss expression follows by
+cases. Monotonicity and first-order dominance give
+$\E_{G_W}[-h(g,\delta_W)]\le\E_{G_M}[-h(g,\delta_M)]$, so the ratio of group
+enrollments moves toward $W$.
+\end{proof}
+
+\subsection{Extrapolating from duration}
+
+A duration change that raises $\Sbar$ by $\Delta V$ moves the value threshold
+by the same amount as a fee increase of $\Delta V/\chi$. The fee also raises
+the cash needed by a graduate without an offer by $\Delta V/\chi$, and lowers
+her private value by $\Delta V$ rather than $\beta\Delta V$. With positive
+density at these margins, the fee's participation response is larger. This is
+why the revised calibration identifies price sensitivity from tuition and uses
+duration only as a test.

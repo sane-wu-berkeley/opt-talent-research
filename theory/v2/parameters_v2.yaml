@@ -1,0 +1,90 @@
+# parameters_v2.yaml -- revision 2: new and changed parameters only.
+# Everything not listed here keeps its entry in theory/calibration_map.yaml.
+# Money: thousand 2024 USD. Time: months.  status: ok | MEASURE (from
+# data_extraction_spec.md, output file named) | GRID (report over values).
+
+changed:
+  beta:
+    old: 0.5
+    grid: [0.75, 0.80, 0.85]
+    baseline: 0.80
+    basis: "beta = eps/(1+eps), firm-level labor supply elasticity eps in [3, 5.7] (Card et al. 2018)"
+  z_formula: "z = (w - w0)/beta  -> employer rent (1-beta)z = 0.25 x worker gain at beta = 0.8"
+  wage_source:
+    old: "PERM FY2024 offers (selected green-card sponsors)"
+    new: "H-1B LCA FY2023-25, PW levels I-II, certified, full-time"
+    status: MEASURE
+    file: calibration_v2/lca_entry_wages.csv
+  entry_target:
+    old: 0.1913      # full window, overlaps the 2015 increase
+    new_role: "out-of-sample test, not fitted"
+    test_target: {estimate: 0.1269, se: 0.0551, sample: "outcomes through 2014, 764 fields"}
+  risk:
+    old: "CARA, RRA 1/2/4 at W_ref = 200"
+    new: "expected dollars; report Pr(miss deadline); CRRA over lifetime-earnings PV as robustness"
+  logit_scale_s:
+    old: 368.5
+    new: "s = (1 - Lambda) / eta_T, eta_T from IPEDS tuition semi-elasticity"
+    status: MEASURE
+    file: calibration_v2/ipeds_tuition_elasticity.csv
+    consistency_check: "pricing FOC T - c - k = s/(1 - Lambda) vs IPEDS margins (tab:finance); if violated use rho_T grid"
+
+new:
+  offer_at_filing_o:
+    status: MEASURE
+    definition_lower: "Pr(first employer start <= OPT authorization start)"
+    definition_upper: "Pr(first employer start <= OPT authorization start + 30 days)"
+    file: calibration_v2/sevis_offer_timing.csv
+  offer_hazard_alpha:
+    status: MEASURE
+    definition: "hazard of first employer start, months after program end; pi_w = 1 - S(w)"
+    file: calibration_v2/sevis_offer_survival.csv
+  wait_max_w:
+    value: 5.0
+    basis: "filing allowed from 90 days before program end to 60 days after"
+  lead_time_loss_lambda_w:
+    grid: [0.25, 0.5, 1.0]
+    baseline: 0.5
+  liquidity_buffer:
+    status: MEASURE
+    definition: "I-20 personal + other funds - tuition - cost of attendance (first record of program)"
+    depletion_grid: [0.25, 0.5, 0.75]   # share of buffer remaining at recommendation
+    file: calibration_v2/sevis_liquidity_buffer.csv
+  replacement_xi:
+    grid: [0.5, 0.75, 0.9]
+    baseline: 0.75
+    basis: "Doran, Gelber and Isen (2022): lottery wins have small firm-level effects with crowd-out"
+  tuition_passthrough_rho_T:
+    grid: [0.0, 0.5, 1.0]
+    use: "only if the logit pricing condition fails"
+  school_absorption:
+    rule: "absorb iff Delta_v > chi*F*r and Lambda*chi*F*r*N <= operating margin + B_u"
+  B_u_committable:
+    grid_share_of_endowment_payout: [0.0, 0.1, 0.25]
+    payout_rate: 0.045
+  income_tax_t:
+    status: MEASURE
+    definition: "federal + state average income tax at LCA wage, single filer, no FICA (F-1 nonresident alien)"
+    file: calibration_v2/tax_rates.csv
+  welfare_weight_omega: [0.0, 1.0]
+  fraud:
+    phi_grid: [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
+    c_nb_grid: [0, 25, 50, 100, 250, 500]
+    v_nb: "draw from the bona fide private-value distribution (benchmark); x0.5 and x2"
+    cash_nb: ["same as bona fide", "x0.5", "x2"]
+  cpt_substitution:
+    status: MEASURE
+    definition: "share of master's students with CPT starting <= 30 days after program start, by school"
+    file: calibration_v2/sevis_cpt_day1.csv
+    bound: "fraction of excluded graduates able to re-enroll in a day-one CPT program; cost = that program's tuition"
+  processing:
+    status: MEASURE
+    definition: "USCIS (c)(3) processing percentiles (50/80/93), current official tool; FY approvals by category"
+    file: calibration_v2/uscis_processing.csv
+
+outputs_required:
+  - "Contour of enrollment loss over (o, liquidity depletion) with the SEVIS estimates marked"
+  - "Average MVPF of the proposed schedule (omega = 0, 1) and marginal MVPF by design at equal net revenue"
+  - "phi*(c_nb) curves, U vs D and U vs E"
+  - "School absorption map by capacity quartile and tuition dependence"
+  - "Pr(miss deadline) by sigma_tau at fixed mu_tau"

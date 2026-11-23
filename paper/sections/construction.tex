@@ -19,6 +19,7 @@ I classify institutions using the average of $\operatorname{asinh}(\text{endowme
 The operating-margin proxies join fiscal 2023 finance data to academic-year 2022--23 institutional charges and revised 12-month full-time-equivalent enrollments. The enrollment divisor sums undergraduate, graduate and professional-practice FTE. A structurally inapplicable component is omitted; other missing components yield a missing institution-level ratio. The displayed proxies are medians of two years of net tuition revenue per FTE or two years of published graduate charges, less two years of institution-wide instruction per FTE, expressed in 2024 purchasing power. Negative spreads are retained. Endowment-to-expense ratios, current assets, and tuition dependence supply separate measures of an institution's financial position.
 
 \begin{table}[htbp]\centering
+\begin{threeparttable}
 \caption{Institutional financial capacity and tuition margins}\label{tab:finance}
 \begin{tabular}{lrrrrr}\toprule
 Quartile & Schools & Baseline capacity & Tuition share & Net margin & Sticker margin\\\midrule
@@ -27,33 +28,64 @@ Q2 & 330 & 0.456 & 0.400 & 5.14 & 13.84\\
 Q3 & 330 & 0.919 & 0.392 & 6.58 & 13.45\\
 Q4 & 330 & 2.121 & 0.266 & $-1.94$ & 10.72\\\bottomrule
 \end{tabular}
-\notes{Group medians among available observations for each item. Capacity is the inverse transform of mean transformed endowment/expenses. Tuition share is net tuition over total revenues. Two-year margins are thousands of 2024 dollars. For the net margin the respective counts are 309, 314, 320, and 320.}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Group medians among available observations for each item. Capacity is
+the inverse transform of mean transformed endowment/expenses. Tuition share is net tuition
+over total revenues. Two-year margins are thousands of 2024 dollars. For the net margin the
+respective counts are 309, 314, 320, and 320.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-\subsection{Simulation, renewal and welfare}
+\subsection{Simulation, waiting, schools, and welfare}\label{app:simulation}
 
-The production simulation uses 65,536 prospective applicants with common draws across scenarios. Rank-ordering simulated normal productivity into observed monthly wage and level records preserves their empirical association. Relative risk preferences of 1, 2, and 4 at reference wealth of \$200,000 determine absolute risk aversion. Hiring costs correspond to 0.5, 1, or 2 months of reference pay. The annual discount rate on the continuation annuity is five percent. I integrate both offer states at the enrollment decision, keeping identical primitive types across fee designs. With positive enforcement or early-employer attrition, the production rule evaluates the general joint ceiling and caps the employer's advance. This is an underwriting convention for the funded option, rather than an estimated market for graduate credit.
+The simulation draws prospective applicants with common random numbers across scenarios.
+Simulated productivity is rank-mapped into the empirical joint distribution of offered wages
+and prevailing-wage levels from the H-1B labor condition applications, so the association
+between wage and level is preserved. Residual cash is lognormal with the median and spread of
+the I-20 buffer scaled by the remaining share, and it is joined to productivity through a
+Gaussian copula whose correlation is varied between $-0.2$ and $0.3$. Offers at the earliest
+filing date occur with probability $o$; offers during a wait of $w$ months arrive with the
+SEVIS hazard.
 
-For each candidate initial match calculate $a_P=p\Pi$ and the conditional incremental extension value $(\bar S_{36}-\bar S_{12})/a_P$. Renewal occurs only if its expected value covers the expected second payment and the cash test is met, taking account of initial cash depletion, wages saved over expected initial working months, and the verified employer's advance. The renewal decision includes the observed proxy for extension approval but no independent renewal-delay shock. Initial funding conditions then apply to the initial opportunity plus the option to renew. Expected fees for renewal appear on the successful initial path only. Conditional H-1B continuation enters the payoff as its expected annuity, so the reported CARA risk premium measures authorization, timing, and renewal risk and leaves separate lottery risk unpriced.
+For each type and offer state the program evaluates the participation conditions of
+Proposition~\ref{prop:missing} and the filing-date choice of Proposition~\ref{prop:waiting}
+on a monthly grid of waits up to the close of the post-completion window. Expected surplus is
+computed in closed form from the timing block of Appendix~\ref{app:timing}, with the exact
+discounted integral used as a check. The STEM extension is evaluated on the path that reaches
+a producing match, using cash remaining after the initial fee, savings from wages earned
+during initial OPT, and the advance of an employer that has observed the match. Expected
+H-1B continuation enters as an annuity over at most six years of flow surplus, with
+per-season selection probabilities from the weighted-selection rule.
 
-A group's lognormal cash distribution and an applicant's wage draw determine expected private returns before enrollment. After logit demand responds, group enrollment changes by $\exp(r_k)$, with $r_k=\E h(g,\delta_k)$ and a normal gap $g\sim N(m_k,s_g^2)$. One may compute $r_k$ from the difference of $C(m)=m\Phi(-m/s_g)-s_g\varphi(m/s_g)$ evaluated at $m_k+\delta_k$ and $m_k$. Within a group the enrollment weights are proportional to individual demand probabilities. This aggregation accounts for seat constraints without assuming that the university observes cash and reorders its entire waitlist. Income and preferences of individual replacement students would be needed to estimate the resulting within-program composition empirically.
+Enrollment responds through logit demand with the taste dispersion identified from tuition.
+Each program's absorption decision follows condition~\eqref{eq:absorb} subject to its margin
+and committable funds; tuition then moves by the logit pass-through or by $\rho_T$. Group
+enrollment changes by $\exp(r_k)$ with $r_k=\E h(g,\delta_k)$ and a normal queue gap
+$g\sim N(m_k,s_g^2)$, where $r_k$ is the difference of
+$C(m)=m\Phi(-m/s_g)-s_g\varphi(m/s_g)$ evaluated at $m_k+\delta_k$ and $m_k$.
 
-\begin{table}[htbp]\centering
-\caption{Prefunded employer escrow at equal aggregate receipts}\label{tab:escrow}
-{\small\begin{tabular}{lrrrrrr}\toprule
-Regime & Receipts & Multiplier & Fixed-rate enroll. & Matched enroll. & Global CE gain & U.S. gain\\\midrule
-\inputrows tables/escrow.tex
-\bottomrule\end{tabular}}
-\notes{Receipts per original enrollee, and welfare gains relative to the proposed upfront fees, are in thousands of 2024 dollars. Enrollment is per 100 no-fee enrollees. Each rate multiplier scales the initial and renewal charges before the success-contingent amounts are determined. Employers bear no escrow funding cost in this experiment.}
-\end{table}
-
-For a match payoff $X$, $\CE(X)=-\gamma^{-1}\log\E[\exp(-\gamma X)]$. I integrate nonissuance, early timely approval and missed deadlines as probability masses, and use twelve-point Gauss--Legendre quadrature for the smooth interval between the intended start and the deadline. Renewal success is a conditional Bernoulli event. Risk-neutral entry and filing are used throughout the simulations; the risk adjustment pertains to welfare on realized participation sets. Employer and school payoffs are evaluated in expectation. The sum of expected student payoff, employer payoff, net university payoff and Treasury receipts, less the university instructional margin, equals gross match surplus for every policy. This identity is a check against counting the upfront transfer as destroyed output.
-
-The risk-adjusted global measure omits household utility from a foreign degree or an alternative occupation beyond the outside flow wage. Domestic benefits per working month are assumed to equal 30, 15, or zero percent of reference pay across the regimes. The analysis takes pay as given; substitution toward domestic hires, offshoring and rents in other labor markets are not separately identified. For policy finance, a root search scales the two charge rates jointly until aggregate receipts per no-fee enrollee match the upfront case. The prefunded escrow requires an early sponsor for any positive initial charge, refunds employer principal on failure to start, and assumes no employer opportunity cost of posting funds. The payroll cap and worker risk adjustment are applied to each producing type. Repeating the original upfront experiment with an independent seed and 32,768 draws changes its enrollment estimate by less than 0.03 percentage points in every regime.
+Welfare is computed in expected dollars. Employer surplus from a lost match is scaled by
+$1-\xi$ for replacement, and the fiscal externality applies the average income-tax rate to
+the wage bill that is not replaced. An accounting identity checks every policy: expected
+student payoff, employer payoff, net school payoff, receipts, and the fiscal externality sum to
+the change in gross match surplus net of replacement. For each alternative design, a root
+search scales the initial and subsequent charges by a common factor until net revenue equals
+that of the proposed schedule. The frontier in Figure~\ref{fig:frontier} evaluates the model
+on a grid of offer probabilities and median residual cash with all other parameters at their
+baseline values; \texttt{build\_frontier.py} draws it from the simulated grid.
 
 \subsection{Data availability and reproducibility}
 
-The original award files and eligibility workbooks can be obtained from openICPSR project 248186, version V1 \citep{icpsr}. The independent national panel can be constructed from the annual NCES Completions files and published CIP crosswalks. The institutional analysis additionally requires the Finance and Institutional Characteristics surveys and institution identifiers. The employer offers come from the FY2024 legacy permanent labor certification release. USCIS decision counts, timing summaries and registration statistics and the Open Doors graduate funding table are published aggregates. The analysis requires no individual USCIS application or linked student--employer record.
+The original award files and eligibility workbooks can be obtained from openICPSR project
+248186, version V1 \citep{icpsr}. The national and institutional panels are constructed from
+the annual NCES Completions, Finance, Institutional Characteristics, and Fall Enrollment files
+and the published CIP crosswalks \citep{ipeds}. The SEVIS records are the cleaned Freedom of
+Information Act release distributed by the OPT Observatory \citep{optobservatory}; the paper
+uses only aggregates computed from them. Entry wages come from the public H-1B labor condition
+application disclosures \citep{lca2025}. USCIS processing times, decision counts, and H-1B
+registration statistics are published aggregates \citep{uscistimes,i765,reg}. No individual
+USCIS application or linked student--employer record outside the public releases is used.
 
-The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison. Finally carry the master's entry estimate, the wage distribution and the capacity shares into the financing model. To reproduce the outcome holdout, impose the 2014 cutoff before selecting balanced fields. To reproduce the welfare comparison, reset the continuation horizon before fitting tastes. Holding tastes or the original risk premium fixed instead would define a different comparison. These operations allow the historical timing result to be evaluated separately from the assumptions behind the simulated fee effects.
+The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally compute the administrative inputs and run the simulation. Every number the manuscript reports from these last two steps is stored in \texttt{v2\_numbers.tex}, and totals, ratios, and break-even shares are computed from those entries when the paper is compiled.
 \FloatBarrier

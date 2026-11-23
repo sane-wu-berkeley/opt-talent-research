@@ -1,11 +1,17 @@
-% Build from paper/ with: tectonic main.tex
+% Build from paper/:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Numbers computed by the empirical team live in v2_numbers.tex; red values are provisional.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1.04in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,mathtools}
+\usepackage{threeparttable}
 \usepackage[authoryear,round]{natbib}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{xfp}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \usepackage[hidelinks,pdfauthor={Sane Wu},pdftitle={Paying before the Job Offer}]{hyperref}
 \linespread{1.105}
 \setlength{\emergencystretch}{1.4em}
@@ -17,39 +23,71 @@
 \renewcommand{\floatpagefraction}{.8}
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{5}
-\makeatletter\let\inputrows\@@input\makeatother
 \newcommand{\E}{\mathbb E}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\Sbar}{\bar S}
-\newcommand{\Rp}{\mathrm{RP}}
-\newcommand{\CE}{\mathrm{CE}}
-\newcommand{\notes}[1]{\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize\raggedright\textit{Notes.} #1\end{minipage}}
+\newcommand{\bysame}{\leavevmode\rule[.5ex]{3em}{.4pt}}% repeated authors in the AER style
+\newcommand{\figurenotes}[1]{\par\vspace{4pt}%
+  \begin{minipage}{.97\linewidth}\footnotesize\raggedright\textit{Notes:} #1\end{minipage}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}\newtheorem{remark}{Remark}
+\input{v2_numbers}
+
+\title{\textbf{Paying before the Job Offer}\\[4pt]
+\large Financing, Authorization Risk, and the Allocation of STEM Talent}
+\author{Sane Wu\thanks{University of California, Berkeley. Email: \authornote{email}.
+I thank \authornote{names} for comments. All errors are my own.}}
+\date{November 2026}
+
 \begin{document}
-\begin{center}
-{\LARGE\bfseries Paying before the Job Offer\par}
-\vspace{5pt}{\large Financing, Authorization Risk, and the Return to STEM Education\par}
-\vspace{12pt}Sane Wu\\University of California, Berkeley\\[3pt]November 23, 2026
-\end{center}
+\maketitle
+
 \begin{abstract}\noindent
-Who finances work authorization when payment precedes the job offer? An October 2026 proposal would charge U.S. universities \$70,000 before an initial Optional Practical Training recommendation and \$30,000 before a subsequent recommendation. I reconstruct the timing of historical STEM eligibility and distinguish entry into eligibility from longer work authorization. Correcting treatment timing reduces the pooled domestic completion coefficient from 0.144 to 0.051; the nonresident coefficient rises from 0.135 to 0.167. I use the historical return to eligibility to discipline a model of enrollment, advance financing, and hiring deadlines. In the baseline calibration, upfront collection reduces enrollment in the exposed population by 22.9 percent, compared with 2.8 percent under a duration-based extrapolation. Deferred collection retains 98.8 students per 100 original enrollees at the same aggregate receipts as upfront collection, which retains 77.1. The size of the difference depends on student liquidity and early employer commitment, two margins historical eligibility reforms leave open.
+An October 2026 proposal would require U.S. universities to pay \$70,000 before
+recommending a graduate for Optional Practical Training (OPT) and \$30,000 before each
+later recommendation. The fee falls due before many graduates have a job offer.
+Collecting it then removes two parties from the transaction: an employer who would
+share the fee through wage bargaining, and an employer who could advance cash against
+the match. Graduates respond by delaying their filing to wait for an offer, and schools,
+the statutory payers, absorb the fee only where passing it on would exclude their
+students and their budgets allow it. Administrative records of employment start dates
+and documented student funds bound the two inputs that govern the effect. Within those
+bounds the fee removes OPT access for \Vabs{sim/access-A} to \Vabs{sim/access-C} percent
+of exposed STEM master's graduates and lowers their enrollment by \Vabs{sim/enroll-A}
+to \Vabs{sim/enroll-C} percent. Upfront collection costs affected parties
+\$\Vratio{d/U/wtp-g}{d/U/netrev}{2} per dollar of net revenue; collecting the same
+revenue from producing matches costs \$\Vratio{d/D/wtp-g}{d/D/netrev}{2}. The upfront
+design is preferable only if more than \Vphistar{fr/LT-D}{fr/delta-same}{100} percent
+of filings lack a bona fide job, each at a social cost of \$100,000. Correcting the
+treatment timing in the leading estimate of OPT's effect on degree production preserves
+the nonresident response and rejects the domestic spillover implied by the deposited code.
 \end{abstract}
-\noindent\small\textit{JEL codes:} F22, I23, J24, J61.\quad\textit{Keywords:} international students, liquidity, work authorization.\normalsize
+\noindent\small\textit{JEL codes:} F22, H21, I23, J24, J61, K37.\quad
+\textit{Keywords:} international students, work authorization, liquidity, hold-up,
+marginal value of public funds.\normalsize
+
+\ifvprovisional
+\par\medskip\noindent
+\fcolorbox{provcolor}{white}{\parbox{.96\linewidth}{\footnotesize\color{provcolor}
+Draft for internal review. Numbers in red are provisional placeholders stored in
+\texttt{v2\_numbers.tex}. They will be replaced by the measurements and simulations
+described in Section~\ref{sec:cal}; computed totals turn black when every input is final.}}
+\fi
+
 \input{sections/introduction}
 \input{sections/evidence}
-\input{sections/model}
-\input{sections/calibration}
+\input{sections/model_v2}
+\input{sections/calibration_v2}
 \input{sections/quantitative}
 \input{sections/designs}
 \input{sections/conclusion}
 \FloatBarrier
 \setlength{\bibsep}{3pt plus 1pt minus 1pt}
-\bibliographystyle{plainnat}
+\bibliographystyle{aer}
 \bibliography{refs}
 \clearpage\appendix
-\input{sections/proofs}
+\input{sections/proofs_v2}
 \input{sections/construction}
 \end{document}
