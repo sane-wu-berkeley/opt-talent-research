@@ -89,7 +89,7 @@ def solve(p,pop,design,scale,inc,reference=None,risk=True):
     w = pop.z*p.beta+p.w0_ratio*p.w
     no = design=='No fee'
     upfront = design in ('Upfront','Top subsidy','Delay refund')
-    deferred = design in ('Payroll / hybrid','Employer at start')
+    deferred = design in ('Payroll / hybrid','Employer at start','Employer escrow')
     pooled = design=='Pooled financing'
     r1 = 0 if no else p.F1*p.chi
     r2 = 0 if no else p.F2*(1-(1-P2)*p.rho)
@@ -116,6 +116,11 @@ def solve(p,pop,design,scale,inc,reference=None,risk=True):
         person=replace(pop,Sbar=net,o=np.full_like(pop.o,offer))
         if deferred:
             part,price,timing=ref.participates(first,person,'D',r1)
+            # A prefunded employer account requires an identified sponsor. Principal
+            # is released to Treasury only on start, and returned otherwise.
+            if design=='Employer escrow' and not offer and r1>0:
+                timing=part.copy()
+                part=np.zeros_like(part)
         elif no or pooled:
             part=net>=0
             price=~part

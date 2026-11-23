@@ -1,0 +1,124 @@
+\section{A dynamic model of financing and institutional supply}\label{sec:model}
+
+A work authorization creates a real option. The holder can begin a job if permission arrives in time and the firm still has a vacancy. A university recommendation opens that option. The fee introduces a financing decision before the option can be exercised. This section characterizes the participation decision for a given graduate and then traces its implications back to enrollment. Appendix~\ref{app:proofs} provides the proofs.
+
+\subsection{Agents, information, and the four dates}
+
+Student $i$ has match productivity $q_i$, liquid resources $L_i$, a value $R_i$ for the degree independently of U.S. employment, and an outside opportunity $V_i^0$. At university $u$ the student pays tuition $T_u$ and has remaining liquidity $\ell_{iu}=L_i-T_u$. In the calibration $\ell$ summarizes the resources that can be raised at the recommendation date, including any borrowing already available. A potential employer has a planned start $d_i$, a latest acceptable start $D_i$, and a hiring cost $K_i$. The flow surplus from employment is $z_i=y_i-c_i-w_i^0$, output less nonwage costs and the student's outside earnings. A productive match may continue after the OPT window ends. Its expected continuation value at that point is $\Gamma_i(H)$.
+
+A program has an admissibility standard and a stock of seats $\bar N_u$. Universities receive a tuition margin $m_u$ per enrolled student and can commit a fee-support budget $B_u$. Paying $b_u$ per recommendation requires $b_uN^{\rm rec}_u\leq B_u$ at the funding date. The inequality distinguishes an asset observed on a balance sheet from funds a university can credibly commit. Comparative statics condition on a support policy or specify how it is financed. Estimating a university objective over prestige, instruction and financial aid would require additional moments.
+
+\begin{enumerate}
+\item At enrollment, programs announce tuition and any support. Students choose a feasible degree and location given expected postgraduation opportunities. Payment of tuition reduces liquid resources available later.
+\item At recommendation, the student holds an offer with probability $o$. Write $O\in\{0,1\}$ for its realization. The school must marshal the initial fee $F$. Student cash $a$, university support $b$, and an employer advance $e$ must satisfy
+\begin{equation}
+ a+b+e\geq F,\qquad 0\leq a\leq\ell,\quad 0\leq b\leq b_u,\quad 0\leq e\leq O\widehat P.\label{eq:cash}
+\end{equation}
+Without a recommendation, the graduate retains the degree and forgoes this work opportunity.
+\item After filing, authorization succeeds with probability $p$. Conditional on issuance, the processing time is $\tau=\mu_\tau+\sigma_\tau\varepsilon$, where $\varepsilon$ has mean zero, unit variance, symmetric density $\psi$, and distribution $\Psi$. If issuance fails, the upfront design refunds a share $\rho$ of the charge. Let $\chi=1-(1-p)\rho$ be the expected retained share.
+\item At the production date, a match can operate from $\max(d_i,\tau)$ until horizon $H$ if $\tau\leq D_i$. The deadline incorporates employer patience and the latest profitable start. The horizon and dates share the model's filing clock. For STEM renewal, a further recommendation is considered after the match has started, conditional on savings, the extension's incremental surplus, and its own approval probability.
+\end{enumerate}
+
+The match remains available if the authorization arrives earlier than the planned start. Arrival one week after the planned start can cost a week of output. Arrival one week after the latest acceptable start can cost the entire job. The distinction between these two discontinuities in the marginal value of time accounts for the different effects of changes in mean delay and in dispersion.
+
+\subsection{Surplus and pledgeability}
+
+Conditional on a timely authorization, joint surplus is the value of the remaining work plus continuation, less the cost of starting the match. With constant flows and negligible discounting within OPT,
+\begin{equation}
+ S_i(\tau)=z_i[H-\max(d_i,\tau)]+\Gamma_i(H)-K_i.\label{eq:output}
+\end{equation}
+The payoff is zero if the job never starts. The exact discounted expression replaces the first term with the discounted flow integral and discounts continuation to the same origin. For a fixed interior deadline $d_i<D_i<H$ let $k_x=(x-\mu_\tau)/\sigma_\tau$, $\Pi_i=\Psi(k_{D_i})$, and $\Lambda_i=\E[(\tau-d_i)^+\ind\{\tau\leq D_i\}]$. The pre-filing surplus is
+\begin{equation}
+ \bar M_i=p\{\Pi_i(H-d_i)-\Lambda_i\},\qquad
+ \Sbar_i=z_i\bar M_i+p\Pi_i[\Gamma_i(H)-K_i].\label{eq:surplus}
+\end{equation}
+Here $p\Pi_i$ is the probability of a producing match in this timing block. Its distinction from $p$ persists even if the adjudication process ultimately approves nearly every case.
+
+Ex post Nash bargaining assigns the graduate share $\beta\in(0,1)$ of match surplus. Before authorization the employer can lose its claim on that relationship with probability $\varrho$. Mobility limits the share of future income the firm can recover. Denote expected enforceable repayment beyond the employer's retained share by $\kappa$. This is a limit on a claim against future income; it does not increase joint productivity.
+
+\begin{lemma}[An employer's advance]\label{lem:advance}
+With an identified employer, refunds returned pro rata, and a risk-neutral lender, the maximum cash advance supported by the employer's contractual claim is
+\begin{equation}
+ \widehat P_i=\frac{(1-\varrho)(1-\beta)\Sbar_i+\kappa}{\chi}.
+ \label{eq:pledge}
+\end{equation}
+With no identified counterparty the available employer advance is zero.
+\end{lemma}
+
+A dollar of joint surplus translates into less than a dollar of finance whenever the employer retains only a fraction of that surplus and cannot borrow against the rest. A high wage increases the possible amount of an advance without creating an employer willing to make one. This distinction is especially consequential for initial OPT, under which a student can file while searching.
+
+\begin{lemma}[Value and cash thresholds]\label{lem:part}
+Let $f=(F-b_u)^+$ and hold university support fixed. With an early offer and $\varrho=\kappa=0$, participation requires and is feasible under
+\begin{equation}
+ \Sbar_i\geq\chi f,\qquad
+ \min\{\ell_{iu},\beta\Sbar_i/\chi\}+\widehat P_i\geq f.\label{eq:offer}
+\end{equation}
+Without an offer the two requirements become
+\begin{equation}
+ \beta\Sbar_i\geq\chi f,\qquad \ell_{iu}\geq f.\label{eq:nooffer}
+\end{equation}
+\end{lemma}
+
+Equations~\eqref{eq:offer} and~\eqref{eq:nooffer} separate willingness from ability to pay. A student who can finance a fee already sunk before bargaining expects $\beta\Sbar_i-\chi f$. With an ex ante agreement, the benchmark Nash value is $\beta(\Sbar_i-\chi f)$. Their difference, $(1-\beta)\chi f$, can make searching for work after filing privately unattractive. Under the production specification a positive $\varrho$ tightens joint willingness to $[\beta+(1-\varrho)(1-\beta)]\Sbar_i\geq\chi f$. Enforceable repayment can shift financing across parties up to the joint ceiling. The quantitative exercise uses the stated Nash split for early offers as an incidence convention when individual cash constraints bind.
+
+\subsection{Investment, exclusion and the value of time}
+
+Let $\Phi_i$ denote the student's expected net match payoff after passing the applicable gates, with zero payoff from the OPT option if filing is infeasible. At enrollment, $R_i+\E_O\Phi_i-T_u$ is compared to $V_i^0$. Programs admit qualified applicants until capacity binds. An allocation consists of individually feasible enrollments, funded recommendations, contractually feasible transfers, and jobs undertaken only while they have positive value. The distribution of outside options generates the smooth aggregate demand curve used below. Each graduate nevertheless faces a discrete decision.
+
+\begin{proposition}[Timing irrelevance under complete contracting]\label{prop:one}
+Suppose the eventual parties can contract before the fee is due, transfer income across dates and states without constraint, and insure risk at actuarially fair prices. For each type, schedules with the same expected present-value charge and the same set of feasible jobs induce the same recommendation and enrollment decisions, holding resources and net transfers across types fixed.
+\end{proposition}
+
+The qualification about redistribution matters. A tuition pool with transfers across students can alter demand even if its aggregate budget balances. Proposition~\ref{prop:one} considers a change in payment date or statutory payer for the same underlying liability.
+
+\begin{proposition}[Timing exclusion and selection]\label{prop:two}
+Among matches with $\Sbar_i\geq\chi f>0$, the upfront fee can exclude (i) early-offer pairs unable to assemble the cash in~\eqref{eq:offer}, (ii) graduates without an offer who value filing enough but have $\ell<f$, and (iii) graduates without an offer for whom $\beta\Sbar_i<\chi f$. A return reduction selecting the upper tail of $\Sbar_i$ at the same participation mass retains a weakly higher distribution of surplus. This also orders productivity when surplus is monotone in productivity. Within offer and surplus strata, cash-based selection favors higher liquidity.
+\end{proposition}
+
+The third group can contain affluent graduates. It is the absence of an enforceable claim on a future employer's share that deters them. The first two groups would accept a zero-interest bridge loan large enough to cover the shortfall at their willingness to pay. At fixed returns and offer status, a comparison across financial positions therefore distinguishes an upfront fee from a reduction in duration. An unconditional wealth ranking also depends on how productivity, offers and wealth covary. Waiting for an offer can relax the financing constraint but can put a planned start at risk. The model varies early-offer availability and holds the filing-date decision fixed within each exercise.
+
+\begin{corollary}[Renewal within an existing match]\label{cor:renew}
+At renewal, cash feasibility is $\ell-a+\text{savings}+\widehat P_{\rm ext}\geq F_2-b_{\rm ext}$, subject to the incremental value of continuation. For a continuing employer there is no missing-counterparty condition. Relative ease of funding renewal further depends on cash depletion, savings and the value of the remaining match.
+\end{corollary}
+
+\begin{proposition}[Duration, mean delay and dispersion]\label{prop:three}
+At a fixed interior deadline and away from discrete changes in continuation opportunities, $\partial\Sbar_i/\partial H=p\Pi_i[z_i+\Gamma_i'(H)]$, while $\partial\Sbar_i/\partial F=0$. Increasing the mean delay reduces expected surplus. Holding the mean fixed gives
+\begin{equation}
+ \frac{\partial\Sbar_i}{\partial\sigma_\tau}
+ =-p\left[S_i(D_i)\psi(k_D)\frac{k_D}{\sigma_\tau}
+       +z_i\int_{k_d}^{k_D}e\psi(e)\,de\right].\label{eq:variance}
+\end{equation}
+With symmetric timing risk and $S_i(D_i)\geq0$, dispersion weakly reduces surplus when $\mu_\tau\leq(d_i+D_i)/2$. The reduction is strict when either term in brackets is positive. Outside this region the sign can reverse.
+\end{proposition}
+
+An increase in the mean moves probability from earlier to later starts and across the deadline. A spread moves probability in both directions. When mean processing would miss the deadline, a wider distribution can rescue a job through an early draw. Where early authorizations would merely wait for the intended start, additional downside can dominate. Student certainty equivalents further depend on who pays in the states in which the job fails. This is why the quantitative exercise varies $\sigma_\tau$ at a common $\mu_\tau$ and reports the payoffs of each party.
+
+\begin{corollary}[Extrapolation from work duration]\label{cor:duration}
+A local reduction $\Delta V$ in joint surplus and a fee increase $\Delta F=\Delta V/\chi$ have the same loading on the benchmark value threshold. A fee additionally raises cash needed by a no-offer graduate by $\Delta F$, and lowers that graduate's private value by $\Delta V$ compared with $\beta\Delta V$ under the return change. Where the corresponding marginal densities are positive these channels amplify the direct fee response. A finite enrollment response requires integrating over those densities and the supply of seats.
+\end{corollary}
+
+\subsection{University queues and distribution}
+
+Let $A_j$ be the mass of qualified applicants who would accept program $j$ and $\bar N_j$ its short-run capacity. Then $N_j=\min(A_j,\bar N_j)$. Define $g_j=\log(A_j/\bar N_j)$ and denote the distribution of baseline gaps in group $k$ by $G_k$. A group-level log demand shift is $\delta_k$. The quantitative aggregation uses a representative log response $r_k$ for each group, with subsequent levels aggregated using baseline headcounts. This convention differs from an arithmetic mean of heterogeneous program growth factors for large shocks.
+
+\begin{proposition}[Queue absorption and reallocation]\label{prop:four}
+The change in a program's log enrollment is $\min(g_j+\delta_k,0)-\min(g_j,0)$. The group mean of these changes has local slope $\epsilon_k=G_k(0)$ at zero if there is no atom at the capacity threshold. For contractions, if high-capacity schools have stochastically larger queues and face a weakly smaller demand decline, their enrollment share weakly rises. With shared seats, the domestic response additionally depends on replacement admissions and any program openings or closures.
+\end{proposition}
+
+A fully subscribed program with ten admissible applicants per seat can lose some applicants without losing a seat. A program at the enrollment margin can lose a seat for each applicant lost. A top group's share can therefore increase even as its own enrollment declines. If programs expand capacity with elasticity $\eta_k$ in the longer run, their local response becomes $\epsilon_k+(1-\epsilon_k)\eta_k$. This creates an identification problem: the historical relative growth of two groups alone cannot separate slack, differential demand and an expansion of seats.
+
+\subsection{Welfare and the design of collection}
+
+Consider five arrangements: upfront collection U, post-employment payroll collection D, an employer obligation at start E, a tuition-financed university pool P, and an upfront fee with delay insurance Q. First compare designs at common expected receipts $R$ per participating recommendation. An upfront fee has $R=F_U\chi$. A start charge has $F_E=R/(p\Pi)$ and a payroll charge per month has $f_D=R/\bar M$. Under Q the initial charge is refunded pro rata for lost months and completely for a missed deadline. Writing $r(\tau)$ for that refund conditional on issuance gives $F_Q=R/[\chi-p\E r(\tau)]$. A positive expected delay refund raises the face amount.
+
+\begin{proposition}[Participation, risk and incidence]\label{prop:five}
+For a fixed population with risk-neutral filing decisions and common expected charges, a feasible start or payroll obligation admits all matches satisfying $\Sbar_i\geq R$. Upfront financing can admit fewer. On a common producing match, a feasible payroll fee sharing earnings risk yields a weakly lower student risk premium than a fixed start charge. For comparable early-offer pairs a start charge weakly reduces risk relative to upfront collection when realized producing surplus covers the start charge. Aggregate welfare differences also reflect selection, tuition incidence and any change in enrollment. Delay insurance trades improved state contingency against the higher upfront cash requirement.
+\end{proposition}
+
+For the quantitative comparison define risk-adjusted global match welfare and U.S.-resident welfare as
+\begin{align}
+ W^G&=\int_{\mathcal P}(\Sbar_i-\Rp_i)\,dG(i),\label{eq:global}\\
+ W^{US}&=\text{net employer payoff}+\text{net school payoff}
+          +\text{Treasury receipts}+\text{domestic externality}.\label{eq:us}
+\end{align}
+The measure of participating types changes at both enrollment and filing. The student risk premium $\Rp_i$ is expected student payoff less its certainty equivalent. In the global account a fee redistributes resources and lost production is a cost. For residents, the foreign-financed part of a transfer is a receipt. The school account includes an instructional margin per enrollee and nets appropriations against pooled tuition revenue. Neither account values the foreign alternative degree or identifies the social cost of fraud. Section~\ref{sec:designs} relaxes the fixed-participation scoring convention by comparing equal aggregate revenue after entry responds.

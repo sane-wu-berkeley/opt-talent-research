@@ -24,4 +24,6 @@ The cleaned SEVIS data were published by Violet Buxton-Walsh and Jeremy Neufeld,
 
 ## Quantitative manuscript
 
-[Read the manuscript](research_audit_2026-10-27/manuscript_blueprint.md) · [Download the paper as a PDF](research_audit_2026-10-27/manuscript_draft.pdf) · [Formal theory and proofs](theory/main.pdf) · [Public input audit](research_audit_2026-10-27/calibration_input_audit.md) · [Computational appendix](research_audit_2026-10-27/production_methods.md)
+**Paying before the Job Offer.** [Full economics manuscript (PDF)](paper/main.pdf) · [LaTeX sources and build instructions](paper/README.md)
+
+[Earlier quantitative note](research_audit_2026-10-27/manuscript_draft.pdf) · [Formal theory and proofs](theory/main.pdf) · [Public input audit](research_audit_2026-10-27/calibration_input_audit.md) · [Computational appendix](research_audit_2026-10-27/production_methods.md)

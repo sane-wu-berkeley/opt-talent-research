@@ -1,0 +1,89 @@
+\section{Proofs and extensions}\label{app:proofs}
+
+Throughout, expectations at the recommendation date are taken over both issuance and the conditional time draw. Write $A=\{\text{issued},\tau\leq D\}$, $a_P=\Pr(A)=p\Pi$, and $m(\tau)=H-\max(\tau,d)$ on $A$. Where necessary assume integrability and a continuous distribution at the relevant participation boundary. A few statements below require strict inequalities on a set of positive measure. Mass at an equality boundary can be assigned to participation by the convention in Lemma~\ref{lem:part}.
+
+\subsection{Surplus, advances and the participation lemmas}
+
+The discounted value of production is $\int_{\max(d,\tau)}^H e^{-rt}z(t)\,dt+e^{-rH}\Gamma-K$ on $A$. Setting within-window discounting to zero and holding flows fixed yields~\eqref{eq:output}. Conditional on issuance,
+\[
+ S(\tau)\ind\{\tau\leq D\}=[z(H-d)+\Gamma-K]\ind\{\tau\leq D\}
+                    -z(\tau-d)^+\ind\{\tau\leq D\}.
+\]
+Taking expectations proves~\eqref{eq:surplus}. With standard normal density $\varphi$ and distribution $\Phi$, integration after the substitution $e=(\tau-\mu_\tau)/\sigma_\tau$ gives
+\[
+ \Lambda=\sigma_\tau\{\varphi(k_d)-\varphi(k_D)
+                 -k_d[\Phi(k_D)-\Phi(k_d)]\}.
+\]
+The filing decision can therefore be evaluated before the start is known.
+
+\begin{proof}[Proof of Lemmas~\ref{lem:advance} and~\ref{lem:part}]
+Let $e$ be an employer advance. Its expected cost after pro rata refunds is $e\chi$. Ex post the employer can retain at most its bargaining share of surplus on an employment relationship it keeps, together with enforceable recovery. Incorporate any survival probability on the recovery itself in the definition of expected $\kappa$. Zero expected profit on the last dollar of the advance gives $e\chi=(1-\varrho)(1-\beta)\Sbar+\kappa$, proving~\eqref{eq:pledge}. No firm can supply a bilateral advance if there is no specified counterparty.
+
+For the basic participation lemma set $\varrho=\kappa=0$. A graduate can contribute at most $\min(\ell,\beta\Sbar/\chi)$ and an identified employer at most $(1-\beta)\Sbar/\chi$. If these maxima cover $f$, choose nonnegative contributions summing to $f$ within both maxima. Conversely any funding plan must respect both bounds. Joint expected willingness requires the sum of the two shares of surplus to cover $\chi f$. Without an employer only the first contribution remains, which gives~\eqref{eq:nooffer}. For the more general financing rule the expected recovery $\kappa$ is a transfer between the parties and cancels from joint willingness. The survival factor on the employer share remains. The numerical model checks the joint ceiling as well as the two cash contributions.
+\end{proof}
+
+\subsection{Contracting, selection and the renewal decision}
+
+\begin{proof}[Proof of Proposition~\ref{prop:one}]
+With complete state-contingent contracting construct a transfer schedule that moves a dollar of net burden from the statutory payer to the eventual bargaining parties with no change in expected present value. Full insurance or risk neutrality makes a zero-mean difference immaterial to both parties. Unrestricted borrowing makes the initial cash inequality slack. Thus the parties can form precisely those matches with nonnegative joint surplus net of the expected liability. Ex ante transfers implement the same division of this surplus under either collection date. Student value at each university, demand, and the minimum of demand and capacity remain the same. This reasoning compares equal per-type liabilities at fixed redistribution; equal aggregate Treasury receipts alone would not suffice.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:two}]
+Restrict attention to $\mathcal V=\{\Sbar\geq\chi f\}$. For $O=1$ the complement of participation in $\mathcal V$ is failure of the second inequality of~\eqref{eq:offer}. For $O=0$, partition it into $\{\beta\Sbar<\chi f\}$ and $\{\beta\Sbar\geq\chi f,\ \ell<f\}$. The three sets are disjoint by construction. Each member has $\Sbar\geq\chi f>0$. The integral of $\Sbar$ over them is a strictly positive gross match loss when their combined measure is positive. As the fee rises some matches can move from timing exclusion to pure price exclusion. It is total nonparticipation that is monotone as all financing and value thresholds tighten.
+
+For an equal-mass reduction in gross returns select $\{\Sbar\geq t\}$ with the mass of participants under the fee, randomizing ties if necessary. For any $x\geq t$ this set contains all types with $\Sbar>x$, the largest upper-tail mass any set could contain. For $x<t$ its entire mass lies above $x$. Dividing by the common selected mass proves first-order dominance. When $q$ orders surplus it orders productivity as well. At fixed surplus and offer status the liquidity test truncates the cash distribution from below or admits nobody; it cannot favor poorer graduates within a stratum. If offer status is independent of wealth conditional on productivity and wealth is independent of productivity, all such truncations weakly raise the wealth distribution relative to the unchanged wealth distribution under a return cutoff. An arbitrary joint distribution of wealth, productivity, and offers does not yield this last unconditional ranking.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:renew}]
+The initial student contribution leaves $\ell-a$ in cash. Savings from the initial working period are available at the next recommendation. Apply~\eqref{eq:cash} to the extension with this updated cash and the employer's advance against the remaining surplus. A continuing employer has already observed the match. This removes the missing-employer gate. A pointwise ranking of initial and renewal feasibility further requires the renewed pair to have at least as much relevant collateral and willingness to pay at the compared thresholds. Initial spending can exhaust cash and the horizon remaining can be shorter. The quantitative model therefore tests renewal separately on paths reaching a job.
+\end{proof}
+
+\subsection{Timing derivatives and the duration extrapolation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:three}]
+Suppress subscripts. Differentiating~\eqref{eq:surplus} at a fixed $D<H$ gives $\partial_H\Sbar=p\Pi(z+\Gamma')$. At a discrete lottery opportunity evaluate the finite change in $\Gamma$. Neither gross production nor the authorization distribution contains the fee. If a profitable-start cutoff is endogenous, the marginal boundary term vanishes where $S(D)=0$; the fixed-deadline calculation applies within a smooth regime.
+
+Let $f_\tau$ denote the conditional time density. A location shift satisfies $\partial_\mu f_\tau=-\partial_\tau f_\tau$, so $\partial_\mu\Pi=-f_\tau(D)$ and $\partial_\mu\Lambda=-(D-d)f_\tau(D)+\Pr(d<\tau\leq D)$. Hence
+\[
+ \partial_\mu\Sbar=-p\{S(D)f_\tau(D)+z\Pr(d<\tau\leq D)\}.
+\]
+The derivative is strictly negative if the work interval has positive probability.
+
+For a change in scale, differentiate $p\int_{-\infty}^{k_D} S(\mu+\sigma e)\psi(e)\,de$. The changing upper endpoint contributes $-p S(D)\psi(k_D)k_D/\sigma$; the derivative of the integrand contributes $-pz\int_{k_d}^{k_D}e\psi(e)\,de$. This proves~\eqref{eq:variance}. When $\mu\leq(d+D)/2$, $k_D\geq-k_d$ and $k_D>0$. If $k_d<0$, the part of the integral symmetric about zero cancels; the remainder is nonnegative. If $k_d\geq0$ the entire integrand is nonnegative. Equality can occur at the midpoint with zero marginal deadline surplus. If $\mu>D$ both $k_d$ and $k_D$ are negative: under a positive density and positive $z$ the derivative can instead be positive.
+
+For an unconstrained deadline in the linear-payoff extension and certain issuance, the payoff $c-z(\tau-d)^+$ is concave in the time draw. A larger location-scale dispersion is a mean-preserving spread. Composing with increasing concave utility gives a weakly lower certainty equivalent, strictly so when the spread crosses a strict kink. A finite deadline introduces a jump into the payoff map; general risk rankings then require a separate contract comparison.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:duration}]
+Fix the type at a smooth boundary. Raising $f$ by $\Delta V/\chi$ and decreasing $\Sbar$ by $\Delta V$ move the joint value test by the same amount. For $O=0$, the first change moves the cash test by $\Delta V/\chi$ while the second leaves it fixed. The private value boundary moves by $\Delta V$ under the fee and $\beta\Delta V$ under the return loss. For $O=1$, when pledgeability is locally proportional to surplus, the return reduction tightens the cash maximum only through available claims. At a boundary with student cash binding, its employer component changes by $(1-\varrho)(1-\beta)\Delta V/\chi$. Integrating these local loadings against the corresponding marginal type densities gives the first-order participation response. A kink, a change in the marginal density, a queue, or an enrollment outside option can affect a finite comparison. The paper computes the finite difference using the full population.
+\end{proof}
+
+\subsection{Institutional supply and domestic seats}
+
+\begin{proof}[Proof of Proposition~\ref{prop:four}]
+Subtract $\log\bar N_j$ from log realized enrollment before and after a common group shock. The difference is $h(g,\delta)=\min(g+\delta,0)-\min(g,0)$. Dominated convergence gives $\partial_\delta\E h(g,0)=\Pr(g<0)$ at a continuous threshold. When the shock is negative,
+\[
+ -h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\geq0\}.
+\]
+This loss is decreasing in $g$ and in $\delta$. First-order dominance of top-group queues and $\delta_W\geq\delta_M$ therefore give $r_W\geq r_M$. In the group aggregator, the odds of top-group attendance are multiplied by $\exp(r_W-r_M)$, proving the share result. At a rationed school with $g\geq|\delta|$, replacements keep the number of seats fixed. Ranking by productivity can lower the productivity of the replacement relative to the displaced applicant. A rise in average liquidity additionally depends on the wealth distribution of the queue.
+
+A local capacity response $\eta\delta$ at rationed programs contributes $(1-\epsilon)\eta\delta$ in addition to the slack-program term. For domestic seats, writing $\Delta J$ for new programs and $\bar n^D$ for domestic seats per such program gives the accounting relation
+\[
+ \Delta N^D=\bar n^D\Delta J-\varsigma\sum_{j\,\text{initially rationed}}\Delta N_j^{I*},
+\]
+where $\varsigma$ is a replacement rate and $\Delta N_j^{I*}$ the relevant change in competing nonresident seats. Openings can offset displacement and closures can offset replacement. Each channel needs a quantity as well as a sign.
+\end{proof}
+
+\subsection{Welfare under alternative contracts}
+
+\begin{proof}[Proof of Proposition~\ref{prop:five}]
+Under U, feasibility adds an upfront cash requirement and sometimes a private value requirement. Under D and E, at a common expected charge $R$, expected net joint return is $\Sbar-R$. With risk-neutral filing, contracts that attach only to a producing match admit the full set $\{\Sbar\geq R\}$, provided a payer can honor the contractual amount on the collection date. For D, feasibility restricts $f_D\leq\bar f$; above $\bar f\bar M$, collect the feasible amount through payroll and the remaining expected amount at start. P removes the funding gate to the extent the pool covers the application, while its surcharge can change who enrolls.
+
+For an early-offer pair, the worker's payoffs on $A$ are $X_E=\beta(zm+\Gamma-K-F_E)$ and $X_D=\beta[(z-f_D)m+\Gamma-K]$. Both are zero off $A$. Since $F_E=f_D\E[m\mid A]$, conditional means agree. For $0\leq f_D\leq z$ the payroll payoff is a contraction about the conditional mean of the start-charge payoff. Conditional convex order is preserved under mixing over $A$ and its complement. Every risk-averse student weakly prefers D on this common match.
+
+For U versus E with the same bargaining share, define $Y=X_U-X_E$. Its value is $\beta(F_E-F_U)$ on $A$, $-\beta F_U$ on late approval, and $-\beta(1-\rho)F_U$ on nonissuance. The mean of $Y$ is zero. Since $p\Pi\leq\chi$, $F_E\geq F_U$. If $S(\tau)\geq F_E$ on $A$, the start-charge payoff is nonnegative on producing states and zero elsewhere. Thus $\E[Y\mid X_E]$ is nondecreasing in $X_E$: for any strictly positive $X_E$ it equals the common producing-state increment. For a convex function $v$ use a nondecreasing subgradient and take expectations in $v(X_E+Y)-v(X_E)\geq v'(X_E)Y$. The lower bound is nonnegative by association and $\E Y=0$. This proves $X_E\leq_{cx}X_U$ and the claimed risk ordering on comparable pairs. No-offer incidence changes the payoff mean, so welfare for those pairs also requires accounting for the transfer itself.
+
+For Q, expected collections equal $F_Q[\chi-p\E r(\tau)]$. A positive refund probability with a positive denominator implies $F_Q>F_U$. For timely but late-starting producing matches, the slope of the insured payoff with respect to delay is proportional to $-[z-F_Q/(H-d)]$. This is a moderation of timing risk when $0<F_Q/(H-d)<z$. A larger face charge can exclude additional cash-constrained graduates. Exactly, the global gain equals risk-premium savings on matches common to both designs, plus $\Sbar-\Rp_Q$ integrated over Q-only matches, less $\Sbar-\Rp_U$ over U-only matches. Changing enrollment additionally changes the weights of common types. This identity explains why delay refunds need not raise aggregate welfare.
+
+Finally, for residents, foreign-financed receipts are net inflows. With the upfront fee fully borne by graduates lacking early offers, a switch to a bargained deferred fee transfers up to $(1-\beta)R$ back to each such continuing graduate. In the fixed-population comparison the domestic gain from new matches, associated externalities and net school margins must cover this transfer for resident welfare to rise. Directly summing domestic accounts in~\eqref{eq:us} also accommodates changing enrollment and unequal realized receipts. If some recommendations have value without a bona fide job, the screening benefit depends on their private valuations, the ability to pay and the enforcement of employment reporting. A cash charge can drop productive matches as well. The absence of measured fraud or enforcement outcomes precludes assigning an empirical benefit to this last channel.
+\end{proof}

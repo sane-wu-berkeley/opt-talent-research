@@ -1,0 +1,83 @@
+\section{Quantitative effects of the proposed schedule}\label{sec:quant}
+
+I compare each economy under the proposed fees with the same economy under zero recommendation fees. The baseline population consists of prospective nonresident master's students in the exposed fields. I normalize realized no-fee enrollment to 100. The renewal count refers to recommendations conditional on having reached a producing match; a repeat fee is not collected from every initial filer. A change in enrollment per 100 original enrollees is numerically a percentage change from this normalization. Monetary outcomes below have the same original denominator, including when fewer students enter or file.
+
+\subsection{A finite fee changes who reaches the work stage}
+
+Table~\ref{tab:flows} follows a cohort from the education decision to the two recommendations. In the baseline economy 77.13 students enroll under the fee, and 40.87 receive an initial recommendation. Of these, 38.69 proceed to a renewal recommendation. Some graduates still value the degree in the absence of U.S. work. They can choose to enroll before it is known whether they will have an early job offer. Counting canceled filings as lost enrollees would miss these students and overstate the reduction in education. Counting every enrolled graduate as a fee payer would overstate receipts.
+
+\begin{table}[htbp]\centering
+\caption{Enrollment and recommendations under upfront collection}\label{tab:flows}
+\begin{tabular}{lrrrrrr}\toprule
+Regime & Enroll & Initial & Renewal & Timing & Price & Treasury\\
+& & rec. & rec. & exclusions & exclusions & (\$1,000)\\\midrule
+Low & 89.88 & 72.90 & 70.89 & 16.98 & 0.00 & 65.56\\
+Baseline & 77.13 & 40.87 & 38.69 & 36.26 & 0.00 & 36.46\\
+High & 62.76 & 14.29 & 7.83 & 48.41 & 0.05 & 11.33\\\bottomrule
+\end{tabular}
+\notes{Persons per 100 no-fee enrollees, except Treasury receipts in thousands of 2024 dollars per original enrollee. Initial recommendations plus price and timing exclusions equal enrollment up to rounding. A timing exclusion is a match with sufficient joint value that fails a financing or private participation condition.}
+\end{table}
+
+An observer who knew the historical return to work duration but had no financing information might multiply the local no-fee enrollment derivative by the graduate's expected bargained share of the two charges. I compute this duration-based score as a shift in value and pass the resulting fractional demand change through exactly the same queue supply function as the full experiment. The score is a local approximation at zero fees. It neither credits every graduate with a certain extension nor assumes that universities can admit an unlimited class. It still omits the need to find cash or secure an early employer commitment.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{figures/fee_experiment.pdf}
+\caption{Enrollment responses to the same proposed fee schedule}\label{fig:fee}
+\notes{The duration-only score values a fee as a change in expected match income. The financing model evaluates the cash and value conditions for both offer states. The institutional supply rule is common across methods.}
+\end{figure}
+
+Figure~\ref{fig:fee} shows declines of 2.14, 2.82 and 6.79 percent under the duration-based score, compared with 10.12, 22.87 and 37.24 under the full financing model. To separate curvature from financing, first impose the actual finite fee with ample cash and universal, enforceable precommitment. Baseline enrollment falls by 2.94 points, close to the local calculation. Next restore the observed-information structure assumed in the baseline, leaving ample cash available. The change in offer timing and enforceability removes another 1.31 points. Finally, restore the baseline distribution of cash. This removes another 18.63 points. The sum gives the full 22.87-point decline, subject to rounding. This is an ordered decomposition. Enabling borrowing first would assign some of the interaction between loans and early offers to another term.
+
+The small number of pure price exclusions in Table~\ref{tab:flows} reflects the high earnings in the four-occupation sample, relative to the fee and the assumed outside wage. Plenty of joint surplus does little for someone without an employer at recommendation. The mean cash of recommended students rises from \$40,828 to \$64,598 in the baseline experiment. By contrast, their average normal-score wage rank changes only from 0.130 to 0.124. Graduates with identical wage prospects can fall on opposite sides of the filing threshold. The earnings distribution among eventual hires alone would understate selection at the financing stage. The result also suggests a way to test the mechanism: for students with comparable job prospects, record access to a short-term liquidity facility before the school recommends them.
+
+\subsection{Offer timing and cash at graduation}
+
+Table~\ref{tab:financing} varies one financing condition at a time in the baseline economy. Increasing the probability of an early offer from 0.20 to 0.60 raises enrollment under the fee by 15.20 students per 100. Raising median cash at graduation from \$10,000 to \$60,000 increases it by 10.22. Each change reduces the expected number of timing exclusions. Their effects need not add. An employer advance is especially valuable to someone unable to pay alone, so increasing the number of early offers changes the group for whom an additional dollar of cash can determine participation.
+
+\begin{table}[htbp]\centering
+\caption{Which financing margin changes participation?}\label{tab:financing}
+\begin{tabular}{lrrr}\toprule
+Assumption varied & Value & Enrollment & Timing exclusions\\\midrule
+Early offer probability & 0.20 & 69.33 & 42.09\\
+& 0.40 & 77.13 & 36.26\\
+& 0.60 & 84.53 & 27.16\\\addlinespace
+Median residual cash (\$1,000) & 10 & 73.79 & 42.52\\
+& 25 & 77.13 & 36.26\\
+& 60 & 84.01 & 23.10\\\bottomrule
+\end{tabular}
+\notes{Per 100 students in the corresponding no-fee economy. Only the parameter shown changes. The common row in each block uses the baseline financing assumptions and includes H-1B continuation. Tastes and the admissions response remain fixed.}
+\end{table}
+
+By comparison, raising enforceable recovery from zero to \$10,000 leaves baseline enrollment unchanged to two decimal places. Recovery can matter only when an employer is available and the extra pledge changes the filing decision. These simulations illustrate a distinction for empirical work. Measuring the reimbursement policy of firms with an accepted offer addresses the amount a firm can promise. Measuring the fraction of all graduates with an offer before recommendation addresses who can use that promise. Even exact information about the first margin would leave substantial uncertainty about the second.
+
+\subsection{Reallocation across institutions}
+
+In the baseline economy the top-capacity group retains 27.71 of its original 34.31 students per 100, and other institutions retain 49.42 of 65.69. The top group's post-fee share reaches 35.93 percent. It moves in the opposite direction from the historical 2014--19 decline, but only part of that decline is recovered. Even in the high-friction regime, full pass-through puts the top share at 36.57 percent, below its observed 2014 value of 38.31 percent. This distinction between reversal in direction and restoration of a level is essential when evaluating the distributional prediction.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{figures/institutional_share.pdf}
+\caption{Financing arrangements and the distribution of enrollment}\label{fig:share}
+\notes{Share of modeled enrollment at top-capacity institutions in each regime. The two vertical lines give observed shares in established eligible master's fields. Fee rates here deliver equal expected receipts per comparable recommendation before behavioral adjustment.}
+\end{figure}
+
+Figure~\ref{fig:share} allows schools to change who advances the money. If top schools receive a dedicated appropriation sufficient to cover initial fees, their baseline share rises to 40.83 percent. They can retain more of their qualified applicants at the cost of roughly \$21,575 in school fee support per original enrollee in the whole economy. The appropriation is capped at one initial fee per original top-group entrant. A school cannot sustain that transfer by pointing to a large endowment; it must be able to devote spendable resources to this particular cohort. A separate experiment grants applicants at top schools a 0.5 log-point premium in median cash without any university subsidy. That increases the top share only to 36.85 percent in the baseline. The results distinguish institutional funding from sorting of privately financed students.
+
+Changes in nonresident enrollment can also affect domestic students. Two accounting margins work in different directions. An institution with a queue can replace a lost nonresident seat with a domestic enrollee. An institution that closes a program may remove seats for both groups. With no closures, allowing one domestic replacement per four available nonresident seats at initially rationed programs produces a baseline increase of 0.29 percent in other awards. In a stress test, program losses are assigned the share implied by reversing the historical fraction of new-cell growth, with the historical ratio of other to nonresident awards in those cells. The same replacement rule then gives an 11.08 percent decline. These outcomes demonstrate how much a domestic projection turns on actual program closures. Neither the earlier domestic coefficient nor the observed appearance of award cells identifies that closure rate.
+
+\subsection{Welfare over the OPT window and with H-1B continuation}
+
+To value the shorter and longer horizons separately I solve two economies. The first sets $\Gamma_i(H)=0$ at every horizon, retaining the initial and potential STEM-extension periods. The second allows the conditional H-1B earnings stream described in Section~\ref{sec:cal}. In each I refit the historical entry target and recompute enrollment, renewals, receipts and student risk premia. This comparison answers what the policy would cost in an economy whose employment relationship ended with OPT. Subtracting the two rows combines changes in the value of a surviving job with changes in which students and firms form a match.
+
+\begin{table}[htbp]\centering
+\caption{Welfare by work horizon}\label{tab:welfare}
+{\small\begin{tabular}{llrrrrrr}\toprule
+Regime & Horizon & Enroll & Student CE & Firm & School & Global CE & U.S.\\\midrule
+\inputrows tables/window_welfare.tex
+\bottomrule\end{tabular}}
+\notes{Enrollment per 100 original students. All other entries are policy-minus-no-fee changes in thousands of 2024 dollars per original student. CE denotes certainty equivalent. Global CE is risk-adjusted match surplus. U.S. welfare includes firms, university margins, federal receipts and the modeled domestic externality. Columns cover overlapping constituencies.}
+\end{table}
+
+Over the OPT window alone, the baseline loss in global risk-adjusted match surplus is \$259,821 per original student. Students lose \$133,944 in certainty-equivalent value and employers lose \$162,811. Firms value the work graduates would have performed even when the graduates themselves could not finance the recommendation. The school operating loss, about \$820 at this horizon, is much smaller because it records the foregone contribution on a fraction of original seats. Using a graduate sticker-price margin instead would raise the measured school loss. Interpreting the global figure as a tuition cost or a reduction in a single year's salary would give the wrong unit and economic object.
+
+With H-1B continuation included, the corresponding baseline global loss is \$492,257. The student's mean match payoff falls by \$359,733, while the aggregate risk premium per original entrant also falls, by \$184,413. Student certainty-equivalent value therefore declines by \$175,320. Less exposure to risky employment among a smaller group explains why the change in the risk premium offsets part of the loss in expected income. U.S.-resident welfare falls by \$346,978, including a \$353,397 employer loss, the school operating loss, \$36,461 in Treasury receipts, and lower modeled domestic benefits of employment. These amounts value multiple years, include a specified outside wage, and apply to the selected exposed cohort. National extrapolation would require the joint field, wage, financing and renewal distributions for all OPT students.
+
+Absolute losses across regimes need not rise with the enrollment contraction. In the high-friction economy the fee eliminates more recommendations, but a productive match was already less likely to start and its alternative wage is higher relative to its U.S. wage. There is less surplus to destroy in the first place. Table~\ref{tab:welfare} illustrates why the fraction excluded, the value per excluded match and the economic incidence of payments each deserve a separate account.
+\FloatBarrier

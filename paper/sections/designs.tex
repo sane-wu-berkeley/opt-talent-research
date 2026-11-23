@@ -1,0 +1,58 @@
+\section{Financing designs and the cost of uncertain timing}\label{sec:designs}
+
+Changing when a government collects a fee can change both the number of payers and the amount they owe. I first compare contracts designed to collect the same expected amount from a comparable recommendation. I then scale both the initial and subsequent charge by a common factor until total receipts per original entrant equal the amount under the proposed upfront schedule. For the baseline economy the revenue target is \$36,461. A design that preserves a larger taxable base can achieve that target at a lower rate.
+
+\subsection{Collecting after employment, through the school, or through escrow}
+
+Under deferred payroll collection a monthly charge begins only when the graduate starts working. If the first twelve months cannot support the required expected charge, an employer obligation at the job start covers the residual. The individual payroll cap is the smaller of available flow surplus and the regime-specific payroll capacity. Under a simple employer-at-start charge, successful hiring triggers the entire initial obligation. These arrangements share a risk-neutral participation threshold, since neither requires a named firm to advance funds before the graduate files. Their realized student payoffs differ: payroll spreads collections across months actually worked. A graduate who starts late and works fewer months pays less under the payroll component.
+
+The university pool moves the liability to enrollment. Within each institution group, an upfront tuition surcharge balances the expected fees of all enrolled students who subsequently seek initial and renewal recommendations. Students who never use OPT help finance classmates who do. With fixed expected charges per recommendation, the baseline pool retains 93.9 enrollees and raises \$83,818 per original entrant. Its surcharge averages \$89,221 per current enrollee. Access to funding for the surcharge is a substantive assumption. Students unable to finance the full cost of attendance may lose access at admission instead. At equal aggregate receipts, the required fee multiplier is considerably smaller and the pool retains 97.55 enrollees.
+
+\begin{table}[htbp]\centering
+\caption{Financing alternatives at baseline aggregate receipts}\label{tab:designs}
+{\small\begin{tabular}{lrrrrr}\toprule
+& Fee & \multicolumn{2}{c}{Enrollment per 100} & \multicolumn{2}{c}{Welfare gain over upfront}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Collection & multiplier & At fixed rate$^a$ & Matched & Global CE & U.S.\\\midrule
+Upfront, full pass-through & 1.0000 & 77.13 & 77.13 & 0.00 & 0.00\\
+Tuition-financed pool & .4189 & 93.94 & 97.55 & 473.24 & 369.80\\
+Deferred payroll / hybrid & .4136 & 97.06 & 98.81 & 498.82 & 358.58\\
+Employer obligation at start & .4136 & 97.06 & 98.81 & 498.81 & 358.58\\
+Prefunded employer escrow & 1.4112 & 73.07 & 72.39 & $-97.87$ & $-78.38$\\
+Delay-contingent refund & 1.0657 & 76.62 & 76.15 & $-14.83$ & $-16.45$\\\bottomrule
+\end{tabular}}
+\notes{Matched receipts are \$36,461 per original no-fee entrant. Welfare gains use thousands of 2024 dollars and the continuation-inclusive valuation. $^a$Fixed rate means equal expected receipts per comparable recommendation before enrollment changes.}
+\end{table}
+
+Scaling both deferred charges to 41.36 percent of their original rates achieves the upfront revenue target (Table~\ref{tab:designs}). It retains 98.81 students per 100 original enrollees. A job-start charge retains the same enrollment, while the global risk-adjusted gains over upfront collection differ slightly because of the payment profile. The gain for U.S. residents is smaller than the gain in global match welfare. Under upfront collection a graduate who pays before bargaining bears the entire charge in the no-offer state. Removing that exposure can return part of the improvement to a foreign student. Equal aggregate revenue is a meaningful budget constraint; it does not imply equal private incidence.
+
+A prefunded employer escrow has another economic implication. Suppose a named employer must post the full start-contingent charge before the school can recommend; the Treasury receives it only when employment starts, and principal is released back to the employer if the job fails. There is no interest cost or binding employer cash limit in this experiment. A continuing employer can finance the renewal on the same success-contingent terms. An applicant without an early sponsor cannot open the initial escrow even if willing to work later. Offer probabilities, wages, and preference parameters are held at their calibrated values. This specification isolates the identity of the party available to post security. An escrow furnished by a third-party guarantor available to job seekers would be a different contract.
+
+At baseline, matching revenue under prefunded escrow requires a multiplier of 1.4112 and retains 72.39 students. This is fewer than under ordinary upfront collection because the latter allows a sufficiently liquid graduate to proceed without a named employer. Across the three regimes (Appendix Table~\ref{tab:escrow}), the trade-off turns on how often an employer is available when the school must recommend. In the low-friction economy, where early offers are more common, escrow retains 81.66 per 100 at the matched target. The high-friction counterpart is 61.85. A requirement that the Treasury receive payment only upon employment can thus have markedly different implications depending on whether the employer must also be in place before authorization. Employer liquidity costs or an endogenous response of early offers could move these results further.
+
+Revenue matching also changes the interpretation of differences across regimes. Deferred payroll retains 98.38 per 100 in the low-friction economy and 98.99 in the high-friction economy. The university pool retains 96.64 and 97.94, respectively. The high-friction upfront policy raises only \$11,333 per original student because so few can file. Matching that small revenue target after moving collection to employment requires only 14.44 percent of the original payroll schedule. The somewhat higher retention under deferral in that regime reflects its lower revenue target. A comparison requiring all three economies to raise the low-friction target of \$65,557 would ask a different fiscal question.
+
+\subsection{Refunds and delay risk}
+
+A delay-contingent contract reimburses part of the initial fee when an approved case loses working months and its full delay component when the hiring deadline passes. Such insurance is valuable to a student who can post the initial charge. At the original expected take per recommendation, however, the cash demanded at filing rises to pay for expected refunds. Baseline enrollment falls slightly below that under ordinary upfront collection. At matched aggregate receipts the refund design retains 76.15 per 100, compared with 77.13 upfront. In the high-friction economy the evaluated proportional rates through three times the initial schedule did not bracket the revenue target for this design. This numerical result leaves open the possibility of other rates, refund formulas, or government financing.
+
+To measure the independent role of uncertainty, I keep the fee design, the mean date, the offer process, and the preference parameters fixed. The risk experiment increases within-regime dispersion from 0.75 to 1.5 or 2.5 months with a common no-fee enrollment normalization. It therefore measures the incidence of a timing spread under a given fee, rather than the difference between a fast economy and one that also has lower income or less borrowing capacity.
+
+\begin{table}[htbp]\centering
+\caption{Cost of dispersion at a common mean processing time}\label{tab:uncertain}
+{\small\begin{tabular}{lrrrrrr}\toprule
+Regime & $\sigma_\tau$ & Enrollment & Student CE & Firm & School & Treasury\\\midrule
+Low & 1.50 & $-0.04$ & $-0.47$ & $-0.85$ & $-0.001$ & $-0.03$\\
+Low & 2.50 & $-0.17$ & $-4.76$ & $-4.14$ & $-0.007$ & $-0.15$\\
+Baseline & 1.50 & $-0.69$ & $-29.43$ & $-9.20$ & $-0.028$ & $-0.65$\\
+Baseline & 2.50 & $-2.99$ & $-72.72$ & $-38.56$ & $-0.121$ & $-2.86$\\
+High & 1.50 & $-1.88$ & $-2.00$ & $-6.20$ & $-0.076$ & $-0.86$\\
+High & 2.50 & $-2.68$ & $-2.68$ & $-8.73$ & $-0.108$ & $-1.24$\\\bottomrule
+\end{tabular}}
+\notes{Changes relative to $\sigma_\tau=0.75$ months within each regime under the proposed fees. Enrollment is per 100 original students. Monetary changes are thousands of 2024 dollars per original student, including H-1B continuation. The timing location remains 1.2 months in the low regime and 2.1 months in the other regimes.}
+\end{table}
+
+In the baseline economy, changing dispersion from 0.75 to 2.5 months costs an additional 2.99 enrollees per 100. Some authorized graduates would already have been ready before the planned start, so earlier decisions offer limited upside. Later decisions can now miss the hiring deadline. Employers lose \$38,559 per original entrant. Risk-averse students lose \$72,723 in certainty-equivalent terms, including changes in exposure to continuation opportunities. The school's operating loss is \$121 because financing risk at recommendation feeds back into enrollment at an earlier date. Federal receipts fall by \$2,857 as fewer graduates pursue authorization. Timing risk can thus affect a university with no direct liability for the lost vacancy and an employer with no direct liability for tuition.
+
+The relatively small additional effect of dispersion in the high-friction regime has a selection explanation. Many prospective matches have already failed the financing test. Changing the distribution of authorization dates can alter payoffs only for those who are still exposed to the authorization draw or whose prior enrollment decision responds. More uncertainty is consequently not a uniform tax on all graduates. Reducing dispersion and offering bridge financing target different points in the sequence, and their gains cannot be read by multiplying one average processing time by an average wage.
+\FloatBarrier

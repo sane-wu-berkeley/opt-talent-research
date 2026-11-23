@@ -1,0 +1,73 @@
+\section{Calibration, external validation, and identification}\label{sec:cal}
+
+The empirical strategy assigns distinct roles to historical awards, current public inputs, and financing assumptions. Historical variation disciplines the relative attractiveness of a degree with a longer employment horizon. Current wage and authorization data determine the scale of the financial stakes in a prospective policy. Public accounts describe the composition of funding at universities but contain little information on the distribution of unspent cash among graduating students. Treating all three types of evidence as equally informative would give spurious precision to the counterfactual.
+
+\subsection{Prices, earnings and the distribution of authorization dates}
+
+All monetary quantities are in 2024 U.S. dollars. Using annual CPI-U of 313.689 in 2024 and the unadjusted October 2026 index of 337.511, the proposed nominal fees become \$65,059 and \$27,883. The model debits the first amount at recommendation and considers the second only on a path reaching renewal. The observed fee differential disciplines the timing of exposure as well as its amount \citep{bls,ice2026}.
+
+I use job offers from the Department of Labor's FY2024 permanent labor certification disclosures for software developers, computer systems analysts, data scientists, and electrical engineers \citep{oflc}. The extract retains certified or certified-expired cases, annual pay, and the first two prevailing-wage levels, including occupational subdivisions of the four six-digit codes. For 5,570 offers requiring a master's degree, the first quartile, median, and third quartile of the lower monthly offer are \$8,333, \$10,500, and \$12,010. I use the empirical joint distribution of offered wages and prevailing-wage levels. Each regime rescales the distribution to the wage shown in Table~\ref{tab:parameters} while retaining the rank and associated level. A permanent certification is a selected employer's offer. Its relation to the first job of an OPT graduate is a transport assumption, especially for employers too small to sponsor permanent residence.
+
+The outside wage is a regime-specific fraction of the reference U.S. wage. Bargaining share $\beta=0.5$ then converts a wage premium into joint flow surplus, $z_i=(w_i-w_i^0)/\beta$. Consequently the model can attach more than one dollar of combined output to a dollar of worker wage gain. This normalization matters for interpreting dollar-valued welfare losses. Information on prevailing wages provides discipline on the worker side of the match. It cannot separately recover output net of nonwage costs or the worker's outside option.
+
+The USCIS FY2023 categories for post-completion and STEM-extension applications yield approval rates of 97.25 and 98.31 percent among decisions. For ordinary non-premium OPT, USCIS reports median processing times of 1.2 months in FY2023 and 2.1 months through August of FY2024. I use these medians as locations for symmetric latent timing distributions. The operative start is $\max(d,\tau)$: latent draws before the intended date yield exactly the same production payoff. Neither the mean time from the school recommendation to receipt of a card nor the dispersion of individual adjudications follows directly from these medians. The calibrated $p$ transports the adjudicated-case probability to filing; the model determines which graduates reach that point \citep{i765,timeuscis}.
+
+Continuation is priced separately from OPT. In the historical exercise the value of a further H-1B season uses a common unweighted selection probability of 0.2959, the unweighted comparator in the DHS weighted-selection rule. In the prospective exercise the first and second wage levels use the corresponding DHS projected probabilities, 0.1529 and 0.3058. These are conditional model inputs. The observed FY2026 ratio of selected to eligible registrations, $120{,}141/343{,}981=0.3493$, has an aggregate registration denominator. I allow one, two and three potential seasons at the 12-, 29-, and 36-month horizons. Taking the per-season draws as independent gives continuation probability $1-(1-\lambda)^n$. The value conditional on selection is at most six modeled years of flow surplus in the full specification. An actual transition also requires sponsorship and petition approval. Section~\ref{sec:quant} evaluates an economy with this entire continuation value removed \citep{weighted,reg}.
+
+\begin{table}[!t]\centering
+\caption{Key inputs in the three calibrated economies}\label{tab:parameters}
+\begin{tabular}{lrrrl}\toprule
+Parameter & Low & Baseline & High & Basis\\\midrule
+Monthly wage center (\$1,000) & 12.01 & 10.50 & 8.33 & Offered-wage quantiles\\
+First approval probability, $p$ & .973 & .973 & .973 & USCIS decisions\\
+Renewal approval probability & .983 & .983 & .983 & USCIS decisions\\
+Timing location, $\mu_\tau$ (months) & 1.2 & 2.1 & 2.1 & USCIS medians\\\addlinespace
+Timing dispersion, $\sigma_\tau$ (months) & .75 & 1.50 & 2.50 & Assumed\\
+Intended start, $d$ (months) & 3 & 2 & 1 & Assumed\\
+Patience, $D-d$ (months) & 6 & 3 & 1.5 & Assumed\\
+Median remaining cash (\$1,000) & 60 & 25 & 10 & Assumed\\
+Probability of an early offer, $o$ & .60 & .40 & .20 & Assumed\\
+Employer claim loss, $\varrho$ & .05 & .10 & .25 & Assumed\\
+Enforceable recovery, $\kappa$ (\$1,000) & 10 & 0 & 0 & Assumed\\
+Refund share on nonissuance, $\rho$ & 1 & 1 & .50 & Policy uncertainty\\
+Outside/reference wage & .15 & .25 & .40 & Assumed\\
+Wage savings rate & .30 & .20 & .10 & Assumed\\
+Relative risk aversion at reference wealth & 1 & 2 & 4 & Assumed\\\bottomrule
+\end{tabular}
+\notes{Low, baseline and high refer to combinations of frictions. Wage center is the empirical upper quartile, median or lower quartile. The salary distribution retains within-regime variation. The student bargaining share is one-half and the log standard deviation of remaining cash is one throughout.}
+\end{table}
+
+\subsection{Resources at two levels}
+
+In the 2025--26 Open Doors graduate population, 54.0 percent report personal or family resources as their primary funding source, and 41.0 percent report their U.S. college or university. Current employment is the primary source for 0.4 percent \citep{iie}. A family-supported student could have ample wealth remaining at graduation or could have exhausted the same family savings. A university assistantship can conserve private wealth while supplying no cash to pay an OPT fee. I use these observations to characterize the institution of financing, and vary residual cash directly. The graduate's liquidity distribution is lognormal with a log standard deviation of one. Productivity and log cash are joined through a Gaussian copula with correlations of 0.3, zero and $-0.2$ in the three regimes. The main experiments assign the same liquidity distribution to both institutional groups. An alternative raises median cash at top-quartile schools by a factor of $e^{0.5}$.
+
+For universities, the two-year operating-margin proxy divides net tuition revenue less instructional expenditures by reported full-time-equivalent enrollment and scales to two years in 2024 dollars. The median is \$4,041. Substituting graduate out-of-state sticker tuition and required fees for institution-wide net tuition gives \$13,340. A marginal nonresident master's seat can have a different price, instructional cost, or aid award from either proxy. For example, the highest-capacity quartile has a median pre-reform endowment-to-expense ratio of 2.12, yet its later two-year net operating proxy is negative. Wealth and revenue from one more seat measure different objects. The school welfare calculation varies the margin independently of its ability to fund the initial advance \citep{ipeds}.
+
+\subsection{Fitting the historical response}
+
+Let $v_i(H)=\E_O[\Phi_i(H)]$ and let the probability of demand be $[1+\exp\{-(v_i(H)-c)/s\}]^{-1}$. For each $s$ choose $c$ to normalize average demand at 12 months to 0.5. Next choose $s$ so that, after applying the university supply response, modeled log enrollment at 29 months exceeds enrollment at 12 months by 0.1913, the historical-timing nonresident master's coefficient (SE 0.0580). The baseline solution gives $s=368.5$ and $c=203.3$, both measured in thousands of dollars of modeled opportunity value. These parameters describe a reduced-form distribution of outside alternatives at the common normalization. They do not describe an observed distribution of willingness to pay tuition.
+
+I use the 2014 national share at top-quartile institutions when fitting the historical contrasts. Their log growth relative to the remaining institutions over 2014--19 was approximately $\log(20{,}427/14{,}660)/\log(39{,}104/23{,}611)=0.658$. Equating that ratio to relative local responsiveness presumes both groups saw the same demand shock. I normalize the remaining group's slack share to 0.95 and set the top group's local response to 0.658 times that value. Queue-gap standard deviations are 0.5 in both groups. The finite 2026 experiments start from 2019 shares and integrate the nonlinear response of each group. The exercise uses a local approximation to interpret historical growth. It does not impose that a large contraction exactly retrace a prior expansion.
+
+\begin{table}[htbp]\centering
+\caption{Fitted entry responses and the reserved 2016 comparison}\label{tab:fit}
+\begin{tabular}{lrrrr}\toprule
+& Entry target & \multicolumn{3}{c}{Predicted 29-to-36-month response}\\
+\cmidrule(lr){3-5}Target sample & (SE) & Low & Baseline & High\\\midrule
+Master's, full window & .1913 (.0580) & .0672 & .0666 & .0650\\
+Total degrees, full window & .1667 (.0405) & .0633 & .0628 & .0616\\
+Master's, outcomes through 2014 & .1269 (.0551) & .0576 & .0574 & .0569\\\midrule
+Measured 2016 master's contrast & & \multicolumn{3}{c}{.0592 (.0494), 95\% CI [$-.0379$, $.1564$]}\\\bottomrule
+\end{tabular}
+\notes{Each row fits its own entry target. Predictions use log modeled enrollment. Historical contrasts use changes in field-level asinh awards. The date-restricted exercise uses 764 fields with complete observations in 2004--14 and equal relative queue responses. The 2016 comparison enters none of the fits.}
+\end{table}
+
+Table~\ref{tab:fit} addresses two forms of overlap. First, the entire 2016 contrast is reserved from estimation. The baseline predicts 0.0666, roughly 0.15 of the measured contrast's standard error above the point estimate. Second, some observations from years after 2015 enter the full-window historical entry estimate. I reconstruct a separate target with fields balanced only through 2014 and controls unlisted through that date. Its 0.1269 estimate yields a 2016 prediction of 0.0574 when the later institutional share information is also removed. This provides a retrospective outcome holdout. The current wage and processing measures still enter calibration. Neither the overlapping full-window exercise nor the stricter outcome cutoff is a real-time forecast from 2014.
+
+\subsection{Identification boundaries}
+
+The most defensible empirical conclusion concerns the effect of classification on a fixed set of observations. Treatment reassignment can be examined without a behavioral model. Level-specific public counts, decision rates, offered wages, and the relative distribution of completed degrees likewise have observed denominators. A causal interpretation of the historical entry contrast requires a counterfactual trend for the comparison fields. The 2016 contrast also requires separation of duration from training requirements and an explanation for the 2015 jump. The log-enrollment interpretation adds a further bridge from a transformed award count to an enrollment decision. Heterogeneous completion propensities and substitutability across fields can weaken that bridge.
+
+Financing is one step further removed. Early offers, cash remaining at filing, repayment enforceability, and deadline dispersion have no counterparts in the public award panel. Within the specified model, the facts restrict payoffs and the historical response to duration. They do not point-identify the response to a fee many times larger than ordinary filing costs. The low- and high-friction values define sensitivity experiments; they have no sampling coverage interpretation and are not econometric bounds on every admissible response. Section~\ref{sec:quant} varies continuation and individual financing assumptions separately to identify which conclusions depend on which restrictions.
+A numerical example shows why an additional source of identification matters. At the median residual cash assumptions of \$10,000, \$25,000 and \$60,000, the model's lognormal distributions put 3.1, 16.9 and 46.8 percent of prospective students above the initial real fee of \$65,059. These are unconditional cash probabilities before enrollment and before testing willingness to pay. Each distribution is consistent with exactly the same zero-fee entry moment because none of those students needs to post the advance under the historical policy. Observing even one quantile of cash remaining at graduation would help distinguish distributions that fit the historical experiment equally well. Observing it jointly with offer date would show whether a sponsor typically arrives when a graduate needs one.
+\FloatBarrier
