@@ -17,3 +17,7 @@ The historical interpretation in Stage 05 describes the audited release. On newe
 ## ICPSR V1 comparison
 
 After placing project 248186 V1 in the ignored ICPSR directory, run `python scripts/icpsr_inputs.py` followed by `python scripts/icpsr_estimates.py`. These verify count outcomes and treatment assignments and produce the [replication comparison](../research_audit_2026-10-27/icpsr_v1_replication.md). The optional `icpsr_native.py` runner requires a licensed Stata installation.
+
+## Quantitative integration
+
+Stage 6 uses the deposited V1 files, the earlier reconstructed institution and eligibility panels, and the public sources listed in the [calibration audit](../research_audit_2026-10-27/calibration_input_audit.md). Run `python scripts/06_production_counterfactuals.py --refresh-inputs` to rebuild the quantitative tables and figures. The historical master runner accepts `--with-theory` to include this stage. To rebuild the manuscript PDF, put Pandoc 3 and Tectonic on PATH and run `python scripts/render_quantitative_draft.py`. For the theory PDF, run `tectonic -X compile main.tex` from `theory/`.

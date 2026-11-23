@@ -4,15 +4,15 @@
 \toprule
 Parameter & Role & Low friction & Baseline & High friction & Status\\
 \midrule
-$F$ & policy & 70 & 70 & 70 & ok\\
-$F_2$ & policy & 30 & 30 & 30 & ok\\
+$F$ & policy & 65.0593 & 65.0593 & 65.0593 & ok\\
+$F_2$ & policy & 27.8826 & 27.8826 & 27.8826 & ok\\
 $\rho$ & bounded & 1 & 1 & 0.5 & ok\\
-$p$ & public & 0.98 & 0.96 & 0.92 & TO\_FILL\\
-$\mu_\tau$ & public & 2.5 & 3.5 & 5 & VERIFY\\
+$p$ & proxy & 0.972521 & 0.972521 & 0.972521 & decision proxy\\
+$\mu_\tau$ & proxy & 1.2 & 2.1 & 2.1 & median proxy\\
 $\sigma_\tau$ & bounded & 0.75 & 1.5 & 2.5 & ok\\
 $d$ & bounded & 3 & 2 & 1 & ok\\
 $D-d$ & bounded & 6 & 3 & 1.5 & ok\\
-$w$ & public & 10.5 & 9 & 7.5 & TO\_FILL\\
+$w$ & proxy & 12.01 & 10.5 & 8.33333 & offer proxy\\
 $w^0/w$ & bounded & 0.15 & 0.25 & 0.4 & ok\\
 $\beta$ & bounded & 0.5 & 0.5 & 0.5 & ok\\
 $K/w$ & bounded & 0.5 & 1 & 2 & ok\\
@@ -25,15 +25,15 @@ RRA & bounded & 1 & 2 & 4 & ok\\
 $\zeta/w$ & bounded & 0.3 & 0.15 & 0 & ok\\
 $\bar f/z$ & bounded & 0.75 & 0.5 & 0.25 & ok\\
 median $\ell$ & bounded & 60 & 25 & 10 & ok\\
-$\lambda$ (level I) & public & 0.2 & 0.15 & 0.1 & TO\_FILL\\
+$\lambda$ (level I) & public & 0.1529 & 0.1529 & 0.1529 & DHS projection\\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Targets and checks (file in \texttt{research\_audit\_2026-10-27/tables/})}}\\
-\multicolumn{2}{@{}l}{M1\_nra\_entry\_all\_levels} & \multicolumn{2}{r}{0.1667 (0.0405)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: target}\\
+\multicolumn{2}{@{}l}{M1\_nra\_entry\_all\_levels} & \multicolumn{2}{r}{0.1667 (0.0405)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: alternative\_target}\\
 \multicolumn{2}{@{}l}{M2\_domestic\_entry\_all\_levels} & \multicolumn{2}{r}{0.0509 (0.0308)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: inequality}\\
 \multicolumn{2}{@{}l}{M3\_total\_all\_levels\_NOT\_USED} & \multicolumn{2}{r}{0.0603 (0.03)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: excluded}\\
-\multicolumn{2}{@{}l}{M4\_nra\_entry\_masters} & \multicolumn{2}{r}{0.1913 (0.058)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: alternative\_target}\\
+\multicolumn{2}{@{}l}{M4\_nra\_entry\_masters} & \multicolumn{2}{r}{0.1913 (0.058)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: target}\\
 \multicolumn{2}{@{}l}{M4b\_domestic\_entry\_masters} & \multicolumn{2}{r}{0.0514 (0.0417)} & \multicolumn{2}{l}{\texttt{icpsr\_pooled.md}: alternative\_inequality}\\
-\multicolumn{2}{@{}l}{M5\_duration\_2016\_masters} & \multicolumn{2}{r}{0.0592 (0.0494)} & \multicolumn{2}{l}{\texttt{masters\_benchmark\_summary.md}: overidentification}\\
+\multicolumn{2}{@{}l}{M5\_duration\_2016\_masters} & \multicolumn{2}{r}{0.0592 (0.0494)} & \multicolumn{2}{l}{\texttt{masters\_benchmark\_summary.md}: held-out comparison}\\
 \multicolumn{2}{@{}l}{M6\_entry\_by\_cohort\_masters} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{masters\_benchmark\_summary.md}: heterogeneity\_check}\\
 \multicolumn{2}{@{}l}{M7\_jump\_2015\_count} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{count\_event\_study.md}: supply\_discipline}\\
 \multicolumn{2}{@{}l}{M7b\_trend\_sensitivity} & \multicolumn{2}{r}{see map} & \multicolumn{2}{l}{\texttt{trend\_sensitivity.md}: bound}\\
@@ -44,9 +44,9 @@ $\lambda$ (level I) & public & 0.2 & 0.15 & 0.1 & TO\_FILL\\
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\vspace{0.5em}
-\emph{Notes:} Money in thousands of 2024 dollars; time in months. ``Role'' as defined in
-\texttt{calibration\_map.yaml}. TO\_FILL entries are read by the empirical team from the named public
-source; VERIFY entries come from secondary readings of official sources. Moments marked
-\emph{excluded} are listed to document that aggregate and subgroup estimates are not mixed.
+\emph{Notes.} Money is measured in thousands of 2024 dollars and time in months.
+The proposed nominal fees are 70 and 30 thousand October 2026 dollars.
+Public proxies and behavioral assumptions are documented separately in the input audit.
+The primary calibration uses master's degrees (M4). Level 12 excludes certificates.
 \end{minipage}
 \end{table}

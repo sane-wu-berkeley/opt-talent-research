@@ -8,6 +8,19 @@
 \section{A Model of Sequential Investment, Upfront Fees, and Institutional Supply}
 \label{sec:model}
 
+Extending a graduate's work authorization raises the return to a U.S. degree.
+Field-level completion responses and transitions to the labor market are documented
+in \cite{amuedo2026,demirci2019,beine2023}. Here the date on which payment is due
+determines whether the graduate can realize that return. A promise of future wages
+can finance a current fee only to the extent that the parties can pledge it
+\cite{holmstrom1998}. A hiring deadline makes the distribution of authorization dates
+relevant even at a fixed mean. Related work studies delayed investment under uncertainty
+\cite{bloom2009} and coordination in entry-level hiring markets \cite{roth1991}.
+University recruitment and domestic enrollment can also respond to the budget consequences
+\cite{bound2020,shih2017}. Local economic responses to longer authorization
+\cite{kwon2026} motivate a sensitivity analysis of domestic benefits. None of these
+estimates measures the share of employers willing to advance an OPT fee before hiring.
+
 The model is built to discipline four facts from Section~\ref{sec:facts}:
 (F1) with historical eligibility timing, OPT eligibility raises nonresident
 completions while the domestic response is small and imprecise;
@@ -473,8 +486,8 @@ the identification report finds that interactions of eligibility with
 baseline financial capacity and tuition dependence have intervals that
 include zero. The model therefore treats the 38.3\%$\to$34.3\% share shift as
 a calibration target for $\varepsilon^{LR}_W/\varepsilon^{LR}_M$, and the
-finance interactions as moment inequalities, not as evidence that budgets
-caused the shift. Second, part (b) is a prediction for the 2026 rule. It is
+finance interactions as external benchmarks. The two-group model does not generate the
+continuous covariate interactions in the empirical regression. Second, part (b) is a prediction for the 2026 rule. It is
 falsifiable once the rule takes effect: top-capacity shares should rise and
 nonresident composition at rationed programs should shift toward wealthier
 students.
@@ -569,21 +582,22 @@ the social cost of retained non-bona-fide cases subtracted from each design.
 \subsection{Mapping the model to public moments}
 \label{sec:calibration}
 
-Table~\ref{tab:calib} lists every structural parameter, its source, and its
+Table~\ref{tab:calib} lists the main structural parameters, its source, and its
 role. {\sloppy The machine-readable version (\texttt{theory/calibration\_map.yaml})
 gives each target's file path, table row, point estimate, and standard
 error, and the low, baseline, and high values of every sensitivity grid.
 Four principles govern the mapping.
 
 \begin{enumerate}
-\item \emph{One target per moment, from its own table.} Nonresident and
-domestic duration effects come from the historical-timing rows of
-\texttt{icpsr\_pooled.md} (0.1667, SE 0.0405; 0.0509, SE 0.0308; all award
-levels). Master's-level rows (0.1913; 0.0514) and the 2016 duration contrast
-in \texttt{masters\_benchmark\_summary.md} (0.0592, SE 0.0494) are
-degree-consistent alternatives and an overidentifying check. The model
-predicts the ratio of the 2016 effect to the entry effect from
-$\Delta\bar S(29\to36)/\Delta\bar S(12\to29)$.
+\item \emph{Fit and holdout.} The primary enrollment calibration matches
+the historical-timing nonresident master's entry coefficient (0.1913, SE 0.0580).
+Level 12 combines associate's, bachelor's, master's and harmonized doctoral degrees;
+the corresponding 0.1667 estimate (SE 0.0405) provides a sensitivity check.
+The domestic estimates are 0.0514 for master's degrees and 0.0509 for pooled degrees.
+The model uses log changes in predicted enrollment to approximate changes in
+field-level asinh awards. The held-out 2016 master's duration estimate is
+0.0592 (SE 0.0494). A second target uses only outcomes through 2014. Section
+results and calibration diagnostics are in the companion quantitative manuscript.
 
 \item \emph{The 2015 jump does not identify $H$.} The 2015 coefficient
 (0.161, SE 0.031; \texttt{count\_event\_study.md}) precedes the May 2016
@@ -599,8 +613,8 @@ contrast can be attributed to duration.
 $\Delta\ln N_W/\Delta\ln N_{-W}=\ln(20427/14660)/\ln(39104/23611)=0.658$
 calibrates $\varepsilon^{LR}_W/\varepsilon^{LR}_M$ through
 \eqref{eq:share-moment}. The finance interactions in
-\texttt{finance\_interactions.md} enter as inequalities that the simulated
-interactions must satisfy.
+\texttt{finance\_interactions.md} have confidence intervals spanning zero. A two-group
+comparison cannot reproduce those continuous per-standard-deviation estimands.
 
 \item \emph{Unobservables are bounded, not estimated.} Residual liquidity
 $\ell$, the offer-in-hand probability $o$, pledgeability $\theta$ (through

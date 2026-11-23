@@ -12,8 +12,7 @@
 #         derived     -> computed from other entries (formula given)
 #   regimes: every bounded parameter has low_friction / baseline /
 #            high_friction values; `grid` lists extra values for sweeps.
-#   status: ok | TO_FILL (GPT pulls from the named public file) |
-#           VERIFY (value from a secondary source; confirm in primary)
+#   status records source verification and the limits of each observable.
 # Paths are relative to the repository root.
 # =====================================================================
 
@@ -33,18 +32,24 @@ policy:
   F1:
     symbol: F
     description: Initial OPT fee per F-1 student, paid by the school before the DSO enters the SEVIS recommendation
-    value: 70.0
+    value: 65.05930177090525
     role: policy
-    source: "FR 2026-10-08, ICE, RIN 1653-AB01, docket ICEB-2026-0100; proposed 8 CFR 214.13(i)(1)"
+    source: FR 2026-10-08, ICE, RIN 1653-AB01, docket ICEB-2026-0100; proposed 8 CFR 214.13(i)(1)
     url: https://www.govinfo.gov/content/pkg/FR-2026-10-08/html/2026-20660.htm
     status: ok
+    nominal_oct_2026_thousands: 70
+    deflator: BLS CPI-U all items NSA, 2024 annual 313.689 / October 2026 337.511
+
   F2:
     symbol: F_2
     description: Subsequent OPT fee (another pre-completion OPT, post-completion OPT, or STEM OPT extension)
-    value: 30.0
+    value: 27.882557901816533
     role: policy
-    source: "FR 2026-10-08, proposed 8 CFR 214.13(i)(2); Sec. V.A and VII.A.5"
+    source: FR 2026-10-08, proposed 8 CFR 214.13(i)(2); Sec. V.A and VII.A.5
     status: ok
+    nominal_oct_2026_thousands: 30
+    deflator: BLS CPI-U all items NSA, 2024 annual 313.689 / October 2026 337.511
+
   fee_timing:
     description: Fee due before the DSO recommendation, hence before I-765 filing and before any EAD; full payment required before recommendation (periodic school payments allowed)
     model_date: t2
@@ -74,16 +79,17 @@ policy:
   H2_pre2016: {value: 17}
   H2_post2016: {value: 24}
   i765_premium_processing_fee:
-    value: 1.780
-    guarantee_months: 1.4    # 30 business days
-    description: Market price for (near) eliminating processing delay; revealed-preference bound on the value of mu_tau and sigma_tau
-    source: "USCIS Form I-907 fee for (c)(3)(A)-(C), effective March 1, 2026 (university ISSO notices)"
-    status: VERIFY
+    nominal_2026_dollars: 1780
+    business_days: 30
+    description: Time to an adjudicative action; an evidence request can stop the clock. Not time to receive an EAD.
+    source: https://public-inspection.federalregister.gov/2026-00321.pdf
+    status: verified
+
   h1b_100k_payment:
-    description: Separate $100k H-1B payment. USCIS guidance (Oct 20, 2025) excludes approved change of status from F-1 inside the U.S.; legal status in litigation
-    applies_to_change_of_status: false
-    scenario_flag: [false, true]
-    status: VERIFY
+    description: Separate restriction on entry, renewed effective September 21, 2026 for 12 months absent extension.
+      Domestic change-of-status path assumed here. No surcharge enters OPT fees or the simulated continuation.
+    source: https://www.govinfo.gov/content/pkg/DCPD-202600622/html/DCPD-202600622.htm
+    status: separate policy
 
 # ---------------------------------------------------------------------
 # 2. Authorization process: p, tau ~ mu + sigma * eps (eps ~ N(0,1))
@@ -92,35 +98,59 @@ policy:
 process:
   p:
     symbol: p
-    description: Probability an EAD is issued for a recommended OPT application
-    role: public
-    source: "USCIS, Form I-765 receipts/approvals/denials by eligibility category, (c)(3)(B) and (c)(3)(C), quarterly"
-    low_friction: 0.98
-    baseline: 0.96
-    high_friction: 0.92
-    status: TO_FILL
+    description: USCIS FY2023 approvals / decisions, C03B post-completion, all filing types. Recommendation-to-issuance
+      requires filings and is unobserved.
+    role: proxy
+    low_friction: 0.9725212480715917
+    baseline: 0.9725212480715917
+    high_friction: 0.9725212480715917
+    extension: 0.9831160793718331
+    counts:
+      C03B:
+        receipts: 176630
+        approved: 170836
+        denied: 4827
+        rate: 0.9725212480715917
+      C03C:
+        receipts: 57531
+        approved: 50833
+        denied: 873
+        rate: 0.9831160793718331
+    source: 'calibration_sources.md: decisions.pdf, FY2023, TOTAL columns'
+    status: decision proxy
+
   mu_tau:
     symbol: mu_tau
-    description: Mean months from I-765 receipt to EAD decision
-    role: public
-    source: "USCIS processing-times tool, I-765 'Based on a request by a qualified F-1 academic student [(c)(3)]'"
+    role: proxy
+    description: Non-premium OPT processing median, not card delivery. Center of the symmetric reference timing distribution.
+    low_friction: 1.2
+    baseline: 2.1
+    high_friction: 2.1
     snapshots:
-      - {date: "2026-07-15", p50_months: 3.5, p93_months: 5.5, provenance: third-party reading of the USCIS tool, status: VERIFY}
-      - {date: "2026-11-01", p80_months: 5.0, provenance: third-party reading of the USCIS tool, status: VERIFY}
-    fit_rule: "mu = p50; sigma = (p93 - p50)/1.476 or (p80 - p50)/0.8416"
-    low_friction: 2.5
-    baseline: 3.5
-    high_friction: 5.0
-    status: VERIFY
+    - period: FY2023
+      median_months: 1.2
+    - period: FY2024 through August
+      median_months: 2.1
+    source: USCIS NAFSA Fall 2024 Q&A, answer 7, processing.pdf
+    status: median proxy
+
   sigma_tau:
     symbol: sigma_tau
-    description: Dispersion (s.d.) of processing time, months; sensitivity-grid parameter
+    description: Assumed dispersion. Published medians from different years cannot identify within-year variance.
     role: bounded
     low_friction: 0.75
-    baseline: 1.5       # between 1.36 (p93 fit) and 1.78 (p80 fit)
+    baseline: 1.5
     high_friction: 2.5
-    grid: [0.5, 0.75, 1.0, 1.36, 1.5, 1.78, 2.0, 2.5, 3.0]
+    grid:
+    - 0.5
+    - 0.75
+    - 1
+    - 1.5
+    - 2
+    - 2.5
+    - 3
     status: ok
+
   d:
     symbol: d
     description: Intended start date, months after I-765 receipt (filing allowed from 90 days before to 60 days after program end)
@@ -144,14 +174,16 @@ process:
 surplus:
   w:
     symbol: w
-    description: Monthly OPT-equivalent wage, entry level (OEWS wage levels I-II), CS/EE master's occupations
-    role: public
-    source: "DOL OFLC LCA (H-1B) disclosure data and PERM data; SOC 15-1252, 15-1211, 15-2051, 17-2071; wage levels I-II; master's-required jobs"
-    baseline: 9.0
-    low_friction: 10.5
-    high_friction: 7.5
-    distribution_by_q: "map q to DOL wage-level quantiles (I..IV) within SOC"
-    status: TO_FILL
+    role: proxy
+    description: Monthly lower offer, annual-pay certified legacy PERM cases with master's minimum, four target SOCs,
+      prevailing levels I/II. Low/baseline/high center at P75/P50/P25.
+    low_friction: 12.01
+    baseline: 10.5
+    high_friction: 8.333333333333334
+    cases: 5570
+    source: calibration_wages.md; DOL FY2024 legacy PERM
+    status: offer proxy
+
   w0_over_w:
     symbol: w^0 / w
     description: Home-country outside flow wage as a share of the U.S. wage (PPP-adjusted)
@@ -190,14 +222,26 @@ surplus:
     n_seasons_by_H: {12: 1, 29: 2, 36: 3}
     lambda_level1:
       symbol: lambda
-      description: Per-season selection probability at wage level I under FY2027 weighted selection (entries = wage level 1..4)
-      role: public
-      source: "USCIS H-1B cap registration and selection counts by fiscal year; FY2027 weighted-selection final rule (FR 2025-12-29, 2025-23853)"
-      low_friction: 0.20
-      baseline: 0.15
-      high_friction: 0.10
-      status: TO_FILL
-    weighted_rule: "lambda(L) = 1 - (1 - lambda_1)^L for entries L in {1,2,3,4}  (approximation; replace with simulated weighted draw)"
+      role: public projection
+      description: DHS FY2027 ex ante wage-level selection projections. Separate FY2026 observed registration ratio.
+      low_friction: 0.1529
+      baseline: 0.1529
+      high_friction: 0.1529
+      level_probabilities:
+      - 0.1529
+      - 0.3058
+      - 0.4587
+      - 0.6116
+      unweighted_projection: 0.2959
+      observed_fy2026:
+      - 2026
+      - 343981
+      - 120141
+      - 0.3492663838991107
+      source: FR 2025-23853; USCIS electronic registration table
+      status: DHS projection
+
+    weighted_rule: "Production uses DHS published level probabilities. Reference Gamma has an independent-entry approximation."
     G_years: 6
     G_formula: "G = z_h1b * annuity(6 years, r) with z_h1b = z (same flow)"
     status: ok
@@ -237,7 +281,8 @@ financing:
     formula: "theta = ((1 - varrho) * (1 - beta) + kappa / Sbar) / (1 - (1 - p) * rho)"
   liquidity:
     symbol: ell
-    description: Residual liquidity after tuition at t=2, lognormal; I-20 requires documented liquid funds >= first-year cost of attendance, so L >= COA_1 (lower bound on L, not on ell)
+    description: Residual liquidity after tuition at t=2, lognormal; I-20 requires documented liquid funds >= first-year
+      cost of attendance, so L >= COA_1 (lower bound on L, not on ell)
     role: bounded
     distribution: lognormal
     median:
@@ -248,11 +293,22 @@ financing:
       low_friction: 1.0
       baseline: 1.0
       high_friction: 1.0
-    alt_target: "Pr(ell >= 70) in {0.50, 0.15, 0.03}"
+    alt_target: Pr(ell >= 70) in {0.50, 0.15, 0.03}
     public_discipline:
-      - "Open Doors: primary source of funding (personal and family share) for graduate students -- supporting-materials archive"
-      - "IPEDS: tuition and fees, cost of attendance by institution (sets T_u and COA_1)"
+      source: Open Doors 2026, AY2025/26 graduate primary source of funding
+      published_percent:
+        Personal and Family: 54.0
+        Foreign Government or University: 1.4
+        Foreign Private Sponsor: 0.6
+        International Organization: 0.1
+        Current Employment: 0.4
+        U.S. College or University: 41.0
+        U.S. Private Sponsor: 0.1
+        U.S. Government: 0.1
+        Other Sources: 2.3
+      identification: A primary funding source gives no residual wealth distribution or wealth sorting across schools.
     status: ok
+
   corr_q_L:
     symbol: corr(q, ln L)
     description: Gaussian-copula correlation between productivity and liquidity (Prop. 2(c) condition)
@@ -338,12 +394,30 @@ supply:
     inequality: "simulated domestic semi-elasticity in [-0.009, 0.111] (moment M2 95% CI)"
   tuition_margin_m_u:
     symbol: m_u
-    description: Tuition margin per nonresident master's student ($k, program total)
-    role: public
-    source: "IPEDS tuition and fees (out-of-state / private) minus instructional expenses per FTE"
-    baseline: 20.0
-    grid: [10.0, 20.0, 40.0]
-    status: TO_FILL
+    role: proxy
+    description: Two years of FY2023 institution-wide net tuition less average instruction per FTE; actual nonresident
+      MA contribution margin unobserved.
+    baseline: 4.040755086688772
+    sticker_alternative: 13.339970008964555
+    finance_quartile_medians:
+      Q1:
+        capacity_ratio: 0.11838977629929456
+        sticker_margin: 13.836860787870105
+        net_margin: 9.52766461641453
+      Q2:
+        capacity_ratio: 0.45629982804451535
+        sticker_margin: 13.838293591982957
+        net_margin: 5.138600530113488
+      Q3:
+        capacity_ratio: 0.9193527698052975
+        sticker_margin: 13.44839126345716
+        net_margin: 6.583608456843534
+      Q4:
+        capacity_ratio: 2.120976846362646
+        sticker_margin: 10.719827183699064
+        net_margin: -1.9415214410830373
+    source: calibration_finance.md; finance FY2023, EFIA2023, IC2022_AY; BLS annual 2024/2023
+    status: accounting proxy
 
 # ---------------------------------------------------------------------
 # 7. Welfare and design (Prop. 5)
@@ -382,9 +456,9 @@ moments:
     estimate: 0.1667
     se: 0.0405
     fields: 1036
-    use: target
+    use: alternative_target
     maps_to: "value + enrollment margins (h_V, h_E) for Delta H = 12 -> 29 (Prop. 3(a), eq. margins)"
-    note: "Level 12 = all award levels pooled in the deposit coding (confirm code in ICPSR documentation)"
+    note: "Level 12 = Total Degrees, AWLEVEL 3 + 5 + 7 + harmonized 9. Certificates excluded; 15 includes certificates. V1 1_program.do lines 338–349; verified for total and nonresident counts on 26,803 field-years."
   M2_domestic_entry_all_levels:
     file: research_audit_2026-10-27/tables/icpsr_pooled.md
     row: {Design: "V1 historical timing", Level: 12, Outcome: domestic_t}
@@ -405,8 +479,8 @@ moments:
     row: {Design: "V1 historical timing", Level: 7, Outcome: nra_t}
     estimate: 0.1913
     se: 0.0580
-    use: alternative_target
-    maps_to: "degree-consistent replacement for M1 in master's-only calibration"
+    use: target
+    maps_to: "Primary degree-consistent target for the production calibration"
   M4b_domestic_entry_masters:
     file: research_audit_2026-10-27/tables/icpsr_pooled.md
     row: {Design: "V1 historical timing", Level: 7, Outcome: domestic_t}
@@ -418,8 +492,8 @@ moments:
     row: {event: 2016, design: duration}
     estimate: 0.0592
     se: 0.0494
-    use: overidentification
-    maps_to: "predicted ratio M5/M1 = dSbar(29->36) / dSbar(12->29) under common semi-elasticity"
+    use: held-out comparison
+    maps_to: "Prediction of realized enrollment at 36 vs 29 months after fitting M4, with M1 and pre-2015 fits as alternatives. The reference surplus ratio is a local approximation."
   M6_entry_by_cohort_masters:
     file: research_audit_2026-10-27/tables/masters_benchmark_summary.md
     rows:
@@ -476,7 +550,7 @@ moments:
       - {window: post, dimension: capacity, outcome: aother, estimate: 0.0147, ci95: [-0.0106, 0.0399]}
       - {window: post, dimension: tuition_dependence, outcome: aother, estimate: -0.0052, ci95: [-0.0389, 0.0286]}
     use: inequality
-    maps_to: "simulated per-SD interactions must lie within these CIs"
+    maps_to: "Descriptive external comparison. Two groups cannot generate the continuous per-SD interactions without a further model."
   M11_dhs_static_scoring:
     source: "FR 2026-10-08, Sec. VII.A"
     participants_avg_2022_2024: 157494
@@ -514,3 +588,39 @@ counterfactuals:
     - revenue (static and dynamic)
     - W^G and W^US by design
     - domestic spillover vs M2 CI
+
+production:
+  script: scripts/06_production_counterfactuals.py
+  public_extractor: scripts/calibration_inputs.py
+  price_indexes:
+    series: BLS CPI-U, all items, U.S. city average, not seasonally adjusted
+    annual_2023: 304.702
+    annual_2024: 313.689
+    october_2026: 337.511
+    annual_source: https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202412.pdf
+    october_source: https://www.bls.gov/news.release/archives/cpi_11102026.htm
+  enrollment:
+    normalized_H12_demand: 0.5
+    primary_award_level: 7
+    primary_target: M4_nra_entry_masters
+    alternative_target: M1_nra_entry_all_levels
+    holdout: M5_duration_2016_masters
+    historical_selection_rate_assumption: 0.2959
+    history_note: Common unweighted projected comparator in the DHS rule; transported to earlier cohorts, not a measured annual probability in 2008–2014.
+    production_level_probabilities: [0.1529, 0.3058, 0.4587, 0.6116]
+    data_note: Each simulated wage retains the observed I or II level in its PERM record.
+  population:
+    applicants: 65536
+    seed: 248186
+    baseline_share_W: 0.34313214963632394
+    share_formula: 20427 / 59531
+    W_log_liquidity_premium: [0, 0.5]
+  underwriting:
+    top_subsidy: Dedicated exogenous budget of at most one initial face fee per baseline W entrant. Capacity of actual schools to allocate this budget is unobserved.
+    pooled: Common ex ante surcharge among participating-school entrants within each group solves zero expected net expenditure; access to fee-inclusive tuition financing is assumed.
+    deferred: Initial 12-month type-specific payroll capacity, residual at start; renewal charge collected at extension approval.
+  fy2027_selection_composition:
+    level_I_share_of_selections: 0.178
+    levels_III_IV_share_of_selections: 0.463
+    denominator: All selections, not level-specific registrations.
+    source: https://www.govinfo.gov/content/pkg/DCPD-202600622/html/DCPD-202600622.htm

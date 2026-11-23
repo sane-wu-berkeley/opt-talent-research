@@ -21,3 +21,7 @@ The 2026 university OPT fee is a proposed rule, not an observed implementation. 
 ## Attribution
 
 The cleaned SEVIS data were published by Violet Buxton-Walsh and Jeremy Neufeld, [OPT Observatory](https://optobservatory.org/), Institute for Progress (2025), from ICE records obtained under FOIA. IPEDS is published by the National Center for Education Statistics; Open Doors is published by the Institute of International Education. Consult their original documentation before reusing the data.
+
+## Quantitative manuscript
+
+[Read the manuscript](research_audit_2026-10-27/manuscript_blueprint.md) · [Download the paper as a PDF](research_audit_2026-10-27/manuscript_draft.pdf) · [Formal theory and proofs](theory/main.pdf) · [Public input audit](research_audit_2026-10-27/calibration_input_audit.md) · [Computational appendix](research_audit_2026-10-27/production_methods.md)

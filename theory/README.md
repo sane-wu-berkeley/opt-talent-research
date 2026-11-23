@@ -25,34 +25,29 @@ The fee in the proposed rule is due before the DSO recommendation. That is befor
 
 All three disappear under complete contracting (Proposition 1). When they bind, the fee excludes matches whose surplus exceeds the fee, and it selects participants on wealth rather than productivity (Proposition 2). A fee and a return reduction that exclude the same number of students therefore produce different participant pools.
 
-## Decisions that differ from the original brief
+## Historical interpretation and policy design
 
-- **The 2015 jump does not calibrate duration.** It predates the May 2016 rule. It disciplines short-run supply together with the cell accounting (91% of 2015 growth was in continuing cells, 54% by 2019). Duration is identified from the 2008/2011/2012 entry effects, with the 2016 contrast as an overidentification check. The model predicts a 2016 effect of about 0.09, inside the estimate's CI of [-0.038, 0.156].
-- **The processing-uncertainty result has a condition with real content.** Dispersion lowers expected surplus only if mean processing ends before the midpoint between the start date and the hiring deadline. In the high-friction corner (μ_τ = 5 months, deadline 2.5 months) dispersion *raises* expected surplus, because only an early draw saves the match. The checks report this reversal.
-- **Proposition 4 is stated as a testable prediction.** The audit's finance interactions have intervals that include zero. The 38.3% → 34.3% share shift calibrates the ratio of slack capacity (0.658), and the finance interactions enter as inequalities. The fee prediction (top-capacity share rises; rationed programs refill from wealthier applicants in their queues) can be checked once the rule takes effect.
-- **Extrapolating duration elasticities understates the fee's effect (Corollary 2).** Duration reforms move the liquidity margin by o·θ < 1 per dollar of value; a fee moves it by 1/χ ≥ 1. Applying the duration semi-elasticity to the fee is a lower bound.
-- **Fee design (Proposition 5).** For global welfare, deferred payroll ≥ employer-at-start ≥ upfront. A 12-month OPT window may not carry $70k on payroll, in which case the hybrid applies. For U.S.-resident welfare, the upfront fee wins only through the hold-up incidence it places on students without offers. The rule's accountability rationale is modeled in Remark 3.
+The 2015 increase predates the May 2016 reform. The production fit uses the master's entry contrast and holds the additional 2016 duration contrast out. The baseline prediction is 0.0666, compared with 0.0592 (SE 0.0494). A separate outcome cutoff through 2014 yields 0.0574. The confidence interval is wide enough to include zero.
 
-## Reference numbers (illustrative, not results)
+A hiring deadline makes processing dispersion consequential even when mean processing time is fixed. Its effect depends on the position of the deadline in the timing distribution. The public processing medians discipline the center. The deadline and dispersion remain sensitivity parameters. The two-group queue model uses the historical relative growth ratio of 0.658 as a descriptive local supply target. The observed continuous financial interactions remain external evidence.
 
-These come from the reference parameters, which are placeholders until the TO_FILL entries are pulled. They show how the mechanisms scale, not what the counterfactual will find.
+The theory compares anticipated match value, hold-up, and cash thresholds. Production reports effects in each of three regimes and shows how per-recommendation and aggregate-revenue comparisons differ. All welfare rankings depend on the chosen population, budget and transfer accounting.
 
-| Regime | Timing exclusion | Rule Δln N (model) | Duration-elasticity extrapolation | Δ top share |
-|---|---|---|---|---|
-| Low friction | 0.20 | −0.09 | −0.02 | +0.012 |
-| Baseline | 0.48 | −0.22 | −0.04 | +0.020 |
-| High friction | 0.62 | −0.57 | −0.34 | +0.022 |
+## Production calibration, November 22, 2026
 
-## Handoff to the empirical team
+The [quantitative manuscript](../research_audit_2026-10-27/manuscript_blueprint.md) reports the finite-fee experiments in 2024 dollars. The [source audit](../research_audit_2026-10-27/calibration_input_audit.md) gives the observed populations, denominators, and proxy definitions. The [parameter map](calibration_map.yaml) supplies the current public inputs.
 
-1. **TO_FILL entries in the YAML:** USCIS I-765 (c)(3) approval rates (p); DOL OFLC LCA/PERM entry wages by SOC and wage level (w); USCIS H-1B registration and selection counts (λ); IPEDS tuition margins (m_u); Open Doors graduate funding sources (liquidity discipline).
-2. **VERIFY entries:** the processing-time snapshots are third-party readings of the USCIS tool, so re-pull them from the official tool. Also verify the premium processing fee ($1,780) and the status of the $100k H-1B payment.
-3. **Confirm that "Level 12" in `icpsr_pooled.md` means all award levels.** M1 and M2 assume it does.
-4. **Replace the reference population** in `draw_population` (wage spread, the W liquidity premium, the 0.38 W share) with IPEDS/Open Doors-based distributions. Keep the function signatures so `--check` still runs.
-5. **Run the counterfactual list** in `calibration_map.yaml → counterfactuals` across all three regimes and the σ_τ, o, ℓ, and κ grids.
+The authors label Level 12 “Total Degrees.” It combines associate’s, bachelor’s, master’s and harmonized doctorates. Certificates enter Level 15. The primary production calibration uses the master’s estimate (0.1913), the pooled degree estimate (0.1667) as a sensitivity, and a second fit using only outcomes through 2014. Historical estimates are in asinh awards. The simulation uses log enrollment changes as an explicit measurement bridge.
 
-## Open theory items
+Run Stage 6 using Python 3.12 after restoring the project data and preceding panels:
 
-- Endogenous timing of the recommendation (Remark 1). Waiting for an offer turns part of the timing exclusion into delay.
-- The extension fee is in reduced form (Corollary 1, and `F2_value` in the code). A two-stage solve would be more precise.
-- The literature positioning paragraph and citations are not drafted yet. They belong with the literature review.
+```sh
+python scripts/06_production_counterfactuals.py --refresh-inputs
+python theory/model_reference.py --check
+```
+
+The production module imports the reference eligibility gates, normal timing integrals, surplus and continuation primitives. It integrates the two offer states, conditions renewal on reaching a job, and uses matched DOL wage and prevailing-level records. The source code implements the extensions needed for a balanced financing pool, exact DHS projected wage-level probabilities, conditional renewal, risk accounting, and a common aggregate-revenue comparison. The independent [validation table](../research_audit_2026-10-27/tables/production_validation.md) reports the second-seed and reference-supply checks. The original reference checks remain in [checks.json](checks.json).
+
+## Unmeasured behavioral margins
+
+Residual cash, an employer commitment before recommendation, institutional appropriations for fee support, and hiring deadlines remain sensitivity inputs. Graduate funding categories supply no cash-balance distribution. The production model uses risk-neutral participation and a separate student risk adjustment in welfare. A forward-looking recommendation date, a general-equilibrium wage response and an estimated distribution of canceled offers would require additional evidence.
