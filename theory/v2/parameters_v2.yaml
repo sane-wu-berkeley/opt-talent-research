@@ -126,6 +126,19 @@ task11:
   scenarios: {offer_share: [0.25, 0.5, 0.75], selffin_share: sevis/buffer-ge-fee, pi_w: 0.5}
   frontier_grid: {offer_share: "0:1:0.05", selffin_share: "0:1:0.05", pi_w: [0.25, 0.5, 0.75]}
   deferred_design: "per-participant payroll charge, equal net revenue; capacity at 25 percent of 12- and 36-month payroll"
+  sensitivity_mid:
+    entry_wage_alt:
+      value_k_month: 6.25
+      source: "NCSES NSCG 2023 (NSF 25-322, Table 4-2): median salary, full-time employed non-U.S. citizens aged <= 29, all occupations, $75,000"
+      method: "rescale LCA draws so the weighted median (lca/stem-p50 = 8.83) equals 6.25; nominal 2023 dollars, not CPI-adjusted"
+      keys: "cond/x-w75-{access,price,liq,holdup,netrev,mvpf,mvpfus,floor}"
+    h1b_charge:
+      status: "SENSITIVITY_ONLY (baseline Gamma(H) unpenalized: USCIS 20-Oct-2025 guidance exempts in-country change of status; D. Mass. vacatur 8-Jun-2026; 1st Cir. stay denied 24-Jul-2026)"
+      h100: "100 nominal $k per H-1B request (2025 proclamation if enforced; upper bound for graduates who must use consular processing)"
+      h103: "103.265 nominal $k per cap-subject petition (DHS NPRM 25-Aug-2026, USCIS-2026-0298; covers change of status; not final)"
+      deflator: "pol/fee-init-real / pol/fee-init-nom"
+      mechanics: "request filed iff 72 * z > charge; charge reduces joint surplus; charges lost on excluded graduates enter FE with weight (1 - xi)"
+      keys: "cond/x-{h100,h103}-{access,price,liq,holdup,netrev,mvpf,mvpfus}"
   outputs: [calibration_v2/frontier_grid.csv, calibration_v2/task11_scenarios.csv, calibration_v2/task11_floor_grid.csv, calibration_v2/task11_meta.json, "paper/v2_numbers.tex block E"]
 
 outputs_required:

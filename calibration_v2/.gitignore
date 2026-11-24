@@ -23,3 +23,26 @@
 !/task11_floor_grid.csv
 !/task11_takeup.csv
 !/task11_control_switching.csv
+# Frictions phase (institution DiD, delay and currency tests, external benchmarks): aggregate tables only.
+# Program-level and country-month parquet files and the downloaded IMF mirror stay local.
+/frictions/*.parquet
+/frictions/raw/
+!/frictions/p1_inst_did.csv
+!/frictions/p1_event_study.csv
+!/frictions/p1_event_study_robust.csv
+!/frictions/p1_pretrend_tests.csv
+!/frictions/p2_liquidity_delay.csv
+!/frictions/p2_first_stage.csv
+!/frictions/fx_delay.csv
+!/frictions/fx_citizen_currency_map.csv
+!/frictions/bench_opendoors_graduate_funding.csv
+!/frictions/bench_external.csv
+# Phase A fee-shock designs: aggregate tables only (nationality-month panel stays local).
+/fees/*.parquet
+!/fees/a1_fee_shocks.csv
+!/fees/au_results.csv
+!/fees/au_event_485_gdpdose.csv
+!/fees/au_event_485_exempt.csv
+!/fees/au_event_asean.csv
+!/fees/au_national.csv
+!/fees/phaseA_summary.csv

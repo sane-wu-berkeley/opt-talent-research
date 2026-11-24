@@ -84,8 +84,11 @@ rest who can pay the fee themselves ($\nu$), and the probability that an offer a
 the filing window ($\pi_w$). Baseline valuation; offer holders are treated as financed, which
 understates exclusion (Proposition~\ref{prop:missing}(b)). The dashed line is the share of I-20
 records that document funds net of first-year costs above the fee, \V{sevis/buffer-ge-fee}
-percent, shown as a reference rather than an estimate. Circles mark the scenarios of
-Table~\ref{tab:scenarios}. Source: calibration\_v2/frontier\_grid.csv.}
+percent, shown as a reference rather than an estimate. The light band between the dotted
+lines is the range of the offer share bracketed by the external benchmarks of
+Table~\ref{tab:bench}, $[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$;
+it is a bracket, not an estimate. Circles mark the scenarios of Table~\ref{tab:scenarios}.
+Source: calibration\_v2/frontier\_grid.csv.}
 \end{figure}
 
 Table~\ref{tab:scenarios} fixes $\nu$ at the I-20 reference and $\pi_w$ at one-half, and varies
@@ -141,6 +144,8 @@ not combine them.
 % ----------------------------------------------------------------------
 \subsection{Schools and seat allocation}\label{sec:quant-schools}
 
+The historical response identifies a demand response net of seat supply, not the curvature of
+seat costs (Proposition~\ref{prop:schools}(e)), so I report the two limits that bracket it.
 Under the rationed benchmark, a program with a waitlist passes the fee on, keeps its tuition and
 fills its seats (Proposition~\ref{prop:schools}(a)). The fee then falls on graduates and, through
 bargaining, on employers: at the mid scenario graduates bear
@@ -154,6 +159,23 @@ seats are not rationed, and it requires cash at recommendation that the thinnest
 Table~\ref{tab:finance} cannot supply. The Unclassified group includes established public
 institutions as well as new program cells, so assigning it a single financing capacity would
 conflate missing historical data with financial distress.
+
+At the other limit, seats cost a constant amount and tuition clears them. Absorption then turns
+on Proposition~\ref{prop:schools}(c): a passed-on fee costs a prospective OPT user
+\$\V{cond/w-mid-stu} thousand at the mid scenario, more than the expected fee of
+\$\Vdataexpr{\ChiF}{1} thousand, because a passed-on fee excludes graduates and exclusion destroys
+the whole match. An unrationed program whose students would request OPT therefore absorbs the fee
+if it can finance it. It raises tuition at entry by the share $1-\Lambda$ of the expected fee and
+pays the rest from its margin at recommendation, so no graduate is excluded at that date and the
+liquidity requirement moves to admission, where the I-20 rules already measure it. Enrollment then
+falls by the absorbed fee relative to the value of the 2008 extension, with $\Lambda$ and $m$
+cancelling as in Proposition~\ref{prop:bound}: by at least \V{cond/x-unr-floor} percent, or
+\V{cond/x-unr-floor-bal} percent on continuously reported programs, more than the floor under
+rationing because the school, unlike an employer, cannot be made to share the fee. Programs whose
+margins and committed resources fall short of the cash due at recommendation cannot absorb, and
+for them the pass-through outcome of the conditional evaluation applies. Between the two limits,
+convex seat costs scale the historical and the fee responses by the same factor, so the floors are
+unchanged to first order while tuition absorbs part of each change.
 
 % ----------------------------------------------------------------------
 \subsection{Curricular practical training}\label{sec:quant-cpt}
@@ -180,6 +202,20 @@ quarter do, because exclusion destroys the whole value of a match while revenue 
 participants. Table~\ref{tab:sens} varies one assumption at a time. Valuing only the OPT window
 gives the smallest cost, \V{cond/mvpf-mid-opt}; a lower replacement share or a zero outside option
 gives the largest. Every entry exceeds one, the cost of a lump-sum transfer.
+
+Table~\ref{tab:sens-wage} changes the entry wage and the H-1B continuation. Rescaling the LCA
+wage draws so that their median equals the NSCG all-occupation median for young non-citizens,
+\$\V{bench/nscg-all},000 a year, leaves exclusion at \V{cond/x-w75-access} percent: price
+exclusion stays at \V{cond/x-w75-price} percent because continuation still lifts every match above
+the expected fee, so the exclusion that remains is liquidity exclusion. Lower wages shrink what an
+excluded graduate loses, and the MVPF falls to \V{cond/x-w75-mvpf}; the floor on the fall in demand
+rises to \V{cond/x-w75-floor} percent because the extension it is measured against is worth less.
+Charging every H-1B request \$100,000, the 2025 payment if graduates had to obtain visas abroad, or
+\$103,265, the proposed fee on every cap-subject petition, changes neither exclusion nor the MVPF
+materially: six years of surplus exceed either charge for nearly every graduate, and the charges
+lost when graduates are excluded lower net revenue to \$\V{cond/x-h103-netrev} thousand.
+
+
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Welfare accounts of the proposed schedule (\$1,000 per prospective OPT user)}\label{tab:welfare}
@@ -215,5 +251,27 @@ OPT window only & \V{cond/mvpf-mid-opt} & Bargaining $\beta=0.85$ & \V{cond/mvpf
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} MVPF of upfront collection with $\omega=1$, changing one assumption at a
 time from the baseline of Table~\ref{tab:welfare}.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Entry-wage and continuation sensitivity at the mid scenario}\label{tab:sens-wage}
+\begin{tabular}{lrrrrr}\toprule
+& \multicolumn{3}{c}{Lose OPT access (\%)} & \multicolumn{2}{c}{MVPF}\\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+& Total & Price & Liquidity & $\omega=1$ & $\omega=0$\\\midrule
+Baseline (LCA median \$\Vdataexpr{12*\Vraw{lca/stem-p50}}{0},000) & \V{cond/x-base-access} & \V{cond/x-base-price} & \V{cond/x-base-liq} & \V{cond/x-base-mvpf} & \V{cond/x-base-mvpfus}\\
+Entry wage at the NSCG median (\$\V{bench/nscg-all},000) & \V{cond/x-w75-access} & \V{cond/x-w75-price} & \V{cond/x-w75-liq} & \V{cond/x-w75-mvpf} & \V{cond/x-w75-mvpfus}\\
+\$100,000 per H-1B request & \V{cond/x-h100-access} & \V{cond/x-h100-price} & \V{cond/x-h100-liq} & \V{cond/x-h100-mvpf} & \V{cond/x-h100-mvpfus}\\
+\$103,265 per H-1B request & \V{cond/x-h103-access} & \V{cond/x-h103-price} & \V{cond/x-h103-liq} & \V{cond/x-h103-mvpf} & \V{cond/x-h103-mvpfus}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Mid scenario of Table~\ref{tab:welfare}. Price exclusion: joint surplus below
+the expected fee. Liquidity exclusion: the remainder, graduates who reach the end of the filing
+window with neither an offer nor the cash. The NSCG row rescales the LCA draws by
+\V{cond/x-w75-scale} so that their weighted median equals \$6,250 a month (nominal 2023 dollars).
+The H-1B rows charge each request the nominal amount deflated to 2024 dollars; a request is filed
+only if six years of joint surplus exceed the charge, which comes out of the joint surplus, and the
+charges lost on excluded graduates enter FE. The \$100,000 payment does not apply to changes of
+status inside the United States \citep{uscis2025h1b}; the \$103,265 fee is proposed
+\citep{h1bnprm2026}.
 \end{tablenotes}\end{threeparttable}\end{table}
 \FloatBarrier

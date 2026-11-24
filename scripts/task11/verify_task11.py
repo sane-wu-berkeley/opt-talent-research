@@ -180,6 +180,85 @@ ctrl = sw.loc["control (unlisted through 2014)"]
 check("no post-2008 fall of nonresident relative to domestic awards in control fields", ctrl.ci_low > 0 or ctrl.mean_post_deviation >= 0,
       f"{ctrl.mean_post_deviation:.3f} (SE {ctrl.se:.3f})")
 
+# ---- B4-B5 sensitivity rows: lower entry wage and per-petition H-1B charges ----------------
+def build(yv, charge):
+    """Arrays for one valuation; an H-1B request is filed only if 72 months of joint surplus exceed the charge."""
+    Yb = np.concatenate([yv, yv]); ub = (1 - gam) * (1 - tax) * Yb; zb = ub / beta
+    hb = np.concatenate([np.full_like(yv, h12), np.full_like(yv, h36)])
+    fb = (72 * zb > charge).astype(float)
+    nb = H + 72 * hb * fb
+    hr = charge * hb * fb
+    Sb = zb * nb - hr
+    return dict(Y=Yb, u=ub, z=zb, n=nb, hr=hr, S=Sb, V=beta * Sb)
+
+
+def outcome_x(A, o, nu_, pw):
+    S_, V_, z_, u_, Y_, n_, hr = A["S"], A["V"], A["z"], A["u"], A["Y"], A["n"], A["hr"]
+    viable = S_ >= chif; band = viable & (beta * S_ < chif); clear = viable & ~band
+    okw = S_ - z_ * do >= chif; oke = beta * (S_ - z_ * de) >= chif
+    wants = pw * (1 - beta) * chif >= u_ * (pw * do + (1 - pw) * de)
+    sub = np.where(H == 36, chi2F2, 0.0)
+    pr = dict(offer_now=o * viable,
+              wait_offer=(1 - o) * ((1 - nu_) * pw * okw + nu_ * (band * pw * okw + (clear & wants) * pw * okw)),
+              alone_now=(1 - o) * nu_ * (clear & ~wants),
+              alone_end=(1 - o) * nu_ * (clear & wants) * (1 - pw) * oke)
+    excl = 1 - sum(pr.values()); part = 1 - excl
+    stu = (pr["offer_now"] * beta * chif + pr["wait_offer"] * (beta * chif + u_ * do) + pr["alone_now"] * chif
+           + pr["alone_end"] * (chif + u_ * de) + part * beta * sub + excl * V_)
+    emp = (pr["offer_now"] * (1 - beta) * chif + pr["wait_offer"] * ((1 - beta) * chif + (1 - beta) * z_ * do)
+           + pr["alone_end"] * (1 - beta) * z_ * de + part * (1 - beta) * sub + excl * (1 - xi) * (1 - beta) * S_)
+    fe = (pr["wait_offer"] * tax * Y_ * do + pr["alone_end"] * tax * Y_ * de
+          + excl * (1 - xi) * (tax * Y_ * n_ + hr))
+    rev = part * (chif + sub)
+    holdup = (1 - o) * nu_ * band * (1 - pw * okw)
+    agg = lambda x: float(w2 @ x)
+    return dict(access=100 * agg(excl), price=100 * agg(~viable), holdup=100 * agg(holdup),
+                stu=agg(stu), emp=agg(emp), fe=agg(fe), rev=agg(rev))
+
+
+med = float(y[np.searchsorted(np.cumsum(w), 0.5)])          # y is sorted with weights w
+check("LCA weighted median matches lca/stem-p50", close(med, K["lca/stem-p50"], 1e-6), f"{med:.4f}")
+sc = 6.25 / med
+check("B4 wage scale = 6.25 / LCA median", close(sc, K["cond/x-w75-scale"], 1e-6), f"{sc:.4f}")
+defl = K["pol/fee-init-real"] / K["pol/fee-init-nom"]
+var = {"base": build(y, 0.0), "w75": build(y * sc, 0.0), "h100": build(y, 100 * defl), "h103": build(y, 103.265 * defl)}
+r0 = outcome_x(var["base"], .5, nu, .5)
+check("sensitivity base row reproduces the mid scenario", close(r0["access"], K["cond/access-mid"], 1e-6, rel=True)
+      and close((r0["stu"] + r0["emp"]) / (r0["rev"] - r0["fe"]), (K["cond/w-mid-stu"] + K["cond/w-mid-emp"]) /
+                (K["cond/w-mid-rev"] - K["cond/w-mid-fe"]), 1e-6, rel=True))
+for tag, A in var.items():
+    r = outcome_x(A, .5, nu, .5)
+    nr = r["rev"] - r["fe"]
+    for name, val, digits_tol in (("access", r["access"], 1e-6), ("price", r["price"], 1e-6),
+                                  ("liq", r["access"] - r["price"], 1e-6), ("holdup", r["holdup"], 1e-6),
+                                  ("netrev", nr, 1e-6), ("mvpf", (r["stu"] + r["emp"]) / nr, 1e-6),
+                                  ("mvpfus", r["emp"] / nr, 1e-6)):
+        key = K[f"cond/x-{tag}-{name}"]
+        check(f"B4-B5 {tag}: {name} reproduced", close(val, key, max(digits_tol, 1e-6), rel=True) or abs(val - key) < 1e-6,
+              f"{val:.6f} vs {key:.6f}")
+check("H-1B charges lower net revenue (lost charges on excluded graduates)",
+      K["cond/x-h103-netrev"] < K["cond/x-h100-netrev"] < K["cond/x-base-netrev"])
+# lower wage: floor at the same grid; closed form E[beta*min(S, chi f)] / dV with scaled draws
+fl = []
+for b_ in (0.75, 0.80, 0.85):
+    for g_ in (0.0, 0.25, 0.5):
+        for acc in ("opt", "cont"):
+            Yl = np.concatenate([y * sc, y * sc]); zl = (1 - g_) * Yl / b_
+            nl = H + (72 * np.concatenate([np.full_like(y, h12), np.full_like(y, h36)]) if acc == "cont" else 0)
+            Sl = zl * nl
+            ybl = float(w @ (y * sc))
+            dvl = (1 - g_) * ybl * (17 + (72 * (h36 - h12) if acc == "cont" else 0))
+            fl.append(100 * b08 * float(w2 @ (b_ * np.minimum(Sl, chif))) / dvl)
+check("B4 floor at the lower wage reproduced (closed form, same tolerance as the floor grid)", close(min(fl), K["cond/x-w75-floor"], 2e-3, rel=True),
+      f"{min(fl):.5f} vs {K['cond/x-w75-floor']:.5f}")
+check("B4 floor rises when wages fall (smaller extension value)", K["cond/x-w75-floor"] > K["cond/floor-head"])
+unr = 100 * b08 * chif / (ybar * (17 + 72 * dh))
+check("B2 unrationed-absorption floor = headline / 0.75 (closed form)", close(unr, K["cond/x-unr-floor"], 1e-3, rel=True)
+      and close(K["cond/x-unr-floor"], K["cond/floor-head"] / 0.75, 1e-3, rel=True), f"{unr:.4f}")
+check("B2 balanced-cell version", close(100 * K["hist/entry08-bal"] * chif / (ybar * (17 + 72 * dh)), K["cond/x-unr-floor-bal"], 1e-3, rel=True))
+check("B2 Prop 3(c) at mid: passed-on loss exceeds chi f, so unrationed programs absorb", K["cond/w-mid-stu"] > chif,
+      f"{K['cond/w-mid-stu']:.1f} vs {chif:.1f}")
+
 fails = 0
 for name, ok, detail in results:
     fails += not ok

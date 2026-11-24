@@ -1,0 +1,226 @@
+citizen,n,currency,excluded_regime
+india,431067,INR,False
+china,428188,CNY,False
+republic of korea (south korea),48069,KRW,False
+taiwan,39233,TWD,False
+saudi arabia,37469,SAR,False
+canada,33927,CAD,False
+nigeria,16976,NGN,False
+japan,14368,JPY,False
+brazil,14060,BRL,False
+mexico,13313,MXN,False
+thailand,13258,THB,False
+nepal,12357,NPR,False
+france,11107,EUR,False
+turkey,10075,TRY,False
+germany,10051,EUR,False
+vietnam,9808,VND,False
+united kingdom,9201,GBP,False
+colombia,9015,COP,False
+iran,7819,IRR,True
+pakistan,7255,PKR,False
+bangladesh,7184,BDT,False
+spain,6733,EUR,False
+italy,6435,EUR,False
+indonesia,5829,IDR,False
+russia,5773,RUB,False
+venezuela,5649,VED,True
+ghana,5254,GHS,False
+singapore,5113,SGD,False
+philippines,4485,PHP,False
+hong kong,4001,HKD,False
+peru,3948,PEN,False
+kenya,3891,KES,False
+australia,3740,AUD,False
+malaysia,3535,MYR,False
+chile,3420,CLP,False
+mongolia,2777,MNT,False
+israel,2771,ILS,False
+jamaica,2745,JMD,False
+jordan,2594,JOD,False
+argentina,2531,ARS,False
+greece,2460,EUR,False
+egypt,2416,EGP,False
+ecuador,2379,USD,False
+sri lanka,2267,LKR,False
+lebanon,2186,LBP,True
+kazakhstan,2138,KZT,False
+kuwait,1960,KWD,False
+south africa,1954,ZAR,False
+switzerland,1914,CHF,False
+norway,1894,NOK,False
+ukraine,1894,UAH,False
+poland,1806,PLN,False
+netherlands,1731,EUR,False
+ethiopia,1721,ETB,False
+libya,1693,LYD,True
+morocco,1626,MAD,False
+belgium,1531,EUR,False
+sweden,1492,SEK,False
+trinidad and tobago,1428,TTD,False
+austria,1365,EUR,False
+"bahamas, the",1363,BSD,False
+cameroon,1289,XAF,False
+ireland,1272,EUR,False
+bulgaria,1243,EUR,False
+uganda,1212,UGX,False
+romania,1159,RON,False
+new zealand,1154,NZD,False
+zimbabwe,1141,ZWG,True
+honduras,1116,HNL,False
+costa rica,1081,CRC,False
+dominican republic,1064,DOP,False
+portugal,1063,EUR,False
+denmark,1061,DKK,False
+serbia,995,RSD,False
+cote d'ivoire,994,XOF,False
+tanzania,968,TZS,False
+panama,965,USD,False
+uzbekistan,906,UZS,False
+united arab emirates,872,AED,False
+guatemala,812,GTQ,False
+azerbaijan,742,AZN,False
+hungary,737,HUF,False
+bolivia,737,BOB,False
+rwanda,712,RWF,False
+burma,700,MMK,True
+czech republic,661,CZK,False
+georgia,579,GEL,False
+syria,575,SYP,True
+albania,570,ALL,False
+el salvador,556,USD,False
+croatia,526,EUR,False
+iceland,498,ISK,False
+tunisia,490,TND,False
+iraq,475,IQD,False
+zambia,474,ZMW,False
+congo (kinshasa),473,CDF,False
+finland,469,EUR,False
+haiti,461,USD,False
+slovakia,421,EUR,False
+armenia,409,AMD,False
+cambodia,404,KHR,False
+angola,402,AOA,False
+senegal,402,XOF,False
+burkina faso,387,XOF,False
+cyprus,379,EUR,False
+paraguay,365,PYG,False
+liberia,349,LRD,False
+oman,345,OMR,False
+malawi,333,MWK,False
+kyrgyzstan,330,KGS,False
+uruguay,330,UYU,False
+sudan,326,SDG,True
+mali,316,XOF,False
+nicaragua,314,NIO,False
+barbados,308,BBD,False
+belize,303,BZD,False
+bahrain,295,BHD,False
+belarus,295,BYN,False
+lithuania,287,EUR,False
+macau,274,MOP,False
+qatar,273,QAR,False
+macedonia,269,,False
+saint lucia,269,,False
+moldova,253,MDL,False
+dominica,247,XCD,False
+west bank,246,ILS,False
+algeria,243,DZD,False
+guyana,241,GYD,False
+bermuda,238,BMD,False
+grenada,232,XCD,False
+turkmenistan,223,TMT,True
+latvia,212,EUR,False
+afghanistan,210,AFN,False
+yemen,206,YER,False
+benin,206,XOF,False
+slovenia,198,EUR,False
+"gambia, the",193,GMD,False
+gabon,193,XAF,False
+bosnia and herzegovina,191,BAM,False
+botswana,181,BWP,False
+saint kitts and nevis,177,XCD,False
+tajikistan,176,TJS,False
+kosovo,169,EUR,False
+sierra leone,168,SLE,False
+eritrea,162,ERN,False
+estonia,156,EUR,False
+antigua and barbuda,155,XCD,False
+togo,152,XOF,False
+mauritius,151,MUR,False
+luxembourg,142,EUR,False
+madagascar,136,MGA,False
+bhutan,126,BTN,False
+niger,99,XOF,False
+congo (brazzaville),96,XAF,False
+saint vincent and the grenadines,92,XCD,False
+montenegro,91,EUR,False
+cayman islands,90,KYD,False
+burundi,82,BIF,False
+namibia,80,ZAR,False
+mozambique,77,MZN,False
+gaza strip,71,ILS,False
+swaziland,69,SZL,False
+cape verde,64,,False
+cuba,63,CUP,True
+guinea,61,GNF,False
+equatorial guinea,59,XAF,False
+chad,53,XAF,False
+mauritania,51,MRU,False
+suriname,50,SRD,False
+papua new guinea,47,PGK,False
+fiji,46,FJD,False
+brunei,42,,False
+british virgin islands,41,USD,False
+south sudan,37,SSP,True
+aruba,35,AWG,False
+malta,30,EUR,False
+curacao,29,XCG,False
+turks and caicos islands,27,USD,False
+lesotho,26,ZAR,False
+netherlands antilles,24,ANG,False
+laos,24,LAK,False
+monaco,18,EUR,False
+new caledonia,18,XPF,False
+maldives,16,MVR,False
+samoa,15,WST,False
+tonga,15,TOP,False
+guinea-bissau,13,XOF,False
+stateless,12,,False
+andorra,12,EUR,False
+somalia,12,SOS,False
+seychelles,12,SCR,False
+anguilla,10,XCD,False
+saint martin,10,,False
+solomon islands,10,SBD,False
+liechtenstein,10,CHF,False
+central african republic,9,XAF,False
+djibouti,8,DJF,False
+comoros,8,KMF,False
+faroe islands,6,DKK,False
+sint maarten,6,XCG,False
+serbia and montenegro,6,,False
+french polynesia,6,XPF,False
+gibraltar,5,GIP,False
+kiribati,4,AUD,False
+sao tome and principe,4,STN,False
+niue,4,,False
+isle of man,3,GBP,False
+reunion,3,EUR,False
+san marino,3,ITL,False
+unknown,3,,False
+timor-leste,2,USD,False
+western sahara,2,,False
+bassas da india,2,,False
+montserrat,2,XCD,False
+christmas island,2,,False
+palau,2,USD,False
+tokelau,1,,False
+tuvalu,1,AUD,False
+vanuatu,1,VUV,False
+"micronesia, federated states of",1,USD,False
+nauru,1,,False
+jan mayen,1,,False
+tromelin island,1,,False
+guernsey,1,GBP,False
+guadeloupe,1,,False

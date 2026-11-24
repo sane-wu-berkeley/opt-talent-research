@@ -43,7 +43,8 @@ python paper/check_v2_numbers.py --list
 | Figure | Source |
 |---|---|
 | `figures/historical_event.pdf` | `build_exhibits.py` (empirical event study) |
-| `figures/frontier.pdf` (Figure 2) | `python paper/build_frontier.py`, from `calibration_v2/frontier_grid.csv` (Task 11) |
+| `figures/frontier.pdf` (Figure 3) | `python paper/build_frontier.py`, from `calibration_v2/frontier_grid.csv` (Task 11) and the benchmark bracket keys `bench/o-lo`, `bench/o-hi` |
+| `figures/inst_event.pdf` (Figure 1) | `python paper/build_inst_event.py`, from `calibration_v2/frictions/p1_event_study_robust.csv` |
 | Break-even share (Figure 3) | pgfplots, from block E |
 
 Figure 2 plots access loss over the offer share and the self-financing share, one panel per offer-arrival probability, with the I-20 share as a labeled reference line. It is stamped PROVISIONAL while block E is provisional. Without the grid file the script draws the closed form `100(1-o)(1-nu)(1-pi_w)`.

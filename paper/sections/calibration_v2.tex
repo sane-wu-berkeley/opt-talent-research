@@ -25,11 +25,11 @@ the full range of the shares the records cannot reveal.
 Parameter & Symbol & Role & Source or values \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Not identified by public records; reported over their range}}\\
-Offer share at recommendation & $o$ & full range & $[0,1]$; scenarios at 25, 50, 75 percent\\
-Self-financing share without an offer & $\nu$ & full range & $[0,1]$; I-20 reference \V{sevis/buffer-ge-fee} percent\\
+Offer share at recommendation & $o$ & full range & $[0,1]$; benchmarks bracket $[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$; scenarios at 25, 50, 75 percent\\
+Self-financing share without an offer & $\nu$ & full range & $[0,1]$; benchmarks bracket $[\Vdataexpr{\Vraw{sevis/buffer-ge-fee}/100}{3},\Vdataexpr{\Vraw{bench/nu-hi}/100}{2}]$; I-20 reference \V{sevis/buffer-ge-fee} percent\\
 Offer arrival during the wait & $\pi_w$ & grid & $\{0.25,0.5,0.75\}$\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Measured}}\\
-Entry wage, levels I--II & $Y_i$ & measured & LCA filings, FY2023--25 \citep{lca2025}\\
+Entry wage, levels I--II & $Y_i$ & measured & LCA filings, FY2023--25 \citep{lca2025}; NSCG check \citep{nscg2023}\\
 STEM extension use & $r_x$ & measured & SEVIS, FY2008--14 graduates \citep{optobservatory}\\
 H-1B continuation & $h$ & measured & SEVIS change-of-status requests; 72 months each\\
 Issuance probability & $p$ & measured & USCIS FY2025 decisions \citep{decision2025}\\
@@ -128,6 +128,59 @@ recommendation from savings, family, earnings or credit, and it bounds neither. 
 documented share only as a labeled reference point for $\nu$, the share of graduates without
 an offer who can pay the fee themselves, and report results for every $\nu$.
 
+\paragraph{External benchmarks.} Published statistics cannot identify either share, but they
+bracket them (Table~\ref{tab:bench}). For the offer share, the upper references come from
+populations with unusually strong placement: \V{bench/sed-tv} percent of temporary-visa
+research doctorates in 2024 had a definite commitment at graduation, including postdoctoral
+positions \citep{sed2024}, and in a leading computational-finance master's program in which
+most job seekers lacked permanent work authorization, \V{bench/cmu-offer} percent had an
+offer and \V{bench/cmu-accept} percent had accepted one by graduation \citep{cmu2025}. The lower
+reference comes from bachelor's graduates: more than \V{bench/nace-offer} percent of the
+class of 2026 held an offer at graduation \citep{nace2026}, and international graduates'
+post-graduation employment rate, \V{bench/intl-emp} percent against \V{bench/dom-emp} for
+domestic graduates, scales that to about
+\Vdataexpr{\Vraw{bench/nace-offer}*\Vraw{bench/intl-emp}/\Vraw{bench/dom-emp}}{0} percent
+\citep{interstride2025}. I therefore treat $o\in[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},
+\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$ as the bracket the evidence supports, shade it in
+Figure~\ref{fig:frontier}, and keep the scenarios at 0.25, 0.50 and 0.75; the low scenario lies
+just below the bracket. For the self-financing share, the documented buffer is a floor on
+paperwork, and family funding during study is a ceiling on what families could contribute:
+\V{bench/od-family} percent of international graduate students named personal and family
+funds as their primary source in 2024/25, and \V{bench/od-univ} percent a U.S.\ institution
+\citep{iie}. Private lenders that do not require a U.S.\ cosigner charge annual percentage
+rates around \V{bench/prodigy-apr} to \V{bench/mpower-apr} percent and lend against enrollment,
+for tuition and living costs, not for a fee due after the program ends
+\citep{mpower2026,prodigy2026}. The bracket for $\nu$,
+$[\Vdataexpr{\Vraw{sevis/buffer-ge-fee}/100}{3},\Vdataexpr{\Vraw{bench/nu-hi}/100}{2}]$, is
+wide, which is why the results are reported over all of it.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{External benchmarks for the unobserved shares and entry wages}\label{tab:bench}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}r@{}}\toprule
+Benchmark & Population & Value\\\midrule
+\multicolumn{3}{@{}l}{\emph{Offer share at recommendation, $o$}}\\
+Definite commitment at graduation \citep{sed2024} & Temporary-visa research doctorates, 2024 (2019) & \V{bench/sed-tv} (\V{bench/sed-tv-19})\\
+Offer / accepted offer by graduation \citep{cmu2025} & Computational-finance master's, 2025 & \V{bench/cmu-offer} / \V{bench/cmu-accept}\\
+Offer by graduation \citep{nace2026} & Bachelor's graduates, class of 2026 & $>$\V{bench/nace-offer}\\
+Employed after graduation, international / domestic \citep{interstride2025} & Bachelor's graduates & \V{bench/intl-emp} / \V{bench/dom-emp}\\\addlinespace
+\multicolumn{3}{@{}l}{\emph{Self-financing share without an offer, $\nu$}}\\
+Documented funds cover the fee & F-1 master's entry records, FY2010--22 & \V{sevis/buffer-ge-fee}\\
+Primary funding: family / U.S.\ institution \citep{iie} & International graduate students, 2024/25 & \V{bench/od-family} / \V{bench/od-univ}\\
+APR without a U.S.\ cosigner \citep{mpower2026,prodigy2026} & Enrolled international students & \V{bench/prodigy-apr}--\V{bench/mpower-apr}\\\addlinespace
+\multicolumn{3}{@{}l}{\emph{Entry wage, \$1,000 per year}}\\
+LCA levels I--II, STEM, median \citep{lca2025} & New H-1B positions, FY2023--25 & \Vdataexpr{12*\Vraw{lca/stem-p50}}{0}\\
+Median salary, full-time \citep{nscg2023} & Non-citizens aged $\le29$: all / S\&E / engineers & \V{bench/nscg-all} / \V{bench/nscg-se} / \V{bench/nscg-eng}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Percent unless stated. Doctorate commitments include postdoctoral
+positions. Non-citizens in the NSCG include permanent residents and all degree levels; the
+corresponding all-occupation median for U.S.\ citizens is \$\V{bench/nscg-cit-all},000.
+Section~\ref{sec:quant-welfare} evaluates the fee at the NSCG all-occupation median.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
 % ----------------------------------------------------------------------
 \subsection{Surplus, continuation, and taxes}\label{sec:calib-surplus}
 
@@ -162,10 +215,11 @@ carries no information. The fixed-effects slope has the expected sign but is sma
 imprecise; the instrumented specification fails the prespecified sign check. No tuition design
 supports extrapolation to a \$\V{pol/fee-init-nom},000 fee.
 
-\paragraph{Margins reject unrationed pricing.} Proposition~\ref{prop:schools}(d) supplies a
-test that needs no price elasticity. Under unrationed logit pricing, a program's margin times
-its entry response equals the value change that produced the response, scaled by
-$1/(1-\Lambda)$. Table~\ref{tab:pricing} applies the test to the 2008 extension. At the
+\paragraph{Margins reject unrationed pricing with a constant seat cost.}
+Proposition~\ref{prop:schools}(d) supplies a test that needs no price elasticity. Under
+unrationed logit pricing with a constant seat cost, a program's margin times its entry
+response equals the value change that produced the response, scaled by $1/(1-\Lambda)$.
+Appendix Table~\ref{tab:pricing} applies the test to the 2008 extension. At the
 sticker margins of Table~\ref{tab:finance}, the entry response of \V{hist/entry08} implies that
 seventeen additional months of work authorization were worth between
 \$\Vdataexpr{1000*\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{0} and
@@ -176,29 +230,14 @@ option of half that wage, the same months are worth about
 after tax. Reconciling the two requires programs to enroll nearly all of their potential
 applicants. The descriptive fixed-effects slope points the same way: read literally, it
 implies a markup of about \$\Vdataexpr{100/abs(\Vraw{ipeds/eta-fe})}{0},000 per year of
-charges. I therefore treat nonresident graduate programs as rationed
-(Proposition~\ref{prop:schools}(a)).
+charges. Convex seat costs weaken the test without overturning it: by
+Proposition~\ref{prop:schools}(e) the implied value rises by the factor
+$1+(1-\Lambda)NC''/m$, so a steep enough supply schedule can reconcile the response with the
+value of the months. The entry estimate identifies a relative demand response net of seat
+supply and cannot separate the two. I therefore take rationed programs as the baseline
+(Proposition~\ref{prop:schools}(a)) and report the unrationed limit alongside it
+(Section~\ref{sec:quant-schools}).
 
-\begin{table}[htbp]\centering\small
-\begin{threeparttable}\caption{What unrationed pricing implies about the 2008 extension}\label{tab:pricing}
-\begin{tabular}{lrrrr}\toprule
-& \multicolumn{2}{c}{Two-year margin (\$1,000)} & \multicolumn{2}{c}{Implied value of 17 months (\$1,000)}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Capacity quartile & Net & Sticker & $\Lambda\to0$ & $\Lambda=0.5$\\\midrule
-Q1 & \V{inst/margin-net-q1} & \V{inst/margin-sticker-q1} & \Vdataexpr{\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2}\\
-Q2 & \V{inst/margin-net-q2} & \V{inst/margin-sticker-q2} & \Vdataexpr{\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2}\\
-Q3 & \V{inst/margin-net-q3} & \V{inst/margin-sticker-q3} & \Vdataexpr{\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2}\\
-Q4 & \V{inst/margin-net-q4} & \V{inst/margin-sticker-q4} & \Vdataexpr{\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2}\\\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} By Proposition~\ref{prop:schools}(d), an unrationed program's margin
-$m$ and entry response $\Delta\ln N$ imply a value change of $m\Delta\ln N/(1-\Lambda)$. The
-response is the 2008 entry estimate, \V{hist/entry08}; the implied values use sticker margins.
-Net margins imply smaller values, and a negative margin is inconsistent with any positive
-markup. Margins are group medians from Table~\ref{tab:finance}. For comparison, seventeen months
-at the mean entry wage are worth \$\Vexpr{\Vraw{asm/months-ext08}*\Vraw{lca/stem-mean}}{0}
-thousand before tax with no outside option.
-\end{tablenotes}\end{threeparttable}\end{table}
 
 \paragraph{The historical response as a sufficient statistic.}
 Proposition~\ref{prop:bound} puts the 2008 response to a different use. Under a common logit

@@ -1,6 +1,6 @@
-\section{Institutions and historical evidence}\label{sec:evidence}
+\section{Institutions and evidence}\label{sec:evidence}
 
-\subsection{Work rights attach to a recommendation and a degree}
+\subsection{The setting}\label{sec:setting}
 
 Post-completion OPT permits an F-1 graduate to work for up to twelve months in employment
 related to her field. A designated school official (DSO) recommends the student in the
@@ -19,47 +19,134 @@ oversight requirements. A field added under an early list therefore moved from a
 a 29-month horizon, and a field already eligible in 2016 moved from 29 to 36 months. These
 are different treatments with different comparison groups \citep{ice2008,ice2016}.
 
-The 2026 proposal changes the price of the recommendation and the date at which it is paid.
-The school must pay before the DSO enters the recommendation and may pass the obligation to
-the student, to all students, or to employers; a DSO need not recommend a student and may
-decline to pay. A school may request a refund only if no authorization is issued. Delay is
-not a ground for a refund, and an authorization that arrives after the employer has moved on
-does not restore the fee. The subsequent fee applies to each later recommendation, including the STEM
-extension. The proposal's scope is limited to OPT and leaves curricular practical training
-(CPT) unaddressed, although the same document describes fraud in CPT as historically
-prevalent \citep{ice2026}. I analyze the path on which post-completion OPT is the first
-recommendation and the STEM extension the second. The schedule is separate from the
-\$100,000 payment introduced in 2025 for certain H-1B petitions.
+The 2026 proposal changes the price of the recommendation and the date at which it is paid
+\citep{ice2026}. It was published on October 8, 2026; comments closed on November 9, and DHS
+proposes that a final rule take effect 60 days after publication. The school must pay
+\$\V{pol/fee-init-nom},000 before the DSO enters a first recommendation and
+\$\V{pol/fee-sub-nom},000 before each later one, including the STEM extension. It may pass the
+obligation to the student, to all students, or to employers; a DSO need not recommend a
+student and may decline to pay. A school may request a refund only if no authorization is
+issued. Delay is not a ground for a refund, and an authorization that arrives after the
+employer has moved on does not restore the fee. The proposal's scope is limited to OPT and
+leaves curricular practical training (CPT) unaddressed, although the same document describes
+fraud in CPT as historically prevalent. I analyze the path on which post-completion OPT is the
+first recommendation and the STEM extension the second.
 
-\subsection{Treatment assignment on common awards}
+The value of OPT also depends on what follows it. A 2025 proclamation imposed a \$100,000
+payment on certain new H-1B petitions; USCIS guidance exempted petitions approved for a change
+of status inside the United States, the route an OPT graduate ordinarily takes, and a federal
+court vacated the guidance implementing the payment in June 2026, with a stay pending appeal
+denied in July \citep{proc2025,uscis2025h1b,dmass2026}. Separately, an August 2026 proposal
+would charge \$103,265 on every cap-subject H-1B petition, changes of status included
+\citep{h1bnprm2026}; it is not final. The baseline therefore leaves the H-1B continuation
+unpenalized, and Section~\ref{sec:quant-welfare} reports both charges as sensitivities.
 
-I use the annual IPEDS completions surveys \citep{ipeds} and the replication deposit for
-\citet{amuedo2026}. A field is a six-digit Classification of Instructional Programs (CIP)
-code. Historical designation lists name both individual degrees and entire families; a family
-listing makes its descendants eligible from the listing date, and a six-digit code ending in
-zeros can itself name a degree. I keep explicit codes, expand genuine family designations
-within the relevant dictionary, and date first eligibility from the dated lists.
-Appendix~\ref{app:data} documents taxonomy changes and ambiguous lineages.
+\subsection{Entry at the institution level}\label{sec:inst}
 
-For a direct comparison I hold the deposit's national awards panel, outcomes, and
-twenty-year balance restriction fixed \citep{icpsr}. Its 130,207 field--degree--year
-observations reconcile with the deposited inputs on all 27 count columns. The pooled
-total-degree sample contains 1,036 fields. The authors' level 12, \emph{Total Degrees},
-combines associate's, bachelor's, master's, and harmonized doctoral awards; the components
-add to the reported total in all 26,803 field-years. The domestic series is total awards less
-U.S. nonresident awards, so it covers more than U.S. citizens.
+The first question is whether the 2008 extension drew nonresident students into U.S.\
+master's programs at all. Field-level counts answer it only if a degree is reported under the
+same code before and after the event, and schools can relabel programs into newly eligible
+codes. I therefore aggregate first-major master's awards to the institution and year, so any
+movement of a program between codes within a school leaves the totals unchanged. The panel
+covers \V{inst/n-inst} institutions that awarded at least one nonresident master's degree in
+2004--07, observed through 2019 in the annual completions files \citep{ipeds,icpsr}.
+Exposure $E_i$ is the share of an institution's 2004--07 nonresident master's awards in fields
+on the 2008 list; it averages \V{inst/exp-mean} and is zero for more than half of
+institutions. I estimate
+\begin{equation}
+y_{it}=\alpha_i+\delta_{s(i)t}+b\,E_i\,\ind\{t\ge2008\}+b'E^{11/12}_i\,\ind\{t\ge2011\}+\varepsilon_{it},
+\label{eq:instdid}
+\end{equation}
+with institution effects, state-by-year effects, and standard errors clustered by
+institution. $E^{11/12}_i$ is the corresponding exposure to the 2011 and 2012 additions. The
+main outcome is the log nonresident share of master's awards,
+$\ln[(NR_{it}+0.5)/(TOT_{it}+1)]$; Table~\ref{tab:inst} also reports counts.
 
-The discrepancy arises in one merge. Electrical and electronics engineering, CIP 14.1001, is
-listed explicitly in 2008; by 2016 all of family 14 is listed. The deposited program first
-merges the family record with zeros for earlier years and then fills only missing values from
-the six-digit record, so the zeros survive and a degree eligible since 2008 enters the panel as
-first eligible in 2016. The same operation affects families 26, 27, and 40. Across the 1,457
-deposited codes that also appear in CIP 2010, 224 first-treatment years differ between the
-saved panel and the historical construction; 197 of the codes the panel places in 2016 have
-earlier dates, 143 of them in 2008. In the balanced sample the merge creates 154 fields first
-eligible in 2016. Reading the authors' own workbooks literally leaves none. Graduates in
-established fields did receive additional months in 2016, but that is the duration treatment,
-not entry.
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{Institution-level response to 2008 STEM-list exposure}\label{tab:inst}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{Log nonresident share} & \multicolumn{2}{c}{asinh awards} & Poisson\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}
+& 2004--14 & 2004--19 & $\ge10$ pre & Nonres. & Domestic & Nonres.\\
+& (1) & (2) & (3) & (4) & (5) & (6)\\\midrule
+Exposure $\times$ post-2008 & \V{inst/share14} & \V{inst/share19} & \V{inst/share14-10} & \V{inst/asinh14} & \V{inst/dom14} & \V{inst/ppml14}\\
+& (\V{inst/share14-se}) & (\V{inst/share19-se}) & (\V{inst/share14-10-se}) & (\V{inst/asinh14-se}) & (\V{inst/dom14-se}) & (\V{inst/ppml14-se})\\\addlinespace
+Pre-trend test, $p$ & \V{inst/pre-p-share} & \V{inst/pre-p-share} & \V{inst/pre-p-share10} & \V{inst/pre-p-asinh} & & \\
+Institutions & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst10}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0}\\
+Observations & \V{inst/n-obs14} & \V{inst/n-obs19} & & \V{inst/n-obs14} & \V{inst/n-obs14} & \\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Estimates of $b$ in \eqref{eq:instdid} with institution and
+state-by-year fixed effects; standard errors clustered by institution in parentheses. Exposure
+is the 2004--07 share of an institution's nonresident master's awards in fields on the 2008
+list; all specifications also control for exposure to the 2011--12 additions. Column~(3)
+keeps institutions with at least ten nonresident master's awards in 2004--07. Column~(6) is a
+Poisson regression of award counts. Pre-trend tests are joint $F$-tests that the 2004, 2005
+and 2006 event-study coefficients equal the 2007 reference (Figure~\ref{fig:instevent}).
+Domestic awards are total less nonresident awards. \textit{Source:} IPEDS first-major
+completions; dated STEM lists.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Column~(1) gives the main estimate. Moving from no exposure to full exposure raised the log
+nonresident share of an institution's master's awards by \V{inst/share14} (SE
+\V{inst/share14-se}) over 2004--14 and by \V{inst/share19} (SE \V{inst/share19-se}) over
+2004--19; at mean exposure the effect is \V{inst/share14-atmean}. Restricting to institutions
+with at least ten nonresident awards before 2008 gives \V{inst/share14-10} (SE
+\V{inst/share14-10-se}) and \V{inst/share19-10} (SE \V{inst/share19-10-se}). The share has
+flat pre-trends: the joint test of the 2004--06 coefficients gives $p=\V{inst/pre-p-share}$
+for all institutions and $p=\V{inst/pre-p-share10}$ for the larger ones.
+Figure~\ref{fig:instevent} shows the response appearing in 2008, rising to
+\V{inst/es-share-2012} by 2012, and fading after 2016.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.86\linewidth]{figures/inst_event.pdf}
+\caption{Institution-level event study of 2008 STEM-list exposure}\label{fig:instevent}
+\figurenotes{Coefficients on exposure interacted with year, 2007 reference (open diamond),
+with institution and state-by-year fixed effects and 95 percent intervals clustered by
+institution; all \V{inst/n-inst} institutions. The share outcome differences out shocks
+common to an institution's nonresident and domestic programs; the count outcome does not.}
+\end{figure}
+
+Counts fail the same test. Institutions with high exposure were losing nonresident master's
+students in 2004--07: the asinh count lies \V{inst/es-asinh-2004} above its 2007 value in
+2004, and the joint pre-trend test rejects ($p=\V{inst/pre-p-asinh}$). The decline matches
+the fall in foreign engineering enrollment after 2001, and domestic counts at the same
+institutions fell as well, so the post-2008 rise in counts partly recovers from it. The share
+outcome removes shocks common to an institution's programs, which is why it passes the
+pre-trend test that the counts fail.
+
+Two qualifications bound what the estimate shows. First, it is a relative effect. In the
+asinh specification with state-by-year effects, domestic awards at exposed institutions fell
+by \V{inst/dom14} (SE \V{inst/dom14-se}), so part of the share gain reflects fewer domestic
+awards; in Poisson counts, which weight large programs, the domestic change is
+\V{inst/ppmldom14} (SE \V{inst/ppmldom14-se}) and the nonresident change \V{inst/ppml14} (SE
+\V{inst/ppml14-se}). A triple difference of nonresident against domestic asinh awards with
+institution-by-year effects gives \V{inst/ddd14} (SE \V{inst/ddd14-se}). Second, the 2011 and
+2012 additions show no robust effect: \V{inst/e1112-share} (SE \V{inst/e1112-share-se}) on
+the share and \V{inst/e1112-asinh} (SE \V{inst/e1112-asinh-se}) on asinh counts, against
+\V{inst/e1112-ppml} (SE \V{inst/e1112-ppml-se}) in Poisson counts, where a few large programs
+dominate.
+
+\subsection{Field-level estimates and the replication correction}\label{sec:fields}
+
+The field-level literature measures the same event in national counts by six-digit CIP code.
+I use the replication deposit for \citet{amuedo2026} and hold its awards panel, outcomes and
+twenty-year balance restriction fixed \citep{icpsr}. A field is a six-digit code; historical
+designation lists name both individual degrees and entire families, and a family listing makes
+its descendants eligible from the listing date. Appendix~\ref{app:data} documents taxonomy
+changes and ambiguous lineages.
+
+The deposited code contains one consequential merge. Electrical and electronics engineering,
+CIP 14.1001, is listed explicitly in 2008; by 2016 all of family 14 is listed. The program
+first merges the family record with zeros for earlier years and then fills only missing values
+from the six-digit record, so the zeros survive and a degree eligible since 2008 enters the
+panel as first eligible in 2016. The same operation affects families 26, 27 and 40, and in the
+balanced sample it creates 154 fields first eligible in 2016. Reading the authors' own
+workbooks literally leaves none, and dating eligibility from the historical lists gives the
+same result.
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -85,33 +172,15 @@ crosswalks. \textit{Source:} Author's calculations from \citet{icpsr}.
 \end{threeparttable}
 \end{table}
 
-For cohort $g$ and year $t\ge g$, each building block compares the change in mean field
-outcomes from $g-1$ to $t$ with the change in comparison fields observed at both dates.
-Comparison fields are never treated or not yet treated within the window, and pooling weights
-each contrast by the number of treated fields. The transformation $\operatorname{asinh}(Y)$
-admits zeros; its coefficients approach log changes in large fields.
-
-Table~\ref{tab:timing} reports the result. Two independent corrections agree. The literal
-workbooks give a domestic coefficient of 0.0513, the historical lists 0.0509 (SE 0.0308).
-The 95 percent interval, $[-0.009,0.111]$, excludes 0.144, the estimate the deposited merge
-produces. The nonresident coefficient rises from 0.135 to 0.167 (SE 0.041). The literal
-workbooks account for essentially the entire change in every coefficient, and replacing them
-with independently dated lists moves no estimate by more than a thousandth. The error lies in
-converting designation lists into treatment histories, not in the counts or the
-estimator.\footnote{\authornote{Before circulation: send the reconciliation files to the
+Table~\ref{tab:timing} reports the pooled group--time estimates. The domestic coefficient
+falls from 0.144 to 0.051 (SE 0.031), with a 95 percent interval of $[-0.009,0.111]$ that
+excludes the deposited-code estimate; the nonresident coefficient rises from 0.135 to 0.167
+(SE 0.041). The two corrections agree to a thousandth, so the error lies in converting
+designation lists into treatment histories, not in the counts or the estimator.\footnote{\authornote{Before circulation: send the reconciliation files to the
 authors and report their response here.} The field-level reconciliation of first-eligibility
 years and the comparison of all 27 count outcomes are included in the replication package.}
-The corrected estimates preserve the finding that eligibility raised nonresident degree
-production. They do not support a domestic spillover.
-
-\subsection{Entry, duration, and the 2015 increase}
-
-I next estimate each event separately on the harmonized national panel. The outcome is
-nonresident master's awards. Fields must be observed throughout each window; I subtract the
-last pre-event year's transformed count and compare treated fields with fields never listed
-through 2016. Post windows end at event time six or 2019, whichever comes first. The 2016
-contrast compares fields eligible since 2008 with never-listed fields and covers awards
-through 2019.
+OPT eligibility raised nonresident degree production; the evidence for a domestic spillover
+does not survive.
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -138,15 +207,13 @@ from IPEDS and dated STEM lists.
 \end{threeparttable}
 \end{table}
 
-The full-window estimates in Panel~A overlap a break in the data. To date it, I stack
-nonresident and other first-major counts by institution and field and estimate a Poisson
-model with institution-by-field-by-residency, institution-by-year-by-residency, and
-field-by-year effects, with standard errors clustered by CIP. Figure~\ref{fig:event} shows a
-relative increase of 0.161 log points in 2015 (SE 0.031) and 0.338 in 2016 (SE 0.054). The
-joint test that the 2012, 2013, and 2015 coefficients equal the 2014 reference rejects
-($\chi^2(3)=59.79$). If half of the 2015 differential drift had continued, the post contrast
-would fall from 0.400 to 0.078; at three quarters it would be $-0.084$. Nonresident master's
-production in eligible fields was rising before the 2016 rule took effect.
+Table~\ref{tab:cohorts} estimates each event on the harmonized panel. Full windows through
+2019 overlap a break: stacking nonresident and other counts by institution and field, a
+Poisson event study shows relative nonresident awards in 2008-eligible fields rising by 0.161
+log points in 2015 (SE 0.031) and 0.338 in 2016 (SE 0.054), with pre-2014 coefficients jointly
+different from the reference ($\chi^2(3)=59.79$; Figure~\ref{fig:event}). Panel~B removes the
+break by using awards through 2014: entry raised nonresident master's awards by
+\V{hist/entry08} (SE 0.055).
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.86\linewidth]{figures/historical_event.pdf}
@@ -156,12 +223,19 @@ never-eligible comparison. The open diamond marks the 2014 reference. The dashed
 separates the 2015 and 2016 award years. Counts refer to first majors.}
 \end{figure}
 
-The 2011 and 2012 windows run through 2015 and 2016, so their large coefficients include the
-same break. Panel~B removes it by using only awards through 2014: entry raised nonresident
-master's awards by 0.127 (SE 0.055). Section~\ref{sec:calib-demand} uses this estimate to
-discipline enrollment demand, and Section~\ref{sec:quant-floor} turns it into a floor on the
-fee's effect. The 2016 duration contrast serves as a weak check, and the full-window estimate,
-which overlaps the 2015 break, is not used.
+Program turnover reconciles the field and institution estimates. Restricting the 2004--14
+comparison to the 18,080 institution--field cells reported in every year lowers the entry
+estimate to \V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}): within continuing cells, the
+count response is small and imprecise. Much of the field-level change therefore came through
+programs that opened or were first reported under eligible codes after 2008. That margin is
+part of the entry response, since new programs enroll real students, but it is also where
+relabeling would appear. The institution-level estimate settles which reading holds: relabeling
+within a school cannot move an institution's nonresident share, and that share rose. Later
+growth followed the same pattern. Continuing institution--field cells account for 91 percent
+of the 2014--15 nonresident gain in eligible fields but only 54 percent of the 2014--19 gain
+(Table~\ref{tab:cells}), and the top financial-capacity quartile lost national share as
+lower-capacity and unclassified institutions, including new programs, gained
+(Table~\ref{tab:capacity}).
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -180,21 +254,6 @@ cells. \textit{Source:} IPEDS first-major completions.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
-
-Table~\ref{tab:cells} locates the increase. Continuing institution--field cells account for
-91 percent of the 2014--15 nonresident gain and 54 percent of the 2014--19 gain; the rest came
-from cells that first report awards after 2014. A screen for relabeling finds 19 of 865
-comparable school--field families with offsetting moves of at least five awards in 2016, none
-with flat totals. The early increase was absorbed by programs that already existed; the later
-growth also came from new ones.
-
-\subsection{Institutional resources and market shares}
-
-I measure financial capacity before the increase as average transformed endowment relative
-to expenses over 2012--14, standardized within control and accounting form, and fix quartile
-membership. Institutions without a comparable baseline remain in the national denominator as
-``Unclassified.'' Table~\ref{tab:capacity} reports national shares of nonresident master's
-awards in fields eligible since 2008.
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -219,54 +278,79 @@ before rounding.
 \end{threeparttable}
 \end{table}
 
-The top quartile awarded 5,767 more nonresident master's degrees in 2019 than in 2014 but
-lost 3.99 points of national share. The pattern is not a simple gradient in wealth: Q3 also
-lost share, Q1 and Q2 gained, and the largest gain went to institutions outside the finance
-sample. The Unclassified share rose from 16.4 to 19.3 percent. These are institutions without
-three usable baseline financial reports, with a change in control or accounting form, without
-separate financial reporting, or without a continuing eligible cell, a group that includes
-programs established after 2014. In 2019, \V{inst/unc-newcell} percent of their nonresident
-awards came from cells first observed after 2014, and \V{inst/unc-forprofit} percent came
-from for-profit institutions.
+Sections~\ref{sec:cal} and~\ref{sec:quant} use the field-level estimates, \V{hist/entry08}
+and \V{hist/entry08-bal}, to discipline demand. Both are smaller than the institution-level
+share effect, so the floor they imply is conservative: at the institution-level estimate it
+would be \Vdataexpr{\Vraw{cond/floor-head}*\Vraw{inst/share14}/\Vraw{hist/entry08}}{1} percent,
+although a share effect is not a log change in demand. Appendix~\ref{app:data} breaks the
+reallocation down by control, Carnegie class and program composition
+(Table~\ref{tab:breakdown}); baseline finance predicts little of it.
 
-\begin{table}[htbp]\centering
+\FloatBarrier
+\subsection{Liquidity shocks and the timing of OPT starts}\label{sec:fx}
+
+The mechanism of Section~\ref{sec:model} turns on cash at the date of filing. Under historical
+filing fees of \$380--\$410, a fall in a graduate's home currency against the dollar shortly
+before graduation lowers the dollar value of family resources when she must fund the transition
+to work. I use SEVIS records of F-1 master's programs scheduled to end in FY2014--22:
+\Vdataexpr{\Vraw{fx/n}}{0} programs from \V{fx/countries} countries of citizenship over
+\V{fx/months} graduation months, excluding currencies with multiple official rates
+\citep{imfifs}. The shock is the change in the log of home currency per dollar over the six
+months before the graduation month; a sharp depreciation is a rise of at least 15 percent,
+which \V{fx/treated15} countries experience at least once (\V{fx/treated20} at 20 percent).
+The outcomes are post-completion OPT authorization and, among authorized graduates, a start
+more than 60 days after program end. A requested start must fall within 60 days of program
+end, so a later start reflects the date of approval and therefore of filing or processing.
+Regressions include school-by-CIP, graduation-month and country fixed effects, with standard
+errors clustered by country and graduation month.
+
+\begin{table}[htbp]\centering\small
 \begin{threeparttable}
-\caption{Nonresident master's awards by control, Carnegie class, and program composition}\label{tab:breakdown}
+\caption{Sharp home-currency depreciation and OPT starts (percentage points)}\label{tab:fx}
 \begin{tabular}{lrrr}\toprule
-& 2014 (\%) & 2019 (\%) & Change (pp)\\\midrule
-\multicolumn{4}{@{}l}{\emph{Control}}\\
-Public & \V{inst/public-14} & \V{inst/public-19} & \Vdataexpr{\Vraw{inst/public-19}-\Vraw{inst/public-14}}{1}\\
-Private nonprofit & \V{inst/nonprofit-14} & \V{inst/nonprofit-19} & \Vdataexpr{\Vraw{inst/nonprofit-19}-\Vraw{inst/nonprofit-14}}{1}\\
-For-profit & \V{inst/forprofit-14} & \V{inst/forprofit-19} & \Vdataexpr{\Vraw{inst/forprofit-19}-\Vraw{inst/forprofit-14}}{1}\\\addlinespace
-\multicolumn{4}{@{}l}{\emph{Carnegie classification}}\\
-Doctoral universities & \V{inst/doc-14} & \V{inst/doc-19} & \Vdataexpr{\Vraw{inst/doc-19}-\Vraw{inst/doc-14}}{1}\\
-Master's colleges and universities & \V{inst/masters-14} & \V{inst/masters-19} & \Vdataexpr{\Vraw{inst/masters-19}-\Vraw{inst/masters-14}}{1}\\
-Other & \V{inst/other-14} & \V{inst/other-19} & \Vdataexpr{\Vraw{inst/other-19}-\Vraw{inst/other-14}}{1}\\\addlinespace
-\multicolumn{4}{@{}l}{\emph{Program nonresident share}}\\
-At least 75 percent & \V{inst/hinr-14} & \V{inst/hinr-19} & \Vdataexpr{\Vraw{inst/hinr-19}-\Vraw{inst/hinr-14}}{1}\\
-Below 75 percent & \V{inst/lonr-14} & \V{inst/lonr-19} & \Vdataexpr{\Vraw{inst/lonr-19}-\Vraw{inst/lonr-14}}{1}\\
-Zero initial awards & \V{inst/undefined-14} & \V{inst/undefined-19} & \Vdataexpr{\Vraw{inst/undefined-19}-\Vraw{inst/undefined-14}}{1}\\\bottomrule
+& Authorized & \multicolumn{2}{c}{Start $>60$ days after program end}\\\cmidrule(lr){3-4}
+& (all programs) & Depreciation & $\times$ delay index\\
+& (1) & (2) & (3)\\\midrule
+Baseline & \V{fx/take15} (\V{fx/take15-se}) & \V{fx/late15} (\V{fx/late15-se}) & \V{fx/late15-x} (\V{fx/late15-xse})\\
+Country $\times$ fiscal-year effects & \V{fx/take15-cfy} (\V{fx/take15-cfy-se}) & \V{fx/late15-cfy} (\V{fx/late15-cfy-se}) & \V{fx/late15-cfy-x} (\V{fx/late15-cfy-xse})\\
+Lead: shock 12 months later & \V{fx/take15-lead} (\V{fx/take15-lead-se}) & \V{fx/late15-lead} (\V{fx/late15-lead-se}) & \V{fx/late15-lead-x} (\V{fx/late15-lead-xse})\\
+Lag: shock 12 months earlier & \V{fx/take15-lag} (\V{fx/take15-lag-se}) & \V{fx/late15-lag} (\V{fx/late15-lag-se}) & \V{fx/late15-lag-x} (\V{fx/late15-lag-xse})\\
+FY2014--16 only & \V{fx/take15-pre17} (\V{fx/take15-pre17-se}) & \V{fx/late15-pre17} (\V{fx/late15-pre17-se}) & \V{fx/late15-pre17-x} (\V{fx/late15-pre17-xse})\\
+FY2017--22 only & \V{fx/take15-post17} (\V{fx/take15-post17-se}) & \V{fx/late15-post17} (\V{fx/late15-post17-se}) & \V{fx/late15-post17-x} (\V{fx/late15-post17-xse})\\\addlinespace
+Outcome mean (\%) & \V{fx/take-base} & \V{fx/late-base} & \\
+Programs & \Vdataexpr{\Vraw{fx/n}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Shares of first-major nonresident master's awards in fields eligible
-in 2008, all institutions. Control and Carnegie class from IPEDS Institutional
-Characteristics, fixed at their 2014 values (first observed value for later entrants).
-Program nonresident share is the nonresident share of the program's master's awards in its
-first observed year in 2014--19. Each block sums to 100 within a year.
+\item \textit{Notes:} Coefficients on an indicator for a depreciation of at least 15 percent
+over the six months before the graduation month, times 100. Column~(3) reports the
+interaction with the standardized leave-school-out share of authorized graduates in the same
+graduation month whose start falls more than 60 days after program end; its main effect is
+absorbed by graduation-month effects. Fixed effects for school by four-digit CIP, graduation
+month and country; standard errors two-way clustered by country and graduation month.
+\textit{Source:} SEVIS F-1 master's records, FY2014--22; IMF end-of-month exchange rates.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-Table~\ref{tab:breakdown} decomposes the same growth by institutional control, Carnegie
-class, and the composition of the program. Programs in which nonresidents earn at least three
-quarters of master's awards moved from \V{inst/hinr-14} to \V{inst/hinr-19} percent of the
-national total. The nonresident award category includes several immigration statuses. A program's award
-mix measures exposure to international enrollment. It cannot determine OPT eligibility or
-take-up for an individual. Programs with zero total awards in their first recorded year
-have an undefined baseline share and appear separately in the table.
+A sharp depreciation is followed by fewer late starts, consistent with earlier filing. The
+share of authorized graduates starting more than 60 days after program end falls by
+\Vabs{fx/late15} points (SE \V{fx/late15-se}) against a mean of \V{fx/late-base} percent, and
+by \Vabs{fx/late15-cfy} points (SE \V{fx/late15-cfy-se}) with country-by-fiscal-year effects,
+which remove slow-moving differences between countries; at 20 percent the latter is
+\Vabs{fx/late20-cfy} (SE \V{fx/late20-cfy-se}). The shock dated twelve months later has no
+effect. Three limits apply. Filing dates are unobserved, so earlier filing is the
+interpretation of a shift in approval-dated starts, not a measurement. The shock dated twelve
+months earlier moves late starts the other way, by \V{fx/late15-lag} (SE
+\V{fx/late15-lag-se}) at 15 percent and \V{fx/late20-lag} (SE \V{fx/late20-lag-se}) at 20
+percent, so part of the contrast may reflect a currency's subsequent recovery. And take-up
+does not respond once country-by-year effects or country trends are included
+(\V{fx/take15-cfy}, SE \V{fx/take15-cfy-se}; \V{fx/take15-tr}, SE \V{fx/take15-tr-se}). The
+interaction with processing delays in column~(3) fails the lag placebo and is not used.
 
-Finance itself predicts little of the reallocation. The eligibility interaction with one
-within-sector standard deviation of baseline capacity is 0.0079 for asinh nonresident
-awards, with a 95 percent interval of $[-0.0193,0.0351]$; the interaction with tuition
-dependence is 0.0263, with interval $[-0.0099,0.0626]$. The observed share shift supplies a benchmark for a model of seat supply. These interactions leave the causal role of school budgets unresolved.
+Under fees of a few hundred dollars, then, a cash shock changes when graduates file, not
+whether they participate. That is the margin of Proposition~\ref{prop:waiting}, on which a
+graduate trades the cost of waiting against the chance that an employer arrives to share and
+finance the fee. The same evidence cannot measure how participation would respond to
+\$\V{pol/fee-init-nom},000 due before an offer. Documented I-20 funding, interacted with the
+same delays, fails the lag placebo as well (Appendix~\ref{app:i20}).
 \FloatBarrier

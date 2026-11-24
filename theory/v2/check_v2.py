@@ -6,7 +6,7 @@
 Checks: Lemma 1 (advance share), Prop 1 (participation sets),
 Prop 2 (waiting rule), Prop 3 (rationed incidence; logit pricing: pass-through,
 envelope, absorption rule; the margin test of part (d)), Prop 4 (phi*),
-Prop 5(d) sign of d Sbar / d sigma, deadline risk, and Prop 7 (floor on the
+Prop 3(e) (convex seat costs), Prop 5(d) sign of d Sbar / d sigma, deadline risk, and Prop 7 (floor on the
 demand response: loss bound, concavity of the log-logit, rationing).
 """
 import math
@@ -106,6 +106,45 @@ lnA1 = math.log(M / (1 + math.exp(-((v + h) - T3 - ce) / s)))
 m0 = T0 - c
 add("Prop 3(d): d ln N/dv = (1-Lambda)/m under unrationed pricing",
     abs((lnA1 - lnA0) / h - (1 - L0) / m0) < 1e-4, f"{(lnA1-lnA0)/h:.5f} vs {(1-L0)/m0:.5f}")
+
+# Prop 3(e): convex seat costs C(N) = c N + kap N^2 / 2 nest constant cost (kap = 0) and rigid capacity
+def opt_cvx(v, c, k, kap):
+    def neg(T):
+        N = M / (1 + math.exp(-(v - T - ce) / s))
+        return -((T - k) * N - c * N - 0.5 * kap * N * N)
+    r = minimize_scalar(neg, bounds=(-500, 2500), method="bounded", options={"xatol": 1e-11})
+    T = r.x; N = M / (1 + math.exp(-(v - T - ce) / s))
+    return T, -r.fun, N
+for kap in (0.0, 40.0, 400.0):
+    Tq, Pq, Nq = opt_cvx(v, c, 0.0, kap)
+    Lq = Nq / M; mq = Tq - c - kap * Nq                    # margin over marginal seat cost
+    add(f"Prop 3(e) kap={kap:g}: T - k - C'(N) = s/(1-Lambda)", abs(mq - s / (1 - Lq)) < 1e-3, f"{mq:.4f}")
+    hh2 = 1e-3
+    Tv, _, Nv = opt_cvx(v + hh2, c, 0.0, kap)
+    pred = (1 - Lq) / (mq + (1 - Lq) * Nq * kap)
+    add(f"Prop 3(e) kap={kap:g}: d ln N/dv = (1-L)/(m+(1-L) N C'')", abs((math.log(Nv) - math.log(Nq)) / hh2 - pred) < 2e-4,
+        f"{(math.log(Nv)-math.log(Nq))/hh2:.5f} vs {pred:.5f}")
+    Tk, _, _ = opt_cvx(v, c, hh2, kap)
+    predk = s / (mq + (1 - Lq) * Nq * kap)
+    add(f"Prop 3(e) kap={kap:g}: dT/dk = s/(m+(1-L) N C'')", abs((Tk - Tq) / hh2 - predk) < 2e-3, f"{(Tk-Tq)/hh2:.4f} vs {predk:.4f}")
+    _, Pa, _ = opt_cvx(v, c, 3.0, kap); _, Pb, _ = opt_cvx(v - 3.0, c, 0.0, kap)
+    add(f"Prop 3(e) kap={kap:g}: profit depends on v - k only (absorption rule unchanged)", abs(Pa - Pb) < 1e-6)
+    # floor ratio: responses to two small value changes are proportional to the value changes
+    _, _, N1 = opt_cvx(v + 2e-3, c, 0.0, kap); _, _, N2 = opt_cvx(v + 6e-3, c, 0.0, kap)
+    rr = (math.log(N2) - math.log(Nq)) / (math.log(N1) - math.log(Nq))
+    add(f"Prop 3(e) kap={kap:g}: response ratio equals value ratio (curvature cancels in Prop 7)", abs(rr - 3.0) < 2e-3, f"{rr:.4f}")
+# rigid limit: C'(N) -> infinity at a capacity Nbar (kinked quadratic), enrollment stops responding
+_, _, N0c = opt_cvx(v, c, 0.0, 0.0)
+Nbar = 0.5 * N0c
+def opt_kink(vv, kap):
+    def neg(T):
+        N = M / (1 + math.exp(-(vv - T - ce) / s))
+        return -(T * N - c * N - 0.5 * kap * max(N - Nbar, 0.0) ** 2)
+    r = minimize_scalar(neg, bounds=(-500, 2500), method="bounded", options={"xatol": 1e-11})
+    return M / (1 + math.exp(-(vv - r.x - ce) / s))
+Na, Nb = opt_kink(v, 1e7), opt_kink(v + 1.0, 1e7)
+add("Prop 3(e): rigid limit, enrollment stays at capacity and tuition absorbs the value change",
+    abs(math.log(Nb) - math.log(Na)) < 1e-4 and abs(Na - Nbar) / Nbar < 1e-3, f"N={Na:.4f}, Nbar={Nbar:.4f}")
 
 # Prop 3(a): a rationed program keeps enrollment while the demand shift is within its queue
 rng = np.random.default_rng(7)

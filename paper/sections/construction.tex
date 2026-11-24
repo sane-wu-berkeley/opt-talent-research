@@ -72,6 +72,122 @@ School funding is recorded separately from personal and other funds. Consequentl
 buffer can coexist with adequate total documented funding, and a positive buffer can be
 exhausted by graduation.
 
+
+\subsection{Institution panel and exposure}\label{app:instpanel}
+
+The institution panel aggregates first-major master's awards (award level 7) by institution
+and year from the annual completions files in the replication deposit, 2004--19
+\citep{icpsr}. Nonresident awards are the race-ethnicity category for nonresident aliens
+(CRACE17 before 2008, CNRALT afterwards); totals are CRACE24 and CTOTALT. Exposure uses
+2004--07 awards only and the dated designation lists; \V{inst/unclass-pct} percent of
+pre-period nonresident awards fall in codes without a dated classification and count as
+unexposed. Years in which an institution reports no master's completions enter as zeros; a
+balanced-reporter subsample gives a share estimate of \V{inst/share14-bal} (SE
+\V{inst/share14-bal-se}). State is taken from the 2015 directory file; institutions without it
+share a residual state-year cell. The event-study and pre-trend tests use the full 2004--19
+panel with the 2007 reference year.
+
+\subsection{Program composition of the reallocation}\label{app:breakdown}
+
+\begin{table}[htbp]\centering
+\begin{threeparttable}
+\caption{Nonresident master's awards by control, Carnegie class, and program composition}\label{tab:breakdown}
+\begin{tabular}{lrrr}\toprule
+& 2014 (\%) & 2019 (\%) & Change (pp)\\\midrule
+\multicolumn{4}{@{}l}{\emph{Control}}\\
+Public & \V{inst/public-14} & \V{inst/public-19} & \Vdataexpr{\Vraw{inst/public-19}-\Vraw{inst/public-14}}{1}\\
+Private nonprofit & \V{inst/nonprofit-14} & \V{inst/nonprofit-19} & \Vdataexpr{\Vraw{inst/nonprofit-19}-\Vraw{inst/nonprofit-14}}{1}\\
+For-profit & \V{inst/forprofit-14} & \V{inst/forprofit-19} & \Vdataexpr{\Vraw{inst/forprofit-19}-\Vraw{inst/forprofit-14}}{1}\\\addlinespace
+\multicolumn{4}{@{}l}{\emph{Carnegie classification}}\\
+Doctoral universities & \V{inst/doc-14} & \V{inst/doc-19} & \Vdataexpr{\Vraw{inst/doc-19}-\Vraw{inst/doc-14}}{1}\\
+Master's colleges and universities & \V{inst/masters-14} & \V{inst/masters-19} & \Vdataexpr{\Vraw{inst/masters-19}-\Vraw{inst/masters-14}}{1}\\
+Other & \V{inst/other-14} & \V{inst/other-19} & \Vdataexpr{\Vraw{inst/other-19}-\Vraw{inst/other-14}}{1}\\\addlinespace
+\multicolumn{4}{@{}l}{\emph{Program nonresident share}}\\
+At least 75 percent & \V{inst/hinr-14} & \V{inst/hinr-19} & \Vdataexpr{\Vraw{inst/hinr-19}-\Vraw{inst/hinr-14}}{1}\\
+Below 75 percent & \V{inst/lonr-14} & \V{inst/lonr-19} & \Vdataexpr{\Vraw{inst/lonr-19}-\Vraw{inst/lonr-14}}{1}\\
+Zero initial awards & \V{inst/undefined-14} & \V{inst/undefined-19} & \Vdataexpr{\Vraw{inst/undefined-19}-\Vraw{inst/undefined-14}}{1}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Shares of first-major nonresident master's awards in fields eligible
+in 2008, all institutions. Control and Carnegie class from IPEDS Institutional
+Characteristics, fixed at their 2014 values (first observed value for later entrants).
+Program nonresident share is the nonresident share of the program's master's awards in its
+first observed year in 2014--19. Each block sums to 100 within a year.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:breakdown} decomposes the same growth by institutional control, Carnegie
+class, and the composition of the program. Programs in which nonresidents earn at least three
+quarters of master's awards moved from \V{inst/hinr-14} to \V{inst/hinr-19} percent of the
+national total. The nonresident award category includes several immigration statuses. A program's award
+mix measures exposure to international enrollment. It cannot determine OPT eligibility or
+take-up for an individual. Programs with zero total awards in their first recorded year
+have an undefined baseline share and appear separately in the table.
+
+Finance itself predicts little of the reallocation. The eligibility interaction with one
+within-sector standard deviation of baseline capacity is 0.0079 for asinh nonresident
+awards, with a 95 percent interval of $[-0.0193,0.0351]$; the interaction with tuition
+dependence is 0.0263, with interval $[-0.0099,0.0626]$. The observed share shift supplies a benchmark for a model of seat supply. These interactions leave the causal role of school budgets unresolved.
+
+\subsection{The unrationed-pricing diagnostic}\label{app:pricing}
+
+Proposition~\ref{prop:schools}(d) implies that, under unrationed logit pricing with a constant
+seat cost, an observed entry response and a program's margin pin down the value change that
+produced the response. Table~\ref{tab:pricing} applies the test to the 2008 extension at the
+margins of Table~\ref{tab:finance}. By part (e), convex seat costs raise the implied value by
+the factor $[m_u+(1-\Lambda_u)N_uC_u'']/m_u$, so the table reports lower bounds on what the
+historical response implies under unrationed pricing; a sufficiently steep supply schedule
+can reconcile the response with the value of the months, and the data do not separate the
+two.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{What unrationed pricing implies about the 2008 extension}\label{tab:pricing}
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Two-year margin (\$1,000)} & \multicolumn{2}{c}{Implied value of 17 months (\$1,000)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Capacity quartile & Net & Sticker & $\Lambda\to0$ & $\Lambda=0.5$\\\midrule
+Q1 & \V{inst/margin-net-q1} & \V{inst/margin-sticker-q1} & \Vdataexpr{\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2}\\
+Q2 & \V{inst/margin-net-q2} & \V{inst/margin-sticker-q2} & \Vdataexpr{\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2}\\
+Q3 & \V{inst/margin-net-q3} & \V{inst/margin-sticker-q3} & \Vdataexpr{\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2}\\
+Q4 & \V{inst/margin-net-q4} & \V{inst/margin-sticker-q4} & \Vdataexpr{\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} By Proposition~\ref{prop:schools}(d), an unrationed program's margin
+$m$ and entry response $\Delta\ln N$ imply a value change of $m\Delta\ln N/(1-\Lambda)$. The
+response is the 2008 entry estimate, \V{hist/entry08}; the implied values use sticker margins.
+Net margins imply smaller values, and a negative margin is inconsistent with any positive
+markup. Margins are group medians from Table~\ref{tab:finance}. For comparison, seventeen months
+at the mean entry wage are worth \$\Vexpr{\Vraw{asm/months-ext08}*\Vraw{lca/stem-mean}}{0}
+thousand before tax with no outside option.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\subsection{Exchange-rate shocks and documented funds}\label{app:i20}
+
+Exchange rates are IMF end-of-month national-currency rates per dollar \citep{imfifs},
+matched to SEVIS citizenship. Currencies with multiple official rates or hyperinflation
+(Venezuela, Iran, Lebanon, Zimbabwe, Syria, Sudan, South Sudan, Libya, Cuba, Myanmar and
+Turkmenistan) are excluded, together \V{fx/excl-pct} percent of programs; the Nigerian
+official rate understates its 2016--23 depreciation. Shocks are winsorized at $-30$ and $+100$
+log points. Programs are those scheduled to end in their release's fiscal year, the sample
+behind the take-up series. Each program's funding comes from the record in that release, so
+it describes the I-20 at graduation, not at entry; person identifiers do not link across
+releases.
+
+Before turning to exchange rates I tested whether thin documented funding interacts with
+processing delays. The delay index is the leave-school-out share of authorized graduates in the
+same graduation month whose start falls more than 60 days after program end; a one-standard
+deviation increase raises a graduate's own probability of such a start by
+\V{i20/fs-late} points. Defining thin funding as the bottom quartile of personal plus other
+funds plus school aid less tuition within school and year, the interaction with the delay index
+raises take-up by \V{i20/tot} points (SE \V{i20/tot-se}) across \Vdataexpr{\Vraw{i20/n}}{0}
+programs, the opposite of the sign a liquidity constraint predicts, and the same interaction
+with the index twelve months earlier is \V{i20/tot-lag} (SE \V{i20/tot-lag-se}). Without
+school aid the estimates are \V{i20/ext} (SE \V{i20/ext-se}) and \V{i20/ext-lag} (SE
+\V{i20/ext-lag-se}). Zero personal funds is not a marker of thin funding: about two thirds of
+records report none. Because the lag placebo fails, these interactions are not used. The
+documented buffer measures what the I-20 requires, not the cash a graduate can raise.
+
 \subsection{Conditional evaluation}\label{app:simulation}
 
 The conditional evaluation follows a specification fixed before it was run (Task~11 of the
@@ -121,7 +237,10 @@ and the published CIP crosswalks \citep{ipeds}. The SEVIS records are the cleane
 Information Act release distributed by the OPT Observatory \citep{optobservatory}; the paper
 uses only aggregates computed from them. Entry wages come from the public H-1B labor condition
 application disclosures \citep{lca2025}. USCIS processing times, decision counts, and H-1B
-registration statistics are published aggregates \citep{uscistimes,i765,reg}. No individual
+registration statistics are published aggregates \citep{uscistimes,i765,reg}. Exchange rates
+are IMF end-of-month series \citep{imfifs}; the external benchmarks of
+Table~\ref{tab:bench} are published survey statistics and loan terms, transcribed with their
+sources in the replication package. No individual
 USCIS application or linked student--employer record outside the public releases is used.
 
 The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally construct the public administrative moments and run the conditional evaluation, whose

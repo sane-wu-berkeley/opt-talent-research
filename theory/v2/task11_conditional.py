@@ -51,6 +51,12 @@ SIGMA = {"lo": 0.75, "mid": 1.5, "hi": 2.5}
 WITHHOLD = 0.25           # payroll share available to a deferred charge
 GRID = np.round(np.arange(0, 1.0001, 0.05), 2)
 PI_GRID = (0.25, 0.5, 0.75)
+# Sensitivity rows (B4, B5), evaluated at the mid scenario
+WAGE_ALT = 6.25           # $k/month: NCSES NSCG 2023 median, non-citizens aged <= 29, all occupations
+                          # ($75,000/yr); LCA draws are rescaled so their weighted median equals it
+H1B_CHARGES = {"h100": 100.0,     # 2025 proclamation payment if enforced (consular route; upper bound)
+               "h103": 103.265}   # Aug-2026 NPRM: every cap-subject petition, incl. change of status
+                                  # nominal $k, deflated with the fee deflator pol/fee-init-real / -nom
 
 
 def read_keys(path=NUMBERS):
@@ -87,7 +93,7 @@ class Model:
     KEYS = ("ex", "stu", "emp", "fe", "rev", "delay")
 
     def __init__(self, K, y, wt, rx, beta, gamma, after_tax, xi, sub_fee, account="cont",
-                 lam_w=LAMBDA_W):
+                 lam_w=LAMBDA_W, h1b_charge=0.0):
         self.K = K
         tax = K["tax/avg"] / 100.0
         self.t_fe = tax                                  # FE always uses the statutory rate
@@ -101,18 +107,23 @@ class Model:
         H = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
         h = np.concatenate([np.full_like(y, h12), np.full_like(y, h36)])
         self.H36 = (H == 36.0).astype(float)
-        self.n = H + (H1B_MONTHS * h if account == "cont" else 0.0)
         self.beta, self.xi = beta, xi
         self.u = (1 - gamma) * (1 - t_val) * self.Y     # worker's private gain per month
-        self.V = self.u * self.n                         # worker's private value of OPT
-        self.S = self.V / beta                           # joint surplus
         self.z = self.u / beta                           # joint flow surplus
+        # continuation: an H-1B request is filed when six years of joint surplus exceed any
+        # per-petition charge c; the charge comes out of the joint surplus (Nash split)
+        cont = account == "cont"
+        filed = (H1B_MONTHS * self.z > h1b_charge).astype(float) if cont else np.zeros_like(H)
+        self.n = H + (H1B_MONTHS * h * filed if cont else 0.0)
+        self.hrev = h1b_charge * h * filed               # expected H-1B charges per user
+        self.S = self.z * self.n - self.hrev             # joint surplus
+        self.V = beta * self.S                           # worker's private value of OPT
         self.do, self.de = lam_w * WAIT_W / 2.0, lam_w * WAIT_W   # lead time lost
 
     def _excluded(self):
         b, xi = self.beta, self.xi
         return dict(ex=1.0, stu=self.V, emp=(1 - xi) * (1 - b) * self.S,
-                    fe=self.t_fe * (1 - xi) * self.Y * self.n, rev=0.0, delay=0.0)
+                    fe=(1 - xi) * (self.t_fe * self.Y * self.n + self.hrev), rev=0.0, delay=0.0)
 
     def _participate(self, own_share, delay):
         b, cf = self.beta, self.chif
@@ -165,7 +176,7 @@ class Model:
         if pi_w not in self._memo:
             O, N1, N0, info = self.groups(pi_w)
             b, xi, w = self.beta, self.xi, self.w
-            lost = self.V + (1 - xi) * (1 - b) * self.S + self.t_fe * (1 - xi) * self.Y * self.n
+            lost = self.V + (1 - xi) * (1 - b) * self.S + (1 - xi) * (self.t_fe * self.Y * self.n + self.hrev)
             per_month = self.z + self.t_fe * self.Y
             c = {}
             for name, G in (("O", O), ("N1", N1), ("N0", N0)):
@@ -208,7 +219,7 @@ def deferred(model, target):
     def outcomes(f):
         viable = (model.S >= p * f).astype(float)
         rev = np.sum(model.w * p * f * viable)
-        fe = np.sum(model.w * model.t_fe * (1 - model.xi) * model.Y * model.n * (1 - viable))
+        fe = np.sum(model.w * (1 - model.xi) * (model.t_fe * model.Y * model.n + model.hrev) * (1 - viable))
         return viable, rev, fe
 
     lo, hi = 0.0, 1000.0
@@ -273,6 +284,11 @@ def main():
                 fgrid.append(dict(beta=b, gamma=g, account=acc, floor_pct=val))
     pd.DataFrame(fgrid).to_csv(OUT / "task11_floor_grid.csv", index=False)
     keys["cond/floor-head"] = (min(r["floor_pct"] for r in fgrid), 2)
+    # B2: unrationed (constant-cost) limit with the fee absorbed by the school. The entry
+    # surcharge moves log enrollment by (1-Lambda) chi f / m against (1-Lambda) dV / m in 2008,
+    # so Lambda and m cancel; the full expected fee replaces beta*min(S, chi f).
+    keys["cond/x-unr-floor"] = (min(100 * b08 * chif / dV[a] for a in dV), 2)
+    keys["cond/x-unr-floor-bal"] = (min(100 * K["hist/entry08-bal"] * chif / dV[a] for a in dV), 2)
     keys["cond/phi-delta"] = (1 - nu_ref, 3)
 
     # headline floor (scenario-free) and its check at o = 1
@@ -325,6 +341,37 @@ def main():
                 m = Model(K, y, wt, rx, **{**BASE, **change})
                 q = m.evaluate(o, nu_ref, PI_W)
                 keys[f"cond/mvpf-mid-{tag}"] = ((q["stu"] + q["emp"]) / (q["rev"] - q["fe"]), 2)
+            # B4-B5: entry wage and continuation sensitivity; split exclusion into price and liquidity
+            order = np.argsort(y)
+            med = float(y[order][np.searchsorted(np.cumsum(wt[order]), 0.5)])
+            scale = WAGE_ALT / med
+            defl = K["pol/fee-init-real"] / K["pol/fee-init-nom"]
+            keys["cond/x-w75-scale"] = (scale, 3)
+            keys["cond/x-lca-p50"] = (med, 2)
+            variants = {"base": (y, 0.0), "w75": (y * scale, 0.0)}
+            variants.update({tag: (y, c * defl) for tag, c in H1B_CHARGES.items()})
+            for tag, (yy, ch) in variants.items():
+                m = Model(K, yy, wt, rx, **BASE, h1b_charge=ch)
+                q = m.evaluate(o, nu_ref, PI_W)
+                nr = q["rev"] - q["fe"]
+                keys[f"cond/x-{tag}-access"] = (100 * q["ex"], 1)
+                keys[f"cond/x-{tag}-price"] = (100 * q["price"], 1)
+                keys[f"cond/x-{tag}-liq"] = (100 * (q["ex"] - q["price"]), 1)
+                keys[f"cond/x-{tag}-holdup"] = (100 * q["holdup"], 1)
+                keys[f"cond/x-{tag}-netrev"] = (nr, 1)
+                keys[f"cond/x-{tag}-mvpf"] = ((q["stu"] + q["emp"]) / nr, 2)
+                keys[f"cond/x-{tag}-mvpfus"] = (q["emp"] / nr, 2)
+            # floor at the lower wage: same grid as the headline, values scale with the draws
+            ylo = y * scale
+            ybar_lo = float(np.sum(wt * ylo))
+            fl = []
+            for b in (0.75, 0.80, 0.85):
+                for g in (0.0, 0.25, 0.5):
+                    for acc in ("opt", "cont"):
+                        m = Model(K, ylo, wt, rx, **{**FLOOR, "beta": b, "gamma": g, "account": acc})
+                        dv_acc = (1 - g) * ybar_lo * (EXT08 + (H1B_MONTHS * dh if acc == "cont" else 0.0))
+                        fl.append(100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dv_acc)
+            keys["cond/x-w75-floor"] = (min(fl), 2)
 
     mu = K["uscis/historical-p50"]
     for s, sg in SIGMA.items():

@@ -9,8 +9,9 @@ graduates without an offer (nu), both on [0, 1]; one panel per offer-arrival
 probability pi_w. Data: calibration_v2/frontier_grid.csv from Task 11
 (theory/v2/task11_conditional.py). Without that file the panels show the closed
 form 100(1-o)(1-nu)(1-pi_w), which Task 11 reproduces when every match clears the
-fee. The horizontal line marks the I-20 reference share (sevis/buffer-ge-fee).
-No administrative proxy is used as an anchor point.
+fee. The horizontal line marks the I-20 reference share (sevis/buffer-ge-fee). The light
+band brackets the offer share between the external benchmarks bench/o-lo and bench/o-hi
+(calibration_v2/frictions/bench_external.csv); it is a bracket, not an estimate.
 """
 
 import argparse
@@ -67,6 +68,7 @@ def main():
     args = ap.parse_args()
     vals, prov = keys()
     nu_ref = vals["sevis/buffer-ge-fee"] / 100
+    o_lo, o_hi = vals["bench/o-lo"] / 100, vals["bench/o-hi"] / 100
     provisional = any(k.startswith("cond/") for k in prov) or not GRID.exists()
 
     plt.rcParams.update({"font.size": 8.5, "pdf.fonttype": 42, "font.family": "DejaVu Sans",
@@ -82,6 +84,9 @@ def main():
         cf = ax.contourf(x, y, z, levels=levels, cmap=cmap, vmin=0, vmax=80)
         cs = ax.contour(x, y, z, levels=levels[1:-1], colors="white", linewidths=0.6)
         ax.clabel(cs, fmt="%d", fontsize=6.5, inline=True, inline_spacing=2)
+        ax.axvspan(o_lo, o_hi, facecolor="white", alpha=0.22, lw=0, zorder=2)
+        for edge in (o_lo, o_hi):
+            ax.axvline(edge, color="white", lw=1.1, ls=(0, (1, 1.5)), zorder=3)
         ax.axhline(nu_ref, color=INK, lw=1.0, ls=(0, (4, 2)))
         if pw == 0.75:
             ax.text(0.98, nu_ref + 0.03, f"I-20 reference ({100 * nu_ref:.1f}%)", ha="right",
@@ -91,6 +96,8 @@ def main():
                 ax.plot(o, nu_ref, marker="o", ms=4.5, mfc="white", mec=INK, mew=0.9, zorder=5,
                         clip_on=False)
                 ax.text(o, nu_ref + 0.045, name, ha="center", va="bottom", fontsize=6.5, color=INK)
+            ax.text(0.5 * (o_lo + o_hi), 0.955, "benchmark range of $o$", ha="center", va="top",
+                    fontsize=6.5, color=INK, zorder=6)
         ax.set_title(fr"$\pi_w$ = {pw:g}", fontsize=8.5, color=INK)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)

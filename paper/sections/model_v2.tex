@@ -64,6 +64,28 @@ The employer can pledge only its own rent. A high worker share therefore
 makes employers poor financiers: at $\beta=0.8$ and $\varrho=0.1$, an employer
 can advance about 18 cents per dollar of expected surplus.
 
+The enforceable term $\kappa$ is the legal content of a sign-on advance with a
+repayment agreement. An employer holding a signed offer can pay the fee as a
+signing bonus that the graduate repays if she quits early; enforceability is
+what lets it advance more than its own rent. That margin is narrowing.
+California's AB~692 voids most repayment terms in employment contracts. Its
+sign-on exception requires a separate agreement, repayment only after a
+voluntary quit or misconduct within two years, proration and no interest, and
+AB~1697 postponed the statute to agreements made from January 1, 2027
+\citep{cal_ab692,cal_ab1697}. New York's Trapped at Work Act, as amended in
+February 2026, allows repayment of a sign-on bonus only after termination for
+misconduct or misrepresented duties \citep{ny_trapped}. Federal restraint has
+receded: the NLRB general counsel withdrew the 2024 memorandum that treated such
+terms as unlawful, and the FTC acceded to the vacatur of its noncompete rule
+\citep{nlrb2025,ftc2025}. Once a graduate holds an H-1B, labor-condition rules
+bar penalties for early departure other than liquidated damages valid under
+state law and forbid recovering the ACWIA petition fee from her \citep{cfr655}.
+Where repayment terms are void, $\kappa\to0$ and $\theta_i$ falls to the
+employer's own share. The quantitative analysis nevertheless treats every offer
+holder whose match covers the fee as financed, the case most favorable to the
+fee. Without an offer there is no employer to sign an advance under any
+statute, so the graduate's own cash must cover $f$.
+
 % ----------------------------------------------------------------------
 \subsection{Collection before the offer}\label{sec:model-collection}
 
@@ -170,8 +192,10 @@ $\bar N_u$ seats facing a pool of $M_u$ prospective students with logit
 demand $A_u=M_u\Lambda(x_u)$, where $x_u=(v_u-T_u-c^e)/s$,
 $\Lambda(x)=e^x/(1+e^x)$, $v_u$ is the expected value of the program
 including the OPT option, $T_u$ is tuition, and $s$ is the dispersion of
-tastes. The program's marginal instructional cost is $c_u$, and $k_u$ is the
-expected fee cost it bears per enrollee. Enrollment is
+tastes. Seats cost $C_u(N_u)$, increasing and convex; parts (a)--(d) take the
+two limits, a constant marginal cost $C_u'=c_u$ and a fixed capacity $\bar N_u$
+at which $C_u'$ becomes infinite, and part (e) covers the cases between them.
+$k_u$ is the expected fee cost the program bears per enrollee. Enrollment is
 $N_u=\min(A_u,\bar N_u)$, and $g_u=\ln(A_u/\bar N_u)$ is its queue. I take
 rationed programs as the default for nonresident graduate enrollment. Part
 (d) below, applied in Section~\ref{sec:calib-demand}, explains why: at
@@ -217,6 +241,20 @@ absorption but whose margin and $B_u$ fall short passes the fee on.
 student value moves log enrollment by $(1-\Lambda^*_u)\,dv/m_u$. An observed
 entry response $\Delta\ln N$ therefore implies a value change of
 $m_u\Delta\ln N/(1-\Lambda^*_u)$, whatever the value of $s$.
+\item[(e)] \emph{Convex seat costs.} Let the program choose tuition with seat
+cost $C_u$. Its margin over the marginal seat cost,
+$m_u\equiv T_u-k_u-C_u'(N_u)$, equals $s/(1-\Lambda_u)$, maximized profit depends on $v_u-k_u$
+only, so the absorption rule (c) is unchanged, and
+\begin{equation}
+\frac{d\ln N_u}{dv_u}=\frac{1-\Lambda_u}{m_u+(1-\Lambda_u)N_uC_u''(N_u)},\qquad
+\frac{dT_u}{dk_u}=\frac{s}{m_u+(1-\Lambda_u)N_uC_u''(N_u)} .\label{eq:convex}
+\end{equation}
+With $C_u''=0$ these are (b) and (d). As $C_u''\to\infty$ at $\bar N_u$,
+enrollment stops responding and tuition absorbs the whole change in value, the
+seat-clearing case of (a). If tuition is instead held below the level at which
+demand equals the supply schedule $C_u'(N)=T_u-k_u$, the program enrolls the
+smaller of the two; a queue $g_u>0$ absorbs a passed-on fee as in (a), and an
+absorbed fee lowers supply by $d\ln N_u/dk_u=-1/(N_uC_u'')$.
 \end{enumerate}
 \end{proposition}
 
@@ -235,7 +273,14 @@ entry. That is when I-20 rules require documented funds, so a
 school-financed fee moves the liquidity requirement to a date at which it is
 observed. Part (d) disciplines the choice between (a) and (b). It ties an
 observed enrollment response to observed margins without any estimate of the
-taste dispersion $s$.
+taste dispersion $s$. Part (e) shows what the historical response can and cannot
+reveal. By \eqref{eq:convex} an observed $\Delta\ln N$ implies a value change of
+$[m_u+(1-\Lambda_u)N_uC_u'']\Delta\ln N/(1-\Lambda_u)$, at least the
+constant-cost value of (d). Curvature and value enter as a product, so the
+entry estimate identifies a relative demand response net of seat supply, not
+$C_u''$. The curvature factor multiplies the response to any small change in
+value, including the fee, so it cancels from the ratio on which the floor of
+Proposition~\ref{prop:bound} rests.
 
 % ----------------------------------------------------------------------
 \subsection{Collection designs and the value of public funds}\label{sec:model-designs}
