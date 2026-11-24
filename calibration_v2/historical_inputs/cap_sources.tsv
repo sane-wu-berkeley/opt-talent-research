@@ -1,0 +1,16 @@
+key	source	sha256	tokens_verified
+07regular	https://assets.aila.org/files/3c4a6047-4cab-4efb-a6ba-d8845856c53f/06060171.pdf?1697589730	76f93f5934c2d31346bbe867431601c1a9fc31cef91afefaf10705be73e17c0f	May 26, 2006
+07advanced	https://www.govinfo.gov/content/pkg/FR-2008-03-24/html/E8-5906.htm	e4a6b50b3499721672666dca84c4d13ee281281695e9b725cf5f1bae49cd318e	July 26, 2006
+08regular	https://assets.aila.org/files/b656a9da-6ffe-42ba-84c1-a293c047f590/07040368.pdf?1697589878	74641a44774ffb09148fb51a5c5ee75b98679bbe283b8befab1f4a0180e67784	April 2, 2007 | April 3, 2007
+house	https://www.govinfo.gov/content/pkg/CRPT-113hrpt676/html/CRPT-113hrpt676-pt1.htm	bcec49355d46c8f9ad267fb5b83c8bb9ef51c452f88572364aca86a71bfe9e0e	April 30, 2007 | April 5, 2008 | July 9, 2009
+09receipt	https://assets.aila.org/files/7045edef-e76a-41e3-9d89-c1f04af4311f/08040830.pdf?1697590550	05937bd3bb81662555a27760010838ddb30601ad604655e1b7ec0ccc98e0a1b1	April 7, 2008 | April 8, 2008
+10regular	https://assets.aila.org/files/09c67f25-7d25-4dd5-b0a7-e99f37d4c5c2/cap_reached.pdf?1697590625	8456197b2eac94b70c242ded71765fcfb4390636243d2f8ddface19f5a647078	Dec. 21, 2009 | final receipt date
+11regular	https://content.govdelivery.com/accounts/USDHSCIS/bulletins/3cbf5	87e0aebf2d176c16562f9f038654243189d1fe476288b21572717d1a6fafc120	Jan. 26, 2011
+11advanced	https://www.uscis.gov/sites/default/files/document/presentations/H-1B_Specialty_Occupation_Visa_Program.pdf	580a53fb333999d8f38ea92919c78c882ef1e453dcd3a2ed80cb9685082d681a	January 26, 2011 | December 22, 2010
+12	https://assets.aila.org/files/0b6319ed-a168-4e03-aa6f-88069b8b9d53/11112369.pdf?1697590541	4670f08d53ba0aff148087d7b29019913dc2bb036437c89fccff99301dbd2c71	Nov. 22, 2011 | Oct. 19, 2011
+13	https://assets.aila.org/files/ada58308-ae22-4986-8cf8-c72410ea2f52/12061242.pdf?1697590075	414c9b6f2fe7b63de8620b9d3d54d580c90e6f16b6c4e5669a4ee0504a62d236	June 11, 2012 | June 7, 2012
+14	https://content.govdelivery.com/accounts/USDHSCIS/bulletins/748d24	1e57d65efaee4f1e9b5e90aa8cc8e8a82c4234e8feb710c8c485d80a25d16b8f	04/05/2013 | After today
+15	https://assets.aila.org/files/9e3b8732-fa01-47f2-8161-eb8a005b3274/14040740.pdf?1697590372	cf2df488197a3dbe112d287235ccc5f7c762423e6cd0edda57e70c583effd1f7	April 07, 2014 | filing period which ended today
+16	https://assets.aila.org/files/fb5ecc9c-2eeb-4749-8ada-0350122883f8/15040767.pdf?1697590562	9931a842e2de877443cedce761b8d037d0f7f9498ce97875f16cb37ed2051015	April 07, 2015 | ended April 7
+17	https://assets.aila.org/files/2e8a6eb8-743d-4f07-b3e6-475744980f1d/16040730.pdf?1697590026	fce33a8e81e1e930267cae5ba54564d5406ab8b541a46d2050ebd92601b747e5	April 07, 2016 | ended April 7
+18	https://content.govdelivery.com/accounts/USDHSCIS/bulletins/192d798	8ea4232b91c0e983784cdbe8e285858d41de06162928a779d8098922d83b64f1	04/07/2017
