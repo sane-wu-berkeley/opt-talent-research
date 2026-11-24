@@ -224,6 +224,39 @@ for deadline in [2.0, 3.0, 4.0]:
     analytic = k * norm.pdf(k) / sigma
     add(f"Deadline-risk derivative at D={deadline:g}", abs(numeric - analytic) < 1e-8)
 
+# Prop 1(e): Nash incidence under the cash and repayment constraints (eta = 0).
+# Burden B = chi*g + R in [0, chi*min(l,f) + kappa]; employer needs chi*f - B <= (1-beta)*S.
+def nash_burden(S, f, beta, chi, l, kappa, n=200001):
+    Bmax = chi * min(l, f) + kappa
+    grid = np.linspace(0.0, Bmax, n)
+    feas = (chi * f - grid) <= (1 - beta) * S + 1e-12
+    if not feas.any():
+        return None
+    g = grid[feas]
+    # generalized Nash product with weights beta, 1-beta (log form)
+    with np.errstate(divide='ignore'):
+        nash = beta * np.log(np.maximum(beta * S - g, 0)) + (1 - beta) * np.log(np.maximum((1 - beta) * S - chi * f + g, 0))
+    return g[np.argmax(nash)]
+B = nash_burden(100, 50, 0.8, 1, 0, 30)
+add("Prop 1(e) counterexample: contract exists but burden is 30, not 40", B is not None and abs(B - 30) < 1e-3, f"B={B:.3f}")
+okall = True
+rng = np.random.default_rng(7)
+for _ in range(300):
+    S = rng.uniform(20, 200); f = rng.uniform(5, 60); beta = rng.uniform(0.5, 0.95)
+    chi = rng.uniform(0.5, 1); l = rng.uniform(0, 80); kap = rng.uniform(0, 60)
+    if S < chi * f:
+        continue
+    B = nash_burden(S, f, beta, chi, l, kap, n=20001)
+    theta = (1 - beta) / chi + kap / (chi * S)
+    exists = (min(l, f) + theta * S >= f - 1e-9)
+    if (B is not None) != exists:
+        okall = False; break
+    if B is not None:
+        target = min(beta * chi * f, chi * min(l, f) + kap)
+        step = (chi * min(l, f) + kap) / 20000
+        okall &= abs(B - target) <= 2 * step + 1e-9
+add("Prop 1(e): constrained Nash burden = min{beta chi f, chi min(l,f) + kappa}; existence iff l + theta S >= f", okall)
+
 fails = 0
 for n, ok, d in res:
     fails += not ok

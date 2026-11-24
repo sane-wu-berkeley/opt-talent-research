@@ -37,15 +37,17 @@ program that prices its seats absorbs it whenever passing it on would exclude it
 then the cash requirement moves to admission.
 
 Section~\ref{sec:evidence} assembles the U.S.\ evidence on demand. Aggregating master's awards
-to the institution, so that relabeling programs between codes within a school cancels, the 2008
-extension raised the nonresident share of an exposed institution's master's awards by
-\V{inst/share14} log points at full exposure (SE \V{inst/share14-se}), with flat pre-trends.
+to the institution, so that relabeling programs between codes within a school cancels, the
+nonresident share of an exposed institution's master's awards rose after the 2008 extension by
+\V{inst/share14} log points at full exposure (SE \V{inst/share14-se}), with flat pre-trends by a
+conventional test.
 Nonresident counts rose as well, by \V{inst/asinh19} to \V{inst/asinh19-10} in asinh terms
 through 2019, but exposed institutions were already losing both nonresident and domestic students
 before 2008, which the share differences out and the counts do not. At institutions with
 established nonresident programs the share gain is a gain in nonresident awards rather than a
-domestic decline. The share passes a conventional pre-trend test, but a sensitivity analysis
-shows it is robust to only small departures from parallel trends. Evidence on timing is more limited: at historical fees, home-currency depreciations
+domestic decline. The share passes a conventional pre-trend test, but an exploratory sensitivity
+analysis inspired by \citet{rambachan2023more} suggests it is robust to only small departures from
+parallel trends. Evidence on timing is more limited: at historical fees, home-currency depreciations
 before graduation are followed by fewer late OPT starts, consistent with earlier filing, but a
 placebo fails, so I report it in Appendix~\ref{app:fx} as suggestive.
 
@@ -63,17 +65,22 @@ self-financing share wide; neither is a statistical bound.
 I therefore separate what holds for any value of these quantities from what depends on them, and
 two results lead. The first is a ratio. Because the fee and the 2008 extension both act on the
 value of a U.S.\ degree, under a single logit index the ratio of their effects on log demand is
-at least the ratio of the value changes, and the dispersion of tastes and schools' market shares
-cancel. Every graduate loses at least the share of the fee she would bear with an offer in hand.
+at least the ratio of the value changes, provided the semi-elasticity of demand is no lower under
+the fee than it was in 2008; neither the dispersion of tastes nor schools' market shares then has
+to be estimated, although the stability condition on them is an assumption the data cannot check.
+If offer holders bear their Nash share of the fee, every graduate loses at least the share she
+would bear with an offer in hand.
 Against an upper value of the 2008 extension, six undiscounted years of H-1B employment per
 request, the fee's effect on log demand is at least \V{cond/floor-ratio} times the extension's
-effect on log entry, for any offer share, any distribution of cash and any rate at which offers
-arrive. Turning the ratio into a level requires the historical response, and that response is
-not robustly identified. The headline field-level estimate implies a bound of
-\V{cond/floor-head} percent (95 percent interval \V{cond/floor-head-lo} to
-\V{cond/floor-head-hi}); log counts imply \Bnd{hist/est-log-pool-att} percent, a Poisson
-specification that keeps zero counts implies \Bnd{hist/est-ppml-pool-att} percent with an interval
-that includes zero,
+effect on log entry, for any offer share, any distribution of cash, any rate at which offers
+arrive and any continuation value up to that upper value. The coefficient is model-conditional
+and calibrated, and over the bargaining shares and outside options it is the minimum among the
+specified calibration scenarios. Turning the ratio into a level requires the historical
+response, and that response is not robustly identified. The headline field-level estimate
+implies a bound of \V{cond/floor-head} log points, a \LogPct{cond/floor-head} percent fall in
+demand (95 percent interval \V{cond/floor-head-lo} to \V{cond/floor-head-hi} log points); log
+counts imply \Bnd{hist/est-log-pool-att} log points, a Poisson specification that keeps zero
+counts implies \Bnd{hist/est-ppml-pool-att} log points with an interval that includes zero,
 and sensitivity sets that allow modest departures from parallel trends include zero. The level is
 therefore a model-conditional calibration, not an identified lower bound.
 
@@ -115,8 +122,9 @@ coefficient by more than half, from 0.144 to 0.063. Fixing both moves it to 0.05
 nonresident coefficient from 0.135 to 0.167 under the historical lists (0.168 when the authors'
 workbooks are read literally). Accounting for the correlation between the two estimates, the fall
 in the domestic coefficient is significant ($p=\V{coding/both-dom-p}$); the change in the
-nonresident coefficient is not. OPT eligibility
-raised nonresident degree production; the evidence for a domestic spillover does not survive.
+nonresident coefficient is not. The corrected nonresident coefficient remains positive and
+statistically significant, while the corrected domestic coefficient no longer provides
+statistically significant evidence of a positive spillover at the 5 percent level.
 
 The paper contributes to public finance on the timing and incidence of collection, applying the
 marginal value of public funds \citep{hendren2020unified} to a fee levied largely on people who are

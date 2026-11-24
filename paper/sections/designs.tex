@@ -52,8 +52,8 @@ of a pure transfer, against
 residents depends on condition~\eqref{eq:us-rank}. At the baseline U.S. residents lose
 \MVPFus{mid} per dollar under U and \MVPFDus{} under D, so the condition
 \Vif{\Vraw{cond/w-mid-emp}/(\Vraw{cond/w-mid-rev}-\Vraw{cond/w-mid-fe})>=\Vraw{cond/d-emp}/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{holds: D ranks first for U.S. residents as well}{fails: U ranks first for U.S. residents}.
-The demand bound under D, \V{cond/d-floor} percent, compares with \V{cond/floor-mid} percent under
-U at the same scenario.
+The demand bound under D, \V{cond/d-floor} log points, compares with \V{cond/floor-mid} log points
+under U at the same scenario.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Upfront and deferred collection at equal net revenue (mid scenario)}\label{tab:mvpf}
@@ -62,7 +62,7 @@ U at the same scenario.
 Charge per participant (\$1,000) & \Vdataexpr{\ChiF}{1} & \V{cond/d-fd}\\
 Net revenue (\$1,000 per prospective user) & \NetRev{mid} & \Vexpr{\Vraw{cond/d-rev}-\Vraw{cond/d-fe}}{1}\\
 Lose OPT access (\%) & \V{cond/access-mid} & \V{cond/d-access}\\
-Floor on the fall in demand (\%) & \V{cond/floor-mid} & \V{cond/d-floor}\\
+Floor on the fall in log demand (log points) & \V{cond/floor-mid} & \V{cond/d-floor}\\
 Graduates' loss (\$1,000) & \V{cond/w-mid-stu} & \V{cond/d-stu}\\
 Employers' loss (\$1,000) & \V{cond/w-mid-emp} & \V{cond/d-emp}\\
 MVPF, global ($\omega=1$) & \MVPFg{mid} & \MVPFDg\\

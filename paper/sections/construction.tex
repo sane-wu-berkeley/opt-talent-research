@@ -260,9 +260,11 @@ school aid the estimates are \V{i20/ext} (SE \V{i20/ext-se}) and \V{i20/ext-lag}
 records report none. Because the lag placebo fails, these interactions are not used. The
 documented buffer measures what the I-20 requires, not the cash a graduate can raise.
 
-\subsection{Sensitivity to violations of parallel trends}\label{app:rr}
+\subsection{Exploratory sensitivity to violations of parallel trends}\label{app:rr}
 
-I apply the restrictions of \citet{rambachan2023more} to three event studies with reference
+This appendix reports an exploratory sensitivity analysis inspired by \citet{rambachan2023more}.
+It is not HonestDiD inference. I apply restrictions of their relative-magnitudes and smoothness
+type to three event studies with reference
 year 2007: the institution-level log nonresident share (all institutions, institution and
 state-by-year effects, standard errors clustered by institution) and the field-level 2008 cohort
 in asinh and in log counts (long differences to 2007 against comparison fields, covariance from
@@ -276,10 +278,12 @@ $M=0$ extends the pre-trend linearly. Both identified sets are intervals in clos
 Confidence sets take the 2.5th percentile of the lower bound and the 97.5th percentile of the
 upper bound over 20,000 draws from the joint normal distribution of the coefficients. This is a
 parametric approximation to the procedures of the HonestDiD package, which was not used, and its
-smoothness restriction does not constrain second differences within the pre-period.
+smoothness restriction does not constrain second differences within the pre-period. The sets are
+therefore not the package's confidence sets and carry none of their coverage guarantees; they
+indicate how quickly each conclusion weakens as parallel trends are relaxed.
 
 \begin{table}[htbp]\centering\small
-\begin{threeparttable}\caption{Sensitivity of the 2008--14 average effect to violations of parallel trends}\label{tab:rr}
+\begin{threeparttable}\caption{Exploratory sensitivity of the 2008--14 average effect to violations of parallel trends}\label{tab:rr}
 \begin{tabular}{lrrrrr}\toprule
 & Estimate & 95\% interval & Linear trend & $\bar M=1$ & Breakdown\\\midrule
 Institution share & \V{rr/inst-avg} & $[\V{rr/inst-lo},\V{rr/inst-hi}]$ & $[\V{rr/inst-sd0-lo},\V{rr/inst-sd0-hi}]$ & $[\V{rr/inst-rm1-lo},\V{rr/inst-rm1-hi}]$ & \V{rr/inst-rm-brk}\\

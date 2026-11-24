@@ -370,6 +370,34 @@ def main():
     keys["cond/floor-head-hi"] = (head_val * K["hist/entry08-hi"] / b08, 2)
     # Proposition 7 delivers a ratio: floor = ratio x historical log-entry response
     keys["cond/floor-ratio"] = (head_val / (100 * b08), 3)
+    # Uniformity over continuation values: scale continuation by lam in [0, 1] within the upper
+    # and baseline families, in both the numerator (who clears the fee) and the denominator
+    # (value of the 2008 extension), on the (beta, gamma) grid. "mixed" pairs the smallest
+    # numerator with the largest denominator, a bound that needs no knowledge of continuation.
+    Y2 = np.concatenate([y, y]); w2 = np.concatenate([wt * (1 - rx), wt * rx])
+    H2 = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
+    h2 = np.concatenate([np.full_like(y, K["sevis/cos-twelve"] / 100), np.full_like(y, K["sevis/cos-stem"] / 100)])
+    cont2 = h2 * np.concatenate([sel, sel]) * K["uscis/h1b-approve"] / 100 * disc_months(H2)
+    fam = {"upper": (H1B_MONTHS * h2, ext_months(K, "upper", sel) - EXT08),
+           "cont": (cont2, ext_months(K, "cont", sel) - EXT08)}
+    scan, nums, dens = [], [], []
+    for b in (0.75, 0.80, 0.85):
+        for g in (0.0, 0.25, 0.5):
+            for fname, (cm, em) in fam.items():
+                for lam in np.linspace(0, 1, 41):
+                    S2 = (1 - g) * Y2 / b * (H2 + lam * cm)
+                    num = float(w2 @ (b * np.minimum(S2, chif)))
+                    den = (1 - g) * float(wt @ (y * (EXT08 + lam * em)))
+                    scan.append(dict(beta=b, gamma=g, family=fname, lam=lam, ratio=num / den))
+                    nums.append((b, g, num)); dens.append((b, g, den))
+    sc = pd.DataFrame(scan); sc.to_csv(OUT / "task11_ratio_scan.csv", index=False)
+    imin = sc.ratio.idxmin()
+    keys["cond/ratio-scan-min"] = (float(sc.ratio.min()), 3)
+    keys["cond/ratio-scan-lam"] = (float(sc.lam[imin]), 2)
+    keys["cond/ratio-scan-upper"] = (float(sc.family[imin] == "upper"), 0)
+    mixed = min(min(n for (bb, gg, n) in nums if (bb, gg) == (b, g)) / max(d for (bb, gg, d) in dens if (bb, gg) == (b, g))
+                for b in (0.75, 0.80, 0.85) for g in (0.0, 0.25, 0.5))
+    keys["cond/ratio-mixed"] = (mixed, 3)
     # B2: unrationed (constant-cost) limit with the fee absorbed by the school. The entry
     # surcharge moves log enrollment by (1-Lambda) chi f / m against (1-Lambda) dV / m in 2008,
     # so Lambda and m cancel; the full expected fee replaces beta*min(S, chi f).

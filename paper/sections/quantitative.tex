@@ -16,25 +16,35 @@ prospective OPT user in STEM master's programs.
 % ----------------------------------------------------------------------
 \subsection{A model-conditional bound on the demand response}\label{sec:quant-floor}
 
-Proposition~\ref{prop:bound} delivers a ratio, not a level. Under its assumptions the fee
+Proposition~\ref{prop:bound} delivers a ratio, not a level. Bounds on demand are reported in
+log points, 100 times the change in log demand; a bound of $x$ log points is a fall in demand of
+$100(1-e^{-x/100})$ percent, slightly less than $x$. Under the proposition's assumptions the fee
 lowers log demand by at least \V{cond/floor-ratio} times the log entry response to the 2008
 extension: the minimum private loss from the fee, $\beta\chi f$ for nearly every prospective
 user, is at least \Vdataexpr{100*\Vraw{cond/floor-ratio}}{1} percent of an upper value of what
-the extension was worth. This ratio holds for any offer share, any distribution of cash and any
-arrival probability, because it charges each graduate only the share of the fee she would bear
-with an offer in hand, and for any continuation value up to six undiscounted years of H-1B
-employment per request, because it values the extension at that upper value. A larger value of
-the extension makes the historical response smaller per dollar of value and so lowers the
-bound. Table~\ref{tab:floor} shows how the bound moves with the valuation assumptions at the
+the extension was worth. The coefficient is model-conditional and calibrated. It holds for any
+offer share, any distribution of cash and any arrival probability because it charges each
+graduate only the Nash share of the fee she would bear with an offer in hand, which requires
+assumption~(v); and it compares two dates only under the stability condition~(iii) on the demand
+semi-elasticity. It is a uniform minimum over continuation values from none to six undiscounted
+years of H-1B employment per request: pairing the loss with no continuation against the
+extension's value at the upper continuation gives \V{cond/ratio-mixed}, the same to three
+decimals as the minimum of a scan over continuation values, which is attained at the upper value
+(Appendix~\ref{app:bound}). Over the worker's bargaining share and outside option it is the
+minimum among the nine specified calibration scenarios of Table~\ref{tab:floor}, not a minimum
+over all parameter values. A larger value of the extension makes the historical response smaller
+per dollar of value and so lowers the bound. Table~\ref{tab:floor} shows how the bound moves with the valuation assumptions at the
 headline estimate of the historical response; under the baseline continuation value of
-Section~\ref{sec:calib-surplus} its smallest entry is \V{cond/floor-head-cont} percent, and
+Section~\ref{sec:calib-surplus} its smallest entry is \V{cond/floor-head-cont} log points, and
 valuing only the extension's months of work roughly doubles it.
 
 The level depends on the historical response, and Table~\ref{tab:estimands} shows that this
 response is not robustly identified. The headline estimate, \V{hist/est-asinh-pool-att}
 (SE \V{hist/est-asinh-pool-se}), pools the 2008, 2011 and 2012 cohorts and weights fields
-equally in inverse-hyperbolic-sine counts; it implies a bound of \V{cond/floor-head} percent,
-with a 95 percent interval of \V{cond/floor-head-lo} to \V{cond/floor-head-hi}. The asinh transformation is not a log
+equally in inverse-hyperbolic-sine counts; it implies a bound of \V{cond/floor-head} log points,
+a fall in demand of \LogPct{cond/floor-head} percent, with a 95 percent interval of
+\V{cond/floor-head-lo} to \V{cond/floor-head-hi} log points (\LogPct{cond/floor-head-lo} to
+\LogPct{cond/floor-head-hi} percent). The asinh transformation is not a log
 change: its difference-in-differences depends on the scale of treated and comparison counts, so
 it is neither the log change that Proposition~\ref{prop:bound} requires nor a conservative
 version of it. On the \V{hist/est-log-pool-treated} treated and
@@ -44,18 +54,20 @@ which keeps fields with zeros and weights fields by their awards, and so comes c
 change in aggregate log demand, gives \V{hist/est-ppml-pool-att} (SE \V{hist/est-ppml-pool-se}),
 with an interval that includes zero. The 2008 cohort alone, the event the valuation describes,
 gives \V{hist/est-asinh-08-att} in asinh counts and \V{hist/est-ppml-08-att} in Poisson counts,
-both with intervals that include zero. On institution-by-program cells observed in every year
+both with intervals that include zero. A negative lower confidence limit means that the
+estimate does not establish a strictly positive lower bound on the demand response; it is not
+evidence that the fee would raise demand. On institution-by-program cells observed in every year
 the asinh estimate falls to \V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}), a bound of
-\FloorBal{} percent, although that restriction also removes new programs and closures.
+\FloorBal{} log points, although that restriction also removes new programs and closures.
 
 Pre-trends weaken the evidence further. Section~\ref{sec:inst} reports that every count
 outcome fails a pre-trend test at the institution level at the 10 percent level. For the 2008 cohort at the field level,
-a sensitivity analysis in the manner of \citet{rambachan2023more} gives 95 percent sets for the
+an exploratory sensitivity analysis inspired by \citet{rambachan2023more} gives 95 percent sets for the
 average 2008--14 effect of $[\V{rr/fasinh-sd0-lo},\V{rr/fasinh-sd0-hi}]$ in asinh counts and
 $[\V{rr/flog-sd0-lo},\V{rr/flog-sd0-hi}]$ in log counts when the pre-period trend is extended
 linearly, and the log estimate stays significant only if post-period violations of parallel
 trends are below \V{rr/flog-rm-brk} times the largest pre-period change
-(Appendix~\ref{app:rr}). The 1.93 percent figure is therefore a model-conditional calibration at
+(Appendix~\ref{app:rr}). The \V{cond/floor-head} log-point figure is therefore a model-conditional calibration at
 the headline estimate, not an identified lower bound. The defensible statement is the ratio:
 whatever the fee's effect on demand, it is at least \V{cond/floor-ratio} times the effect of the
 2008 extension, and the historical evidence is consistent with that effect being anywhere from
@@ -64,7 +76,7 @@ zero to about a quarter of a log point.
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Historical entry response and the implied bound}\label{tab:estimands}
 \begin{tabular}{lrrrr}\toprule
-& \multicolumn{2}{c}{Response to eligibility} & \multicolumn{2}{c}{Implied bound (\%)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& \multicolumn{2}{c}{Response to eligibility} & \multicolumn{2}{c}{Implied bound (log points)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Estimand & Estimate & (SE) & Point & 95\% interval\\\midrule
 \multicolumn{5}{@{}l}{\emph{Pooled 2008, 2011 and 2012 cohorts}}\\
 asinh counts, all fields (headline) & \V{hist/est-asinh-pool-att} & (\V{hist/est-asinh-pool-se}) & \Bnd{hist/est-asinh-pool-att} & $[\Bnd{hist/est-asinh-pool-lo},\ \Bnd{hist/est-asinh-pool-hi}]$\\
@@ -87,12 +99,15 @@ treated fields; standard errors from field-level influence functions. Positive f
 nonresident awards in every year (\V{hist/est-log-pool-treated} treated and
 \V{hist/est-log-pool-controls} comparison fields when pooled). Poisson: stacked regression with
 field-by-stack and year-by-stack effects, standard errors clustered by field. The implied bound
-is $100\times\V{cond/floor-ratio}\times$ the estimate (Table~\ref{tab:floor}, smallest entry).
+is $100\times\V{cond/floor-ratio}\times$ the estimate (Table~\ref{tab:floor}, smallest entry), in
+log points; $x$ log points is a fall in demand of $100(1-e^{-x/100})$ percent, so the headline
+\Bnd{hist/est-asinh-pool-att} is \BndPct{hist/est-asinh-pool-att} percent. A negative lower limit
+means no strictly positive lower bound is established, not that demand would rise.
 \textit{Source:} scripts/historical\_inputs/entry\_estimands.py.
 \end{tablenotes}\end{threeparttable}\end{table}
 
 \begin{table}[htbp]\centering\small
-\begin{threeparttable}\caption{Bound on the fall in demand at the headline estimate (percent)}\label{tab:floor}
+\begin{threeparttable}\caption{Bound on the fall in log demand at the headline estimate (log points)}\label{tab:floor}
 \begin{tabular}{llrrr}\toprule
 & & \multicolumn{3}{c}{Worker bargaining share $\beta$}\\\cmidrule(lr){3-5}
 Value of the 2008 extension & Outside option $\gamma$ & 0.75 & 0.80 & 0.85\\\midrule
@@ -115,7 +130,9 @@ rise in H-1B requests from spells without to spells with a STEM extension. The b
 continuation weights requests by wage-level selection and the FY2025 approval rate and discounts
 them at 5 percent a year, \V{cond/c-ext-cont} months on average; the upper value counts six
 undiscounted years per request, \V{cond/c-ext-upper} months. Months are valued before tax. The
-minimum loss is $\beta\chi f$ wherever surplus exceeds the expected fee. Every entry scales
+minimum loss is $\beta\chi f$ wherever surplus exceeds the expected fee, under the Nash incidence
+of Proposition~\ref{prop:bound}(v). The nine $(\beta,\gamma)$ cells are specified scenarios; the
+headline is their minimum. Every entry scales
 with the historical estimate (Table~\ref{tab:estimands}).
 \end{tablenotes}\end{threeparttable}\end{table}
 
@@ -173,16 +190,19 @@ the offer share. Exclusion runs from \V{cond/access-hi} percent when three quart
 hold offers to \V{cond/access-lo} percent when a quarter do. The demand bound at each scenario
 replaces the minimum loss in Proposition~\ref{prop:bound} by the expected loss, including the
 whole value of OPT for excluded graduates, at the headline historical estimate. It rises from
-\V{cond/floor-hi} to \V{cond/floor-lo} percent.
+\V{cond/floor-hi} to \V{cond/floor-lo} log points, falls in demand of \LogPct{cond/floor-hi} to
+\LogPct{cond/floor-lo} percent.
 
 A fall in demand is not a fall in enrollment. A program whose queue is longer than the fall in
 log demand keeps its enrollment (Proposition~\ref{prop:schools}(a)), so the demand bound reduces
-receipts only where queues are exhausted. DHS scores annual transfers of
+receipts only where queues are exhausted. I consider two illustrative institutional regimes,
+not bounds on the shortfall. DHS scores annual transfers of
 \$\V{pol/dhs-primary} billion with no behavioral response \citep{ice2026}. If every program has
 an unexhausted queue, enrollment is unchanged and receipts fall short of such a score only by
 the share of prospective users excluded, \V{cond/access-mid} percent at the mid scenario. If
-instead the fall in demand passes fully into enrollment, an illustrative upper case, the
-shortfall is \Shortfall{mid} percent. Table~\ref{tab:scenarios} reports both.
+instead the fall in demand passes fully into enrollment, the shortfall is \Shortfall{mid} percent,
+combining the access loss with the percentage fall in demand,
+$100(1-e^{-x/100})$ for a bound of $x$ log points. Table~\ref{tab:scenarios} reports both.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Conditional scenarios}\label{tab:scenarios}
@@ -190,7 +210,7 @@ shortfall is \Shortfall{mid} percent. Table~\ref{tab:scenarios} reports both.
 & Low & Mid & High\\\midrule
 Offer share at recommendation (\%) & \V{asm/offer-lo} & \V{asm/offer-mid} & \V{asm/offer-hi}\\
 Lose OPT access (\%) & \V{cond/access-lo} & \V{cond/access-mid} & \V{cond/access-hi}\\
-Bound on the fall in demand (\%) & \V{cond/floor-lo} & \V{cond/floor-mid} & \V{cond/floor-hi}\\
+Bound on the fall in log demand (log points) & \V{cond/floor-lo} & \V{cond/floor-mid} & \V{cond/floor-hi}\\
 Delay filing (\%) & \V{cond/wait-lo} & \V{cond/wait-mid} & \V{cond/wait-hi}\\
 Receipts below a static score (\%)\\
 \quad Queues not exhausted & \V{cond/access-lo} & \V{cond/access-mid} & \V{cond/access-hi}\\
@@ -203,8 +223,8 @@ prospective OPT users. Access and delay use the baseline valuation; floors use t
 valuation of Table~\ref{tab:floor}, minimized over the three accounts. Receipts compare steady-state
 fee revenue with a score that holds participation and enrollment fixed. With unexhausted
 queues enrollment is unchanged and the shortfall is the access loss; when the fall in demand
-reaches enrollment it is $1-(1-\text{access loss})(1-\text{demand bound})$, an illustrative case
-that uses the headline historical estimate.
+reaches enrollment it is $1-(1-\text{access loss})\,e^{-x/100}$ for a demand bound of $x$ log
+points. Both are illustrative institutional regimes at the headline historical estimate.
 \end{tablenotes}\end{threeparttable}\end{table}
 
 % ----------------------------------------------------------------------
@@ -231,7 +251,8 @@ not combine them.
 \subsection{Schools and seat allocation}\label{sec:quant-schools}
 
 The historical response identifies a demand response net of seat supply, not the curvature of
-seat costs (Proposition~\ref{prop:schools}(e)), so I report the two limits that bracket it.
+seat costs (Proposition~\ref{prop:schools}(e)), so I report two illustrative institutional
+regimes rather than bounds that hold for every market.
 Under the rationed benchmark, a program with a waitlist passes the fee on, keeps its tuition and
 fills its seats (Proposition~\ref{prop:schools}(a)). The fee then falls on graduates and, through
 bargaining, on employers: at the mid scenario graduates bear
@@ -246,7 +267,7 @@ Table~\ref{tab:finance} cannot supply. The Unclassified group includes establish
 institutions as well as new program cells, so assigning it a single financing capacity would
 conflate missing historical data with financial distress.
 
-At the other limit, seats cost a constant amount and tuition clears them. Absorption then turns
+In the other regime, seats cost a constant amount and tuition clears them. Absorption then turns
 on Proposition~\ref{prop:schools}(c): a passed-on fee costs a prospective OPT user
 \$\V{cond/w-mid-stu} thousand at the mid scenario, more than the expected fee of
 \$\Vdataexpr{\ChiF}{1} thousand, because a passed-on fee excludes graduates and exclusion destroys
@@ -255,16 +276,17 @@ if it can finance it. It raises tuition at entry by the share $1-\Lambda$ of the
 pays the rest from its margin at recommendation, so no graduate is excluded at that date and the
 liquidity requirement moves to admission, where the I-20 rules already measure it. Enrollment then
 falls by the absorbed fee relative to the value of the 2008 extension, with $\Lambda$ and $m$
-cancelling as in Proposition~\ref{prop:bound}: by at least \V{cond/x-unr-floor} percent, or
-\V{cond/x-unr-floor-bal} percent on continuously reported programs, more than the floor under
+entering as in Proposition~\ref{prop:bound}: by at least \V{cond/x-unr-floor} log points, or
+\V{cond/x-unr-floor-bal} log points on continuously reported programs, more than the floor under
 rationing because the school, unlike an employer, cannot be made to share the fee. Programs whose
 margins and committed resources fall short of the cash due at recommendation cannot absorb, and
-for them the pass-through outcome of the conditional evaluation applies. Between the two limits,
-convex seat costs scale the historical and the fee responses by the same factor, so the floors are
-unchanged to first order while tuition absorbs part of each change. The two limits therefore
-bracket the demand bound at the headline estimate whatever mix of programs ration seats: \V{cond/floor-head} percent if
-every program rations, \V{cond/x-unr-floor} percent if every program prices its seats and
-absorbs. The lower-capacity and unclassified institutions that expanded after 2014
+for them the pass-through outcome of the conditional evaluation applies. With convex seat
+costs, the historical and the fee responses are scaled by the same factor only to first order and
+only if that factor is the same at both dates. The two regimes therefore illustrate how the
+institutional setting moves the demand bound at the headline estimate, \V{cond/floor-head} log
+points if every program rations and \V{cond/x-unr-floor} log points if every program prices its
+seats and absorbs; they are not universal bounds. A mix of programs, programs that cannot finance
+absorption, or seat-cost curvature that changed since 2008 can place the bound outside this range. The lower-capacity and unclassified institutions that expanded after 2014
 (Table~\ref{tab:capacity}) are the programs most likely to sit near the unrationed limit and
 least able to absorb.
 
@@ -314,7 +336,7 @@ exclusion reaches \V{cond/x-opt-access} percent, and the MVPF is \V{cond/x-opt-m
 graduates the fee excludes lose less. Rescaling the LCA wage draws so that their median equals the
 NSCG all-occupation median for young non-citizens, \$\V{bench/nscg-all},000 a year, raises price
 exclusion to \V{cond/x-w75-price} percent and lowers the MVPF to \V{cond/x-w75-mvpf}; the floor on
-the fall in demand rises to \V{cond/x-w75-floor} percent because the extension it is measured
+the fall in log demand rises to \V{cond/x-w75-floor} log points because the extension it is measured
 against is worth less. Charging every H-1B request \$100,000, the 2025 payment if graduates had to
 obtain visas abroad, or \$103,265, the proposed fee on every cap-subject petition, changes neither
 exclusion nor the MVPF materially: the discounted value of continued employment exceeds either

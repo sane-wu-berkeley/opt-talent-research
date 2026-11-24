@@ -101,12 +101,16 @@
 \newcommand\MVPFDg{\Vexpr{(\Vraw{cond/d-stu}+\Vraw{cond/d-emp})/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{2}}
 \newcommand\MVPFDus{\Vexpr{\Vraw{cond/d-emp}/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{2}}
 % steady-state receipts below a static score, percent: 1-(1-access)(1-floor)
-\newcommand\Shortfall[1]{\Vexpr{100*(1-(1-\Vraw{cond/access-#1}/100)*(1-\Vraw{cond/floor-#1}/100))}{0}}
+\newcommand\Shortfall[1]{\Vexpr{100*(1-(1-\Vraw{cond/access-#1}/100)*exp(-\Vraw{cond/floor-#1}/100))}{0}}
+% percent fall in demand implied by a bound of x log points (key holds x): 100(1-exp(-x/100))
+\newcommand\LogPct[1]{\Vexpr{100*(1-exp(-\Vraw{#1}/100))}{2}}
 % headline floor rescaled to the ends of the 95% interval of the 2008 estimate
 \newcommand\FloorLo{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-lo}/\Vraw{hist/entry08}}{1}}
 % headline floor with the balanced-cell entry estimate
 % implied bound (percent) at a historical estimate key: 100 x floor ratio x estimate
 \newcommand\Bnd[1]{\Vexpr{100*\Vraw{cond/floor-ratio}*\Vraw{#1}}{2}}
+% the same bound as a percent fall in demand
+\newcommand\BndPct[1]{\Vexpr{100*(1-exp(-\Vraw{cond/floor-ratio}*\Vraw{#1}))}{2}}
 \newcommand\FloorBal{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-bal}/\Vraw{hist/entry08}}{2}}
 \newcommand\FloorHi{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-hi}/\Vraw{hist/entry08}}{1}}
 % upper value of the 2008 extension per prospective OPT user ($k): #1 = gamma, #2 = 1 with continuation
@@ -992,3 +996,11 @@
 \setv{rr/flog-rm1-lo}{-0.585690}{3}
 \setv{rr/flog-rm1-hi}{0.852709}{3}
 % ---- end block F ------------------------------------------------------------
+
+\setv{cond/ratio-scan-min}{0.152264}{3}
+
+\setv{cond/ratio-scan-lam}{1.000000}{2}
+
+\setv{cond/ratio-scan-upper}{1.000000}{0}
+
+\setv{cond/ratio-mixed}{0.152263}{3}

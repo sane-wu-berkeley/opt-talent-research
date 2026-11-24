@@ -301,6 +301,15 @@ for tag, A in var.items():
               f"{val:.6f} vs {key:.6f}")
 check("floor ratio = headline floor / (100 x 2008 estimate)",
       close(K["cond/floor-ratio"], K["cond/floor-head"] / (100 * b08), 1e-4, rel=True))
+import pandas as _pd
+_sc = _pd.read_csv(ROOT / "calibration_v2/task11_ratio_scan.csv")
+check("ratio scan: minimum over continuation values equals the headline ratio (attained at the upper value)",
+      close(_sc.ratio.min(), K["cond/floor-ratio"], 1e-4, rel=True) and K["cond/ratio-scan-lam"] == 1.0)
+_num0 = float(w2 @ (0.75 * np.minimum(Y2 / 0.75 * H, chif)))          # no continuation, beta .75, gamma 0
+_denU = float(w @ (y * (17 + 72 * dh)))                                 # six undiscounted years
+check("mixed bound (smallest numerator / largest denominator) reproduced and <= headline ratio",
+      close(_num0 / _denU, K["cond/ratio-mixed"], 2e-3, rel=True) and K["cond/ratio-mixed"] <= K["cond/floor-ratio"] + 1e-6,
+      f"{_num0 / _denU:.6f} vs {K['cond/ratio-mixed']:.6f}")
 check("cap-exempt bound lies between the baseline and upper continuation (MVPF)",
       K["cond/x-base-mvpf"] <= K["cond/x-nosel-mvpf"] <= K["cond/x-upper-mvpf"])
 check("OPT-only account: price exclusion and hold-up both bite", K["cond/x-opt-price"] > 1 and K["cond/x-opt-holdup"] > 0.05)

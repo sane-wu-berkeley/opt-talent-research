@@ -101,16 +101,17 @@ institutions with no nonresident awards in the window (\V{inst/n-obs-ppml14},
 \end{threeparttable}
 \end{table}
 
-Column~(1) gives the main estimate. Moving from no exposure to full exposure raised the log
-nonresident share of an institution's master's awards by \V{inst/share14} (SE
+Column~(1) gives the main estimate. Moving from no exposure to full exposure is associated
+with a rise in the log nonresident share of an institution's master's awards of \V{inst/share14} (SE
 \V{inst/share14-se}) over 2004--14 and by \V{inst/share19} (SE \V{inst/share19-se}) over
 2004--19; at mean exposure the effect is \V{inst/share14-atmean}. Restricting to institutions
 with at least ten nonresident awards before 2008 gives \V{inst/share14-10} (SE
 \V{inst/share14-10-se}) and \V{inst/share19-10} (SE \V{inst/share19-10-se}). The share has
 flat pre-trends by a conventional test: the joint test of the 2004--06 coefficients gives $p=\V{inst/pre-p-share}$
 for all institutions and $p=\V{inst/pre-p-share10}$ for the larger ones. Passing such a test
-is weak evidence of parallel trends. In a sensitivity analysis in the manner of
-\citet{rambachan2023more}, the average share effect over 2008--14, \V{rr/inst-avg}, stays
+is weak evidence of parallel trends. In an exploratory sensitivity analysis inspired by
+\citet{rambachan2023more}, which approximates rather than reproduces their inference, the average
+share effect over 2008--14, \V{rr/inst-avg}, stays
 significant only if post-period departures from parallel trends are smaller than
 \V{rr/inst-rm-brk} times the largest pre-period change, and extending a linear pre-trend gives a
 95 percent set of $[\V{rr/inst-sd0-lo},\V{rr/inst-sd0-hi}]$ (Appendix~\ref{app:rr}). The share
@@ -224,8 +225,10 @@ histories, not in the counts or the estimator.\footnote{The replication package 
 field-level first-eligibility years as coded and under each correction, the scripts that
 decompose the two errors using only the deposited files, and the comparison of all 27 count
 outcomes.}
-OPT eligibility raised nonresident degree production; the evidence for a domestic spillover
-does not survive.
+After both corrections the nonresident coefficient remains positive and statistically
+significant, while the domestic coefficient no longer provides statistically significant
+evidence of a positive spillover at the 5 percent level. The interval does not rule out a
+spillover of the size the merge-only coding implies.
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -328,7 +331,7 @@ and \V{hist/entry08-bal}, to discipline demand, because the floor needs a log ch
 number of students rather than in a share. The headline estimate lies inside the range of the
 institution-level nonresident count estimates in Table~\ref{tab:inst}, from \V{inst/asinh14}
 to \V{inst/asinh19-10}, and below the share effect: at the share estimate the floor would be
-\Vdataexpr{\Vraw{cond/floor-head}*\Vraw{inst/share14}/\Vraw{hist/entry08}}{1} percent. Appendix~\ref{app:data} breaks the
+\Vdataexpr{\Vraw{cond/floor-head}*\Vraw{inst/share14}/\Vraw{hist/entry08}}{1} log points. Appendix~\ref{app:data} breaks the
 reallocation down by control, Carnegie class and program composition
 (Table~\ref{tab:breakdown}); baseline finance predicts little of it.
 

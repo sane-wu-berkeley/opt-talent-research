@@ -46,11 +46,17 @@ bargaining gives her $\beta S$, so she pays if and only if $\beta\Sbar\ge\chi f$
 (d) Follows from (c) and from the Nash split of $S-\chi f$ under post-offer
 collection.
 
-(e) With an offer, $\eta=0$ and $\ell+\theta\Sbar\ge f$, the contract in (b) exists whenever
-$\Sbar\ge\chi f$, the participation condition of post-offer collection. Bargaining over
-$(g,e,R)$ before the fee is sunk sets $\chi g+R=\beta\chi f$ and $\chi e-R=(1-\beta)\chi f$,
-which is feasible by the same inequalities, so payoffs are $\beta(\Sbar-\chi f)$ and
-$(1-\beta)(\Sbar-\chi f)$, as under post-offer collection. With $\eta>0$ the joint condition
+(e) With an offer and $\eta=0$, write $B=\chi g+R$ for the part of the fee the graduate bears;
+the employer bears $\chi f-B$, and the joint surplus $\Sbar-\chi f$ does not depend on $B$. Her
+instruments allow $0\le B\le\bar B\equiv\chi\min\{\ell,f\}+\kappa$, and the employer participates
+if $\chi f-B\le(1-\beta)\Sbar$. A contract exists if and only if $\chi f-\bar B\le(1-\beta)\Sbar$,
+which is $\ell+\theta\Sbar\ge f$ when $\ell<f$, and always holds when $\ell\ge f$ and $\Sbar\ge\chi f$;
+participation then coincides with post-offer collection. The generalized Nash product
+$(\beta\Sbar-B)^{\beta}\,(\,(1-\beta)\Sbar-\chi f+B)^{1-\beta}$ has a logarithm that is concave in $B$
+and is maximized without constraints at $B=\beta\chi f$, so the constrained solution is $B^*=\min\{\beta\chi f,\bar B\}$ (the employer's
+constraint holds at $B^*$ whenever a contract exists, since $\chi f-\beta\chi f\le(1-\beta)\Sbar$).
+Payoffs equal $\beta(\Sbar-\chi f)$ and $(1-\beta)(\Sbar-\chi f)$, as under post-offer collection,
+if and only if $\bar B\ge\beta\chi f$. In the example in the text, $\bar B=30<40$. With $\eta>0$ the joint condition
 of (b) is stricter than $\Sbar\ge\chi f$, so participation differs on the stated interval.
 Without an offer no employer can be party to any contract, so (c) applies whatever $\ell$ and
 $\kappa$ are: she pays $\chi f$ and receives $\beta S$. \qed
@@ -262,10 +268,16 @@ face. Let $r$ be the share of enrollees who would request OPT if it were free.
 Suppose (i) students bear the fee; (ii) applicants share a single logit index, with tuition
 held fixed or set by a program with constant seat cost as in
 Proposition~\ref{prop:schools}(b); (iii) OPT take-up $r$ is the same in 2008--12 and under the
-fee, and the enrollment probability $\Lambda$ under the fee is no higher than in 2008; and (iv)
+fee, and the demand semi-elasticity does not fall between the two dates:
+$(1-\Lambda_{\rm fee})/s_{\rm fee}\ge(1-\Lambda_{08})/s_{08}$ with fixed tuition, or
+$(1-\Lambda_{\rm fee})^2/s_{\rm fee}\ge(1-\Lambda_{08})^2/s_{08}$ under constant-cost pricing, where
+$s$ is the taste dispersion and $\Lambda$ the enrollment probability at each date; (iv)
 $\overline{\Delta V}$ bounds from above the expected private gain from the 2008 extension per
-prospective OPT user. Then for every offer share $o$, every distribution of cash, every
-arrival probability $\pi_w$ and every filing strategy:
+prospective OPT user; and (v) every graduate who participates with an employer, at
+recommendation or after waiting, bears at least her Nash share $\beta\chi f$, as when $\eta=0$
+and $\chi\min\{\ell_i,f\}+\kappa\ge\beta\chi f$ (Proposition~\ref{prop:missing}(e)). Then for every
+offer share $o$, every distribution of cash, every arrival probability $\pi_w$ and every filing
+strategy:
 \begin{enumerate}
 \item[(a)] each prospective OPT user loses at least $\beta\min\{\Sbar_i,\chi f\}$
 in private value;
@@ -278,7 +290,8 @@ in private value;
 where $\Delta\ln A_{08}$ is the response of log demand to the extension, and
 the same inequality holds with the expected loss at any given $(o,\nu,\pi_w)$
 in place of its minimum;
-\item[(c)] neither $s$ nor $\Lambda$ enters \eqref{eq:bound}, and if programs
+\item[(c)] the coefficient in \eqref{eq:bound} contains neither $s$ nor $\Lambda$, which enter
+only through the stability condition (iii); and if programs
 ration seats, the measured entry response satisfies
 $\Delta\ln N_{08}\le\Delta\ln A_{08}$, so \eqref{eq:bound} holds with
 $\Delta\ln N_{08}$ on the right.
@@ -288,7 +301,7 @@ $\Delta\ln N_{08}$ on the right.
 \begin{proof}
 (a) Without a fee a graduate files at once and receives $\beta\Sbar$
 (Proposition~\ref{prop:waiting}(a)). With the fee, an offer holder who is
-financed receives $\beta(\Sbar-\chi f)$ if $\Sbar\ge\chi f$ and nothing
+financed receives at most $\beta(\Sbar-\chi f)$ if $\Sbar\ge\chi f$, by (v), and nothing
 otherwise, a loss of $\beta\min\{\Sbar,\chi f\}$; if she cannot be financed
 she loses $\beta\Sbar$. A graduate without an offer who files alone receives
 $\beta\Sbar-\chi f$, a loss of $\chi f\ge\beta\chi f$. If she waits she receives
@@ -301,20 +314,37 @@ graduate loses $\beta\Sbar$. A subsequent charge only adds to each loss.
 (b) The fee lowers $v$ by $b\ge r\beta\E\min\{\Sbar_i,\chi f\}$ and the extension
 raised it by $a\le r\overline{\Delta V}$. Since $\ln\Lambda$ is concave with
 slope $1-\Lambda$,
-$\ln\Lambda(x)-\ln\Lambda(x-b/s)\ge(1-\Lambda(x))b/s$ and
-$\ln\Lambda(x+a/s)-\ln\Lambda(x)\le(1-\Lambda(x))a/s$. Dividing gives
-$-\Delta\ln A_{\rm fee}\ge(b/a)\Delta\ln A_{08}$ at the common index $x$. The
+$\ln\Lambda(x_{\rm fee})-\ln\Lambda(x_{\rm fee}-b/s_{\rm fee})\ge(1-\Lambda_{\rm fee})b/s_{\rm fee}$ and
+$\ln\Lambda(x_{08}+a/s_{08})-\ln\Lambda(x_{08})\le(1-\Lambda_{08})a/s_{08}$. Dividing gives
+\[
+-\Delta\ln A_{\rm fee}\ \ge\ \frac{b}{a}\cdot\frac{(1-\Lambda_{\rm fee})/s_{\rm fee}}{(1-\Lambda_{08})/s_{08}}\cdot\Delta\ln A_{08},
+\]
+and the cross-period factor is at least one under (iii). It equals one only if the index and the
+taste dispersion are the same at both dates; neither cancels otherwise. The
 same steps apply to the expected loss at a given $(o,\nu,\pi_w)$.
 
-(c) The ratio $b/a$ contains neither $s$ nor $\Lambda$. With
+(c) Under (iii) the ratio $b/a$ is the bound, and it contains neither $s$ nor $\Lambda$; without (iii) it must be multiplied by the cross-period factor in (b). With
 $N=\min(A,\bar N)$, an increase in $A$ raises $N$ in at most the same
 proportion.
 
 Under (ii) with constant-cost pricing, $d\ln A^*/dy=(1-\Lambda^*)^2/s$ with $y=v-c-k$, which
 falls as $y$ rises, so $\ln A^*$ is concave in $y$ and the two inequalities of (b) hold with
-$(1-\Lambda)^2/s$ in place of $(1-\Lambda)/s$; the ratio is unchanged. Under (iii), if the
-index differs between the two dates, the bound is multiplied by
-$(1-\Lambda_{\rm fee})/(1-\Lambda_{08})$, which is at least one when $\Lambda_{\rm fee}\le\Lambda_{08}$.
+$(1-\Lambda)^2/s$ in place of $(1-\Lambda)/s$; the cross-period factor becomes
+$[(1-\Lambda_{\rm fee})^2/s_{\rm fee}]/[(1-\Lambda_{08})^2/s_{08}]$.
+
+Without (v) the bound need not hold uniformly in $o$: a cash-short offer holder whose employer
+can advance the whole fee against its own rent ($\ell=\kappa=0$, $(1-\beta)\Sbar\ge\chi f$) bears
+none of it under the wage renegotiation of Lemma~\ref{lem:advance}, so her loss is zero. The
+quantitative model imposes the Nash incidence of (v).
+
+The coefficient $\beta\E\min\{\Sbar_i,\chi f\}/\overline{\Delta V}$ is uniform over continuation
+values between none and six undiscounted years per request. A smaller continuation value lowers
+the numerator, because fewer matches clear the fee, and lowers the denominator. Pairing the
+numerator with no continuation and the denominator with the upper value therefore bounds the
+coefficient at every continuation value in between. In the calibration that pairing gives
+\V{cond/ratio-mixed}; a scan over 41 continuation values in each of two families and the
+$(\beta,\gamma)$ grid attains its minimum at the upper value, where it equals the headline
+coefficient (the two agree to five decimals).
 \end{proof}
 
 The bound is exact under (i)--(iv). Three extensions hold only approximately. First, with

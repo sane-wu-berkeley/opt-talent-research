@@ -23,6 +23,7 @@
 !/task11_floor_grid.csv
 !/task11_takeup.csv
 !/task11_control_switching.csv
+!/task11_ratio_scan.csv
 # Frictions phase (institution DiD, delay and currency tests, external benchmarks): aggregate tables only.
 # Program-level and country-month parquet files and the downloaded IMF mirror stay local.
 /frictions/*.parquet
