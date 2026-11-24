@@ -46,3 +46,16 @@ The pooled output also includes all ten demographic outcomes the do-file estimat
 Using the research environment from the [pipeline guide](../scripts/README.md), run `python scripts/icpsr_inputs.py` and then `python scripts/icpsr_estimates.py` from the repository root. The V1 files remain in the ignored data directory. The compact estimates, diagnostics and code are versioned.
 
 For a licensed Stata installation with the required user-written commands installed, `python scripts/icpsr_native.py` runs a working copy of the do-file, substitutes a local working directory, and saves the batch log and generated datasets separately from the archived V1 inputs. The native wrapper checks for an end-of-run marker before reporting success.
+
+## Decomposition of the two coding errors (recheck, November 23, 2026)
+
+`scripts/verify_merge_bug.py` re-derives first eligibility from the deposited workbooks and `1_program.do` alone. Emulating the do-file's two-digit merge followed by the six-digit `merge ..., update` reproduces the saved `cstreat` for all 1,728 field codes in `ipeds_cip_panel_ready.dta`. Two errors are separated. (i) The `update` merge keeps the zeros that the family merge writes for earlier years, which dates 154 balanced total-degree fields (families 14, 26, 27, 40, and four codes in 41) to 2016. (ii) The general codes 15.0000 and 41.0000, stored as the bare numbers 15 and 41 in the 2008–12 workbooks and as text in 2016, are read as whole two-digit families, which codes 13 fields that appear on no list (for example 15.1701) as eligible from 2008. First-eligibility years as coded and under each correction are in `tables/merge_bug_recheck.csv`; the log is `tables/merge_bug_recheck_log.txt`.
+
+`scripts/reestimate_pooled.py` re-estimates the pooled not-yet-treated contrast on the saved total-degree panel (point estimates; `tables/merge_bug_reestimate_log.txt`):
+
+| Coding | Nonresident | Domestic | Total |
+|---|---:|---:|---:|
+| As coded | 0.1351 | 0.1444 | 0.1487 |
+| Fix the `update` merge only | 0.1277 | 0.0627 | 0.0703 |
+| Fix the 15.0000/41.0000 reading only | 0.1706 | 0.1334 | 0.1394 |
+| Fix both (= literal workbooks) | 0.1675 | 0.0513 | 0.0608 |

@@ -1,0 +1,4 @@
+as coded (saved cstreat) nonresident 0.1351  domestic 0.1444  total 0.1487  cohorts {2008: 72, 2011: 43, 2012: 28, 2016: 154}
+fix update merge only  nonresident 0.1277  domestic 0.0627  total 0.0703  cohorts {2008: 206, 2011: 40, 2012: 51}
+fix xx.0000 read only  nonresident 0.1706  domestic 0.1334  total 0.1394  cohorts {2008: 65, 2011: 36, 2012: 42, 2016: 154}
+fix both               nonresident 0.1675  domestic 0.0513  total 0.0608  cohorts {2008: 195, 2011: 37, 2012: 65}

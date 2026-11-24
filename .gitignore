@@ -23,3 +23,6 @@ __pycache__/
 *.zip
 *.duckdb*
 .venv/
+
+# Reconciliation of the openICPSR 248186 eligibility coding (cited in Section 2.3)
+!/research_audit_2026-10-27/tables/merge_bug_recheck.csv

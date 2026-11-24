@@ -1,0 +1,23 @@
+1. Saved output (ipeds_cip_panel_ready.dta)
+   14.1001: cstreat = 2016.0
+   14.0901: cstreat = 2016.0
+   14.0701: cstreat = 2016.0
+   26.0101: cstreat = 2016.0
+   27.0101: cstreat = 2016.0
+   40.0801: cstreat = 2016.0
+   balanced total-degree fields (N==20, AWLEVEL 12): 1036 | by cstreat: {0.0: 739, 2008.0: 72, 2011.0: 43, 2012.0: 28, 2016.0: 154}
+
+2. Their list workbooks
+   2008: 216 codes; two-digit family rows: ['15']; contains 14.1001: True
+   2011: 328 codes; two-digit family rows: ['15', '41']; contains 14.1001: True
+   2012: 422 codes; two-digit family rows: ['15', '41']; contains 14.1001: True
+   2016: 216 codes; two-digit family rows: ['14', '15', '26', '27', '40', '41']; contains 14.1001: False
+
+3. Emulated Stata merge reproduces saved cstreat on 100.00% of 1728 field codes
+   codes whose first eligibility changes when listing at either level counts: 204
+   transitions saved -> corrected: {2008: {2011.0: 4, 2016.0: 142}, 2011: {2011.0: 0, 2016.0: 30}, 2012: {2011.0: 0, 2016.0: 28}}
+   balanced sample, cstreat==2016: saved 154 | corrected 0
+   balanced codes moved out of 2016, by two-digit family: {'26': 73, '14': 40, '40': 32, '27': 9, '41': 4}
+   fix 15/41 read only: balanced cohorts {0: 739, 2008: 65, 2011: 36, 2012: 42, 2016: 154}
+   fix both: balanced cohorts {0: 739, 2008: 195, 2011: 37, 2012: 65}
+   family 15/41 codes in the panel: 86; never listed as six-digit codes: 13; coded cohorts of those: {2008.0: 13}

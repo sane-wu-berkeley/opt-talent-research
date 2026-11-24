@@ -102,11 +102,16 @@ upfront collection would be preferable only if each such filing cost society mor
 thousand.
 
 Along the way the paper corrects the treatment timing in the leading estimate of OPT's effect on
-degree production. A merge in the replication code of \citet{amuedo2026} assigns 154 fields that
-were eligible from 2008 or soon after to first eligibility in 2016. Correcting it moves the
-domestic coefficient from 0.144 to 0.051, with a 95 percent interval that excludes the original,
-and raises the nonresident coefficient from 0.135 to 0.167. OPT eligibility raised nonresident
-degree production; the evidence for a domestic spillover does not survive.
+degree production. The replication code of \citet{amuedo2026} contains two coding errors in dating
+eligibility. A six-digit merge with Stata's \texttt{update} option keeps the zeros that a
+family-level merge writes for earlier years, which assigns 154 balanced fields eligible from 2008 or
+soon after to first eligibility in 2016. Separately, the code reads the bare numbers 15 and 41,
+which stand for the general codes 15.0000 and 41.0000, as whole two-digit families, which marks 13
+fields that appear on no list as eligible from 2008. Fixing the merge alone cuts the domestic
+coefficient by more than half, from 0.144 to 0.063. Fixing both moves it to 0.051, with a 95 percent
+interval that excludes the original, and raises the nonresident coefficient from 0.135 to 0.167
+under the historical lists (0.168 when the authors' workbooks are read literally). OPT eligibility
+raised nonresident degree production; the evidence for a domestic spillover does not survive.
 
 The paper contributes to public finance on the timing and incidence of collection, applying the
 marginal value of public funds \citep{hendren2020unified} to a fee levied largely on people who are

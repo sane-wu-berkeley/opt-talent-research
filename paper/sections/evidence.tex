@@ -165,20 +165,24 @@ designation lists name both individual degrees and entire families, and a family
 its descendants eligible from the listing date. Appendix~\ref{app:data} documents taxonomy
 changes and ambiguous lineages.
 
-The deposited code contains one consequential merge. Electrical and electronics engineering,
-CIP 14.1001, is listed explicitly in 2008; by 2016 all of family 14 is listed. The program
-first merges the family record with zeros for earlier years and then fills only missing values
-from the six-digit record, so the zeros survive and a degree eligible since 2008 enters the
-panel as first eligible in 2016. The same operation affects families 26, 27 and 40, and in the
-balanced sample it creates 154 fields first eligible in 2016. Reading the authors' own
-workbooks literally leaves none, and dating eligibility from the historical lists gives the
-same result.
+The deposited code contains two coding errors in dating eligibility. The first is a merge.
+Electrical and electronics engineering, CIP 14.1001, is listed explicitly in 2008; by 2016 all of
+family 14 is listed. The program first merges the family record, which carries zeros for the
+earlier years, and then merges the six-digit record with Stata's \texttt{update} option, which
+fills only missing values. The zeros survive, and a degree eligible since 2008 enters the panel as
+first eligible in 2016. The same operation affects families 26, 27 and 40, and in the balanced
+sample it assigns 154 fields eligible from 2008 or soon after to first eligibility in 2016. The
+second is a reading error. The workbooks store the general codes 15.0000 and 41.0000 as the bare
+numbers 15 and 41, and the program reads them as whole two-digit families, so 13 fields that appear
+on no list, such as 15.1701, are coded as eligible from 2008. Reading the authors' own workbooks
+literally corrects both errors and leaves no field first eligible in 2016; dating eligibility from
+the historical lists gives the same result.
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
 \caption{First eligibility and pooled changes in degree production}\label{tab:timing}
 \begin{tabular}{lrrr}\toprule
-& Deposited merge & Literal workbooks & Historical lists\\\midrule
+& Deposited code & Literal workbooks & Historical lists\\\midrule
 Balanced fields & 1,036 & 1,036 & 1,036\\
 Fields first eligible in 2016 & 154 & 0 & 0\\\addlinespace
 Total degrees & 0.1487 & 0.0608 & 0.0603\\
@@ -192,19 +196,22 @@ Nonresident recipients & 0.1351 & 0.1675 & 0.1667\\
 \item \textit{Notes:} Same deposited counts and balanced fields throughout. Outcomes are
 inverse-hyperbolic-sine awards; pooled group--time contrasts weight cohorts by treated
 fields. Parentheses give field-level standard errors. Literal workbooks respect explicit
-six-digit codes and true wildcards. Historical lists use dated designations and official
+six-digit codes, including the general codes 15.0000 and 41.0000, and true wildcards. Historical lists use dated designations and official
 crosswalks. \textit{Source:} Author's calculations from \citet{icpsr}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-Table~\ref{tab:timing} reports the pooled group--time estimates. The domestic coefficient
-falls from 0.144 to 0.051 (SE 0.031), with a 95 percent interval of $[-0.009,0.111]$ that
-excludes the deposited-code estimate; the nonresident coefficient rises from 0.135 to 0.167
-(SE 0.041). The two corrections agree to a thousandth, so the error lies in converting
-designation lists into treatment histories, not in the counts or the estimator.\footnote{The
-field-level reconciliation of first-eligibility years and the comparison of all 27 count
-outcomes are included in the replication package.}
+Table~\ref{tab:timing} reports the pooled group--time estimates. Fixing the merge alone cuts the
+domestic coefficient by more than half, from 0.144 to 0.063. Fixing both errors lowers it to 0.051
+(SE 0.031) under the historical lists, with a 95 percent interval of $[-0.009,0.111]$ that excludes
+the deposited-code estimate, and raises the nonresident coefficient from 0.135 to 0.167 (SE 0.041),
+or 0.168 when the workbooks are read literally. The two corrected codings differ by less than
+0.001 on every outcome, so the error lies in converting designation lists into treatment
+histories, not in the counts or the estimator.\footnote{The replication package includes the
+field-level first-eligibility years as coded and under each correction, the scripts that
+decompose the two errors using only the deposited files, and the comparison of all 27 count
+outcomes.}
 OPT eligibility raised nonresident degree production; the evidence for a domestic spillover
 does not survive.
 
