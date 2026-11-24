@@ -1,0 +1,13 @@
+{
+  "entry_cohorts": 1217030,
+  "positive_tuition": 1202799,
+  "upper_trim_personal": 1202,
+  "upper_trim_tuition": 1003,
+  "upper_trim_otherfund": 881,
+  "upper_trim_schoolfund": 440,
+  "upper_trim_campusfund": 163,
+  "survive_joint_trim": 1199197,
+  "buffer_observed": 717891,
+  "school_cost": 806724,
+  "state_cost": 176753
+}

@@ -7,6 +7,7 @@
 Reports (1) keys used in the .tex sources but never defined, (2) keys defined
 but never used, and (3) keys still provisional (\\setvp / \\setvtp).
 """
+
 import argparse
 import re
 from pathlib import Path
@@ -52,7 +53,26 @@ def main():
 
     undefined = sorted(k for k in used if k not in defined)
     unused = sorted(k for k in defined if k not in used)
-    print(f"defined keys: {len(defined)}  used keys: {len(used)}  provisional: {len(provisional)}")
+    print(
+        f"defined keys: {len(defined)}  used keys: {len(used)}  provisional: {len(provisional)}"
+    )
+    active = {"main.tex"}
+    todo = [HERE / "main.tex"]
+    while todo:
+        parent = todo.pop()
+        for name in re.findall(
+            r"\\input\{([^}]+)\}", strip_comments(parent.read_text())
+        ):
+            child = (HERE / name).with_suffix(".tex")
+            if child != NUMBERS and child.name not in active:
+                active.add(child.name)
+                todo.append(child)
+    active_provisional = sorted(k for k in provisional if used.get(k, set()) & active)
+    print(
+        f"Provisional numerical inputs referenced by active manuscript: {len(active_provisional)}"
+    )
+    if active_provisional:
+        print(", ".join(active_provisional))
     if undefined:
         print("\nUNDEFINED (used but not set in v2_numbers.tex):")
         for k in undefined:

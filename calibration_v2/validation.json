@@ -1,0 +1,16 @@
+{
+  "spell_weighted_school_link_pct": 92.72306532092274,
+  "matched_spells": 269265,
+  "cohort_authorization_medians_outside_0_60": [],
+  "conditional_start_cells_checked": 57,
+  "software_developer_new_median_monthly": {
+    "I": 7754.296956293506,
+    "II": 9550.447885146801
+  },
+  "software_developer_difference_from_perm_pooled_median": {
+    "I": -2745.703043706494,
+    "II": -949.5521148531989
+  },
+  "distinct_certified_lcas": 424448,
+  "program_buffer_complete": 717891
+}

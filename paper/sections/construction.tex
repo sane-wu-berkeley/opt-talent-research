@@ -37,43 +37,55 @@ respective counts are 309, 314, 320, and 320.
 \end{threeparttable}
 \end{table}
 
+\subsection{Administrative linkage, censoring and financing}
+
+The Observatory archive covers annual files that may repeat a student's program and
+employment history. I tested the student identifier in adjacent files on a deterministic
+one-percent sample. None of the candidate links matched on program start, school, birth
+country and first entry date together. I therefore matched spells across files on these
+characteristics, major, program end, and OPT authorization start. Within a file, the same
+student can have several employer rows for one authorization. I take the earliest recorded
+start and retain the latest available snapshot through FY2014. I exclude all fingerprints
+that identify two individuals simultaneously in any file. This rule excludes 11,284 of
+639,623 candidate fingerprints. The program-end date restriction leaves 294,542 complete,
+unambiguous spells; the permissible interval between graduation and authorization leaves
+\V{sevis/spells}. A school crosswalk, including review of the 200 largest campus records,
+links 92.72 percent of spells to an IPEDS institution. The pooled employment-start
+statistics retain unmatched schools.
+
+The start-time distribution after graduation conditions on being observable through the
+origin date. The Kaplan--Meier estimate uses administrative censoring at authorization end.
+The fraction of graduates with a recorded start within $w$ months among those without a
+start on or before program end is $1-S(w)/S(0)$. This conditioning differs from the
+unconditional probability of any recorded start by $w$. Comparing survival measured from
+program end with survival measured from authorization start reveals how closely the employer
+date tracks authorization. A statement about accepted offers would require observing the
+earlier agreement, including offers canceled before work starts.
+
+The funding sample uses the earliest nonconflicting record for each linked program.
+Among 1,217,030 candidate programs, 1,202,799 report positive tuition. Trimming financial
+fields above each entry cohort's 99.9th percentile leaves 1,199,197 programs. The buffer is
+observed for 717,891. Tuition comes from the I-20 record. Off-campus room and board, books,
+and other expenses come from the matched institution or the state median when the institution
+has missing costs. Complete-case selection can change the group with observed resources.
+School funding is recorded separately from personal and other funds. Consequently a negative
+buffer can coexist with adequate total documented funding, and a positive buffer can be
+exhausted by graduation.
+
 \subsection{Simulation, waiting, schools, and welfare}\label{app:simulation}
 
-The simulation draws prospective applicants with common random numbers across scenarios.
-Simulated productivity is rank-mapped into the empirical joint distribution of offered wages
-and prevailing-wage levels from the H-1B labor condition applications, so the association
-between wage and level is preserved. Residual cash is lognormal with the median and spread of
-the I-20 buffer scaled by the remaining share, and it is joined to productivity through a
-Gaussian copula whose correlation is varied between $-0.2$ and $0.3$. Offers at the earliest
-filing date occur with probability $o$; offers during a wait of $w$ months arrive with the
-SEVIS hazard.
-
-For each type and offer state the program evaluates the participation conditions of
-Proposition~\ref{prop:missing} and the filing-date choice of Proposition~\ref{prop:waiting}
-on a monthly grid of waits up to the close of the post-completion window. Expected surplus is
-computed in closed form from the timing block of Appendix~\ref{app:timing}, with the exact
-discounted integral used as a check. The STEM extension is evaluated on the path that reaches
-a producing match, using cash remaining after the initial fee, savings from wages earned
-during initial OPT, and the advance of an employer that has observed the match. Expected
-H-1B continuation enters as an annuity over at most six years of flow surplus, with
-per-season selection probabilities from the weighted-selection rule.
-
-Enrollment responds through logit demand with the taste dispersion identified from tuition.
-Each program's absorption decision follows condition~\eqref{eq:absorb} subject to its margin
-and committable funds; tuition then moves by the logit pass-through or by $\rho_T$. Group
-enrollment changes by $\exp(r_k)$ with $r_k=\E h(g,\delta_k)$ and a normal queue gap
-$g\sim N(m_k,s_g^2)$, where $r_k$ is the difference of
-$C(m)=m\Phi(-m/s_g)-s_g\varphi(m/s_g)$ evaluated at $m_k+\delta_k$ and $m_k$.
-
-Welfare is computed in expected dollars. Employer surplus from a lost match is scaled by
-$1-\xi$ for replacement, and the fiscal externality applies the average income-tax rate to
-the wage bill that is not replaced. An accounting identity checks every policy: expected
-student payoff, employer payoff, net school payoff, receipts, and the fiscal externality sum to
-the change in gross match surplus net of replacement. For each alternative design, a root
-search scales the initial and subsequent charges by a common factor until net revenue equals
-that of the proposed schedule. The frontier in Figure~\ref{fig:frontier} evaluates the model
-on a grid of offer probabilities and median residual cash with all other parameters at their
-baseline values; \texttt{build\_frontier.py} draws it from the simulated grid.
+The proposed simulation couples the wage distribution to residual liquidity and evaluates
+each feasible filing date under the same realization of productivity and outside options.
+For a demand calibration the specified sign check requires negative coefficients in both
+the enrollment fixed-effects and the public instrumental-variables designs. The latter
+condition fails. As a result, no draws are mapped into enrollment changes or dollar welfare.
+The administrative proxy coordinates in Figure~\ref{fig:frontier} are calculated directly
+from recorded dates and the entry funding median. The earnings horizon, the fraction of
+rents recoverable by replacement, and the amount of school support would each need to be
+stated in a future simulation. In particular, late processing can either reduce or increase
+deadline losses at a fixed mean depending on the threshold's location relative to the
+distribution. A historical median combined with a contemporary percentile cannot test that
+prediction.
 
 \subsection{Data availability and reproducibility}
 
@@ -87,5 +99,9 @@ application disclosures \citep{lca2025}. USCIS processing times, decision counts
 registration statistics are published aggregates \citep{uscistimes,i765,reg}. No individual
 USCIS application or linked student--employer record outside the public releases is used.
 
-The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally compute the administrative inputs and run the simulation. Every number the manuscript reports from these last two steps is stored in \texttt{v2\_numbers.tex}, and totals, ratios, and break-even shares are computed from those entries when the paper is compiled.
+The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally construct the public administrative moments and apply the tuition validation test
+before fitting the enrollment equation. Employer records after FY2014 play no role in timing.
+Unmatched schools, missing dollar amounts, and indeterminate initial program shares retain
+their own missingness indicators. The accompanying extraction report records the spell losses,
+date coincidences, survey release coverage, price specifications and their denominators.
 \FloatBarrier

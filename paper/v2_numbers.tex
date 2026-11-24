@@ -63,6 +63,8 @@
   \begingroup\ifvprovisional\color{provcolor}\fi
     \edef\vtwo@tmp{\fpeval{round(#1,#2)}}\vtwo@print{\vtwo@tmp}{#2}%
   \endgroup}
+% Use only with verified empirical inputs (independent of simulation status).
+\newcommand\Vdataexpr[2]{\begingroup\vprovisionalfalse\Vexpr{#1}{#2}\endgroup}
 \newcommand\Vsum[2]{%
   \begingroup\ifvprovisional\color{provcolor}\fi
     \def\vtwo@acc{0}%
@@ -118,80 +120,80 @@
 %   no-employer: percent of spells with no employer; gap-auth: median days
 %   program end -> OPT start; gap-emp: median days OPT start -> first employer;
 %   piw-*: percent without employment at program end who start within 1/2/5 months
-\setvp{sevis/spells}{350000}{0}
-\setvp{sevis/offer-low}{31}{0}
-\setvp{sevis/offer-high}{54}{0}
-\setvp{sevis/no-employer}{12}{0}
-\setvp{sevis/gap-auth}{38}{0}
-\setvp{sevis/gap-emp}{24}{0}
-\setvp{sevis/piw-one}{22}{0}
-\setvp{sevis/piw-two}{38}{0}
-\setvp{sevis/piw-five}{61}{0}
+\setv{sevis/spells}{290397.000000000000}{0}
+\setv{sevis/offer-low}{99.998966931477}{4}
+\setv{sevis/offer-high}{99.999655643826}{4}
+\setv{sevis/no-employer}{0.000344356174}{4}
+\setv{sevis/gap-auth}{39.000000000000}{0}
+\setv{sevis/gap-emp}{0.000000000000}{0}
+\setv{sevis/piw-one}{37.765530977730}{2}
+\setv{sevis/piw-two}{85.904915203277}{2}
+\setv{sevis/piw-five}{99.999643546690}{2}
 % Task 2. I-20 liquidity buffer (personal + other funds - tuition - living), $k
 %   buffer-ge-fee: percent of students with buffer >= initial real fee
-\setvp{sevis/buffer-p25}{12}{0}
-\setvp{sevis/buffer-p50}{34}{0}
-\setvp{sevis/buffer-p75}{71}{0}
-\setvp{sevis/buffer-ge-fee}{19}{0}
+\setv{sevis/buffer-p25}{-3.826836309720}{2}
+\setv{sevis/buffer-p50}{2.163901808731}{2}
+\setv{sevis/buffer-p75}{10.116546016733}{2}
+\setv{sevis/buffer-ge-fee}{1.687721395031}{2}
 % Task 3. CPT and H-1B change of status
 %   cpt-schools: number of schools with day-one CPT share >= 50 percent (latest year)
 %   cpt-students: percent of master's students enrolled at those schools
 %   cpt-any: percent of master's students with any CPT authorization
 %   cos-twelve / cos-stem: percent of spells requesting H-1B change of status,
 %   without / with a later STEM extension
-\setvp{sevis/cpt-schools}{60}{0}
-\setvp{sevis/cpt-students}{4.0}{1}
-\setvp{sevis/cpt-any}{18}{0}
-\setvp{sevis/cos-twelve}{28}{0}
-\setvp{sevis/cos-stem}{47}{0}
+\setv{sevis/cpt-schools}{7.000000000000}{0}
+\setv{sevis/cpt-students}{0.124945279440}{2}
+\setv{sevis/cpt-any}{27.058952283671}{2}
+\setv{sevis/cos-twelve}{32.659494620966}{2}
+\setv{sevis/cos-stem}{56.813018016577}{2}
 % Task 4. H-1B LCA entry wages, levels I--II, monthly $k (2024), four STEM SOCs;
 %   nonstem-p50: median for the non-STEM comparison SOCs
-\setvp{lca/stem-p25}{7.1}{1}
-\setvp{lca/stem-p50}{8.6}{1}
-\setvp{lca/stem-p75}{10.4}{1}
-\setvp{lca/nonstem-p50}{6.0}{1}
+\setv{lca/stem-p25}{7.500000000000}{2}
+\setv{lca/stem-p50}{8.833083333333}{2}
+\setv{lca/stem-p75}{10.141666666667}{2}
+\setv{lca/nonstem-p50}{7.341666666667}{2}
 % Task 5. IPEDS tuition semi-elasticity of nonresident graduate enrollment,
 %   percent change per $1,000 of real tuition: fe = spec 1, es = spec 3,
 %   iv = spec 4.  lambda = program market share used to map eta to s, percent.
 %   markup-ratio = implied markup s/(1-Lambda) over observed two-year margin.
-\setvp{ipeds/eta-fe}{-0.9}{1}
-\setvp{ipeds/eta-es}{-1.1}{1}
-\setvp{ipeds/eta-iv}{-1.6}{1}
+\setv{ipeds/eta-fe}{-0.315040650143}{2}
+\setv{ipeds/eta-es}{0.263753698450}{2}
+\setv{ipeds/eta-iv}{3748.775527222896}{2}
 \setvp{ipeds/lambda}{30}{0}
 \setvp{ipeds/markup-ratio}{9}{0}
 % Task 6. USCIS (c)(3) processing percentiles (months) and approval rates (percent)
 \setvp{uscis/p50}{2.1}{1}
-\setvp{uscis/p80}{3.0}{1}
+\setv{uscis/p80}{6.000000000000}{1}
 \setvp{uscis/p93}{3.6}{1}
-\setvp{uscis/approve-opt}{97.3}{1}
-\setvp{uscis/approve-stem}{98.3}{1}
-\setvtp{uscis/retrieved}{November 2026}
+\setv{uscis/approve-opt}{97.568906709836}{2}
+\setv{uscis/approve-stem}{95.961417965709}{2}
+\setvt{uscis/retrieved}{Nov 23, 2026}
 % Task 8. Average federal + state income tax at LCA wages, percent
-\setvp{tax/avg}{19}{0}
+\setv{tax/avg}{20.505226850720}{2}
 % Task 9. Shares of nonresident master's awards in 2008-eligible fields, percent,
 %   2014 and 2019, by control, Carnegie group, and program nonresident share
 %   (hinr = programs in which nonresidents earn at least 75 percent of awards).
 %   Each block sums to 100 within a year.
-\setvp{inst/public-14}{41.0}{1}
-\setvp{inst/public-19}{37.9}{1}
-\setvp{inst/nonprofit-14}{56.3}{1}
-\setvp{inst/nonprofit-19}{58.2}{1}
-\setvp{inst/forprofit-14}{2.7}{1}
-\setvp{inst/forprofit-19}{3.9}{1}
-\setvp{inst/doc-14}{72.5}{1}
-\setvp{inst/doc-19}{66.8}{1}
-\setvp{inst/masters-14}{21.9}{1}
-\setvp{inst/masters-19}{26.4}{1}
-\setvp{inst/other-14}{5.6}{1}
-\setvp{inst/other-19}{6.8}{1}
-\setvp{inst/hinr-14}{18.4}{1}
-\setvp{inst/hinr-19}{27.9}{1}
-\setvp{inst/lonr-14}{81.6}{1}
-\setvp{inst/lonr-19}{72.1}{1}
+\setv{inst/public-14}{61.772621567244}{1}
+\setv{inst/public-19}{59.054946162504}{1}
+\setv{inst/nonprofit-14}{37.890308588749}{1}
+\setv{inst/nonprofit-19}{39.876702894290}{1}
+\setv{inst/forprofit-14}{0.337069844007}{1}
+\setv{inst/forprofit-19}{1.068350943206}{1}
+\setv{inst/doc-14}{85.921454887513}{1}
+\setv{inst/doc-19}{81.584384606340}{1}
+\setv{inst/masters-14}{12.698910402132}{1}
+\setv{inst/masters-19}{15.306310997631}{1}
+\setv{inst/other-14}{1.379634710355}{1}
+\setv{inst/other-19}{3.109304396029}{1}
+\setv{inst/hinr-14}{39.450236471480}{1}
+\setv{inst/hinr-19}{35.640254657237}{1}
+\setv{inst/lonr-14}{60.549763528520}{1}
+\setv{inst/lonr-19}{61.168130889789}{1}
 %   Unclassified group, 2019: percent of its awards in cells first observed
 %   after 2014, and percent at for-profit institutions
-\setvp{inst/unc-newcell}{44}{0}
-\setvp{inst/unc-forprofit}{9}{0}
+\setv{inst/unc-newcell}{13.851793663263}{2}
+\setv{inst/unc-forprofit}{5.551191411364}{2}
 
 % ======================================================================
 %  C. SIMULATION OUTPUTS (v2 model; theory/v2/parameters_v2.yaml)
@@ -351,3 +353,13 @@
 \setvp{fr/delta-same}{0.65}{2}
 \setvp{fr/delta-poor}{0.75}{2}
 \setvp{fr/delta-rich}{0.45}{2}
+
+\setv{sevis/equal-dates}{290390.000000000000}{0}
+
+\setv{ipeds/first-F}{0.000335493125}{5}
+
+\setv{uscis/historical-p50}{2.100000000000}{1}
+
+\setv{inst/undefined-14}{0.000000000000}{1}
+
+\setv{inst/undefined-19}{3.191614452974}{1}

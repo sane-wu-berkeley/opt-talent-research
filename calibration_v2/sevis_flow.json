@@ -1,0 +1,10 @@
+{
+  "annual_rows": 1767843,
+  "collision_fingerprints": 11284,
+  "distinct_fingerprints": 639623,
+  "excluded_annual_collision": 65180,
+  "distinct_complete_unambiguous": 490770,
+  "program_end_window": 294542,
+  "auth_window": 290397,
+  "final_spells": 290397
+}

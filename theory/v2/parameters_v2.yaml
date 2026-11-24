@@ -13,7 +13,7 @@ changed:
   wage_source:
     old: "PERM FY2024 offers (selected green-card sponsors)"
     new: "H-1B LCA FY2023-25, PW levels I-II, certified, full-time"
-    status: MEASURE
+    status: EXTRACTED
     file: calibration_v2/lca_entry_wages.csv
   entry_target:
     old: 0.1913      # full window, overlaps the 2015 increase
@@ -24,19 +24,22 @@ changed:
     new: "expected dollars; report Pr(miss deadline); CRRA over lifetime-earnings PV as robustness"
   logit_scale_s:
     old: 368.5
-    new: "s = (1 - Lambda) / eta_T, eta_T from IPEDS tuition semi-elasticity"
-    status: MEASURE
+    new: "s = -(1 - Lambda) / eta_T for the signed log-enrollment slope"
+    status: UNIDENTIFIED
+    assessment: "Validation 6 fails. See calibration_v2/production_status.json."
     file: calibration_v2/ipeds_tuition_elasticity.csv
     consistency_check: "pricing FOC T - c - k = s/(1 - Lambda) vs IPEDS margins (tab:finance); if violated use rho_T grid"
 
 new:
   offer_at_filing_o:
-    status: MEASURE
+    status: PROXY_ONLY
+    assessment: "The two proposed timing statistics describe work starts. They cannot bound offers at recommendation without an additional restriction."
     definition_lower: "Pr(first employer start <= OPT authorization start)"
     definition_upper: "Pr(first employer start <= OPT authorization start + 30 days)"
     file: calibration_v2/sevis_offer_timing.csv
   offer_hazard_alpha:
-    status: MEASURE
+    status: PROXY_ONLY
+    assessment: "Kaplan-Meier describes time to recorded work. Arrival of offers is unobserved."
     definition: "hazard of first employer start, months after program end; pi_w = 1 - S(w)"
     file: calibration_v2/sevis_offer_survival.csv
   wait_max_w:
@@ -46,8 +49,9 @@ new:
     grid: [0.25, 0.5, 1.0]
     baseline: 0.5
   liquidity_buffer:
-    status: MEASURE
-    definition: "I-20 personal + other funds - tuition - cost of attendance (first record of program)"
+    status: MEASURED_AT_ENTRY
+    assessment: "Graduation cash and the cash-to-productivity dependence remain unidentified. Retention fractions are assumptions."
+    definition: "I-20 personal + other funds - tuition - cost of attendance (earliest nonconflicting program record, off-campus living costs excluding tuition)"
     depletion_grid: [0.25, 0.5, 0.75]   # share of buffer remaining at recommendation
     file: calibration_v2/sevis_liquidity_buffer.csv
   replacement_xi:
@@ -63,7 +67,7 @@ new:
     grid_share_of_endowment_payout: [0.0, 0.1, 0.25]
     payout_rate: 0.045
   income_tax_t:
-    status: MEASURE
+    status: STATUTORY_APPROXIMATION
     definition: "federal + state average income tax at LCA wage, single filer, no FICA (F-1 nonresident alien)"
     file: calibration_v2/tax_rates.csv
   welfare_weight_omega: [0.0, 1.0]
@@ -73,12 +77,13 @@ new:
     v_nb: "draw from the bona fide private-value distribution (benchmark); x0.5 and x2"
     cash_nb: ["same as bona fide", "x0.5", "x2"]
   cpt_substitution:
-    status: MEASURE
+    status: OBSERVED_VOLUME_ONLY
     definition: "share of master's students with CPT starting <= 30 days after program start, by school"
     file: calibration_v2/sevis_cpt_day1.csv
     bound: "fraction of excluded graduates able to re-enroll in a day-one CPT program; cost = that program's tuition"
   processing:
-    status: MEASURE
+    status: PARTIAL
+    assessment: "Current SCOPS p80 is six months. Current p50 and p93 are unreported. FY2022-25 decisions are available by category."
     definition: "USCIS (c)(3) processing percentiles (50/80/93), current official tool; FY approvals by category"
     file: calibration_v2/uscis_processing.csv
 

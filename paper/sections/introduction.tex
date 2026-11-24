@@ -19,7 +19,7 @@ training when labor-market frictions give them a stake in the worker
 cannot borrow against an uncertain U.S.\ job must pay from her own resources
 \citep{lochner2011nature}. With worker bargaining shares in the range implied by firm-level
 labor supply elasticities, the hold-up wedge is narrow: the employer's share of the fee, which
-the graduate now bears alone, is at most a quarter of it. The missing co-financier is the larger force. A graduate without an offer and without the cash
+the graduate now bears alone, is at most a quarter of it. The financing constraint can bind even above that bargaining threshold. A graduate without an offer and without the cash
 is excluded however valuable her eventual job would be.
 
 Graduates and schools respond, and the responses shape the policy's effects. A graduate may
@@ -39,32 +39,27 @@ Curricular practical training (CPT), the other authorization under which F-1 stu
 is outside it, although the proposal itself describes fraud in CPT as historically
 prevalent \citep{ice2026}. A fee on OPT raises the return to enrolling in a further program
 that authorizes work through CPT from its first weeks. I identify the schools at which most
-master's students begin CPT within a month of enrolling and bound the substitution they
-permit.
+master's students begin CPT within a month of enrolling and describe the opportunities they
+suggest as an alternative route to U.S. work.
 
-The quantitative analysis is organized around the two inputs that govern the fee's effect:
-whether a graduate holds an offer when the fee is due, and how much cash she has. Both come
-from administrative records. The Student and Exchange Visitor Information System (SEVIS)
-records released under the Freedom of Information Act and cleaned by the Institute for
-Progress \citep{optobservatory} report when each OPT authorization began and when each
-employer's work began. Those dates bound the share of graduates with an offer in hand at
-recommendation and the rate at which offers arrive afterward. The same records report the
-funds each student documented to obtain the I-20, which anchor the cash available at
-graduation. Neither input is known exactly, so the main result is a frontier: the fee's
-effect over the plausible range of early offers and residual cash, with the administrative
-bounds marked. Within those bounds the fee removes OPT access for \Vabs{sim/access-A} to
-\Vabs{sim/access-C} percent of exposed STEM master's graduates and reduces their enrollment
-by \Vabs{sim/enroll-A} to \Vabs{sim/enroll-C} percent. Holding the filing date fixed would
-put the central enrollment loss at \Vabs{sim/enroll-fixed-B} percent instead of
-\Vabs{sim/enroll-B}. Valuing the fee as a lower return to the degree, through the response to
-historical extensions of OPT, would put it at \Vabs{sim/duration-B} percent.
+A quantitative evaluation requires the probability that an employer has made an offer
+when the school recommends the graduate. SEVIS records contain two later dates, the
+authorization start and the first recorded day of employment \citep{optobservatory}. They
+coincide in \V{sevis/equal-dates} of \V{sevis/spells} spells. A graduate who accepted an
+offer months before graduation and one who accepted on the eve of work can therefore have
+identical records. The financing records observe an earlier stage of the same transition.
+Among master's programs with complete funding and cost observations, the median documented
+buffer at entry is \$\V{sevis/buffer-p50} thousand. A student can spend that buffer or receive
+new support before graduation. The observed distribution establishes the size of documented
+resources at entry and makes clear how much additional information the borrowing model needs.
 
-Price sensitivity is identified from tuition, the price students already pay, rather than
-from the historical extensions. The extensions then become out-of-sample tests. Measured with
-outcomes through 2014, before the 2015 surge in nonresident master's degrees, the 2008--2012
-eligibility expansions raised nonresident master's awards by 0.127 inverse-hyperbolic-sine
-points (SE 0.055). The model, with no parameter fitted to that estimate, predicts
-\V{sim/pred-holdout}.
+A second identification problem concerns enrollment demand. Graduate sticker tuition varies
+across institutions and years, but fee increases can coincide with changes in demand, aid,
+quality, or capacity. The within-institution slope is small and imprecise. At public
+institutions, state appropriations per full-time-equivalent student have essentially no
+predictive power for tuition conditional on institution and state--year effects. The two
+specifications fail their prespecified sign check. I therefore reserve the pre-2015 estimate
+of the eligibility response as a future validation target.
 
 The paper also corrects the treatment timing in the leading estimate of OPT's effect on
 degree production. Using the replication deposit of \citet{amuedo2026}, I hold award counts
@@ -77,21 +72,13 @@ deposited-code estimate. The nonresident coefficient rises from 0.135 to 0.167. 
 eligibility raised nonresident degree production. The evidence for a domestic spillover does
 not survive the correction.
 
-I evaluate the fee and four alternative collection designs by the marginal value of public
-funds \citep{hendren2020unified}: the cost to affected parties of a dollar of net government
-revenue, with welfare weight zero or one on foreign graduates. Employer losses are measured
-net of replacement hiring. \citet{doran2022effects} find that an additional H-1B worker
-crowds out about one and a half other workers at the firm, so a lost OPT match costs the
-employer little. The burden of the fee falls instead on graduates and, through income tax
-that is not collected, on the Treasury. At the central anchor, upfront collection costs
-affected parties \$\Vratio{d/U/wtp-g}{d/U/netrev}{2} per dollar of net revenue. Deferred
-collection from producing matches raises the same revenue at a cost of
-\$\Vratio{d/D/wtp-g}{d/D/netrev}{2}. Counting U.S. residents alone, the costs are
-\$\Vratio{d/U/wtp-us}{d/U/netrev}{2} and \$\Vratio{d/D/wtp-us}{d/D/netrev}{2}. The rule's
-stated rationale is accountability, but a cash test screens on wealth, not on whether a job
-is real. Upfront collection beats deferred collection only if more than
-\Vphistar{fr/LT-D}{fr/delta-same}{100} percent of filings lack a bona fide job, each at a
-social cost of \$100,000.
+The welfare comparison distinguishes the loss to a worker whose offer expires from
+the loss to an employer who can fill the vacancy and the tuition margin at a school that can
+refill the seat. Evidence on replacement after H-1B lotteries motivates a range for the
+employer loss \citep{doran2022effects}. Different contracting arrangements in OPT leave the
+appropriate value open. For a given revenue target, collecting from producing matches can
+reduce exclusion. Its ranking for U.S. residents also depends on who pays and on the tax
+revenue from retained matches. I derive the screening benefit needed to offset these costs.
 
 The paper contributes to work on how universities finance international enrollment
 \citep{bound2020,shih2017}, how international students enter the U.S.\ skilled labor supply
@@ -101,7 +88,7 @@ The paper contributes to work on how universities finance international enrollme
 labor market where, as in other entry-level markets, the timetable determines who is
 available to contract \citep{roth1991}. Its welfare analysis applies the marginal value of
 public funds to a fee levied largely on people who are not U.S. residents, so that the
-welfare weight on foreign graduates largely determines how costly the revenue is.
+definition of the beneficiary population enters the comparison explicitly.
 
 Section~\ref{sec:evidence} sets out the institutions and the historical evidence.
 Section~\ref{sec:model} develops the model. Section~\ref{sec:cal} maps it to administrative

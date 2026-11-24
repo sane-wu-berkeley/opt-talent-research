@@ -114,6 +114,17 @@ pos = all((Sbar(m, sg + hh, d=1, D=2.5) - Sbar(m, sg - hh, d=1, D=2.5)) > 0 for 
 add("Prop A.1(d): dS/dsigma < 0 when mu <= (d+D)/2", neg)
 add("Prop A.1(d): dS/dsigma > 0 when mu > D", pos)
 
+# Deadline risk conditional on issuance is 1 - Pi. Increasing dispersion
+# can either raise or reduce it, depending on which side of the mean D falls.
+for deadline in [2.0, 3.0, 4.0]:
+    mean, sigma = 3.0, 1.5
+    def missed(sd):
+        return norm.sf((deadline - mean) / sd)
+    k = (deadline - mean) / sigma
+    numeric = (missed(sigma + hh) - missed(sigma - hh)) / (2 * hh)
+    analytic = k * norm.pdf(k) / sigma
+    add(f"Deadline-risk derivative at D={deadline:g}", abs(numeric - analytic) < 1e-8)
+
 fails = 0
 for n, ok, d in res:
     fails += not ok

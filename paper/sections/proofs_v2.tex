@@ -190,9 +190,16 @@ $\int_{k_d}^{k_D}e\psi\ge0$. If $\mu>D$, both endpoints are negative and the
 integral is negative.
 \end{proof}
 
-The reported timing risk is $1-\Pi$, the probability that an issued
-authorization arrives after the deadline. By (d), its response to
-$\sigma_\tau$ has the sign of $-k_D$.
+Conditional on issuance, the probability of missing the deadline is $1-\Pi$.
+Holding $\mu_\tau$ and $D$ fixed gives
+\[
+\frac{\partial (1-\Pi)}{\partial \sigma_\tau}
+=\frac{k_D\psi(k_D)}{\sigma_\tau}.
+\]
+Dispersion raises deadline risk when the deadline falls after the mean and lowers it when
+the deadline falls before the mean. At the mean the derivative is zero. This result concerns
+the probability of a missed deadline. The surplus derivative in part (d) also values
+productive days lost for authorizations that arrive in time.
 
 \subsection{Queues and reallocation across institutions}\label{app:queues}
 

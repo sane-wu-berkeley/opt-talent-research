@@ -1,0 +1,71 @@
+\section{Collection design and the value of public funds}\label{sec:designs}
+Whether the fee is paid before recommendation, at employment, or over the payroll affects
+both the set of graduates who can participate and who ultimately bears the charge. A
+meaningful comparison holds net public revenue fixed. Expanding the collection base can
+reduce the rate needed on the matches that remain, as long as their taxable payroll can
+support the required collection.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Collection designs and financing at the time payment is due}\label{tab:mvpf}
+\begin{tabular}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}p{.38\linewidth}@{}}\toprule
+Design & Collection event & Financing margin\\\midrule
+U. Upfront & School recommendation & Graduate or school funds precede an employer commitment.\\
+D. Deferred payroll & Months of paid work & Payroll spreads payment over employment, subject to available earnings.\\
+E. Employer payment & Start of employment & An identified firm can bargain over and advance the fee.\\
+P. University pool & School pays, students contribute at entry & Collection moves to students who may never apply for OPT.\\
+Q. Delay refund & Upfront with a contingent refund & Refunds reduce expected exposure but still require cash at filing.\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item A revenue match requires fee receipts less forgone taxes to be equal across designs.
+The required multipliers and the willingness to pay per dollar of revenue depend on demand
+and employment responses.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+Under the assumptions of Proposition~\ref{prop:designs}, when every filing is bona fide
+and deferred payroll can raise the target, global willingness to pay to avoid the policy is
+weakly smaller under deferred collection. With a zero welfare weight on foreign graduates,
+the resident ranking also depends on the share of receipts effectively borne abroad.
+Replacement hiring matters for this comparison. An employer that loses its first-choice hire
+may still collect surplus from a substitute. Tax receipts likewise depend on the change
+in the wage bill across both workers. A worker-level wage distribution and a statutory tax
+schedule alone cannot price either loss.
+
+\subsection{Accountability and the break-even share}\label{sec:designs-fraud}
+Let $\mathcal L^T>0$ be the additional loss to bona fide applicants from upfront collection
+and $\Delta^{nb}$ the extra fraction of non-bona fide applicants screened out. Under the
+equal-charge comparison in equation~\eqref{eq:phistar}, define
+$x=c^{nb}\Delta^{nb}/\mathcal L^T$. Then $\phi^*=1/(1+x)$. This normalization permits
+an exact comparison without assigning an empirical magnitude to fraud.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.73\linewidth,height=4.5cm,xmin=0,xmax=5,ymin=0,ymax=1.02,
+xlabel={Relative screening benefit $x$},ylabel={Break-even share},axis lines=left,
+tick label style={font=\small},label style={font=\small}]
+\addplot[domain=0:5,samples=100,very thick,color=black!70] {1/(1+x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Break-even share as a function of the relative screening benefit}\label{fig:phistar}
+\figurenotes{The curve is the analytical threshold. Its horizontal coordinate is a ratio
+of expected losses, so locating an actual design on it requires data on both screening and
+foregone bona fide matches.}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Interpretation of the break-even condition}\label{tab:phistar}
+\begin{tabular}{@{}ll@{}}\toprule
+Relative benefit & Break-even fraction of non-bona fide filings\\\midrule
+$x=0$ & $1$\\
+$x=1$ & $1/2$\\
+$x=3$ & $1/4$\\
+$x\rightarrow\infty$ & Approaches zero\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Illustration of the formula for positive $\mathcal L^T$. Rows are analytical identities.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+The sufficient statistics for this comparison cannot be recovered from the number of
+graduates working early in a curriculum. A screen might deter a genuine applicant with
+little cash and leave a well-financed abusive arrangement unaffected. Direct evidence would
+link an independently verified compliance outcome to the financing and collection event.
+The rate of detection and how it changes with the timing of the fee both enter the ranking.
+\FloatBarrier

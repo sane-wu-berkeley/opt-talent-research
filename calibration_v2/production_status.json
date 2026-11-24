@@ -1,0 +1,27 @@
+{
+  "status": "unidentified",
+  "reasons": [
+    "Validation 6 requires negative coefficients in both the enrollment FE and public IV regressions.",
+    "Administrative proxy coordinates lie outside the prespecified simulation grid.",
+    "The current F-1 service-center p80 has no matched p50 in the public display.",
+    "Employer work-start dates do not establish when an offer existed at the earlier recommendation date."
+  ],
+  "eta_fe": -0.003150406501432999,
+  "eta_iv": 37.487755272228966,
+  "first_stage_F": 0.0003354931249664954,
+  "proxy_anchors": {
+    "A": [
+      0.9999965564382552,
+      1.6229263565482643
+    ],
+    "B": [
+      0.9999931128765105,
+      1.0819509043655096
+    ],
+    "C": [
+      0.9999896693147656,
+      0.5409754521827548
+    ]
+  },
+  "simulation_executed": false
+}

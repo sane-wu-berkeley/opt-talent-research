@@ -1,0 +1,19 @@
+/raw/
+/work/
+# Compact institution- and group-level public summaries. Keep person records local.
+!/ipeds_breakdown.csv
+!/ipeds_scale_diagnostics.csv
+!/ipeds_tuition_elasticity.csv
+!/lca_entry_wages.csv
+!/sevis_cpt_trend.csv
+!/sevis_h1b_cos.csv
+!/sevis_key_test.csv
+!/sevis_liquidity_buffer.csv
+!/sevis_offer_survival.csv
+!/sevis_offer_timing.csv
+!/sevis_offer_timing_by_group.csv
+!/sevis_opt_check.csv
+!/tax_rates.csv
+!/uscis_processing.csv
+!/sevis_cpt_day1.csv
+!/sevis_unitid_crosswalk.csv

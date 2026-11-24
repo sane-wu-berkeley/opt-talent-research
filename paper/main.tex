@@ -4,7 +4,7 @@
 \usepackage[margin=1.04in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,graphicx,booktabs,amsmath,amssymb,amsthm,mathtools}
-\usepackage{threeparttable}
+\usepackage{threeparttable,array}
 \usepackage[authoryear,round]{natbib}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage{placeins}
@@ -47,41 +47,29 @@ I thank \authornote{names} for comments. All errors are my own.}}
 \begin{abstract}\noindent
 An October 2026 proposal would require U.S. universities to pay \$70,000 before
 recommending a graduate for Optional Practical Training (OPT) and \$30,000 before each
-later recommendation. The fee falls due before many graduates have a job offer.
-Collecting it then removes two parties from the transaction: an employer who would
-share the fee through wage bargaining, and an employer who could advance cash against
-the match. Graduates respond by delaying their filing to wait for an offer, and schools,
-the statutory payers, absorb the fee only where passing it on would exclude their
-students and their budgets allow it. Administrative records of employment start dates
-and documented student funds bound the two inputs that govern the effect. Within those
-bounds the fee removes OPT access for \Vabs{sim/access-A} to \Vabs{sim/access-C} percent
-of exposed STEM master's graduates and lowers their enrollment by \Vabs{sim/enroll-A}
-to \Vabs{sim/enroll-C} percent. Upfront collection costs affected parties
-\$\Vratio{d/U/wtp-g}{d/U/netrev}{2} per dollar of net revenue; collecting the same
-revenue from producing matches costs \$\Vratio{d/D/wtp-g}{d/D/netrev}{2}. The upfront
-design is preferable only if more than \Vphistar{fr/LT-D}{fr/delta-same}{100} percent
-of filings lack a bona fide job, each at a social cost of \$100,000. Correcting the
-treatment timing in the leading estimate of OPT's effect on degree production preserves
-the nonresident response and rejects the domestic spillover implied by the deposited code.
+later recommendation. A charge collected at recommendation can exclude a graduate whose prospective employer
+would help finance a productive match. I characterize the graduate's choice of filing date
+and the school's decision to cover the charge. Correcting first eligibility in the deposited
+degree-production panel removes 154 apparent field entries in 2016. The domestic coefficient
+falls from 0.1444 to 0.0509 (SE 0.0308), while the corrected nonresident coefficient is
+0.1667 (SE 0.0405). In \V{sevis/spells} historical master's OPT spells, the earliest recorded
+employment and authorization starts coincide in \V{sevis/equal-dates}. These records measure
+the transition into recorded work but leave the date of the job offer unknown. The median
+documented funding buffer at program entry is \$\V{sevis/buffer-p50} thousand in 2024 dollars.
+A public-university appropriations instrument has a first-stage $F$ below 0.001. The evidence
+supports comparisons of timing mechanisms and historical responses. A numerical welfare
+ranking additionally requires credible offer dates, liquidity at graduation, and tuition demand.
 \end{abstract}
 \noindent\small\textit{JEL codes:} F22, H21, I23, J24, J61, K37.\quad
 \textit{Keywords:} international students, work authorization, liquidity, hold-up,
 marginal value of public funds.\normalsize
 
-\ifvprovisional
-\par\medskip\noindent
-\fcolorbox{provcolor}{white}{\parbox{.96\linewidth}{\footnotesize\color{provcolor}
-Draft for internal review. Numbers in red are provisional placeholders stored in
-\texttt{v2\_numbers.tex}. They will be replaced by the measurements and simulations
-described in Section~\ref{sec:cal}; computed totals turn black when every input is final.}}
-\fi
-
 \input{sections/introduction}
 \input{sections/evidence}
 \input{sections/model_v2}
 \input{sections/calibration_v2}
-\input{sections/quantitative}
-\input{sections/designs}
+\input{sections/quantitative_evidence}
+\input{sections/designs_evidence}
 \input{sections/conclusion}
 \FloatBarrier
 \setlength{\bibsep}{3pt plus 1pt minus 1pt}

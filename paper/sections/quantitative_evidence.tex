@@ -1,0 +1,115 @@
+\section{What the data imply for the proposed schedule}\label{sec:quant}
+
+\subsection{Offer timing and residual resources}\label{sec:quant-frontier}
+A useful comparison is between graduates with the same productive opportunity who differ in
+whether an employer can make a transfer at recommendation. For either graduate, recorded
+employment starts only once work is authorized. Observing that date cannot distinguish the two
+financing states. Figure~\ref{fig:frontier} places the proposed numerical translations of the
+records against the domain specified for the counterfactual.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{figures/frontier.pdf}
+\caption{Support of the proposed simulation grid and the administrative proxies}\label{fig:frontier}
+\figurenotes{The rectangle spans early-offer probabilities from 0.05 to 0.95 and median
+residual cash from \$2,000 to \$100,000. Diamonds use work-start frequencies on the horizontal
+axis as a diagnostic. At this scale the three diamonds coincide. The right panel resolves
+their cash coordinates. Neither panel displays a fitted enrollment response.}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Administrative proxy points for the proposed fee experiment}\label{tab:anchors}
+\begin{tabular}{lrrr}\toprule
+Point & Recorded start proxy (\%) & Buffer retained (\%) & Cash (\$1,000)\\\midrule
+A & \V{sevis/offer-high} & 75 & \Vdataexpr{0.75*\Vraw{sevis/buffer-p50}}{3}\\
+B & \Vdataexpr{(\Vraw{sevis/offer-high}+\Vraw{sevis/offer-low})/2}{4} & 50 & \Vdataexpr{0.5*\Vraw{sevis/buffer-p50}}{3}\\
+C & \V{sevis/offer-low} & 25 & \Vdataexpr{0.25*\Vraw{sevis/buffer-p50}}{3}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item The retained fractions are assumptions. A uses employment by 30 days after
+authorization start, C uses employment by authorization start, and B averages the two
+shares. All three points fall outside the proposed grid on both axes.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\subsection{Schools and seat allocation}\label{sec:quant-schools}
+An institution can bear the fee and recover some of its cost through tuition if it can
+commit the cash and enough applicants remain willing to enroll. Its current tuition margin
+is informative about these constraints. The margin cannot reveal how many seats would be
+filled from a waitlist. In particular, the capacity groups that gained market share before
+the proposal include institutions with quite different budgets. The Unclassified group
+includes established public institutions as well as new program cells. A counterfactual
+that assigns this entire group a single low level of financing capacity would conflate
+missing historical data with financial distress.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Financial exposure and the descriptive pricing check}\label{tab:schools}
+\begin{tabular}{lrrr}\toprule
+Capacity & Net margin (\$1,000) & Sticker margin (\$1,000) & Implied markup/sticker\\\midrule
+Q1 & 9.53 & 13.84 & 22.9\\
+Q2 & 5.14 & 13.84 & 22.9\\
+Q3 & 6.58 & 13.45 & 23.6\\
+Q4 & $-1.94$ & 10.72 & 29.6\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item The numerator of the last column is the inverse magnitude of the descriptive enrollment
+slope on annual tuition. The denominators are two-year institutional margins.
+Table~\ref{tab:finance} documents their accounting basis. The comparison is diagnostic.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\subsection{Curricular practical training}\label{sec:quant-cpt}
+In FY2022, \V{sevis/cpt-any} percent of observed master's school memberships include an
+active CPT authorization. At \V{sevis/cpt-schools} matched schools at least half the
+memberships have a CPT start within 30 days of program entry. Together they account for
+\V{sevis/cpt-students} percent of recorded memberships. Six additional unmatched campuses
+meet the threshold. CPT requires a curricular basis. The indicator includes legitimate
+placements and carries no inference about fraud. Predicting the number of displaced graduates
+who would enroll in another program would also require its admissions decisions, price,
+capacity and curricular eligibility. The proposed rule discusses monitoring CPT but supplies
+no estimate of that cross-price response \citep{ice2026}.
+
+\subsection{Independent validation targets}\label{sec:quant-validation}
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Historical moments reserved for external validation}\label{tab:validation}
+\begin{tabular}{lrr}\toprule
+Moment & Estimate & Standard error\\\midrule
+Entry, awards through 2014 & 0.1269 & 0.0551\\
+Entry, master's, full window & 0.1913 & 0.0580\\
+2016 duration extension & 0.0592 & 0.0494\\\bottomrule
+\end{tabular}\begin{tablenotes}[flushleft]\footnotesize
+\item Outcomes are asinh nonresident master's awards. The full window overlaps the 2015
+increase. All three moments remain available for testing once an independent enrollment
+scale is identified.
+\end{tablenotes}\end{threeparttable}\end{table}
+The estimate through 2014 preserves temporal separation from the later increase in eligible
+degrees. Using it to choose the demand scale would consume the moment reserved to test the
+model. Similarly, the confidence interval around the duration effect contains zero. A
+prediction lying inside that interval would be a weak test even if it had been obtained
+independently.
+
+\subsection{Processing and welfare}\label{sec:quant-welfare}
+The timing channel has different observable implications for each party. Waiting can improve
+the graduate's chances of financing the fee while reducing the time left before a hiring
+deadline. For a firm that can replace the graduate at short notice, the private loss is the
+difference between the initial and replacement match. For a school, demand may fall at the
+admissions stage even if its recent graduates face little current liquidity risk. Those
+three channels call for distinct data.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Information required for the welfare accounts}\label{tab:welfare}
+\begin{tabular}{@{}p{.20\linewidth}p{.33\linewidth}p{.36\linewidth}@{}}\toprule
+Component & What the public records supply & Additional quantity needed\\\midrule
+Graduates & Offered wages, documented entry funds & Offer date, available credit and outside wage\\
+Employers & Filed wage floor and occupation & Replacement surplus and deadline for each vacancy\\
+Universities & Tuition, instructional costs, budget ratios & Marginal seat cost, aid and queue refill rate\\
+Domestic students & Award counts and enrollment & Displaced or released seats and net tuition\\
+Treasury & Tax schedule and authorization decisions & Taxable earnings in lost and replacement matches\\\bottomrule
+\end{tabular}\begin{tablenotes}[flushleft]\footnotesize
+\item For the OPT-window account, restrict earnings and surplus to authorized months. The
+continuation-inclusive account adds expected later earnings and surplus for matches that
+reach that stage. Fees enter once as receipts and once in the payer's private account.
+\end{tablenotes}\end{threeparttable}\end{table}
+For policy-minus-baseline changes, U.S. welfare adds employer, school and domestic-student
+surplus, the change in tax receipts and fee revenue. Global welfare adds the foreign
+graduate's change in surplus. These identities hold for every bargaining and replacement
+share in the proposed sensitivity analysis. Dollar values additionally require the joint
+distribution of binding constraints. The public inputs do not establish this distribution.
+\FloatBarrier

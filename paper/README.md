@@ -36,9 +36,9 @@ python paper/check_v2_numbers.py --list
 |---|---|
 | `figures/historical_event.pdf` | `build_exhibits.py` (empirical event study) |
 | `figures/frontier.pdf` | `python paper/build_frontier.py` |
-| Break-even fraud share | Drawn by pgfplots directly from `v2_numbers.tex` |
+| Break-even fraud share | Analytical relative-benefit curve drawn with pgfplots in the empirical build |
 
-`build_frontier.py` reads `calibration_v2/frontier_grid.csv` when it exists, with columns `offer_prob, median_cash_k, enroll_change_pct` on a complete rectangular grid. Until then it draws a provisional surface from the closed-form exclusion rule and stamps it PROVISIONAL. The anchors are always read from `v2_numbers.tex`.
+The frontier figure reads the production assessment and, for an estimated response surface, requires a complete verified grid.
 
 ## Superseded files
 
@@ -51,3 +51,9 @@ The paper no longer inputs these files. They remain for reference.
 - The Table 4 rows from `tables/capacity.tex`, now typed directly into `sections/evidence.tex`.
 
 `model_v2_standalone.tex` builds Sections 3–4 and Appendix A on their own.
+
+## Empirical build, November 23, 2026
+
+The published PDF uses the measured administrative inputs and the identification result in [the extraction report](../calibration_v2/README.md). The enrollment fixed-effects slope is negative. The public-institution IV slope is positive and its first stage has essentially no power. Task 5 validation check 6 stops the production calibration. The original simulation exhibition templates remain in `sections/quantitative.tex` and `sections/designs.tex` for a future validated fit. This build uses `quantitative_evidence.tex` and `designs_evidence.tex`, which contain the empirical support diagnostic, historical targets, accounting identities and conditional policy comparisons.
+
+`build_frontier.py` uses `calibration_v2/production_status.json`. With the present estimates it draws the domain and the three proxy coordinates. A simulated contour requires an executed production fit and a complete 19-by-50 grid. The registry deliberately retains unresolved source values and numerical template seeds as provisional. Only the two author notes may appear in red in this PDF. The empirical entries and historical target estimates are available independently of the numerical counterfactuals.

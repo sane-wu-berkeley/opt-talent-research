@@ -6,6 +6,8 @@ Start with the [research audit overview](research_audit_2026-10-27/README.md), t
 
 The [ICPSR V1 replication check](research_audit_2026-10-27/icpsr_v1_replication.md) compares the deposited panels, four eligibility workbooks and benchmark estimates with the historical reconstruction.
 
+The [current manuscript](paper/main.pdf) and [v2 extraction and calibration report](calibration_v2/README.md) incorporate the November 23 public-data results. The prespecified tuition identification check fails. The paper reports the measured inputs, historical results and conditional welfare analysis.
+
 ## Data and reproducibility
 
 The [private research snapshot](https://github.com/sane-wu-berkeley/opt-talent-research/releases/tag/research-snapshot-2026-11-22) contains the source data, derived panels, ICPSR V1 files, and supporting materials available on November 22, 2026. The [collaborator handoff](COLLABORATION.md) explains where to start and how to restore the data. The repository keeps large files out of Git history. The [archive inventory](research_audit_2026-10-27/tables/source_members.md) identifies the selected IPEDS releases.

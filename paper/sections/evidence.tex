@@ -234,16 +234,17 @@ from for-profit institutions.
 \begin{tabular}{lrrr}\toprule
 & 2014 (\%) & 2019 (\%) & Change (pp)\\\midrule
 \multicolumn{4}{@{}l}{\emph{Control}}\\
-Public & \V{inst/public-14} & \V{inst/public-19} & \Vexpr{\Vraw{inst/public-19}-\Vraw{inst/public-14}}{1}\\
-Private nonprofit & \V{inst/nonprofit-14} & \V{inst/nonprofit-19} & \Vexpr{\Vraw{inst/nonprofit-19}-\Vraw{inst/nonprofit-14}}{1}\\
-For-profit & \V{inst/forprofit-14} & \V{inst/forprofit-19} & \Vexpr{\Vraw{inst/forprofit-19}-\Vraw{inst/forprofit-14}}{1}\\\addlinespace
+Public & \V{inst/public-14} & \V{inst/public-19} & \Vdataexpr{\Vraw{inst/public-19}-\Vraw{inst/public-14}}{1}\\
+Private nonprofit & \V{inst/nonprofit-14} & \V{inst/nonprofit-19} & \Vdataexpr{\Vraw{inst/nonprofit-19}-\Vraw{inst/nonprofit-14}}{1}\\
+For-profit & \V{inst/forprofit-14} & \V{inst/forprofit-19} & \Vdataexpr{\Vraw{inst/forprofit-19}-\Vraw{inst/forprofit-14}}{1}\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Carnegie classification}}\\
-Doctoral universities & \V{inst/doc-14} & \V{inst/doc-19} & \Vexpr{\Vraw{inst/doc-19}-\Vraw{inst/doc-14}}{1}\\
-Master's colleges and universities & \V{inst/masters-14} & \V{inst/masters-19} & \Vexpr{\Vraw{inst/masters-19}-\Vraw{inst/masters-14}}{1}\\
-Other & \V{inst/other-14} & \V{inst/other-19} & \Vexpr{\Vraw{inst/other-19}-\Vraw{inst/other-14}}{1}\\\addlinespace
+Doctoral universities & \V{inst/doc-14} & \V{inst/doc-19} & \Vdataexpr{\Vraw{inst/doc-19}-\Vraw{inst/doc-14}}{1}\\
+Master's colleges and universities & \V{inst/masters-14} & \V{inst/masters-19} & \Vdataexpr{\Vraw{inst/masters-19}-\Vraw{inst/masters-14}}{1}\\
+Other & \V{inst/other-14} & \V{inst/other-19} & \Vdataexpr{\Vraw{inst/other-19}-\Vraw{inst/other-14}}{1}\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Program nonresident share}}\\
-At least 75 percent & \V{inst/hinr-14} & \V{inst/hinr-19} & \Vexpr{\Vraw{inst/hinr-19}-\Vraw{inst/hinr-14}}{1}\\
-Below 75 percent & \V{inst/lonr-14} & \V{inst/lonr-19} & \Vexpr{\Vraw{inst/lonr-19}-\Vraw{inst/lonr-14}}{1}\\\bottomrule
+At least 75 percent & \V{inst/hinr-14} & \V{inst/hinr-19} & \Vdataexpr{\Vraw{inst/hinr-19}-\Vraw{inst/hinr-14}}{1}\\
+Below 75 percent & \V{inst/lonr-14} & \V{inst/lonr-19} & \Vdataexpr{\Vraw{inst/lonr-19}-\Vraw{inst/lonr-14}}{1}\\
+Zero initial awards & \V{inst/undefined-14} & \V{inst/undefined-19} & \Vdataexpr{\Vraw{inst/undefined-19}-\Vraw{inst/undefined-14}}{1}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Shares of first-major nonresident master's awards in fields eligible
@@ -258,14 +259,13 @@ first observed year in 2014--19. Each block sums to 100 within a year.
 Table~\ref{tab:breakdown} decomposes the same growth by institutional control, Carnegie
 class, and the composition of the program. Programs in which nonresidents earn at least three
 quarters of master's awards moved from \V{inst/hinr-14} to \V{inst/hinr-19} percent of the
-national total. Nearly all of their students are eligible for OPT, so these programs are the
-most exposed to the fee, and they are where its accountability rationale and the CPT margin
-matter most.
+national total. The nonresident award category includes several immigration statuses. A program's award
+mix measures exposure to international enrollment. It cannot determine OPT eligibility or
+take-up for an individual. Programs with zero total awards in their first recorded year
+have an undefined baseline share and appear separately in the table.
 
 Finance itself predicts little of the reallocation. The eligibility interaction with one
 within-sector standard deviation of baseline capacity is 0.0079 for asinh nonresident
 awards, with a 95 percent interval of $[-0.0193,0.0351]$; the interaction with tuition
-dependence is 0.0263, with interval $[-0.0099,0.0626]$. I therefore use the observed share
-shift as a calibration target for seat supply and the interactions as bounds, not as evidence
-that budgets caused the reallocation.
+dependence is 0.0263, with interval $[-0.0099,0.0626]$. The observed share shift supplies a benchmark for a model of seat supply. These interactions leave the causal role of school budgets unresolved.
 \FloatBarrier
