@@ -78,11 +78,17 @@ Specification: `theory/v2/data_extraction_spec.md`, Task 11. Implementation: `th
 
 | Result | Value |
 |---|---|
-| Floor on the fall in demand (headline, β = 0.75, γ = 0, continuation) | 1.93% (0.3–3.6% across the 2008 interval) |
+| Floor on the fall in demand (headline, β = 0.75, γ = 0, six undiscounted years per H-1B request) | 1.93% (95% interval 0.29–3.58) |
+| Same floor under the baseline continuation / OPT window only | 2.43% / 3.91% |
 | Same floor with the balanced-cell entry estimate (0.0379) | 0.58% |
-| Lose OPT access, mid scenario (o = 0.5, ν = 1.69%, π_w = 0.5) | 24.6% |
-| MVPF of upfront collection, mid (ω = 1 / ω = 0) | 2.72 / 0.32 |
+| Lose OPT access, mid scenario (o = 0.5, ν = 1.69%, π_w = 0.5) | 24.6% (price 0.01%) |
+| Lose OPT access over the benchmark bracket o ∈ [0.30, 0.75] | 34.4% to 12.3% |
+| MVPF of upfront collection, mid (ω = 1 / ω = 0) | 2.36 / 0.30 |
+| MVPF over the benchmark bracket (ω = 1 / ω = 0) | 1.55–3.35 / 0.24–0.37 |
+| OPT window only (access / price / hold-up / MVPF) | 33.3% / 8.8% / 0.11% / 1.88 |
 | Deferred payroll design at equal net revenue (ω = 1 / ω = 0) | 1.00 / 0.20 |
+
+**Continuation (baseline account).** Γ(H) = h(H) · (λ_level / λ_rand) · a · Σ_{m=0}^{71} δ^{H+m}, δ = 1.05^(−1/12): SEVIS change-of-status request rates (post-selection for FY2008–14 cohorts), scaled by the DHS weighted-selection ratio for each LCA draw's wage level (15.29/29.59 = 0.52 at level I, 30.58/29.59 = 1.03 at level II), the FY2025 H-1B initial-employment approval rate (97.2%, USCIS H-1B Employer Data Hub), and six years discounted at 5% a year to the OPT start. It averages 20.5 months per prospective user, 65% of the six-undiscounted-year value (31.7 months), which the floor uses as its upper value.
 
 **Inputs 3–7.**
 
@@ -94,7 +100,7 @@ Specification: `theory/v2/data_extraction_spec.md`, Task 11. Implementation: `th
 | 6 | Balanced-cell entry estimate | 0.0379 (SE 0.0514) on institution × CIP cells observed every year 2004–14, vs 0.1269. Floors are reported with both in the paper. | [balanced_entry_did.tsv](historical_inputs/balanced_entry_did.tsv) |
 | 7 | Control-group switching | ln(nonresident/domestic) awards in 771 never-listed fields rose 0.129 (bootstrap SE 0.047) above the 2004–07 trend in 2008–14: no sign of students leaving control fields. | [task11_control_switching.csv](task11_control_switching.csv) |
 
-**Checks (spec 11.7).** `python scripts/task11/verify_task11.py` passes 59 of 59. It does not import the implementation: it recomputes the winsorized mean wage, extension share, approval shares, tax rate and 2008 estimate from the raw extracts, reproduces the closed-form floors, all 1,323 frontier rows (exactly, and within 0.0004 points of 100(1−o)(1−ν)(1−π_w); 99.999% of draws clear every filing route at baseline), every scenario component, the deferred design (equal net revenue; MVPF = 1), payroll capacity, deadline risk and monotonicity, and checks the Proposition 7 assumptions above. `theory/v2/check_v2.py` passes 29 of 29. `scripts/v2/registry.py` now also writes `lca/stem-mean` (winsorized at p99.5; a few filings report wages in the wrong unit, up to $32 million a month), `sevis/rx-stem`, `sevis/pf-zero`, `sevis/other-p50` and `sevis/tuition-p50`, and reproduces every other key unchanged.
+**Checks (spec 11.7).** `python scripts/task11/verify_task11.py` passes 135 of 135. It does not import the implementation: it recomputes the winsorized mean wage, extension share, approval shares, tax rate and 2008 estimate from the raw extracts, reproduces the closed-form floors, all 1,323 frontier rows (exactly, and within 0.0004 points of 100(1−o)(1−ν)(1−π_w); 99.999% of draws clear every filing route at baseline), every scenario component, the deferred design (equal net revenue; MVPF = 1), payroll capacity, deadline risk and monotonicity, and checks the Proposition 7 assumptions above. `theory/v2/check_v2.py` passes 29 of 29. `scripts/v2/registry.py` now also writes `lca/stem-mean` (winsorized at p99.5; a few filings report wages in the wrong unit, up to $32 million a month), `sevis/rx-stem`, `sevis/pf-zero`, `sevis/other-p50` and `sevis/tuition-p50`, and reproduces every other key unchanged.
 
 ```sh
 python scripts/task11/takeup_eras.py
@@ -115,6 +121,8 @@ python paper/build_frontier.py
 
 **Fee-shock designs (`fees/`; `scripts/fees/`).** Australia's 485 fee doubling (1 March 2026), its July 2026 student-visa tiers, the UK 2024 health surcharge, the US $100k H-1B payment and the 2024 I-765 fee change were all rated "fails" as causal anchors (`fees/phaseA_summary.csv`); the Australian nationality-month panel stays local.
 
-**Sensitivity rows (Task 11, block E keys `cond/x-*`).** At the mid scenario: an entry wage at the NSCG median (LCA draws rescaled by 0.708) leaves access loss at 24.6% (price exclusion 0.0%) and lowers the global MVPF to 2.17; $100,000 or $103,265 per H-1B request (baseline continuation unpenalized) leaves access at 24.6% and the MVPF at 2.68. Under unrationed pricing with the fee absorbed by schools, the enrollment floor is 2.58% (0.77% on continuously reported programs). `scripts/task11/verify_task11.py` reproduces every new key independently (96 checks); `theory/v2/check_v2.py` checks Proposition 3(e) numerically (45 checks).
+**Sensitivity rows (Task 11, block E keys `cond/x-*`).** At the mid scenario: the OPT-window account gives access loss 33.3% (price 8.8%, hold-up 0.11%) and MVPF 1.88; six undiscounted years give 24.6% and 2.72; an entry wage at the NSCG median (LCA draws rescaled by 0.708) gives 25.3% (price 0.7%) and 1.95; $100,000 or $103,265 per H-1B request gives 24.7% and 2.33. Liquidity exclusion is access less price less hold-up. Under unrationed pricing with the fee absorbed by schools, the enrollment floor is 2.58% (0.77% on continuously reported programs). `scripts/task11/verify_task11.py` reproduces every key independently (135 checks); `theory/v2/check_v2.py` checks Proposition 3(e) numerically (45 checks).
+
+**Institution event studies.** `scripts/frictions/inst_did_es.py` (share, triple difference, asinh nonresident) and `--extra` (asinh domestic, Poisson nonresident) write `frictions/p1_event_study_robust.csv` and `frictions/p1_pretrend_tests.csv`. The share passes the pre-trend test (p = 0.33 all, 0.46 larger institutions); every count outcome fails it.
 
 **Key export.** `scripts/frictions/export_keys.py` writes block F of `paper/v2_numbers.tex` from the CSVs above.

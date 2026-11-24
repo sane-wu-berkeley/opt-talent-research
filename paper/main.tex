@@ -37,8 +37,8 @@
 
 \title{\textbf{Paying before the Job Offer}\\[4pt]
 \large Timing Frictions, Liquidity, and the Design of High-Skilled Visa Fees}
-\author{Sane Wu\thanks{University of California, Berkeley. Email: \authornote{email}.
-I thank \authornote{names} for comments. All errors are my own.}}
+\author{Sane Wu\thanks{University of California, Berkeley. Email: \href{mailto:sane_wu@berkeley.edu}{\texttt{sane\_wu@berkeley.edu}}.
+All errors are my own.}}
 \date{November 2026}
 
 \begin{document}
@@ -50,20 +50,21 @@ payroll the job produces? An October 2026 proposal would require U.S.\ universit
 \$\V{pol/fee-init-nom},000 before recommending a graduate for Optional Practical Training (OPT)
 and \$\V{pol/fee-sub-nom},000 before each later recommendation. At that date no employer exists to
 share the fee through the wage or to advance the cash, so a graduate without an offer must pay
-from her own resources, wait for an offer, or forgo authorization. Institution-level degree data
-show that the 2008 OPT extension raised the nonresident share of master's awards by
-\V{inst/share14} log points at full exposure, with flat pre-trends and no scope for relabeling
-within schools. In \Vdataexpr{\Vraw{fx/n}/1000000}{2} million student records, sharp home-currency
-depreciations before graduation leave OPT take-up unchanged at historical fees but reduce late
-starts by \Vabs{fx/late15} to \Vabs{fx/late15-cfy} percentage points, consistent with earlier
-filing. Public records reveal neither how many graduates hold offers when the fee falls due nor
-how many of the rest could pay. A ratio of value changes nevertheless turns the 2008 response into
-a floor that holds for any values of both: the schedule lowers demand among prospective OPT users
-by at least \V{cond/floor-head} percent (\FloorBal{} percent on continuously reported programs).
-If half of graduates hold offers, inside the range external benchmarks bracket,
-\V{cond/access-mid} percent lose access and each dollar of net revenue costs affected parties
-\$\MVPFg{mid} (\$\MVPFus{mid} for U.S.\ residents), against \$\MVPFDg{} (\$\MVPFDus{}) when the
-same revenue is collected from producing matches.
+from her own resources, wait for an offer, or forgo authorization. Public records reveal neither
+how many graduates hold offers when the fee falls due nor how many of the rest could pay, so I
+separate what holds for any values of both from what depends on them. Degree data show that the
+2008 OPT extension drew nonresident students into exposed master's programs, including at the
+institution level, where relabeling programs cannot move the estimate. Because the fee and the
+extension act on the same value of a U.S.\ degree, a ratio of value changes turns that response
+into a floor: the schedule lowers demand among prospective OPT users by at least
+\V{cond/floor-head} percent (95 percent interval \V{cond/floor-head-lo} to \V{cond/floor-head-hi};
+\FloorBal{} percent on continuously reported programs), whatever the shares. Over the range of
+offer shares that external benchmarks bracket, \V{cond/band-hi-access} to \V{cond/band-lo-access}
+percent of prospective users lose access and each dollar of net revenue costs affected parties
+\$\V{cond/band-hi-mvpf} to \$\V{cond/band-lo-mvpf}. At the illustrative midpoint, half of graduates
+holding offers, the figures are \V{cond/access-mid} percent and \$\MVPFg{mid} (\$\MVPFus{mid} for
+U.S.\ residents), against \$\MVPFDg{} (\$\MVPFDus{}) when the same revenue is collected from
+producing matches.
 \end{abstract}
 \noindent\small\textit{JEL codes:} F22, H21, I23, J24, J61, K37.\quad
 \textit{Keywords:} international students, work authorization, liquidity, hold-up,

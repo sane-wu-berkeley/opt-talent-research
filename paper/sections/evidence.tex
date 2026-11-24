@@ -27,10 +27,12 @@ proposes that a final rule take effect 60 days after publication. The school mus
 obligation to the student, to all students, or to employers; a DSO need not recommend a
 student and may decline to pay. A school may request a refund only if no authorization is
 issued. Delay is not a ground for a refund, and an authorization that arrives after the
-employer has moved on does not restore the fee. The proposal's scope is limited to OPT and
-leaves curricular practical training (CPT) unaddressed, although the same document describes
-fraud in CPT as historically prevalent. I analyze the path on which post-completion OPT is the
-first recommendation and the STEM extension the second.
+employer has moved on does not restore the fee. The proposal leaves curricular practical
+training (CPT) untouched, although the same document describes fraud in CPT as historically
+prevalent. A graduate who can enroll in a further program that authorizes work through CPT
+therefore has a partial substitute for OPT, which the welfare analysis represents through the
+outside-option share $\gamma$ (Section~\ref{sec:quant-welfare}). I analyze the path on which
+post-completion OPT is the first recommendation and the STEM extension the second.
 
 The value of OPT also depends on what follows it. A 2025 proclamation imposed a \$100,000
 payment on certain new H-1B petitions; USCIS guidance exempted petitions approved for a change
@@ -65,27 +67,36 @@ $\ln[(NR_{it}+0.5)/(TOT_{it}+1)]$; Table~\ref{tab:inst} also reports counts.
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}
 \caption{Institution-level response to 2008 STEM-list exposure}\label{tab:inst}
-\begin{tabular}{lrrrrrr}\toprule
-& \multicolumn{3}{c}{Log nonresident share} & \multicolumn{2}{c}{asinh awards} & Poisson\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}
-& 2004--14 & 2004--19 & $\ge10$ pre & Nonres. & Domestic & Nonres.\\
-& (1) & (2) & (3) & (4) & (5) & (6)\\\midrule
-Exposure $\times$ post-2008 & \V{inst/share14} & \V{inst/share19} & \V{inst/share14-10} & \V{inst/asinh14} & \V{inst/dom14} & \V{inst/ppml14}\\
-& (\V{inst/share14-se}) & (\V{inst/share19-se}) & (\V{inst/share14-10-se}) & (\V{inst/asinh14-se}) & (\V{inst/dom14-se}) & (\V{inst/ppml14-se})\\\addlinespace
-Pre-trend test, $p$ & \V{inst/pre-p-share} & \V{inst/pre-p-share} & \V{inst/pre-p-share10} & \V{inst/pre-p-asinh} & & \\
-Institutions & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst10}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0} & \Vdataexpr{\Vraw{inst/n-inst}}{0}\\
-Observations & \V{inst/n-obs14} & \V{inst/n-obs19} & & \V{inst/n-obs14} & \V{inst/n-obs14} & \\\bottomrule
+\begin{tabular}{lrrrr}\toprule
+& Log nonresident & \multicolumn{2}{c}{asinh awards} & Poisson\\\cmidrule(lr){3-4}
+Awards through & share & Nonresident & Domestic & nonresident\\
+& (1) & (2) & (3) & (4)\\\midrule
+\multicolumn{5}{@{}l}{\emph{A. All institutions (\Vdataexpr{\Vraw{inst/n-inst}}{0})}}\\
+2014 & \V{inst/share14} & \V{inst/asinh14} & \V{inst/dom14} & \V{inst/ppml14}\\
+& (\V{inst/share14-se}) & (\V{inst/asinh14-se}) & (\V{inst/dom14-se}) & (\V{inst/ppml14-se})\\
+2019 & \V{inst/share19} & \V{inst/asinh19} & \V{inst/dom19} & \V{inst/ppml19}\\
+& (\V{inst/share19-se}) & (\V{inst/asinh19-se}) & (\V{inst/dom19-se}) & (\V{inst/ppml19-se})\\
+Pre-trend test, $p$ & \Pval{inst/pre-p-share} & \Pval{inst/pre-p-asinh} & \Pval{inst/pre-p-dom} & \Pval{inst/pre-p-ppml}\\\addlinespace
+\multicolumn{5}{@{}l}{\emph{B. At least ten nonresident awards in 2004--07 (\Vdataexpr{\Vraw{inst/n-inst10}}{0})}}\\
+2014 & \V{inst/share14-10} & \V{inst/asinh14-10} & \V{inst/dom14-10} & \V{inst/ppml14-10}\\
+& (\V{inst/share14-10-se}) & (\V{inst/asinh14-10-se}) & (\V{inst/dom14-10-se}) & (\V{inst/ppml14-10-se})\\
+2019 & \V{inst/share19-10} & \V{inst/asinh19-10} & \V{inst/dom19-10} & \V{inst/ppml19-10}\\
+& (\V{inst/share19-10-se}) & (\V{inst/asinh19-10-se}) & (\V{inst/dom19-10-se}) & (\V{inst/ppml19-10-se})\\
+Pre-trend test, $p$ & \Pval{inst/pre-p-share10} & \Pval{inst/pre-p-asinh10} & \Pval{inst/pre-p-dom10} & \Pval{inst/pre-p-ppml10}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Estimates of $b$ in \eqref{eq:instdid} with institution and
-state-by-year fixed effects; standard errors clustered by institution in parentheses. Exposure
-is the 2004--07 share of an institution's nonresident master's awards in fields on the 2008
-list; all specifications also control for exposure to the 2011--12 additions. Column~(3)
-keeps institutions with at least ten nonresident master's awards in 2004--07. Column~(6) is a
-Poisson regression of award counts. Pre-trend tests are joint $F$-tests that the 2004, 2005
-and 2006 event-study coefficients equal the 2007 reference (Figure~\ref{fig:instevent}).
-Domestic awards are total less nonresident awards. \textit{Source:} IPEDS first-major
-completions; dated STEM lists.
+\item \textit{Notes:} Estimates of $b$ in \eqref{eq:instdid}, exposure times post-2008, with
+institution and state-by-year fixed effects; standard errors clustered by institution in
+parentheses. Samples start in 2004. Exposure is the 2004--07 share of an institution's
+nonresident master's awards in fields on the 2008 list; all specifications also control for
+exposure to the 2011--12 additions. Domestic awards are total less nonresident awards.
+Column~(4) is a Poisson regression of nonresident award counts. Pre-trend tests are joint tests
+that the 2004, 2005 and 2006 coefficients of the 2004--19 event study equal the 2007 reference
+(Figure~\ref{fig:instevent}). Observations: \V{inst/n-obs14} and \V{inst/n-obs19} in panel~A,
+\V{inst/n-obs14-10} and \V{inst/n-obs19-10} in panel~B; the Poisson regressions drop
+institutions with no nonresident awards in the window (\V{inst/n-obs-ppml14},
+\V{inst/n-obs-ppml19}, \V{inst/n-obs-ppml14-10} and \V{inst/n-obs-ppml19-10}).
+\textit{Source:} IPEDS first-major completions; dated STEM lists.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -98,37 +109,52 @@ with at least ten nonresident awards before 2008 gives \V{inst/share14-10} (SE
 \V{inst/share14-10-se}) and \V{inst/share19-10} (SE \V{inst/share19-10-se}). The share has
 flat pre-trends: the joint test of the 2004--06 coefficients gives $p=\V{inst/pre-p-share}$
 for all institutions and $p=\V{inst/pre-p-share10}$ for the larger ones.
-Figure~\ref{fig:instevent} shows the response appearing in 2008, rising to
-\V{inst/es-share-2012} by 2012, and fading after 2016.
+
+Counts rise but fail the same test. Over 2004--19, nonresident awards at fully exposed
+institutions rose by \V{inst/asinh19} (SE \V{inst/asinh19-se}) in asinh and \V{inst/ppml19}
+(SE \V{inst/ppml19-se}) in Poisson counts, and by \V{inst/asinh19-10} (SE
+\V{inst/asinh19-10-se}) and \V{inst/ppml19-10} (SE \V{inst/ppml19-10-se}) at the larger
+institutions; through 2014 the full-sample count effects are smaller and imprecise. Every count
+outcome rejects flat pre-trends. Exposed institutions were losing both kinds of students in
+2004--07: in 2004 their asinh nonresident and domestic counts lay \V{inst/es-nr-2004} and
+\V{inst/es-dom-2004} above the 2007 reference. The decline matches the fall in foreign
+engineering enrollment after 2001, and because it hit nonresident and domestic programs at the
+same schools alike, the share differences it out and passes the test the counts fail.
+
+The share gain is not a domestic decline at institutions with established nonresident
+programs. In the full sample, domestic awards at exposed institutions fell by \V{inst/dom14}
+(SE \V{inst/dom14-se}) through 2014, so part of the full-sample share gain reflects fewer
+domestic awards at small programs. At the larger institutions the domestic change is
+\V{inst/dom14-10} (SE \V{inst/dom14-10-se}) through 2014 and \V{inst/dom19-10} (SE
+\V{inst/dom19-10-se}) through 2019, while nonresident awards rose by \V{inst/asinh14-10} and
+\V{inst/asinh19-10}. A triple difference of nonresident against domestic asinh awards with
+institution-by-year effects gives \V{inst/ddd14} (SE \V{inst/ddd14-se}). The 2011 and 2012
+additions show no robust effect: \V{inst/e1112-share} (SE \V{inst/e1112-share-se}) on the
+share and \V{inst/e1112-asinh} (SE \V{inst/e1112-asinh-se}) on asinh counts, against
+\V{inst/e1112-ppml} (SE \V{inst/e1112-ppml-se}) in Poisson counts, where a few large programs
+dominate.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.86\linewidth]{figures/inst_event.pdf}
+\includegraphics[width=\linewidth]{figures/inst_event.pdf}
 \caption{Institution-level event study of 2008 STEM-list exposure}\label{fig:instevent}
 \figurenotes{Coefficients on exposure interacted with year, 2007 reference (open diamond),
 with institution and state-by-year fixed effects and 95 percent intervals clustered by
-institution; all \V{inst/n-inst} institutions. The share outcome differences out shocks
-common to an institution's nonresident and domestic programs; the count outcome does not.}
+institution; all \V{inst/n-inst} institutions. Panel~(a): log nonresident share of master's
+awards. Panel~(b): asinh nonresident and domestic awards. The share differences out shocks
+common to an institution's nonresident and domestic programs; the counts do not.}
 \end{figure}
 
-Counts fail the same test. Institutions with high exposure were losing nonresident master's
-students in 2004--07: the asinh count lies \V{inst/es-asinh-2004} above its 2007 value in
-2004, and the joint pre-trend test rejects ($p=\V{inst/pre-p-asinh}$). The decline matches
-the fall in foreign engineering enrollment after 2001, and domestic counts at the same
-institutions fell as well, so the post-2008 rise in counts partly recovers from it. The share
-outcome removes shocks common to an institution's programs, which is why it passes the
-pre-trend test that the counts fail.
-
-Two qualifications bound what the estimate shows. First, it is a relative effect. In the
-asinh specification with state-by-year effects, domestic awards at exposed institutions fell
-by \V{inst/dom14} (SE \V{inst/dom14-se}), so part of the share gain reflects fewer domestic
-awards; in Poisson counts, which weight large programs, the domestic change is
-\V{inst/ppmldom14} (SE \V{inst/ppmldom14-se}) and the nonresident change \V{inst/ppml14} (SE
-\V{inst/ppml14-se}). A triple difference of nonresident against domestic asinh awards with
-institution-by-year effects gives \V{inst/ddd14} (SE \V{inst/ddd14-se}). Second, the 2011 and
-2012 additions show no robust effect: \V{inst/e1112-share} (SE \V{inst/e1112-share-se}) on
-the share and \V{inst/e1112-asinh} (SE \V{inst/e1112-asinh-se}) on asinh counts, against
-\V{inst/e1112-ppml} (SE \V{inst/e1112-ppml-se}) in Poisson counts, where a few large programs
-dominate.
+Figure~\ref{fig:instevent}(a) shows the share response appearing in 2008, rising to
+\V{inst/es-share-2012} by 2012 and \V{inst/es-share-2016} in 2016, then falling to
+\V{inst/es-share-2019} by 2019. Panel~(b) shows what moves after 2016. Domestic awards at
+exposed institutions, close to their 2007 level through 2015, rose to \V{inst/es-dom-2016}
+above it in 2016 and \V{inst/es-dom-2019} (SE \V{inst/es-dom-2019-se}) in 2019. Nonresident
+awards fell back from their 2016 peak of \V{inst/es-nr-2016} but stayed
+\V{inst/es-nr-2019} (SE \V{inst/es-nr-2019-se}) above their 2007 level. The late decline of
+the share therefore reflects growth in the denominator together with a smaller nonresident
+advantage; it does not take nonresident awards below their pre-2008 level. It is also why the
+demand estimates below use awards through 2014, before the longer extension of 2016 changed the
+comparison (Section~\ref{sec:fields}).
 
 \subsection{Field-level estimates and the replication correction}\label{sec:fields}
 
@@ -176,9 +202,9 @@ Table~\ref{tab:timing} reports the pooled group--time estimates. The domestic co
 falls from 0.144 to 0.051 (SE 0.031), with a 95 percent interval of $[-0.009,0.111]$ that
 excludes the deposited-code estimate; the nonresident coefficient rises from 0.135 to 0.167
 (SE 0.041). The two corrections agree to a thousandth, so the error lies in converting
-designation lists into treatment histories, not in the counts or the estimator.\footnote{\authornote{Before circulation: send the reconciliation files to the
-authors and report their response here.} The field-level reconciliation of first-eligibility
-years and the comparison of all 27 count outcomes are included in the replication package.}
+designation lists into treatment histories, not in the counts or the estimator.\footnote{The
+field-level reconciliation of first-eligibility years and the comparison of all 27 count
+outcomes are included in the replication package.}
 OPT eligibility raised nonresident degree production; the evidence for a domestic spillover
 does not survive.
 
@@ -279,78 +305,12 @@ before rounding.
 \end{table}
 
 Sections~\ref{sec:cal} and~\ref{sec:quant} use the field-level estimates, \V{hist/entry08}
-and \V{hist/entry08-bal}, to discipline demand. Both are smaller than the institution-level
-share effect, so the floor they imply is conservative: at the institution-level estimate it
-would be \Vdataexpr{\Vraw{cond/floor-head}*\Vraw{inst/share14}/\Vraw{hist/entry08}}{1} percent,
-although a share effect is not a log change in demand. Appendix~\ref{app:data} breaks the
+and \V{hist/entry08-bal}, to discipline demand, because the floor needs a log change in the
+number of students rather than in a share. The headline estimate lies inside the range of the
+institution-level nonresident count estimates in Table~\ref{tab:inst}, from \V{inst/asinh14}
+to \V{inst/asinh19-10}, and below the share effect: at the share estimate the floor would be
+\Vdataexpr{\Vraw{cond/floor-head}*\Vraw{inst/share14}/\Vraw{hist/entry08}}{1} percent. Appendix~\ref{app:data} breaks the
 reallocation down by control, Carnegie class and program composition
 (Table~\ref{tab:breakdown}); baseline finance predicts little of it.
 
-\FloatBarrier
-\subsection{Liquidity shocks and the timing of OPT starts}\label{sec:fx}
-
-The mechanism of Section~\ref{sec:model} turns on cash at the date of filing. Under historical
-filing fees of \$380--\$410, a fall in a graduate's home currency against the dollar shortly
-before graduation lowers the dollar value of family resources when she must fund the transition
-to work. I use SEVIS records of F-1 master's programs scheduled to end in FY2014--22:
-\Vdataexpr{\Vraw{fx/n}}{0} programs from \V{fx/countries} countries of citizenship over
-\V{fx/months} graduation months, excluding currencies with multiple official rates
-\citep{imfifs}. The shock is the change in the log of home currency per dollar over the six
-months before the graduation month; a sharp depreciation is a rise of at least 15 percent,
-which \V{fx/treated15} countries experience at least once (\V{fx/treated20} at 20 percent).
-The outcomes are post-completion OPT authorization and, among authorized graduates, a start
-more than 60 days after program end. A requested start must fall within 60 days of program
-end, so a later start reflects the date of approval and therefore of filing or processing.
-Regressions include school-by-CIP, graduation-month and country fixed effects, with standard
-errors clustered by country and graduation month.
-
-\begin{table}[htbp]\centering\small
-\begin{threeparttable}
-\caption{Sharp home-currency depreciation and OPT starts (percentage points)}\label{tab:fx}
-\begin{tabular}{lrrr}\toprule
-& Authorized & \multicolumn{2}{c}{Start $>60$ days after program end}\\\cmidrule(lr){3-4}
-& (all programs) & Depreciation & $\times$ delay index\\
-& (1) & (2) & (3)\\\midrule
-Baseline & \V{fx/take15} (\V{fx/take15-se}) & \V{fx/late15} (\V{fx/late15-se}) & \V{fx/late15-x} (\V{fx/late15-xse})\\
-Country $\times$ fiscal-year effects & \V{fx/take15-cfy} (\V{fx/take15-cfy-se}) & \V{fx/late15-cfy} (\V{fx/late15-cfy-se}) & \V{fx/late15-cfy-x} (\V{fx/late15-cfy-xse})\\
-Lead: shock 12 months later & \V{fx/take15-lead} (\V{fx/take15-lead-se}) & \V{fx/late15-lead} (\V{fx/late15-lead-se}) & \V{fx/late15-lead-x} (\V{fx/late15-lead-xse})\\
-Lag: shock 12 months earlier & \V{fx/take15-lag} (\V{fx/take15-lag-se}) & \V{fx/late15-lag} (\V{fx/late15-lag-se}) & \V{fx/late15-lag-x} (\V{fx/late15-lag-xse})\\
-FY2014--16 only & \V{fx/take15-pre17} (\V{fx/take15-pre17-se}) & \V{fx/late15-pre17} (\V{fx/late15-pre17-se}) & \V{fx/late15-pre17-x} (\V{fx/late15-pre17-xse})\\
-FY2017--22 only & \V{fx/take15-post17} (\V{fx/take15-post17-se}) & \V{fx/late15-post17} (\V{fx/late15-post17-se}) & \V{fx/late15-post17-x} (\V{fx/late15-post17-xse})\\\addlinespace
-Outcome mean (\%) & \V{fx/take-base} & \V{fx/late-base} & \\
-Programs & \Vdataexpr{\Vraw{fx/n}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0}\\\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Coefficients on an indicator for a depreciation of at least 15 percent
-over the six months before the graduation month, times 100. Column~(3) reports the
-interaction with the standardized leave-school-out share of authorized graduates in the same
-graduation month whose start falls more than 60 days after program end; its main effect is
-absorbed by graduation-month effects. Fixed effects for school by four-digit CIP, graduation
-month and country; standard errors two-way clustered by country and graduation month.
-\textit{Source:} SEVIS F-1 master's records, FY2014--22; IMF end-of-month exchange rates.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-A sharp depreciation is followed by fewer late starts, consistent with earlier filing. The
-share of authorized graduates starting more than 60 days after program end falls by
-\Vabs{fx/late15} points (SE \V{fx/late15-se}) against a mean of \V{fx/late-base} percent, and
-by \Vabs{fx/late15-cfy} points (SE \V{fx/late15-cfy-se}) with country-by-fiscal-year effects,
-which remove slow-moving differences between countries; at 20 percent the latter is
-\Vabs{fx/late20-cfy} (SE \V{fx/late20-cfy-se}). The shock dated twelve months later has no
-effect. Three limits apply. Filing dates are unobserved, so earlier filing is the
-interpretation of a shift in approval-dated starts, not a measurement. The shock dated twelve
-months earlier moves late starts the other way, by \V{fx/late15-lag} (SE
-\V{fx/late15-lag-se}) at 15 percent and \V{fx/late20-lag} (SE \V{fx/late20-lag-se}) at 20
-percent, so part of the contrast may reflect a currency's subsequent recovery. And take-up
-does not respond once country-by-year effects or country trends are included
-(\V{fx/take15-cfy}, SE \V{fx/take15-cfy-se}; \V{fx/take15-tr}, SE \V{fx/take15-tr-se}). The
-interaction with processing delays in column~(3) fails the lag placebo and is not used.
-
-Under fees of a few hundred dollars, then, a cash shock changes when graduates file, not
-whether they participate. That is the margin of Proposition~\ref{prop:waiting}, on which a
-graduate trades the cost of waiting against the chance that an employer arrives to share and
-finance the fee. The same evidence cannot measure how participation would respond to
-\$\V{pol/fee-init-nom},000 due before an offer. Documented I-20 funding, interacted with the
-same delays, fails the lag placebo as well (Appendix~\ref{app:i20}).
 \FloatBarrier

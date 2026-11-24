@@ -25,10 +25,14 @@ floor falls in proportion, to \FloorBal{} percent. That restriction removes new 
 closures as well as recoding, so it understates entry; separating the two requires program
 histories. The floor holds for any offer share, any
 distribution of cash and any arrival probability, because it charges each graduate only the
-share of the fee she would bear with an offer in hand and values the 2008 extension as
-generously as the data allow. Table~\ref{tab:floor} shows how it moves with the assumptions.
-Valuing only the extension's months of work roughly doubles it; so does an outside option
-worth half the U.S. wage. The headline is the smallest entry.
+share of the fee she would bear with an offer in hand. It also holds for any continuation value
+up to six undiscounted years of H-1B employment per request, because it values the 2008
+extension at that upper value: a larger value of the extension makes the historical response
+smaller per dollar of value and so lowers the floor. Table~\ref{tab:floor} shows how it moves
+with the assumptions. Under the baseline continuation value of Section~\ref{sec:calib-surplus}
+the smallest entry is \V{cond/floor-head-cont} percent; valuing only the extension's months of
+work roughly doubles the floor, and so does an outside option worth half the U.S.\ wage. The
+headline is the smallest entry.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Floor on the fall in demand (percent)}\label{tab:floor}
@@ -38,18 +42,23 @@ Value of the 2008 extension & Outside option $\gamma$ & 0.75 & 0.80 & 0.85\\\mid
 Months of work only & 0 & \V{cond/fg-75-0-opt} & \V{cond/fg-80-0-opt} & \V{cond/fg-85-0-opt}\\
 & 0.25 & \V{cond/fg-75-25-opt} & \V{cond/fg-80-25-opt} & \V{cond/fg-85-25-opt}\\
 & 0.5 & \V{cond/fg-75-50-opt} & \V{cond/fg-80-50-opt} & \V{cond/fg-85-50-opt}\\\addlinespace
-With H-1B continuation & 0 & \V{cond/fg-75-0-cont} & \V{cond/fg-80-0-cont} & \V{cond/fg-85-0-cont}\\
+Baseline continuation & 0 & \V{cond/fg-75-0-cont} & \V{cond/fg-80-0-cont} & \V{cond/fg-85-0-cont}\\
 & 0.25 & \V{cond/fg-75-25-cont} & \V{cond/fg-80-25-cont} & \V{cond/fg-85-25-cont}\\
-& 0.5 & \V{cond/fg-75-50-cont} & \V{cond/fg-80-50-cont} & \V{cond/fg-85-50-cont}\\\bottomrule
+& 0.5 & \V{cond/fg-75-50-cont} & \V{cond/fg-80-50-cont} & \V{cond/fg-85-50-cont}\\\addlinespace
+Six undiscounted years & 0 & \V{cond/fg-75-0-upper} & \V{cond/fg-80-0-upper} & \V{cond/fg-85-0-upper}\\
+per H-1B request & 0.25 & \V{cond/fg-75-25-upper} & \V{cond/fg-80-25-upper} & \V{cond/fg-85-25-upper}\\
+& 0.5 & \V{cond/fg-75-50-upper} & \V{cond/fg-80-50-upper} & \V{cond/fg-85-50-upper}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Each entry is $100\times\Delta\ln N_{08}\times\beta\,\E\min\{\Sbar_i,\chi f\}/
 \overline{\Delta V}$ (Proposition~\ref{prop:bound}), with $\Delta\ln N_{08}=\V{hist/entry08}$
-and $\overline{\Delta V}=(1-\gamma)\bar Y\,[17+72\,\Delta h\cdot\ind\{\text{continuation}\}]$,
-where $\bar Y$ is the mean STEM entry wage and $\Delta h$ the difference in H-1B request rates
-between spells with and without a STEM extension. Months are valued before tax and without
-discounting. Every graduate's surplus exceeds the expected fee in the continuation account, so
-the minimum loss there is $\beta\chi f$.
+and $\overline{\Delta V}=(1-\gamma)\,\E[Y_i\,m_i]$, where $Y_i$ is the STEM entry wage and $m_i$
+the months of value the 2008 extension added: 17 months of work, plus, with continuation, the
+rise in H-1B requests from spells without to spells with a STEM extension. The baseline
+continuation weights requests by wage-level selection and the FY2025 approval rate and discounts
+them at 5 percent a year, \V{cond/c-ext-cont} months on average; the upper value counts six
+undiscounted years per request, \V{cond/c-ext-upper} months. Months are valued before tax. The
+minimum loss is $\beta\chi f$ wherever surplus exceeds the expected fee.
 \end{tablenotes}\end{threeparttable}\end{table}
 
 The 2016 extension offers a check that also needs no estimate of $s$. By
@@ -65,15 +74,24 @@ weak test.
 \subsection{Exclusion over the unobserved shares}\label{sec:quant-frontier}
 
 Figure~\ref{fig:frontier} plots the share of prospective OPT users who lose access over the unit
-square of $o$ and $\nu$, for three arrival probabilities. At the baseline every match clears the
-expected fee once continuation is counted, so price exclusion and the hold-up band are empty and
-the surface is $100(1-o)(1-\nu)(1-\pi_w)$. Exclusion is the mass of graduates who reach the end
-of the filing window with neither an offer nor the cash. Along the I-20 reference line, half of
-the graduates without an offer at recommendation lose access when $\pi_w=0.5$. Raising $\nu$ to
-one-half halves exclusion; raising $\pi_w$ to $0.75$ halves it again. Without the continuation
-value, the fee also prices out graduates whose year of OPT is worth less than the fee: at the mid
-scenario, \V{cond/price-mid-opt} percent of prospective users are excluded on price and total
-exclusion rises to \V{cond/access-mid-opt} percent.
+square of $o$ and $\nu$, for three arrival probabilities. At the baseline, continuation lifts the
+joint surplus of all but \V{cond/price-mid} percent of matches above the expected fee, so price
+exclusion and the hold-up band are nearly empty and the surface is close to
+$100(1-o)(1-\nu)(1-\pi_w)$: exclusion is the mass of graduates who reach the end of the filing
+window with neither an offer nor the cash. Any single number for exclusion is therefore a
+statement about $o$, $\nu$ and $\pi_w$, which public records do not reveal, and the frontier,
+not a point on it, is the result. Along the I-20 reference line, half of the graduates without an
+offer at recommendation lose access when $\pi_w=0.5$. Raising $\nu$ to one-half halves
+exclusion; raising $\pi_w$ to $0.75$ halves it again. Across the bracket of external benchmarks
+for the offer share, $o\in[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$,
+exclusion runs from \V{cond/band-hi-access} to \V{cond/band-lo-access} percent.
+
+The structural margins bite when the value of OPT is lower. Valuing only the OPT window, the
+conservative lower-valuation bound, the fee prices out graduates whose OPT employment is worth
+less than the fee: at the mid scenario \V{cond/price-mid-opt} percent of prospective users are
+excluded on price, a further \V{cond/holdup-mid-opt} percent are self-financing graduates in the
+hold-up band who find no employer to share the fee, and total exclusion rises to
+\V{cond/access-mid-opt} percent (Table~\ref{tab:sens-wage}).
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/frontier.pdf}
@@ -116,7 +134,7 @@ Receipts below a static score (\%) & \Shortfall{lo} & \Shortfall{mid} & \Shortfa
 \item \textit{Notes:} Conditional on the self-financing share at the I-20 reference,
 \V{sevis/buffer-ge-fee} percent, and an arrival probability of \V{asm/pi-w}. Percentages of
 prospective OPT users. Access and delay use the baseline valuation; floors use the floor
-valuation of Table~\ref{tab:floor}, minimized over the two accounts. Receipts compare steady-state
+valuation of Table~\ref{tab:floor}, minimized over the three accounts. Receipts compare steady-state
 fee revenue with a score that holds participation and enrollment fixed:
 $1-(1-\text{access loss})(1-\text{demand floor})$.
 \end{tablenotes}\end{threeparttable}\end{table}
@@ -175,45 +193,57 @@ rationing because the school, unlike an employer, cannot be made to share the fe
 margins and committed resources fall short of the cash due at recommendation cannot absorb, and
 for them the pass-through outcome of the conditional evaluation applies. Between the two limits,
 convex seat costs scale the historical and the fee responses by the same factor, so the floors are
-unchanged to first order while tuition absorbs part of each change.
-
-% ----------------------------------------------------------------------
-\subsection{Curricular practical training}\label{sec:quant-cpt}
-
-The fee raises the return to enrolling in a further program that authorizes work through CPT
-from its first weeks. In FY2022, \V{sevis/cpt-any} percent of observed master's school
-memberships included an active CPT authorization. At \V{sevis/cpt-schools} matched schools at
-least half the memberships have a CPT start within 30 days of program entry; together they
-account for \V{sevis/cpt-students} percent of recorded memberships, and six unmatched campuses
-also meet the threshold. CPT requires a curricular basis, and the indicator includes legitimate
-placements, so it carries no inference about fraud. Predicting how many displaced graduates
-would enroll in such a program would also require its admissions decisions, price, capacity and
-curricular eligibility. The proposed rule discusses monitoring CPT but supplies no estimate of
-this substitution \citep{ice2026}.
+unchanged to first order while tuition absorbs part of each change. The two limits therefore
+bracket the demand floor whatever mix of programs ration seats: \V{cond/floor-head} percent if
+every program rations, \V{cond/x-unr-floor} percent if every program prices its seats and
+absorbs. The lower-capacity and unclassified institutions that expanded after 2014
+(Table~\ref{tab:capacity}) are the programs most likely to sit near the unrationed limit and
+least able to absorb.
 
 % ----------------------------------------------------------------------
 \subsection{Welfare}\label{sec:quant-welfare}
 
 Table~\ref{tab:welfare} reports the welfare accounts at the three scenarios. At the mid scenario,
-each dollar of net revenue costs affected parties \MVPFg{mid} dollars when foreign graduates'
-losses count fully, and U.S. residents \MVPFus{mid} dollars when they do not. The global figure
-falls to \MVPFg{hi} when three quarters of graduates hold offers and rises to \MVPFg{lo} when a
-quarter do, because exclusion destroys the whole value of a match while revenue comes only from
-participants. Table~\ref{tab:sens} varies one assumption at a time. Valuing only the OPT window
-gives the smallest cost, \V{cond/mvpf-mid-opt}; a lower replacement share or a zero outside option
-gives the largest. Every entry exceeds one, the cost of a lump-sum transfer.
+the central illustrative point on the frontier, each dollar of net revenue costs affected parties
+\MVPFg{mid} dollars when foreign graduates' losses count fully, and U.S. residents \MVPFus{mid}
+dollars when they do not. The global figure falls to \MVPFg{hi} when three quarters of graduates
+hold offers and rises to \MVPFg{lo} when a quarter do, because exclusion destroys the whole value
+of a match while revenue comes only from participants. Across the external bracket
+$o\in[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$ the global MVPF
+runs from \V{cond/band-hi-mvpf} to \V{cond/band-lo-mvpf}, and the U.S.-resident MVPF from
+\V{cond/band-hi-mvpfus} to \V{cond/band-lo-mvpfus}. These ranges reflect uncertainty about the
+unobserved shares, which dominates sampling error: the 2008 estimate enters the floors, not the
+welfare accounts.
 
-Table~\ref{tab:sens-wage} changes the entry wage and the H-1B continuation. Rescaling the LCA
-wage draws so that their median equals the NSCG all-occupation median for young non-citizens,
-\$\V{bench/nscg-all},000 a year, leaves exclusion at \V{cond/x-w75-access} percent: price
-exclusion stays at \V{cond/x-w75-price} percent because continuation still lifts every match above
-the expected fee, so the exclusion that remains is liquidity exclusion. Lower wages shrink what an
-excluded graduate loses, and the MVPF falls to \V{cond/x-w75-mvpf}; the floor on the fall in demand
-rises to \V{cond/x-w75-floor} percent because the extension it is measured against is worth less.
-Charging every H-1B request \$100,000, the 2025 payment if graduates had to obtain visas abroad, or
-\$103,265, the proposed fee on every cap-subject petition, changes neither exclusion nor the MVPF
-materially: six years of surplus exceed either charge for nearly every graduate, and the charges
-lost when graduates are excluded lower net revenue to \$\V{cond/x-h103-netrev} thousand.
+Table~\ref{tab:sens} varies one assumption at a time. Valuing only the OPT window gives the
+smallest cost, \V{cond/mvpf-mid-opt}; six undiscounted years of continuation per H-1B request,
+the upper value, gives \V{cond/mvpf-mid-upper}. Every entry exceeds one, the cost of a lump-sum
+transfer. The outside option $\gamma$ also stands in for substitution into curricular practical
+training. In FY2022, \V{sevis/cpt-any} percent of observed master's school memberships included an
+active CPT authorization, and schools at which at least half of memberships start CPT within 30
+days of entry account for \V{sevis/cpt-students} percent of memberships. How many displaced
+graduates could enroll in such a program depends on admissions, price, capacity and curricular
+eligibility, which the records do not show, and the proposed rule supplies no estimate of the
+substitution \citep{ice2026}. Raising $\gamma$ from \V{asm/gamma} to 0.5 lowers the MVPF to
+\V{cond/mvpf-mid-g50}; setting it to zero raises it to \V{cond/mvpf-mid-g0}.
+
+Table~\ref{tab:sens-wage} decomposes exclusion into price, hold-up and liquidity exclusion under
+three continuation values, a lower entry wage and two H-1B charges. The baseline continuation
+counts \V{cond/c-months-cont} months of H-1B employment per prospective user in present value,
+\Vdataexpr{100*\Vraw{cond/c-ratio}}{0} percent of the six-undiscounted-year value. The OPT-window
+account is the conservative lower-valuation bound: price exclusion rises to
+\V{cond/x-opt-price} percent, the hold-up band excludes \V{cond/x-opt-holdup} percent, total
+exclusion reaches \V{cond/x-opt-access} percent, and the MVPF is \V{cond/x-opt-mvpf}
+(\V{cond/x-opt-mvpfus} for U.S. residents). It is lower than at the baseline because the
+graduates the fee excludes lose less. Rescaling the LCA wage draws so that their median equals the
+NSCG all-occupation median for young non-citizens, \$\V{bench/nscg-all},000 a year, raises price
+exclusion to \V{cond/x-w75-price} percent and lowers the MVPF to \V{cond/x-w75-mvpf}; the floor on
+the fall in demand rises to \V{cond/x-w75-floor} percent because the extension it is measured
+against is worth less. Charging every H-1B request \$100,000, the 2025 payment if graduates had to
+obtain visas abroad, or \$103,265, the proposed fee on every cap-subject petition, changes neither
+exclusion nor the MVPF materially: the discounted value of continued employment exceeds either
+charge for nearly every selected graduate, and the charges lost when graduates are excluded lower
+net revenue to \$\V{cond/x-h103-netrev} thousand.
 
 
 
@@ -232,8 +262,8 @@ MVPF, U.S. residents ($\omega=0$) & \MVPFus{lo} & \MVPFus{mid} & \MVPFus{hi}\\\b
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Baseline valuation: $\beta=\V{asm/beta}$, $\gamma=\V{asm/gamma}$,
-$\xi=\V{asm/xi}$, $\lambda_w=\V{asm/lambda-w}$, after-tax worker values, continuation included,
-subsequent charge for graduates who extend. Self-financing share at the I-20 reference and
+$\xi=\V{asm/xi}$, $\lambda_w=\V{asm/lambda-w}$, after-tax worker values, baseline continuation
+(Section~\ref{sec:calib-surplus}), subsequent charge for graduates who extend. Self-financing share at the I-20 reference and
 $\pi_w=\V{asm/pi-w}$. Losses are nonnegative; FE is the loss of other government revenue. Schools
 and domestic students bear no loss under rationing. The MVPF rows are computed from the rows
 above.
@@ -246,7 +276,8 @@ Change from baseline & MVPF & Change from baseline & MVPF\\\midrule
 None & \MVPFg{mid} & Outside option $\gamma=0$ & \V{cond/mvpf-mid-g0}\\
 Replacement $\xi=0.5$ & \V{cond/mvpf-mid-xi50} & Outside option $\gamma=0.5$ & \V{cond/mvpf-mid-g50}\\
 Replacement $\xi=0.9$ & \V{cond/mvpf-mid-xi90} & Bargaining $\beta=0.75$ & \V{cond/mvpf-mid-b75}\\
-OPT window only & \V{cond/mvpf-mid-opt} & Bargaining $\beta=0.85$ & \V{cond/mvpf-mid-b85}\\\bottomrule
+OPT window only & \V{cond/mvpf-mid-opt} & Bargaining $\beta=0.85$ & \V{cond/mvpf-mid-b85}\\
+Six undiscounted years & \V{cond/mvpf-mid-upper} & & \\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} MVPF of upfront collection with $\omega=1$, changing one assumption at a
@@ -254,24 +285,33 @@ time from the baseline of Table~\ref{tab:welfare}.
 \end{tablenotes}\end{threeparttable}\end{table}
 
 \begin{table}[htbp]\centering\small
-\begin{threeparttable}\caption{Entry-wage and continuation sensitivity at the mid scenario}\label{tab:sens-wage}
-\begin{tabular}{lrrrrr}\toprule
-& \multicolumn{3}{c}{Lose OPT access (\%)} & \multicolumn{2}{c}{MVPF}\\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-& Total & Price & Liquidity & $\omega=1$ & $\omega=0$\\\midrule
-Baseline (LCA median \$\Vdataexpr{12*\Vraw{lca/stem-p50}}{0},000) & \V{cond/x-base-access} & \V{cond/x-base-price} & \V{cond/x-base-liq} & \V{cond/x-base-mvpf} & \V{cond/x-base-mvpfus}\\
-Entry wage at the NSCG median (\$\V{bench/nscg-all},000) & \V{cond/x-w75-access} & \V{cond/x-w75-price} & \V{cond/x-w75-liq} & \V{cond/x-w75-mvpf} & \V{cond/x-w75-mvpfus}\\
-\$100,000 per H-1B request & \V{cond/x-h100-access} & \V{cond/x-h100-price} & \V{cond/x-h100-liq} & \V{cond/x-h100-mvpf} & \V{cond/x-h100-mvpfus}\\
-\$103,265 per H-1B request & \V{cond/x-h103-access} & \V{cond/x-h103-price} & \V{cond/x-h103-liq} & \V{cond/x-h103-mvpf} & \V{cond/x-h103-mvpfus}\\\bottomrule
+\begin{threeparttable}\caption{Continuation, entry-wage and H-1B charge sensitivity at the mid scenario}\label{tab:sens-wage}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{4}{c}{Lose OPT access (\%)} & \multicolumn{2}{c}{MVPF}\\\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+& Total & Price & Hold-up & Liquidity & $\omega=1$ & $\omega=0$\\\midrule
+\multicolumn{7}{@{}l}{\emph{Continuation value}}\\
+Baseline & \V{cond/x-base-access} & \V{cond/x-base-price} & \V{cond/x-base-holdup} & \V{cond/x-base-liq} & \V{cond/x-base-mvpf} & \V{cond/x-base-mvpfus}\\
+OPT window only & \V{cond/x-opt-access} & \V{cond/x-opt-price} & \V{cond/x-opt-holdup} & \V{cond/x-opt-liq} & \V{cond/x-opt-mvpf} & \V{cond/x-opt-mvpfus}\\
+Six undiscounted years & \V{cond/x-upper-access} & \V{cond/x-upper-price} & \V{cond/x-upper-holdup} & \V{cond/x-upper-liq} & \V{cond/x-upper-mvpf} & \V{cond/x-upper-mvpfus}\\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Baseline continuation, with}}\\
+Entry wage at the NSCG median & \V{cond/x-w75-access} & \V{cond/x-w75-price} & \V{cond/x-w75-holdup} & \V{cond/x-w75-liq} & \V{cond/x-w75-mvpf} & \V{cond/x-w75-mvpfus}\\
+\$100,000 per H-1B request & \V{cond/x-h100-access} & \V{cond/x-h100-price} & \V{cond/x-h100-holdup} & \V{cond/x-h100-liq} & \V{cond/x-h100-mvpf} & \V{cond/x-h100-mvpfus}\\
+\$103,265 per H-1B request & \V{cond/x-h103-access} & \V{cond/x-h103-price} & \V{cond/x-h103-holdup} & \V{cond/x-h103-liq} & \V{cond/x-h103-mvpf} & \V{cond/x-h103-mvpfus}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Mid scenario of Table~\ref{tab:welfare}. Price exclusion: joint surplus below
-the expected fee. Liquidity exclusion: the remainder, graduates who reach the end of the filing
-window with neither an offer nor the cash. The NSCG row rescales the LCA draws by
+the expected fee. Hold-up: self-financing graduates whose own share of the surplus falls short of
+the fee and who find no employer to share it. Liquidity exclusion: the remainder, graduates who
+reach the end of the filing window with neither an offer nor the cash. Baseline continuation:
+H-1B requests weighted by wage-level selection and the FY2025 approval rate, six years discounted
+at 5 percent a year (Section~\ref{sec:calib-surplus}). Baseline LCA median wage
+\$\Vdataexpr{12*\Vraw{lca/stem-p50}}{0},000 a year. The NSCG row rescales the LCA draws by
 \V{cond/x-w75-scale} so that their weighted median equals \$6,250 a month (nominal 2023 dollars).
-The H-1B rows charge each request the nominal amount deflated to 2024 dollars; a request is filed
-only if six years of joint surplus exceed the charge, which comes out of the joint surplus, and the
-charges lost on excluded graduates enter FE. The \$100,000 payment does not apply to changes of
-status inside the United States \citep{uscis2025h1b}; the \$103,265 fee is proposed
-\citep{h1bnprm2026}.
+The H-1B rows charge each request the nominal amount deflated to 2024 dollars, paid at the end of
+OPT; a selected request is filed only if the discounted value of continued employment exceeds the
+charge, which comes out of the joint surplus, and the charges lost on excluded graduates enter FE.
+The \$100,000 payment does not apply to changes of status inside the United States
+\citep{uscis2025h1b}; the \$103,265 fee is proposed \citep{h1bnprm2026}.
 \end{tablenotes}\end{threeparttable}\end{table}
 \FloatBarrier

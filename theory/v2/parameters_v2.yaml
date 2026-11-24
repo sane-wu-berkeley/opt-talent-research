@@ -85,7 +85,16 @@ new:
     status: EXTRACTED
     definition: "H-1B change-of-status request rate: 12-month spells (sevis/cos-twelve), spells with a STEM extension (sevis/cos-stem)"
     months_per_request: 72
-    note: "upper value: no denials, no lottery losses, no discounting"
+    note: "requests are recorded after a petition is filed, so historical cap selection is already netted out for FY2008-14 cohorts"
+    accounts:
+      cont: "baseline Gamma(H) = h(H) * (lambda_level / lambda_rand) * a * sum_{m=0}^{71} delta^(H+m)"
+      upper: "h(H) * 72 undiscounted months (no denials, historical selection); floor valuation (largest extension value)"
+      opt: "no continuation (OPT window only); conservative lower-valuation bound"
+    discount_rate: 0.05                     # annual; continuation discounted to the OPT start
+    approval_a: "uscis/h1b-approve = 97.2 (FY2025 initial employment, USCIS H-1B Employer Data Hub)"
+    selection: "h1b/lambda-one 15.29, h1b/lambda-two 30.58 vs h1b/lambda-rand 29.59 (DHS final rule FR 2025-23853); level from each LCA draw"
+    floor_extension_months_cont: "17 + a * (lambda_level/lambda_rand) * (h36 * D(29) - h12 * D(12))"
+    keys: "cond/c-{sel-one,sel-two,sel-mean,lvl-one,disc12,disc36,months-*,ext-*,ratio}"
   replacement_xi:
     grid: [0.5, 0.75, 0.9]
     baseline: 0.75
@@ -137,8 +146,12 @@ task11:
       h100: "100 nominal $k per H-1B request (2025 proclamation if enforced; upper bound for graduates who must use consular processing)"
       h103: "103.265 nominal $k per cap-subject petition (DHS NPRM 25-Aug-2026, USCIS-2026-0298; covers change of status; not final)"
       deflator: "pol/fee-init-real / pol/fee-init-nom"
-      mechanics: "request filed iff 72 * z > charge; charge reduces joint surplus; charges lost on excluded graduates enter FE with weight (1 - xi)"
+      mechanics: "selected request filed iff a * D(H) * z > delta^H * charge; charge paid at the end of OPT reduces joint surplus; charges lost on excluded graduates enter FE with weight (1 - xi)"
       keys: "cond/x-{h100,h103}-{access,price,liq,holdup,netrev,mvpf,mvpfus}"
+    continuation_rows: "cond/x-{opt,upper}-* : OPT-window-only and six-undiscounted-year accounts; liq = access - price - holdup"
+    uncertainty:
+      floor_ci: "cond/floor-head-{lo,hi} = floor-head * hist/entry08-{lo,hi} / hist/entry08 (floor is linear in the 2008 estimate)"
+      mvpf_band: "cond/band-{lo,hi}-{access,mvpf,mvpfus,floor} at o = bench/o-lo, bench/o-hi"
   outputs: [calibration_v2/frontier_grid.csv, calibration_v2/task11_scenarios.csv, calibration_v2/task11_floor_grid.csv, calibration_v2/task11_meta.json, "paper/v2_numbers.tex block E"]
 
 outputs_required:

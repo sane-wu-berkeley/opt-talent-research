@@ -40,7 +40,14 @@ STEM_SOC = ["15-1252", "15-1211", "15-2051", "17-2071"]
 WINSOR = 0.995            # winsorize wage draws at the weighted 99.5th percentile
 WAIT_W = 5.0              # filing window: 90 days before to 60 days after program end
 LAMBDA_W = 0.5            # share of waiting time lost as lead time (grid 0.25, 0.5, 1)
-H1B_MONTHS = 72.0         # continuation: six years of H-1B employment per request
+H1B_MONTHS = 72.0         # continuation: six years of H-1B employment per approved request
+DISC = 0.05               # annual discount rate; continuation months are discounted to the OPT start
+# Continuation accounts. "cont" (baseline): request rate x weighted-selection ratio for the draw's
+# LCA wage level x FY2025 initial-employment approval rate x discounted six years. "upper": the
+# request rate x six undiscounted years (no denials, no discounting, historical selection), used
+# for the demand floor, which takes the largest value of the 2008 extension. "opt": no continuation.
+ACCOUNTS = ("opt", "cont", "upper")
+LEVEL_KEY = {"I": "h1b/lambda-one", "II": "h1b/lambda-two"}   # weighted selection by wage level
 EXT08, EXT16 = 17.0, 7.0  # months added by the 2008 and 2016 extensions
 BASE = dict(beta=0.80, gamma=0.25, after_tax=True, account="cont", xi=0.75, sub_fee=True)
 FLOOR = dict(beta=0.75, gamma=0.0, after_tax=False, xi=0.75, sub_fee=False)
@@ -70,7 +77,7 @@ def read_keys(path=NUMBERS):
     return out
 
 
-def wage_draws():
+def wage_draws(return_level=False):
     d = pd.read_parquet(OUT / "lca_wage_draws.parquet")
     d = d[(d.new >= 1) & d.soc.isin(STEM_SOC)]
     y = d.monthly_wage_2024.to_numpy() / 1000.0
@@ -78,7 +85,36 @@ def wage_draws():
     order = np.argsort(y)
     cum = np.cumsum(w[order]) / w.sum()
     cap = y[order][np.searchsorted(cum, WINSOR)]
+    if return_level:
+        return np.minimum(y, cap), w / w.sum(), cap, d.level.to_numpy()
     return np.minimum(y, cap), w / w.sum(), cap
+
+
+def disc_months(start, months=H1B_MONTHS, rate=DISC):
+    """Present value, at the OPT start, of `months` monthly units beginning `start` months later."""
+    dlt = (1.0 + rate) ** (-1.0 / 12.0)
+    return dlt ** np.asarray(start, float) * (1.0 - dlt ** months) / (1.0 - dlt)
+
+
+def selection_ratio(K, level):
+    """Weighted-lottery selection at the draw's wage level relative to random selection."""
+    lam = {lv: K[key] for lv, key in LEVEL_KEY.items()}
+    return np.array([lam[lv] for lv in level]) / K["h1b/lambda-rand"]
+
+
+def ext_months(K, acc, sel):
+    """Months of value the 2008 extension added, per draw, under one account (floor denominator).
+
+    The extension moved a graduate from the 12-month to the extended window and raised the
+    H-1B request rate from cos-twelve to cos-stem; under "cont" the continuation begins after
+    the extended window and is weighted, approved and discounted like the baseline."""
+    h12, h36 = K["sevis/cos-twelve"] / 100.0, K["sevis/cos-stem"] / 100.0
+    if acc == "opt":
+        return np.full_like(sel, EXT08)
+    if acc == "upper":
+        return np.full_like(sel, EXT08 + H1B_MONTHS * (h36 - h12))
+    a = K["uscis/h1b-approve"] / 100.0
+    return EXT08 + a * sel * (h36 * disc_months(12.0 + EXT08) - h12 * disc_months(12.0))
 
 
 def stem_extension_share():
@@ -93,7 +129,7 @@ class Model:
     KEYS = ("ex", "stu", "emp", "fe", "rev", "delay")
 
     def __init__(self, K, y, wt, rx, beta, gamma, after_tax, xi, sub_fee, account="cont",
-                 lam_w=LAMBDA_W, h1b_charge=0.0):
+                 lam_w=LAMBDA_W, h1b_charge=0.0, sel=None):
         self.K = K
         tax = K["tax/avg"] / 100.0
         self.t_fe = tax                                  # FE always uses the statutory rate
@@ -110,12 +146,23 @@ class Model:
         self.beta, self.xi = beta, xi
         self.u = (1 - gamma) * (1 - t_val) * self.Y     # worker's private gain per month
         self.z = self.u / beta                           # joint flow surplus
-        # continuation: an H-1B request is filed when six years of joint surplus exceed any
-        # per-petition charge c; the charge comes out of the joint surplus (Nash split)
-        cont = account == "cont"
-        filed = (H1B_MONTHS * self.z > h1b_charge).astype(float) if cont else np.zeros_like(H)
-        self.n = H + (H1B_MONTHS * h * filed if cont else 0.0)
-        self.hrev = h1b_charge * h * filed               # expected H-1B charges per user
+        # continuation: a selected request (probability q) is filed when the value of continued
+        # employment exceeds any per-petition charge c, paid at the end of OPT; the charge comes
+        # out of the joint surplus (Nash split). n counts months in OPT-start present value.
+        assert account in ACCOUNTS, account
+        sel = np.ones_like(y) if sel is None else np.asarray(sel, float)
+        if account == "upper":
+            q, per_req, cdisc = h, np.full_like(H, H1B_MONTHS), np.ones_like(H)
+        elif account == "cont":
+            a = K["uscis/h1b-approve"] / 100.0
+            q = h * np.concatenate([sel, sel])
+            per_req, cdisc = a * disc_months(H), disc_months(H, months=1.0)
+        else:
+            q, per_req, cdisc = np.zeros_like(H), np.zeros_like(H), np.ones_like(H)
+        filed = (per_req * self.z > h1b_charge * cdisc).astype(float) * (q > 0)
+        self.cont_months = q * per_req * filed           # expected continuation months per user
+        self.n = H + self.cont_months
+        self.hrev = h1b_charge * cdisc * q * filed       # expected H-1B charges per user
         self.S = self.z * self.n - self.hrev             # joint surplus
         self.V = beta * self.S                           # worker's private value of OPT
         self.do, self.de = lam_w * WAIT_W / 2.0, lam_w * WAIT_W   # lead time lost
@@ -222,7 +269,17 @@ def deferred(model, target):
         fe = np.sum(model.w * (1 - model.xi) * (model.t_fe * model.Y * model.n + model.hrev) * (1 - viable))
         return viable, rev, fe
 
-    lo, hi = 0.0, 1000.0
+    # smallest charge that raises the target: revenue less forgone taxes rises in f until the
+    # charge starts to exclude matches, so scan up to the first crossing, then bisect
+    step, lo = 0.5, 0.0
+    while True:
+        _, rev, fe = outcomes(lo + step)
+        if rev - fe >= target:
+            break
+        lo += step
+        if lo > 1000.0:
+            raise ValueError("deferred charge cannot raise the target net revenue")
+    hi = lo + step
     for _ in range(200):
         mid = 0.5 * (lo + hi)
         _, rev, fe = outcomes(mid)
@@ -250,19 +307,40 @@ def main():
     args = ap.parse_args()
 
     K = read_keys()
-    y, wt, cap = wage_draws()
+    y, wt, cap, level = wage_draws(return_level=True)
+    sel = selection_ratio(K, level)
     rx = stem_extension_share()
     ybar = float(np.sum(wt * y))
     nu_ref = K["sevis/buffer-ge-fee"] / 100.0
     b08 = K["hist/entry08"]
     dh = (K["sevis/cos-stem"] - K["sevis/cos-twelve"]) / 100.0
     chif = K["uscis/approve-opt"] / 100.0 * K["pol/fee-init-real"]
-    dV = {"opt": ybar * EXT08, "cont": ybar * (EXT08 + H1B_MONTHS * dh)}   # floor valuation
+
+    def dV_of(yy, acc, g=0.0):
+        """Value of the 2008 extension per prospective user, $k (floor denominator)."""
+        return (1 - g) * float(np.sum(wt * yy * ext_months(K, acc, sel)))
+
+    dV = {acc: dV_of(y, acc) for acc in ACCOUNTS}
 
     keys = {"lca/stem-mean": (ybar, 2), "sevis/rx-stem": (100 * rx, 1)}
+    # continuation inputs and values (baseline account), months per prospective user
+    keys["cond/c-sel-one"] = (K["h1b/lambda-one"] / K["h1b/lambda-rand"], 2)
+    keys["cond/c-sel-two"] = (K["h1b/lambda-two"] / K["h1b/lambda-rand"], 2)
+    keys["cond/c-sel-mean"] = (float(np.sum(wt * sel)), 2)
+    keys["cond/c-lvl-one"] = (100 * float(np.sum(wt * (level == "I"))), 1)
+    keys["cond/c-disc12"] = (float(disc_months(12.0)), 1)
+    keys["cond/c-disc36"] = (float(disc_months(36.0)), 1)
 
-    base = Model(K, y, wt, rx, **BASE)
-    floors = {acc: Model(K, y, wt, rx, account=acc, **FLOOR) for acc in ("opt", "cont")}
+    def MM(yy=y, **kw):
+        return Model(K, yy, wt, rx, sel=sel, **kw)
+
+    base = MM(**BASE)
+    for acc in ACCOUNTS:
+        m = base if acc == "cont" else MM(**{**BASE, "account": acc})
+        keys[f"cond/c-months-{acc}"] = (float(np.sum(m.w * m.cont_months)), 1)
+        keys[f"cond/c-ext-{acc}"] = (float(np.sum(wt * ext_months(K, acc, sel))), 1)
+    keys["cond/c-ratio"] = (keys["cond/c-months-cont"][0] / keys["cond/c-months-upper"][0], 2)
+    floors = {acc: MM(account=acc, **FLOOR) for acc in ACCOUNTS}
 
     def floor_pct(o, nu, pi_w):
         vals = []
@@ -272,18 +350,24 @@ def main():
         return min(vals)
 
     # floor grid: beta x gamma x account, exact E[beta*min(S, chi f)] (offer share 1 is the
-    # least harmful state, Proposition 7(a)); the headline is the minimum over the grid
+    # least harmful state, Proposition 7(a)); the headline is the minimum over the grid, so it
+    # holds for any continuation value up to the upper account
     fgrid = []
     for b in (0.75, 0.80, 0.85):
         for g in (0.0, 0.25, 0.5):
-            for acc in ("opt", "cont"):
-                m = Model(K, y, wt, rx, **{**FLOOR, "beta": b, "gamma": g, "account": acc})
-                dv_acc = (1 - g) * ybar * (EXT08 + (H1B_MONTHS * dh if acc == "cont" else 0.0))
-                val = 100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dv_acc
+            for acc in ACCOUNTS:
+                m = MM(**{**FLOOR, "beta": b, "gamma": g, "account": acc})
+                val = 100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dV_of(y, acc, g)
                 keys[f"cond/fg-{int(round(100*b))}-{int(round(100*g))}-{acc}"] = (val, 1)
                 fgrid.append(dict(beta=b, gamma=g, account=acc, floor_pct=val))
     pd.DataFrame(fgrid).to_csv(OUT / "task11_floor_grid.csv", index=False)
-    keys["cond/floor-head"] = (min(r["floor_pct"] for r in fgrid), 2)
+    head_val = min(r["floor_pct"] for r in fgrid)
+    keys["cond/floor-head"] = (head_val, 2)
+    keys["cond/floor-head-cont"] = (min(r["floor_pct"] for r in fgrid if r["account"] == "cont"), 2)
+    keys["cond/floor-head-opt"] = (min(r["floor_pct"] for r in fgrid if r["account"] == "opt"), 2)
+    # 95 percent interval: the floor is linear in the 2008 estimate
+    keys["cond/floor-head-lo"] = (head_val * K["hist/entry08-lo"] / b08, 2)
+    keys["cond/floor-head-hi"] = (head_val * K["hist/entry08-hi"] / b08, 2)
     # B2: unrationed (constant-cost) limit with the fee absorbed by the school. The entry
     # surcharge moves log enrollment by (1-Lambda) chi f / m against (1-Lambda) dV / m in 2008,
     # so Lambda and m cancel; the full expected fee replaces beta*min(S, chi f).
@@ -314,7 +398,7 @@ def main():
                          fe=r["fe"], rev=r["rev"], mvpf_global=mv1, mvpf_us=mv0, LT=LT))
         keys[f"cond/wait-{s}"] = (100 * r["waiters"], 0)
         if s == "mid":
-            keys["cond/price-mid"] = (100 * r["price"], 1)
+            keys["cond/price-mid"] = (100 * r["price"], 2)
             keys["cond/holdup-mid"] = (100 * r["holdup"], 1)
             target = r["rev"] - r["fe"]
             d = deferred(base, target)
@@ -324,12 +408,12 @@ def main():
             keys["cond/d-cap12"] = (100 * float(np.sum(wt * (d["f"] <= WITHHOLD * y * 12))), 0)
             keys["cond/d-cap36"] = (100 * float(np.sum(wt * (d["f"] <= WITHHOLD * y * 36))), 0)
             # deferred design under the floor valuation: equal gross receipts
-            fu = floors["cont"].evaluate(o, nu_ref, PI_W)
+            fu = floors["upper"].evaluate(o, nu_ref, PI_W)
             p = K["uscis/approve-opt"] / 100.0
             fD = fu["rev"] / p
             keys["cond/d-floor"] = (min(100 * b08 * FLOOR["beta"] * p * fD / dV[a] for a in dV), 1)
             # OPT-window account (no continuation value): access, price and hold-up exclusion
-            mo = Model(K, y, wt, rx, **{**BASE, "account": "opt"}).evaluate(o, nu_ref, PI_W)
+            mo = MM(**{**BASE, "account": "opt"}).evaluate(o, nu_ref, PI_W)
             keys["cond/access-mid-opt"] = (100 * mo["ex"], 1)
             keys["cond/price-mid-opt"] = (100 * mo["price"], 1)
             keys["cond/holdup-mid-opt"] = (100 * mo["holdup"], 1)
@@ -337,8 +421,8 @@ def main():
             for tag, change in [("xi50", dict(xi=0.5)), ("xi90", dict(xi=0.9)),
                                 ("g0", dict(gamma=0.0)), ("g50", dict(gamma=0.5)),
                                 ("b75", dict(beta=0.75)), ("b85", dict(beta=0.85)),
-                                ("opt", dict(account="opt"))]:
-                m = Model(K, y, wt, rx, **{**BASE, **change})
+                                ("opt", dict(account="opt")), ("upper", dict(account="upper"))]:
+                m = MM(**{**BASE, **change})
                 q = m.evaluate(o, nu_ref, PI_W)
                 keys[f"cond/mvpf-mid-{tag}"] = ((q["stu"] + q["emp"]) / (q["rev"] - q["fe"]), 2)
             # B4-B5: entry wage and continuation sensitivity; split exclusion into price and liquidity
@@ -348,30 +432,39 @@ def main():
             defl = K["pol/fee-init-real"] / K["pol/fee-init-nom"]
             keys["cond/x-w75-scale"] = (scale, 3)
             keys["cond/x-lca-p50"] = (med, 2)
-            variants = {"base": (y, 0.0), "w75": (y * scale, 0.0)}
-            variants.update({tag: (y, c * defl) for tag, c in H1B_CHARGES.items()})
-            for tag, (yy, ch) in variants.items():
-                m = Model(K, yy, wt, rx, **BASE, h1b_charge=ch)
+            variants = {"base": (y, 0.0, "cont"), "opt": (y, 0.0, "opt"), "upper": (y, 0.0, "upper"),
+                        "w75": (y * scale, 0.0, "cont")}
+            variants.update({tag: (y, c * defl, "cont") for tag, c in H1B_CHARGES.items()})
+            for tag, (yy, ch, acc) in variants.items():
+                m = MM(yy, **{**BASE, "account": acc}, h1b_charge=ch)
                 q = m.evaluate(o, nu_ref, PI_W)
                 nr = q["rev"] - q["fe"]
                 keys[f"cond/x-{tag}-access"] = (100 * q["ex"], 1)
                 keys[f"cond/x-{tag}-price"] = (100 * q["price"], 1)
-                keys[f"cond/x-{tag}-liq"] = (100 * (q["ex"] - q["price"]), 1)
+                # liquidity exclusion: neither price nor hold-up (the hold-up band is viable)
+                keys[f"cond/x-{tag}-liq"] = (100 * (q["ex"] - q["price"] - q["holdup"]), 1)
                 keys[f"cond/x-{tag}-holdup"] = (100 * q["holdup"], 1)
                 keys[f"cond/x-{tag}-netrev"] = (nr, 1)
                 keys[f"cond/x-{tag}-mvpf"] = ((q["stu"] + q["emp"]) / nr, 2)
                 keys[f"cond/x-{tag}-mvpfus"] = (q["emp"] / nr, 2)
             # floor at the lower wage: same grid as the headline, values scale with the draws
             ylo = y * scale
-            ybar_lo = float(np.sum(wt * ylo))
             fl = []
             for b in (0.75, 0.80, 0.85):
                 for g in (0.0, 0.25, 0.5):
-                    for acc in ("opt", "cont"):
-                        m = Model(K, ylo, wt, rx, **{**FLOOR, "beta": b, "gamma": g, "account": acc})
-                        dv_acc = (1 - g) * ybar_lo * (EXT08 + (H1B_MONTHS * dh if acc == "cont" else 0.0))
-                        fl.append(100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dv_acc)
+                    for acc in ACCOUNTS:
+                        m = MM(ylo, **{**FLOOR, "beta": b, "gamma": g, "account": acc})
+                        fl.append(100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dV_of(ylo, acc, g))
             keys["cond/x-w75-floor"] = (min(fl), 2)
+
+    # MVPF and access over the external bracket of the offer share (Table tab:bench)
+    for tag, o in (("lo", K["bench/o-lo"] / 100.0), ("hi", K["bench/o-hi"] / 100.0)):
+        q = base.evaluate(o, nu_ref, PI_W)
+        nr = q["rev"] - q["fe"]
+        keys[f"cond/band-{tag}-access"] = (100 * q["ex"], 1)
+        keys[f"cond/band-{tag}-mvpf"] = ((q["stu"] + q["emp"]) / nr, 2)
+        keys[f"cond/band-{tag}-mvpfus"] = (q["emp"] / nr, 2)
+        keys[f"cond/band-{tag}-floor"] = (floor_pct(o, nu_ref, PI_W), 1)
 
     mu = K["uscis/historical-p50"]
     for s, sg in SIGMA.items():
@@ -389,7 +482,8 @@ def main():
     pd.DataFrame(grid).to_csv(OUT / "frontier_grid.csv", index=False)
     pd.DataFrame(rows).to_csv(OUT / "task11_scenarios.csv", index=False)
     meta = dict(wage_cap_k=float(cap), ybar_k=ybar, rx=rx, dh=dh, chif=chif, dV=dV,
-                headline_floor_pct=head, nu_ref=nu_ref)
+                headline_floor_pct=head, nu_ref=nu_ref, disc=DISC,
+                h1b_approve=K["uscis/h1b-approve"], sel_mean=float(np.sum(wt * sel)))
     (OUT / "task11_meta.json").write_text(json.dumps(meta, indent=2))
 
     for k, (v, dgt) in keys.items():

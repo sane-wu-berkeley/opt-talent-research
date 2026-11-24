@@ -32,8 +32,9 @@ K = {k: float(v) for k, v in re.findall(r"^\\setvp?\{([^}]*)\}\{([-0-9.eE]+)\}",
 
 # ---- raw inputs, recomputed -----------------------------------------------------------
 d = pd.read_parquet(C / "lca_wage_draws.parquet")
-d = d[(d.new >= 1) & d.soc.isin(["15-1252", "15-1211", "15-2051", "17-2071"])].sort_values("monthly_wage_2024")
+d = d[(d.new >= 1) & d.soc.isin(["15-1252", "15-1211", "15-2051", "17-2071"])].sort_values("monthly_wage_2024", kind="stable")
 w = d.weight.to_numpy(float) / d.weight.sum()
+lev = d.level.to_numpy()
 y = d.monthly_wage_2024.to_numpy() / 1000
 cap = y[np.searchsorted(np.cumsum(w), 0.995)]
 y = np.minimum(y, cap)
@@ -60,31 +61,69 @@ chif, chi2F2 = p * F1, p2 * F2
 nu = K["sevis/buffer-ge-fee"] / 100
 dh = h36 - h12
 
+# ---- continuation: weighted selection, FY2025 approval, 5% discounting ------------------
+lam = {"I": K["h1b/lambda-one"], "II": K["h1b/lambda-two"]}
+sel = np.array([lam[v] for v in lev]) / K["h1b/lambda-rand"]
+check("weighted-selection ratios: level I below 1, level II about 1",
+      sel.min() < 0.6 and 1.0 < sel.max() < 1.05, f"{sel.min():.4f}, {sel.max():.4f}")
+a_h1b = K["uscis/h1b-approve"] / 100
+mdisc = 1.05 ** (-1 / 12)
+D = lambda start: sum(mdisc ** (start + m) for m in range(72))   # explicit sum, not the closed form
+check("discounted six years from month 12 and 36 match keys",
+      close(D(12), K["cond/c-disc12"], 1e-6, rel=True) and close(D(36), K["cond/c-disc36"], 1e-6, rel=True),
+      f"{D(12):.4f}, {D(36):.4f}")
+ext = {"opt": np.full_like(y, 17.0), "upper": np.full_like(y, 17 + 72 * dh),
+       "cont": 17 + a_h1b * sel * (h36 * D(29) - h12 * D(12))}
+for acc_ in ext:
+    check(f"extension months, {acc_} account", close(float(w @ ext[acc_]), K[f"cond/c-ext-{acc_}"], 1e-6, rel=True))
+check("baseline continuation is below the upper value", K["cond/c-months-cont"] < K["cond/c-months-upper"]
+      and close(K["cond/c-ratio"], K["cond/c-months-cont"] / K["cond/c-months-upper"], 1e-4, rel=True))
+
+
+def cont_n(Hv, hv, selv, acc_):
+    """Months in OPT-start present value, per draw (no per-petition charge)."""
+    if acc_ == "opt":
+        return Hv.copy()
+    if acc_ == "upper":
+        return Hv + 72 * hv
+    return Hv + hv * selv * a_h1b * np.where(Hv == 36, D(36), D(12))
+
 # ---- 11.7(1): closed-form floor -------------------------------------------------------
-for acc, months in (("cont", 17 + 72 * dh), ("opt", 17.0)):
+for acc, months in (("upper", 17 + 72 * dh), ("opt", 17.0)):
     closed = 100 * b08 * 0.75 * chif / (ybar * months)
     key = K[f"cond/fg-75-0-{acc}"]
-    tol = 1e-3 if acc == "cont" else 2e-3   # opt account: a few draws have S < chi f (exact E min)
+    tol = 1e-3 if acc == "upper" else 2e-3   # opt account: a few draws have S < chi f (exact E min)
     check(f"11.7(1) closed-form floor, {acc} account", close(closed, key, tol, rel=True), f"closed {closed:.5f} vs key {key:.5f}")
 check("11.7(1) headline = minimum of the floor grid",
       close(K["cond/floor-head"], min(v for k, v in K.items() if k.startswith("cond/fg-")), 1e-9))
+check("headline floor uses the upper continuation value (largest extension value)",
+      close(K["cond/floor-head"], min(v for k, v in K.items() if k.startswith("cond/fg-") and k.endswith("-upper")), 1e-9))
+check("floor under the baseline continuation exceeds the headline", K["cond/floor-head-cont"] > K["cond/floor-head"])
+check("95% interval of the headline floor scales with the 2008 estimate",
+      close(K["cond/floor-head-lo"], K["cond/floor-head"] * K["hist/entry08-lo"] / b08, 1e-3, rel=True)
+      and close(K["cond/floor-head-hi"], K["cond/floor-head"] * K["hist/entry08-hi"] / b08, 1e-3, rel=True))
+Hh = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
+hh = np.concatenate([np.full_like(y, h12), np.full_like(y, h36)])
+ss = np.concatenate([sel, sel]); ww = np.concatenate([w * (1 - rx), w * rx]); YY = np.concatenate([y, y])
 for g in (0, 25, 50):
-    for acc, months in (("cont", 17 + 72 * dh),):
-        for b in (75, 80, 85):
-            closed = 100 * b08 * (b / 100) * chif / ((1 - g / 100) * ybar * months)
-            check(f"floor grid cont b={b} g={g} closed form", close(closed, K[f"cond/fg-{b}-{g}-{acc}"], 2e-3, rel=True))
+    for b in (75, 80, 85):
+        for acc in ("upper", "cont"):
+            Sx = (1 - g / 100) * YY / (b / 100) * cont_n(Hh, hh, ss, acc)      # floor: no tax, joint surplus
+            num = float(ww @ ((b / 100) * np.minimum(Sx, chif)))
+            closed = 100 * b08 * num / ((1 - g / 100) * float(w @ (y * ext[acc])))
+            check(f"floor grid {acc} b={b} g={g} (exact E min)", close(closed, K[f"cond/fg-{b}-{g}-{acc}"], 2e-3, rel=True),
+                  f"{closed:.5f} vs {K[f'cond/fg-{b}-{g}-{acc}']:.5f}")
 
 # ---- baseline model, recomputed in closed form ----------------------------------------
 beta, gam, xi, lam, W = 0.80, 0.25, 0.75, 0.5, 5.0
 do, de = lam * W / 2, lam * W
 Y2 = np.concatenate([y, y]); w2 = np.concatenate([w * (1 - rx), w * rx])
 H = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
-n = H + 72 * np.concatenate([np.full_like(y, h12), np.full_like(y, h36)])
+n = cont_n(H, np.concatenate([np.full_like(y, h12), np.full_like(y, h36)]), np.concatenate([sel, sel]), "cont")
 uu = (1 - gam) * (1 - tax) * Y2; V = uu * n; S = V / beta; z = uu / beta
-# Shares of draws at the corners of the filing rules (reported, not assumed)
-clear_all = (S - z * do >= chif) & (beta * S >= chif) & (beta * (S - z * de) >= chif)
-check("baseline: share of draws for which every filing route clears the fee", w2[clear_all].sum() > 0.99,
-      f"{100 * w2[clear_all].sum():.3f}%")
+check("baseline continuation months per user", close(float(w2 @ (n - H)), K["cond/c-months-cont"], 1e-6, rel=True))
+check("baseline price exclusion (joint surplus below the expected fee) reproduced",
+      close(100 * float(w2 @ (S < chif)), K["cond/price-mid"], 1e-6) , f"{100 * float(w2 @ (S < chif)):.5f}%")
 EU, EV, ES, Ez, EY, EYn = (float(w2 @ x) for x in (uu, V, S, z, Y2, Y2 * n))
 lost = V + (1 - xi) * (1 - beta) * S + tax * (1 - xi) * Y2 * n
 
@@ -123,8 +162,10 @@ def outcome(o, nu_, pw):
 # ---- 11.7(2): frontier closed form ------------------------------------------------------
 g = pd.read_csv(C / "frontier_grid.csv")
 closed = 100 * (1 - g.offer_share) * (1 - g.selffin_share) * (1 - g.pi_w)
-gap = abs(g.access_loss_pct - closed).max()
-check("11.7(2) frontier within 0.001 points of 100(1-o)(1-nu)(1-pi_w)", gap < 1e-3, f"max diff {gap:.2e} pp")
+px = K["cond/price-mid"]
+gap = (g.access_loss_pct - closed)
+check("11.7(2) frontier exceeds 100(1-o)(1-nu)(1-pi_w) only through price, hold-up and late-filing exclusion (< 1 pp)",
+      (gap >= -closed * px / 100 - 1e-6).all() and (gap < 1.0).all(), f"gap in [{gap.min():.4f}, {gap.max():.4f}] pp")
 indep = np.array([outcome(r.offer_share, r.selffin_share, r.pi_w)["access"] for r in g.itertuples()])
 check("frontier access loss reproduced exactly on all 1,323 rows", np.abs(indep - g.access_loss_pct).max() < 1e-8,
       f"max diff {np.abs(indep - g.access_loss_pct).max():.1e}")
@@ -140,14 +181,24 @@ for s_, o in (("lo", .25), ("mid", .5), ("hi", .75)):
     if s_ == "mid":
         NR = r["rev"] - r["fe"]
         fD = NR / p
-        check("11.7(3) deferred charge = net revenue / p (no exclusion under D)", close(fD, K["cond/d-fd"], 1e-6, rel=True))
+        check("11.7(3) deferred charge = net revenue / p (exclusion under D below 0.001 percent)",
+              close(fD, K["cond/d-fd"], 1e-4, rel=True) and K["cond/d-access"] < 1e-3, f"{fD:.5f} vs {K['cond/d-fd']:.5f}")
         check("11.7(3) equal net revenue", close(K["cond/d-rev"] - K["cond/d-fe"], NR, 1e-6, rel=True))
-        check("11.7(3) MVPF_D(omega=1) = 1", close((K["cond/d-stu"] + K["cond/d-emp"]) / (K["cond/d-rev"] - K["cond/d-fe"]), 1.0, 1e-6))
+        check("11.7(3) MVPF_D(omega=1) = 1", close((K["cond/d-stu"] + K["cond/d-emp"]) / (K["cond/d-rev"] - K["cond/d-fe"]), 1.0, 1e-4))
         check("deferred: graduates bear beta, employers 1 - beta",
-              close(K["cond/d-stu"], beta * NR, 1e-6, rel=True) and close(K["cond/d-emp"], (1 - beta) * NR, 1e-6, rel=True))
+              close(K["cond/d-stu"], beta * NR, 1e-4, rel=True) and close(K["cond/d-emp"], (1 - beta) * NR, 1e-4, rel=True))
         check("deferred payroll capacity recomputed",
               close(100 * float(w @ (fD <= 0.25 * y * 12)), K["cond/d-cap12"], 1e-6) and close(100 * float(w @ (fD <= 0.25 * y * 36)), K["cond/d-cap36"], 1e-6))
         check("MVPF_U(1) > MVPF_D(1) (Prop. 4(a))", (r["stu"] + r["emp"]) / NR > 1.0)
+for tag in ("lo", "hi"):
+    ob = K[f"bench/o-{tag}"] / 100
+    r = outcome(ob, nu, 0.5)
+    NRb = r["rev"] - r["fe"]
+    check(f"MVPF band at o = {ob:.2f} reproduced", close(r["access"], K[f"cond/band-{tag}-access"], 1e-6, rel=True)
+          and close((r["stu"] + r["emp"]) / NRb, K[f"cond/band-{tag}-mvpf"], 1e-6, rel=True)
+          and close(r["emp"] / NRb, K[f"cond/band-{tag}-mvpfus"], 1e-6, rel=True))
+check("MVPF band contains the mid scenario", K["cond/band-hi-mvpf"] < (K["cond/w-mid-stu"] + K["cond/w-mid-emp"]) /
+      (K["cond/w-mid-rev"] - K["cond/w-mid-fe"]) < K["cond/band-lo-mvpf"])
 
 # ---- deadline risk ----------------------------------------------------------------------
 mu = K["uscis/historical-p50"]
@@ -162,9 +213,12 @@ for pw, gg in g.groupby("pi_w"):
     A = gg.pivot(index="selffin_share", columns="offer_share", values="access_loss_pct").to_numpy()
     Fl = gg.pivot(index="selffin_share", columns="offer_share", values="demand_floor_pct").to_numpy()
     mono &= (np.diff(A, axis=1) <= 1e-9).all() and (np.diff(A, axis=0) <= 1e-9).all() and (np.diff(Fl, axis=1) <= 1e-9).all()
-A = g.pivot_table(index=["offer_share", "selffin_share"], columns="pi_w", values="access_loss_pct").to_numpy()
-mono &= (np.diff(A, axis=1) <= 1e-9).all()
-check("11.7(4) access falls in o, nu, pi_w; floors fall in o", mono)
+check("11.7(4) access falls in o and nu; floors fall in o", mono)
+A = g.pivot_table(index=["offer_share", "selffin_share"], columns="pi_w", values="access_loss_pct")
+dA = np.diff(A.to_numpy(), axis=1)
+nu0 = np.array([ix[1] == 0 for ix in A.index])
+check("11.7(4) access falls in pi_w for cash-short graduates; self-financers can rise < 0.5 pp (more of them wait)",
+      (dA[nu0] <= 1e-9).all() and dA.max() < 0.5, f"max rise {dA.max():.4f} pp")
 fl = [K["cond/floor-lo"], K["cond/floor-mid"], K["cond/floor-hi"]]
 check("scenario floors fall with the offer share and exceed the headline", fl[0] > fl[1] > fl[2] > K["cond/floor-head"])
 
@@ -181,13 +235,20 @@ check("no post-2008 fall of nonresident relative to domestic awards in control f
       f"{ctrl.mean_post_deviation:.3f} (SE {ctrl.se:.3f})")
 
 # ---- B4-B5 sensitivity rows: lower entry wage and per-petition H-1B charges ----------------
-def build(yv, charge):
-    """Arrays for one valuation; an H-1B request is filed only if 72 months of joint surplus exceed the charge."""
+def build(yv, charge, acc="cont"):
+    """Arrays for one valuation; a selected request is filed only if its value exceeds the charge."""
     Yb = np.concatenate([yv, yv]); ub = (1 - gam) * (1 - tax) * Yb; zb = ub / beta
     hb = np.concatenate([np.full_like(yv, h12), np.full_like(yv, h36)])
-    fb = (72 * zb > charge).astype(float)
-    nb = H + 72 * hb * fb
-    hr = charge * hb * fb
+    if acc == "upper":
+        qb, per, cd = hb, np.full_like(H, 72.0), np.ones_like(H)
+    elif acc == "cont":
+        qb = hb * np.concatenate([sel, sel])
+        per = a_h1b * np.where(H == 36, D(36), D(12)); cd = mdisc ** H
+    else:
+        qb, per, cd = np.zeros_like(H), np.zeros_like(H), np.ones_like(H)
+    fb = ((per * zb > charge * cd) & (qb > 0)).astype(float)
+    nb = H + qb * per * fb
+    hr = charge * cd * qb * fb
     Sb = zb * nb - hr
     return dict(Y=Yb, u=ub, z=zb, n=nb, hr=hr, S=Sb, V=beta * Sb)
 
@@ -221,7 +282,8 @@ check("LCA weighted median matches lca/stem-p50", close(med, K["lca/stem-p50"], 
 sc = 6.25 / med
 check("B4 wage scale = 6.25 / LCA median", close(sc, K["cond/x-w75-scale"], 1e-6), f"{sc:.4f}")
 defl = K["pol/fee-init-real"] / K["pol/fee-init-nom"]
-var = {"base": build(y, 0.0), "w75": build(y * sc, 0.0), "h100": build(y, 100 * defl), "h103": build(y, 103.265 * defl)}
+var = {"base": build(y, 0.0), "opt": build(y, 0.0, "opt"), "upper": build(y, 0.0, "upper"), "w75": build(y * sc, 0.0),
+       "h100": build(y, 100 * defl), "h103": build(y, 103.265 * defl)}
 r0 = outcome_x(var["base"], .5, nu, .5)
 check("sensitivity base row reproduces the mid scenario", close(r0["access"], K["cond/access-mid"], 1e-6, rel=True)
       and close((r0["stu"] + r0["emp"]) / (r0["rev"] - r0["fe"]), (K["cond/w-mid-stu"] + K["cond/w-mid-emp"]) /
@@ -230,24 +292,26 @@ for tag, A in var.items():
     r = outcome_x(A, .5, nu, .5)
     nr = r["rev"] - r["fe"]
     for name, val, digits_tol in (("access", r["access"], 1e-6), ("price", r["price"], 1e-6),
-                                  ("liq", r["access"] - r["price"], 1e-6), ("holdup", r["holdup"], 1e-6),
+                                  ("liq", r["access"] - r["price"] - r["holdup"], 1e-6), ("holdup", r["holdup"], 1e-6),
                                   ("netrev", nr, 1e-6), ("mvpf", (r["stu"] + r["emp"]) / nr, 1e-6),
                                   ("mvpfus", r["emp"] / nr, 1e-6)):
         key = K[f"cond/x-{tag}-{name}"]
         check(f"B4-B5 {tag}: {name} reproduced", close(val, key, max(digits_tol, 1e-6), rel=True) or abs(val - key) < 1e-6,
               f"{val:.6f} vs {key:.6f}")
+check("OPT-only account: price exclusion and hold-up both bite", K["cond/x-opt-price"] > 1 and K["cond/x-opt-holdup"] > 0.05)
+check("upper account reproduces the earlier six-year valuation (MVPF in the sensitivity table)",
+      close(K["cond/x-upper-mvpf"], K["cond/mvpf-mid-upper"], 1e-4, rel=True) and close(K["cond/x-opt-mvpf"], K["cond/mvpf-mid-opt"], 1e-4, rel=True))
 check("H-1B charges lower net revenue (lost charges on excluded graduates)",
       K["cond/x-h103-netrev"] < K["cond/x-h100-netrev"] < K["cond/x-base-netrev"])
 # lower wage: floor at the same grid; closed form E[beta*min(S, chi f)] / dV with scaled draws
 fl = []
 for b_ in (0.75, 0.80, 0.85):
     for g_ in (0.0, 0.25, 0.5):
-        for acc in ("opt", "cont"):
+        for acc in ("opt", "cont", "upper"):
             Yl = np.concatenate([y * sc, y * sc]); zl = (1 - g_) * Yl / b_
-            nl = H + (72 * np.concatenate([np.full_like(y, h12), np.full_like(y, h36)]) if acc == "cont" else 0)
+            nl = cont_n(H, np.concatenate([np.full_like(y, h12), np.full_like(y, h36)]), np.concatenate([sel, sel]), acc)
             Sl = zl * nl
-            ybl = float(w @ (y * sc))
-            dvl = (1 - g_) * ybl * (17 + (72 * (h36 - h12) if acc == "cont" else 0))
+            dvl = (1 - g_) * float(w @ (y * sc * ext[acc]))
             fl.append(100 * b08 * float(w2 @ (b_ * np.minimum(Sl, chif))) / dvl)
 check("B4 floor at the lower wage reproduced (closed form, same tolerance as the floor grid)", close(min(fl), K["cond/x-w75-floor"], 2e-3, rel=True),
       f"{min(fl):.5f} vs {K['cond/x-w75-floor']:.5f}")

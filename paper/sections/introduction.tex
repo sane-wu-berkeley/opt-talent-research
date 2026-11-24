@@ -36,53 +36,70 @@ absorb the fee or pass it on. A program with a waitlist passes it on and still f
 program that prices its seats absorbs it whenever passing it on would exclude its graduates, and
 then the cash requirement moves to admission.
 
-Section~\ref{sec:evidence} assembles the U.S.\ evidence that disciplines this account. The first
-piece concerns demand. Aggregating master's awards to the institution, so that relabeling programs
-between codes within a school cancels, the 2008 extension raised the nonresident share of an
-exposed institution's master's awards by \V{inst/share14} log points at full exposure (SE
-\V{inst/share14-se}), with flat pre-trends. The effect is relative to domestic awards, and the 2011
-and 2012 additions show none. The field-level counts used in the literature give smaller
-responses, and restricting them to continuously reported programs shrinks them further, which
-places much of the field-level change in program openings. The second piece concerns timing. In
-\Vdataexpr{\Vraw{fx/n}}{0} SEVIS records, a sharp depreciation of the home currency before
-graduation does not change OPT take-up once country-specific shocks are absorbed, but it is
-followed by fewer late starts, by \Vabs{fx/late15} to \Vabs{fx/late15-cfy} percentage points
-against a mean of \V{fx/late-base}, consistent with earlier filing. Under fees of a few hundred
-dollars, cash shocks move the filing date, the margin the model puts at the center.
+Section~\ref{sec:evidence} assembles the U.S.\ evidence on demand. Aggregating master's awards
+to the institution, so that relabeling programs between codes within a school cancels, the 2008
+extension raised the nonresident share of an exposed institution's master's awards by
+\V{inst/share14} log points at full exposure (SE \V{inst/share14-se}), with flat pre-trends.
+Nonresident counts rose as well, by \V{inst/asinh19} to \V{inst/asinh19-10} in asinh terms
+through 2019, but exposed institutions were already losing both nonresident and domestic students
+before 2008, which the share differences out and the counts do not. At institutions with
+established nonresident programs the share gain is a gain in nonresident awards rather than a
+domestic decline. The field-level count estimate that disciplines demand below,
+\Vdataexpr{\Vraw{hist/entry08}}{3}, lies inside the range of the institution-level count
+estimates. Evidence on timing is more limited: at historical fees, home-currency depreciations
+before graduation are followed by fewer late OPT starts, consistent with earlier filing, but a
+placebo fails, so I report it in Appendix~\ref{app:fx} as suggestive.
 
 The records do not reveal the two quantities that govern the fee's effect: how many graduates hold
 an offer when it falls due, and how many of the rest could pay it. In the historical OPT spells
-the first recorded day of work coincides with the authorization start in \V{sevis/equal-dates},
+the first recorded day of work coincides with the authorization start in \V{sevis/equal-dates} of
+\V{sevis/spells} spells,
 so the records date authorized work and leave the offer date unknown. Documented funds stop where
 the I-20 requirement stops: \V{sevis/buffer-ge-fee} percent of records document enough to cover
 the fee, which measures paperwork rather than the cash a graduate could raise. External
 benchmarks bracket the offer share between \Vdataexpr{\Vraw{bench/o-lo}/100}{2} and
 \Vdataexpr{\Vraw{bench/o-hi}/100}{2}, but leave the self-financing share wide.
 
-I therefore separate what holds for any value of these quantities from what depends on them. The
-key result is a floor. Because the fee and the 2008 extension both act on the value of a U.S.\
-degree, the ratio of their effects on enrollment equals the ratio of the value changes, and the
-dispersion of tastes, schools' market shares and, to first order, the curvature of seat costs all cancel. Every
-graduate loses at least the share of the fee she would bear with an offer in hand. Combining that
-minimum with a generous valuation of the 2008 extension, the schedule lowers demand for STEM
-master's programs among prospective OPT users by at least \V{cond/floor-head} percent, for any offer
-share, any distribution of cash and any rate at which offers arrive. On continuously reported
-programs the floor is \FloorBal{} percent. Over the two unobserved shares I then trace exclusion
-and welfare. If half of graduates hold an offer and the rest have the documented share of cash,
-\V{cond/access-mid} percent of prospective OPT users lose access, nearly all for lack of cash rather
-than of surplus, and each dollar of net revenue costs affected parties \MVPFg{mid} dollars, or
-\MVPFus{mid} counting only U.S.\ residents. Collecting the same net revenue from producing matches
-excludes no one and costs \MVPFDg{} and \MVPFDus{}. Upfront collection still costs well over a
-dollar per dollar at the median wage of young non-citizen graduates, \MVPFg{mid} falling to
-\V{cond/x-w75-mvpf}, and with a six-figure charge on later H-1B petitions.
+I therefore separate what holds for any value of these quantities from what depends on them, and
+two results lead. The first is a floor. Because the fee and the 2008 extension both act on the
+value of a U.S.\ degree, the ratio of their effects on enrollment equals the ratio of the value
+changes, and the dispersion of tastes, schools' market shares and, to first order, the curvature
+of seat costs all cancel. Every graduate loses at least the share of the fee she would bear with
+an offer in hand. Combining that minimum with an upper value of the 2008 extension, six
+undiscounted years of H-1B employment per request, the schedule lowers demand for STEM master's
+programs among prospective OPT users by at least \V{cond/floor-head} percent, for any offer share,
+any distribution of cash, any rate at which offers arrive and any lower continuation value. The
+95 percent interval of the 2008 estimate carries the floor from \V{cond/floor-head-lo} to
+\V{cond/floor-head-hi} percent; on continuously reported programs it is \FloorBal{} percent, and
+if programs price their seats and absorb the fee it rises to \V{cond/x-unr-floor} percent.
 
-The proposal also leaves a close substitute untouched. Curricular practical training (CPT), the
-other authorization under which F-1 students work, is outside its scope, although the proposal
-itself describes fraud in CPT as historically prevalent. A fee on OPT raises the return to
-enrolling in a further program that authorizes work through CPT from its first weeks. The
-break-even share of filings without a bona fide job, above which upfront collection beats deferred
-collection, is high: at the mid scenario, with a social cost of \$100,000 per such filing, it is
-\Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent.
+The second result is a frontier: exclusion and the cost of public funds traced over the two
+unobserved shares. At the baseline, H-1B continuation is weighted by selection under the 2026
+wage-weighted lottery and by approval, and discounted; it still lifts almost every match above
+the expected fee, so nearly all exclusion is for lack of cash, and the share excluded is a
+statement about the offer and self-financing shares rather than an estimate. Across the bracket
+of external benchmarks for the offer share, \V{cond/band-hi-access} to \V{cond/band-lo-access}
+percent of prospective OPT users lose access, and each dollar of net revenue costs affected
+parties \V{cond/band-hi-mvpf} to \V{cond/band-lo-mvpf} dollars, or \V{cond/band-hi-mvpfus} to
+\V{cond/band-lo-mvpfus} counting only U.S.\ residents. At the illustrative midpoint, half of
+graduates holding an offer and the rest having the documented share of cash, \V{cond/access-mid}
+percent lose access and the cost is \MVPFg{mid} dollars, or \MVPFus{mid}. Collecting the same net
+revenue from producing matches excludes almost no one and costs \MVPFDg{} and \MVPFDus{}. When
+OPT is worth less, the model's other margins bite. Valuing only the OPT window, the conservative
+lower-valuation bound, \V{cond/x-opt-price} percent of prospective users are priced out, the
+hold-up band excludes another \V{cond/x-opt-holdup} percent, \V{cond/x-opt-access} percent lose
+access in all, and the cost is still \V{cond/x-opt-mvpf} dollars per dollar. It stays well above
+one at the median wage of young non-citizen graduates, \V{cond/x-w75-mvpf}, and with a six-figure
+charge on later H-1B petitions.
+
+The proposal's second rationale is accountability: an upfront charge should deter filings without
+a bona fide job. The break-even share of such filings, above which upfront collection beats
+deferred collection, is high: at the mid scenario, with a social cost of \$100,000 per filing, it
+is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent. Even counting as non-bona fide every
+OPT record that lacked an employer name in 2013, \V{gao/noemp-pct} percent \citep{gao2014},
+upfront collection would be preferable only if each such filing cost society more than
+\$\Vexpr{\Vraw{cond/phi-LT-mid}*(100-\Vraw{gao/noemp-pct})/(\Vraw{gao/noemp-pct}*\Vraw{cond/phi-delta})}{0}
+thousand.
 
 Along the way the paper corrects the treatment timing in the leading estimate of OPT's effect on
 degree production. A merge in the replication code of \citet{amuedo2026} assigns 154 fields that

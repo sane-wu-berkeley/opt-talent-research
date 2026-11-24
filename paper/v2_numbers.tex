@@ -90,6 +90,8 @@
     \ifnum\fpeval{(#1)?1:0}=1 #2\else #3\fi
   \endgroup}
 \newcommand\authornote[1]{\textcolor{provcolor}{[#1]}}
+% p-value, printed as <0.001 below one in a thousand
+\newcommand\Pval[1]{\Vif{\Vraw{#1}<0.001}{$<$0.001}{\V{#1}}}
 % ---- Task 11 helpers (computed at compile time; red while any input is provisional)
 % net revenue, MVPF (omega = 1 and 0) of upfront collection in scenario #1
 \newcommand\NetRev[1]{\Vexpr{\Vraw{cond/w-#1-rev}-\Vraw{cond/w-#1-fe}}{1}}
@@ -123,10 +125,18 @@
 \setv{pol/dhs-low}{8.4}{1}
 \setv{pol/dhs-primary}{12.4}{1}
 \setv{pol/dhs-high}{16.5}{1}
-% H-1B selection probability per season at wage levels I and II, percent
-% (DHS weighted-selection rule projections)
-\setv{h1b/lambda-one}{15.3}{1}
-\setv{h1b/lambda-two}{30.6}{1}
+% H-1B selection probability per season at wage levels I and II, percent, and under random
+% selection at the same registration volume (DHS weighted-selection final rule, FR 2025-23853)
+\setv{h1b/lambda-one}{15.29}{1}
+\setv{h1b/lambda-two}{30.58}{1}
+\setv{h1b/lambda-rand}{29.59}{1}
+% H-1B initial-employment approval rate, FY2025, percent (USCIS H-1B Employer Data Hub:
+% 113,460 approvals of 116,730 initial-employment decisions)
+\setv{uscis/h1b-approve}{97.2}{1}
+% OPT records without an employer name, August 2013 (GAO-14-356): count, total, percent
+\setv{gao/noemp-n}{48642}{0}
+\setv{gao/records}{126796}{0}
+\setv{gao/noemp-pct}{38.4}{1}
 % PERM offered wage, median monthly, $k (earlier wage source, for comparison)
 \setv{lca/perm-p50}{10.5}{1}
 % Shares of 2019 nonresident master's awards in 2008-eligible fields, percent
@@ -327,55 +337,55 @@
 
 \setv{sevis/rx-stem}{46.802143}{1}
 
-\setv{cond/access-lo}{36.867109}{1}
+\setv{cond/access-lo}{36.880200}{1}
 
 \setv{cond/floor-lo}{8.864746}{1}
 
-\setv{cond/w-lo-stu}{150.823685}{1}
+\setv{cond/w-lo-stu}{129.588517}{1}
 
-\setv{cond/w-lo-emp}{16.927755}{1}
+\setv{cond/w-lo-emp}{15.599805}{1}
 
-\setv{cond/w-lo-fe}{10.296974}{1}
+\setv{cond/w-lo-fe}{8.471632}{1}
 
-\setv{cond/w-lo-rev}{48.011179}{1}
+\setv{cond/w-lo-rev}{48.002864}{1}
 
-\setv{cond/phi-LT-lo}{130.037236}{1}
+\setv{cond/phi-LT-lo}{105.651206}{1}
 
-\setv{cond/access-mid}{24.578073}{1}
+\setv{cond/access-mid}{24.590335}{1}
 
 \setv{cond/floor-mid}{6.553907}{1}
 
-\setv{cond/w-mid-stu}{120.828539}{1}
+\setv{cond/w-mid-stu}{106.671672}{1}
 
-\setv{cond/w-mid-emp}{16.355024}{1}
+\setv{cond/w-mid-emp}{15.469381}{1}
 
-\setv{cond/w-mid-fe}{6.864650}{1}
+\setv{cond/w-mid-fe}{5.647902}{1}
 
-\setv{cond/w-mid-rev}{57.356722}{1}
+\setv{cond/w-mid-rev}{57.348933}{1}
 
-\setv{cond/phi-LT-mid}{86.691490}{1}
+\setv{cond/phi-LT-mid}{70.434137}{1}
 
-\setv{cond/wait-mid}{49.171224}{0}
+\setv{cond/wait-mid}{49.171134}{0}
 
-\setv{cond/price-mid}{0.000000}{1}
+\setv{cond/price-mid}{0.010604}{2}
 
-\setv{cond/holdup-mid}{0.000002}{1}
+\setv{cond/holdup-mid}{0.000719}{1}
 
-\setv{cond/d-fd}{51.750167}{1}
+\setv{cond/d-fd}{52.989552}{1}
 
-\setv{cond/d-stu}{40.393658}{1}
+\setv{cond/d-stu}{41.361030}{1}
 
-\setv{cond/d-emp}{10.098414}{1}
+\setv{cond/d-emp}{10.340222}{1}
 
-\setv{cond/d-fe}{0.000000}{1}
+\setv{cond/d-fe}{0.000016}{1}
 
-\setv{cond/d-rev}{50.492072}{1}
+\setv{cond/d-rev}{51.701048}{1}
 
-\setv{cond/d-access}{0.000000}{1}
+\setv{cond/d-access}{0.000539}{1}
 
 \setv{cond/d-cap12}{0.000000}{0}
 
-\setv{cond/d-cap36}{97.910093}{0}
+\setv{cond/d-cap36}{97.077643}{0}
 
 \setv{cond/d-floor}{1.457324}{1}
 
@@ -385,33 +395,33 @@
 
 \setv{cond/holdup-mid-opt}{0.111738}{1}
 
-\setv{cond/mvpf-mid-xi50}{3.207103}{2}
+\setv{cond/mvpf-mid-xi50}{2.698679}{2}
 
-\setv{cond/mvpf-mid-xi90}{2.477383}{2}
+\setv{cond/mvpf-mid-xi90}{2.190631}{2}
 
-\setv{cond/mvpf-mid-g0}{3.243877}{2}
+\setv{cond/mvpf-mid-g0}{2.779697}{2}
 
-\setv{cond/mvpf-mid-g50}{2.190882}{2}
+\setv{cond/mvpf-mid-g50}{1.976646}{2}
 
-\setv{cond/mvpf-mid-b75}{2.750286}{2}
+\setv{cond/mvpf-mid-b75}{2.389113}{2}
 
-\setv{cond/mvpf-mid-b85}{2.687832}{2}
+\setv{cond/mvpf-mid-b85}{2.339249}{2}
 
 \setv{cond/mvpf-mid-opt}{1.884275}{2}
 
-\setv{cond/access-hi}{12.289036}{1}
+\setv{cond/access-hi}{12.300469}{1}
 
 \setv{cond/floor-hi}{4.243068}{1}
 
-\setv{cond/w-hi-stu}{90.833392}{1}
+\setv{cond/w-hi-stu}{83.754826}{1}
 
-\setv{cond/w-hi-emp}{15.782293}{1}
+\setv{cond/w-hi-emp}{15.338958}{1}
 
-\setv{cond/w-hi-fe}{3.432325}{1}
+\setv{cond/w-hi-fe}{2.824171}{1}
 
-\setv{cond/w-hi-rev}{66.702264}{1}
+\setv{cond/w-hi-rev}{66.695002}{1}
 
-\setv{cond/phi-LT-hi}{43.345745}{1}
+\setv{cond/phi-LT-hi}{35.217069}{1}
 
 \setv{cond/risk-lo}{0.564917}{1}
 
@@ -421,113 +431,211 @@
 
 \setv{cond/fg-75-0-opt}{3.908818}{1}
 
-\setv{cond/fg-75-0-cont}{1.932229}{1}
+\setv{cond/fg-75-0-cont}{2.432171}{1}
 
 \setv{cond/fg-75-25-opt}{5.210207}{1}
 
-\setv{cond/fg-75-25-cont}{2.576305}{1}
+\setv{cond/fg-75-25-cont}{3.242894}{1}
 
 \setv{cond/fg-75-50-opt}{7.654255}{1}
 
-\setv{cond/fg-75-50-cont}{3.864457}{1}
+\setv{cond/fg-75-50-cont}{4.864229}{1}
 
 \setv{cond/fg-80-0-opt}{4.169368}{1}
 
-\setv{cond/fg-80-0-cont}{2.061044}{1}
+\setv{cond/fg-80-0-cont}{2.594316}{1}
 
 \setv{cond/fg-80-25-opt}{5.555501}{1}
 
-\setv{cond/fg-80-25-cont}{2.748058}{1}
+\setv{cond/fg-80-25-cont}{3.459085}{1}
 
 \setv{cond/fg-80-50-opt}{8.077437}{1}
 
-\setv{cond/fg-80-50-cont}{4.122087}{1}
+\setv{cond/fg-80-50-cont}{5.188344}{1}
 
 \setv{cond/fg-85-0-opt}{4.429870}{1}
 
-\setv{cond/fg-85-0-cont}{2.189859}{1}
+\setv{cond/fg-85-0-cont}{2.756461}{1}
 
 \setv{cond/fg-85-25-opt}{5.898382}{1}
 
-\setv{cond/fg-85-25-cont}{2.919812}{1}
+\setv{cond/fg-85-25-cont}{3.675277}{1}
 
 \setv{cond/fg-85-50-opt}{8.465684}{1}
 
-\setv{cond/fg-85-50-cont}{4.379716}{1}
+\setv{cond/fg-85-50-cont}{5.512231}{1}
 
 \setv{cond/floor-head}{1.932229}{2}
 
 \setv{cond/phi-delta}{0.983123}{3}
 
-\setv{cond/wait-lo}{73.756835}{0}
+\setv{cond/wait-lo}{73.756701}{0}
 
-\setv{cond/wait-hi}{24.585612}{0}
+\setv{cond/wait-hi}{24.585567}{0}
 
 \setv{cond/x-w75-scale}{0.707567}{3}
 
 \setv{cond/x-lca-p50}{8.833083}{2}
 
-\setv{cond/x-base-access}{24.578073}{1}
+\setv{cond/x-base-access}{24.590335}{1}
 
-\setv{cond/x-base-price}{0.000000}{1}
+\setv{cond/x-base-price}{0.010604}{1}
 
-\setv{cond/x-base-liq}{24.578073}{1}
+\setv{cond/x-base-liq}{24.579012}{1}
 
-\setv{cond/x-base-holdup}{0.000002}{1}
+\setv{cond/x-base-holdup}{0.000719}{1}
 
-\setv{cond/x-base-netrev}{50.492072}{1}
+\setv{cond/x-base-netrev}{51.701031}{1}
 
-\setv{cond/x-base-mvpf}{2.716933}{2}
+\setv{cond/x-base-mvpf}{2.362449}{2}
 
-\setv{cond/x-base-mvpfus}{0.323913}{2}
+\setv{cond/x-base-mvpfus}{0.299208}{2}
 
-\setv{cond/x-w75-access}{24.578907}{1}
+\setv{cond/x-w75-access}{25.303890}{1}
 
-\setv{cond/x-w75-price}{0.000719}{1}
+\setv{cond/x-w75-price}{0.693024}{1}
 
-\setv{cond/x-w75-liq}{24.578188}{1}
+\setv{cond/x-w75-liq}{24.587041}{1}
 
-\setv{cond/x-w75-holdup}{0.000086}{1}
+\setv{cond/x-w75-holdup}{0.023825}{1}
 
-\setv{cond/x-w75-netrev}{52.493927}{1}
+\setv{cond/x-w75-netrev}{52.868320}{1}
 
-\setv{cond/x-w75-mvpf}{2.168970}{2}
+\setv{cond/x-w75-mvpf}{1.950481}{2}
 
-\setv{cond/x-w75-mvpfus}{0.284147}{2}
+\setv{cond/x-w75-mvpfus}{0.269022}{2}
 
-\setv{cond/x-h100-access}{24.579020}{1}
+\setv{cond/x-h100-access}{24.727740}{1}
 
-\setv{cond/x-h100-price}{0.000899}{1}
+\setv{cond/x-h100-price}{0.154744}{1}
 
-\setv{cond/x-h100-liq}{24.578121}{1}
+\setv{cond/x-h100-liq}{24.568334}{1}
 
-\setv{cond/x-h100-holdup}{0.000066}{1}
+\setv{cond/x-h100-holdup}{0.004661}{1}
 
-\setv{cond/x-h100-netrev}{47.979077}{1}
+\setv{cond/x-h100-netrev}{49.674481}{1}
 
-\setv{cond/x-h100-mvpf}{2.681203}{2}
+\setv{cond/x-h100-mvpf}{2.326526}{2}
 
-\setv{cond/x-h100-mvpfus}{0.330404}{2}
+\setv{cond/x-h100-mvpfus}{0.303384}{2}
 
-\setv{cond/x-h103-access}{24.579150}{1}
+\setv{cond/x-h103-access}{24.735080}{1}
 
-\setv{cond/x-h103-price}{0.001078}{1}
+\setv{cond/x-h103-price}{0.156541}{1}
 
-\setv{cond/x-h103-liq}{24.578072}{1}
+\setv{cond/x-h103-liq}{24.573337}{1}
 
-\setv{cond/x-h103-holdup}{0.000076}{1}
+\setv{cond/x-h103-holdup}{0.005202}{1}
 
-\setv{cond/x-h103-netrev}{47.896948}{1}
+\setv{cond/x-h103-netrev}{49.606078}{1}
 
-\setv{cond/x-h103-mvpf}{2.679978}{2}
+\setv{cond/x-h103-mvpf}{2.325396}{2}
 
-\setv{cond/x-h103-mvpfus}{0.330628}{2}
+\setv{cond/x-h103-mvpfus}{0.303535}{2}
 
 \setv{cond/x-w75-floor}{2.730806}{2}
 
 \setv{cond/x-unr-floor}{2.576305}{2}
 
 \setv{cond/x-unr-floor-bal}{0.769440}{2}
+
+\setv{cond/c-sel-one}{0.516729}{2}
+
+\setv{cond/c-sel-two}{1.033457}{2}
+
+\setv{cond/c-sel-mean}{0.853464}{2}
+
+\setv{cond/c-lvl-one}{34.833139}{1}
+
+\setv{cond/c-disc12}{59.567247}{1}
+
+\setv{cond/c-disc36}{54.029249}{1}
+
+\setv{cond/c-months-opt}{0.000000}{1}
+
+\setv{cond/c-ext-opt}{17.000000}{1}
+
+\setv{cond/c-months-cont}{20.503194}{1}
+
+\setv{cond/c-ext-cont}{27.060548}{1}
+
+\setv{cond/c-months-upper}{31.653980}{1}
+
+\setv{cond/c-ext-upper}{34.390537}{1}
+
+\setv{cond/c-ratio}{0.647729}{2}
+
+\setv{cond/fg-75-0-upper}{1.932229}{1}
+
+\setv{cond/fg-75-25-upper}{2.576305}{1}
+
+\setv{cond/fg-75-50-upper}{3.864457}{1}
+
+\setv{cond/fg-80-0-upper}{2.061044}{1}
+
+\setv{cond/fg-80-25-upper}{2.748058}{1}
+
+\setv{cond/fg-80-50-upper}{4.122087}{1}
+
+\setv{cond/fg-85-0-upper}{2.189859}{1}
+
+\setv{cond/fg-85-25-upper}{2.919812}{1}
+
+\setv{cond/fg-85-50-upper}{4.379716}{1}
+
+\setv{cond/floor-head-cont}{2.432171}{2}
+
+\setv{cond/floor-head-opt}{3.908818}{2}
+
+\setv{cond/floor-head-lo}{0.287779}{2}
+
+\setv{cond/floor-head-hi}{3.576678}{2}
+
+\setv{cond/mvpf-mid-upper}{2.716933}{2}
+
+\setv{cond/x-opt-access}{33.310403}{1}
+
+\setv{cond/x-opt-price}{8.761110}{1}
+
+\setv{cond/x-opt-liq}{24.437555}{1}
+
+\setv{cond/x-opt-holdup}{0.111738}{1}
+
+\setv{cond/x-opt-netrev}{48.287073}{1}
+
+\setv{cond/x-opt-mvpf}{1.884275}{2}
+
+\setv{cond/x-opt-mvpfus}{0.266018}{2}
+
+\setv{cond/x-upper-access}{24.578073}{1}
+
+\setv{cond/x-upper-price}{0.000000}{1}
+
+\setv{cond/x-upper-liq}{24.578070}{1}
+
+\setv{cond/x-upper-holdup}{0.000002}{1}
+
+\setv{cond/x-upper-netrev}{50.492072}{1}
+
+\setv{cond/x-upper-mvpf}{2.716933}{2}
+
+\setv{cond/x-upper-mvpfus}{0.323913}{2}
+
+\setv{cond/band-lo-access}{34.422227}{1}
+
+\setv{cond/band-lo-mvpf}{3.349892}{2}
+
+\setv{cond/band-lo-mvpfus}{0.371110}{2}
+
+\setv{cond/band-lo-floor}{8.402579}{1}
+
+\setv{cond/band-hi-access}{12.300469}{1}
+
+\setv{cond/band-hi-mvpf}{1.551472}{2}
+
+\setv{cond/band-hi-mvpfus}{0.240156}{2}
+
+\setv{cond/band-hi-floor}{4.243068}{1}
 
 % ---- block F: frictions phase (scripts/frictions/export_keys.py) -------------
 \setv{inst/share14}{0.323117}{3}
@@ -560,6 +668,18 @@
 \setv{inst/ppml19-se}{0.106970}{3}
 \setv{inst/ppmldom19}{-0.033987}{3}
 \setv{inst/ppmldom19-se}{0.071380}{3}
+\setv{inst/dom19}{-0.159239}{3}
+\setv{inst/dom19-se}{0.073557}{3}
+\setv{inst/dom19-10}{-0.021112}{3}
+\setv{inst/dom19-10-se}{0.078826}{3}
+\setv{inst/asinh14-10}{0.267674}{3}
+\setv{inst/asinh14-10-se}{0.096473}{3}
+\setv{inst/asinh19-10}{0.417673}{3}
+\setv{inst/asinh19-10-se}{0.109372}{3}
+\setv{inst/ppml14-10}{0.197022}{3}
+\setv{inst/ppml14-10-se}{0.098175}{3}
+\setv{inst/ppml19-10}{0.271915}{3}
+\setv{inst/ppml19-10-se}{0.111674}{3}
 \setv{inst/ddd14}{0.239276}{3}
 \setv{inst/ddd14-se}{0.098498}{3}
 \setv{inst/ddd19}{0.162063}{3}
@@ -574,6 +694,12 @@
 \setv{inst/n-inst}{1410.000000}{0}
 \setv{inst/n-inst10}{894.000000}{0}
 \setv{inst/n-obs19}{22512.000000}{0}
+\setv{inst/n-obs14-10}{9812.000000}{0}
+\setv{inst/n-obs-ppml14}{15361.000000}{0}
+\setv{inst/n-obs19-10}{14272.000000}{0}
+\setv{inst/n-obs-ppml19}{21816.000000}{0}
+\setv{inst/n-obs-ppml14-10}{9753.000000}{0}
+\setv{inst/n-obs-ppml19-10}{13918.000000}{0}
 \setv{inst/unclass-pct}{1.344473}{2}
 \setv{fx/excl-pct}{1.510937}{1}
 \setv{inst/exp-mean}{0.158481}{3}
@@ -587,6 +713,16 @@
 \setv{inst/pre-F-asinh}{4.402534}{2}
 \setv{inst/pre-p-ddd10}{0.075844}{3}
 \setv{inst/pre-F-ddd10}{2.300688}{2}
+\setv{inst/pre-p-asinh10}{0.038770}{3}
+\setv{inst/pre-F-asinh10}{2.805057}{2}
+\setv{inst/pre-p-dom}{0.000096}{3}
+\setv{inst/pre-F-dom}{7.118492}{2}
+\setv{inst/pre-p-dom10}{0.080476}{3}
+\setv{inst/pre-F-dom10}{2.255669}{2}
+\setv{inst/pre-p-ppml}{0.000506}{3}
+\setv{inst/pre-F-ppml}{5.936367}{2}
+\setv{inst/pre-p-ppml10}{0.001451}{3}
+\setv{inst/pre-F-ppml10}{5.201111}{2}
 \setv{inst/es-asinh-2004}{0.432384}{2}
 \setv{inst/es-share-2008}{0.179331}{2}
 \setv{inst/es-share-2010}{0.270537}{2}
@@ -594,6 +730,18 @@
 \setv{inst/es-share-2014}{0.233652}{2}
 \setv{inst/es-share-2016}{0.401712}{2}
 \setv{inst/es-share-2019}{-0.208123}{2}
+\setv{inst/es-nr-2004}{0.432384}{2}
+\setv{inst/es-nr-2004-se}{0.130611}{2}
+\setv{inst/es-nr-2016}{0.773933}{2}
+\setv{inst/es-nr-2016-se}{0.156983}{2}
+\setv{inst/es-nr-2019}{0.373143}{2}
+\setv{inst/es-nr-2019-se}{0.158826}{2}
+\setv{inst/es-dom-2004}{0.467406}{2}
+\setv{inst/es-dom-2004-se}{0.126396}{2}
+\setv{inst/es-dom-2016}{0.244781}{2}
+\setv{inst/es-dom-2016-se}{0.139204}{2}
+\setv{inst/es-dom-2019}{0.597642}{2}
+\setv{inst/es-dom-2019-se}{0.155350}{2}
 \setv{fx/n}{1025291.000000}{0}
 \setv{fx/countries}{195.000000}{0}
 \setv{fx/months}{103.000000}{0}

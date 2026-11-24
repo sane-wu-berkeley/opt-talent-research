@@ -19,7 +19,10 @@ for tag, spec in [("share14", "2004-14|all|inst+st-yr|log NR share"), ("share19"
                   ("asinh19", "2004-19|all|inst+st-yr|asinh NR"),
                   ("dom14", "2004-14|all|inst+st-yr|asinh DOM (placebo)"), ("dom14-10", "2004-14|pre_nr>=10|inst+st-yr|asinh DOM (placebo)"),
                   ("ppml14", "2004-14|all|inst+st-yr|PPML NR"), ("ppmldom14", "2004-14|all|inst+st-yr|PPML DOM"),
-                  ("ppml19", "2004-19|all|inst+st-yr|PPML NR"), ("ppmldom19", "2004-19|all|inst+st-yr|PPML DOM")]:
+                  ("ppml19", "2004-19|all|inst+st-yr|PPML NR"), ("ppmldom19", "2004-19|all|inst+st-yr|PPML DOM"),
+                  ("dom19", "2004-19|all|inst+st-yr|asinh DOM (placebo)"), ("dom19-10", "2004-19|pre_nr>=10|inst+st-yr|asinh DOM (placebo)"),
+                  ("asinh14-10", "2004-14|pre_nr>=10|inst+st-yr|asinh NR"), ("asinh19-10", "2004-19|pre_nr>=10|inst+st-yr|asinh NR"),
+                  ("ppml14-10", "2004-14|pre_nr>=10|inst+st-yr|PPML NR"), ("ppml19-10", "2004-19|pre_nr>=10|inst+st-yr|PPML NR")]:
     x = did(spec); put(f"inst/{tag}", x.est, 3); put(f"inst/{tag}-se", x.se, 3)
 x = did("2004-14|pre_nr>=10|DDD inst-yr FE|asinh NR-DOM", "E08postNR"); put("inst/ddd14", x.est, 3); put("inst/ddd14-se", x.se, 3)
 x = did("2004-19|pre_nr>=10|DDD inst-yr FE|asinh NR-DOM", "E08postNR"); put("inst/ddd19", x.est, 3); put("inst/ddd19-se", x.se, 3)
@@ -29,6 +32,12 @@ for tag, spec in [("e1112-asinh", "2004-14|all|inst+st-yr|asinh NR"), ("e1112-pp
 x = did("2004-14|all|inst+st-yr|log NR share"); put("inst/n-obs14", x.n, 0); put("inst/n-inst", x.insts, 0)
 put("inst/n-inst10", did("2004-14|pre_nr>=10|inst+st-yr|log NR share").insts, 0)
 put("inst/n-obs19", did("2004-19|all|inst+st-yr|log NR share").n, 0)
+put("inst/n-obs14-10", did("2004-14|pre_nr>=10|inst+st-yr|log NR share").n, 0)
+put("inst/n-obs-ppml14", did("2004-14|all|inst+st-yr|PPML NR").n, 0)
+put("inst/n-obs19-10", did("2004-19|pre_nr>=10|inst+st-yr|log NR share").n, 0)
+for tag, spec in [("ppml19", "2004-19|all|inst+st-yr|PPML NR"), ("ppml14-10", "2004-14|pre_nr>=10|inst+st-yr|PPML NR"),
+                  ("ppml19-10", "2004-19|pre_nr>=10|inst+st-yr|PPML NR")]:
+    put(f"inst/n-obs-{tag}", did(spec).n, 0)
 p = pd.read_parquet(F / "inst_panel.parquet").drop_duplicates("unitid")
 import json
 put("inst/unclass-pct", json.loads((F / "inst_panel_meta.json").read_text())["pre_nr_unclassified_pct"], 2)
@@ -37,12 +46,19 @@ put("fx/excl-pct", 100 * cm.loc[cm.excluded_regime, "n"].sum() / cm.n.sum(), 1)
 put("inst/exp-mean", p.E08.mean(), 3); put("inst/exp-p75", p.E08.quantile(0.75), 3)
 put("inst/share14-atmean", keys["inst/share14"][0] * p.E08.mean(), 3)
 pt = pd.read_csv(F / "p1_pretrend_tests.csv").set_index("tag")
-for tag, t in [("share", "all|NR share"), ("share10", "pre_nr>=10|NR share"), ("asinh", "all|asinh NR"), ("ddd10", "pre_nr>=10|DDD NR-DOM")]:
+for tag, t in [("share", "all|NR share"), ("share10", "pre_nr>=10|NR share"), ("asinh", "all|asinh NR"), ("ddd10", "pre_nr>=10|DDD NR-DOM"),
+               ("asinh10", "pre_nr>=10|asinh NR"), ("dom", "all|asinh DOM"), ("dom10", "pre_nr>=10|asinh DOM"),
+               ("ppml", "all|PPML NR"), ("ppml10", "pre_nr>=10|PPML NR")]:
     put(f"inst/pre-p-{tag}", pt.at[t, "p"], 3); put(f"inst/pre-F-{tag}", pt.at[t, "F"], 2)
 e = pd.read_csv(F / "p1_event_study_robust.csv")
 ev = e[e.tag == "all|asinh NR"].set_index("year"); put("inst/es-asinh-2004", ev.at[2004, "est"], 2)
 es = e[e.tag == "all|NR share"].set_index("year")
 for y in (2008, 2010, 2012, 2014, 2016, 2019): put(f"inst/es-share-{y}", es.at[y, "est"], 2)
+# post-2016 reversal of the share: domestic and nonresident counts at exposed institutions
+for tag, t in [("nr", "all|asinh NR"), ("dom", "all|asinh DOM")]:
+    g = e[e.tag == t].set_index("year")
+    for y in (2004, 2016, 2019):
+        put(f"inst/es-{tag}-{y}", g.at[y, "est"], 2); put(f"inst/es-{tag}-{y}-se", g.at[y, "se"], 2)
 
 f = pd.read_csv(F / "fx_delay.csv")
 def fx(spec, dep, shock):

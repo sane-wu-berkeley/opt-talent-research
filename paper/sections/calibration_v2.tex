@@ -31,7 +31,7 @@ Offer arrival during the wait & $\pi_w$ & grid & $\{0.25,0.5,0.75\}$\\\addlinesp
 \multicolumn{4}{@{}l}{\emph{Measured}}\\
 Entry wage, levels I--II & $Y_i$ & measured & LCA filings, FY2023--25 \citep{lca2025}; NSCG check \citep{nscg2023}\\
 STEM extension use & $r_x$ & measured & SEVIS, FY2008--14 graduates \citep{optobservatory}\\
-H-1B continuation & $h$ & measured & SEVIS change-of-status requests; 72 months each\\
+H-1B continuation & $h$ & measured & SEVIS change-of-status requests, weighted by selection and approval, six years discounted at 5\% \citep{weighted,uscishub}\\
 Issuance probability & $p$ & measured & USCIS FY2025 decisions \citep{decision2025}\\
 Mean processing time & $\mu_\tau$ & measured & USCIS FY2024 median \citep{usmedian}\\
 Income tax on OPT wages & $t$ & statutory & Federal and state rates at LCA wages \citep{policyengine}\\\addlinespace
@@ -97,7 +97,8 @@ FY2025 decisions \citep{decision2025}. Wage quartiles weight certified positions
 with new employment; the mean is winsorized at the \V{asm/winsor}th percentile because a few
 filings report wages in the wrong unit. CPT measures use FY2022 school memberships. Tuition
 slopes are 100 times log points per \$1,000 of annual charges. H-1B selection shares are
-projected rates.
+DHS projections under weighted selection, against \V{h1b/lambda-rand} percent under random
+selection at the same registration volume \citep{weighted}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -196,8 +197,29 @@ Among STEM graduates of FY2008--14, \V{sevis/rx-stem} percent later requested a 
 extension. I give each graduate the 36-month window with that probability and 12 months
 otherwise. Continuation enters through H-1B change-of-status requests, which appear in
 \V{sevis/cos-twelve} percent of spells without a later extension and \V{sevis/cos-stem}
-percent of spells with one. I value each request at six years of the same flow surplus. That
-is an upper value: it ignores denials, lottery losses and discounting. Income tax at LCA wages
+percent of spells with one. A request is recorded only once a petition is filed, which for a
+cap-subject employer follows selection, so these rates already net out the lottery that the
+FY2008--14 cohorts faced. They do not reflect the selection rule now in force. Since the FY2027
+season, registrations enter the lottery once at wage level I and twice at level II; DHS
+projects selection probabilities of \V{h1b/lambda-one} and \V{h1b/lambda-two} percent, against
+\V{h1b/lambda-rand} percent under random selection at the same volume \citep{weighted}. I scale
+each graduate's request rate by the ratio for the wage level of her LCA draw,
+\V{cond/c-sel-one} at level I and \V{cond/c-sel-two} at level II (\V{cond/c-sel-mean} on
+average, with \V{cond/c-lvl-one} percent of positions at level I). Each selected request is
+approved with the FY2025 initial-employment approval rate, \V{uscis/h1b-approve} percent
+\citep{uscishub}, and yields six years of the same flow surplus discounted at 5 percent a year to
+the start of OPT, worth \V{cond/c-disc12} undiscounted months after a 12-month window and
+\V{cond/c-disc36} after a 36-month one. The baseline continuation value
+\begin{equation}
+\Gamma_i(H)=h(H)\,\frac{\lambda_{\ell(i)}}{\lambda_{\text{rand}}}\,a\sum_{m=0}^{71}\delta^{H+m},
+\qquad \delta=1.05^{-1/12},\label{eq:gamma}
+\end{equation}
+averages \V{cond/c-months-cont} months per prospective user,
+\Vdataexpr{100*\Vraw{cond/c-ratio}}{0} percent of the \V{cond/c-months-upper} months that six
+undiscounted years per request would give. That upper value enters the demand floor, where a
+larger value is conservative; the OPT window alone is the lower bound. The rates still reflect
+the generally higher selection probabilities the earlier cohorts faced, so even the baseline is
+generous to continuation. Months of OPT itself are not discounted. Income tax at LCA wages
 averages \V{tax/avg} percent. The issuance probability is the FY2025 approval share,
 \V{uscis/approve-opt} percent, and the fee is refunded in full when no authorization issues,
 so the expected retained initial fee is $\chi f=\$\Vdataexpr{\ChiF}{1}$ thousand.
@@ -247,9 +269,9 @@ Every prospective OPT user loses at least $\beta\min\{\Sbar_i,\chi f\}$ whatever
 cash or waiting. An upper value for the extension's worth therefore turns the 2008 estimate
 into a floor on the fee's effect. I set that upper value generously. The extension's
 seventeen months are valued at the full pre-tax mean wage with no outside option; the
-continuation account adds six years for every additional H-1B request associated with the
-extension, \Vdataexpr{\Vraw{sevis/cos-stem}-\Vraw{sevis/cos-twelve}}{1} percentage points,
-without discounting. Each choice lowers the floor. The bound also needs the same OPT take-up in
+upper continuation account adds six undiscounted years for every additional H-1B request
+associated with the extension, \Vdataexpr{\Vraw{sevis/cos-stem}-\Vraw{sevis/cos-twelve}}{1}
+percentage points, ignoring denials and the weighted lottery. Each choice lowers the floor. The bound also needs the same OPT take-up in
 both periods and an entry estimate that reflects entry rather than students switching fields or
 programs moving into eligible codes. Take-up rose, from \V{hist/takeup-08} authorizations per
 100 scheduled F-1 master's programs in FY2007--14 to \V{hist/takeup-now} in FY2015--22, so

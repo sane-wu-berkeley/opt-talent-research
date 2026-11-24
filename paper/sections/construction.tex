@@ -162,10 +162,82 @@ at the mean entry wage are worth \$\Vexpr{\Vraw{asm/months-ext08}*\Vraw{lca/stem
 thousand before tax with no outside option.
 \end{tablenotes}\end{threeparttable}\end{table}
 
+\subsection{Liquidity shocks and the timing of OPT starts}\label{app:fx}
+
+The mechanism of Section~\ref{sec:model} turns on cash at the date of filing. This appendix
+reports suggestive evidence from historical fees. Under filing fees of \$380--\$410, a fall in a
+graduate's home currency against the dollar shortly before graduation lowers the dollar value
+of family resources when she must fund the transition to work. I use SEVIS records of F-1
+master's programs scheduled to end in FY2014--22: \Vdataexpr{\Vraw{fx/n}}{0} programs from
+\V{fx/countries} countries of citizenship over \V{fx/months} graduation months, excluding
+currencies with multiple official rates \citep{imfifs}. The shock is the change in the log of
+home currency per dollar over the six months before the graduation month; a sharp depreciation
+is a rise of at least 15 percent, which \V{fx/treated15} countries experience at least once
+(\V{fx/treated20} at 20 percent). The outcomes are post-completion OPT authorization and, among
+authorized graduates, a start more than 60 days after program end. A requested start must fall
+within 60 days of program end, so a later start reflects the date of approval and therefore of
+filing or processing. Regressions include school-by-CIP, graduation-month and country fixed
+effects, with standard errors clustered by country and graduation month.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{Sharp home-currency depreciation and OPT starts (percentage points)}\label{tab:fx}
+\begin{tabular}{lrrr}\toprule
+& Authorized & \multicolumn{2}{c}{Start $>60$ days after program end}\\\cmidrule(lr){3-4}
+& (all programs) & Depreciation & $\times$ delay index\\
+& (1) & (2) & (3)\\\midrule
+Baseline & \V{fx/take15} (\V{fx/take15-se}) & \V{fx/late15} (\V{fx/late15-se}) & \V{fx/late15-x} (\V{fx/late15-xse})\\
+Country $\times$ fiscal-year effects & \V{fx/take15-cfy} (\V{fx/take15-cfy-se}) & \V{fx/late15-cfy} (\V{fx/late15-cfy-se}) & \V{fx/late15-cfy-x} (\V{fx/late15-cfy-xse})\\
+Lead: shock 12 months later & \V{fx/take15-lead} (\V{fx/take15-lead-se}) & \V{fx/late15-lead} (\V{fx/late15-lead-se}) & \V{fx/late15-lead-x} (\V{fx/late15-lead-xse})\\
+Lag: shock 12 months earlier & \V{fx/take15-lag} (\V{fx/take15-lag-se}) & \V{fx/late15-lag} (\V{fx/late15-lag-se}) & \V{fx/late15-lag-x} (\V{fx/late15-lag-xse})\\
+FY2014--16 only & \V{fx/take15-pre17} (\V{fx/take15-pre17-se}) & \V{fx/late15-pre17} (\V{fx/late15-pre17-se}) & \V{fx/late15-pre17-x} (\V{fx/late15-pre17-xse})\\
+FY2017--22 only & \V{fx/take15-post17} (\V{fx/take15-post17-se}) & \V{fx/late15-post17} (\V{fx/late15-post17-se}) & \V{fx/late15-post17-x} (\V{fx/late15-post17-xse})\\\addlinespace
+Outcome mean (\%) & \V{fx/take-base} & \V{fx/late-base} & \\
+Programs & \Vdataexpr{\Vraw{fx/n}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0} & \Vdataexpr{\Vraw{fx/n-auth}}{0}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Coefficients on an indicator for a depreciation of at least 15 percent
+over the six months before the graduation month, times 100. Column~(3) reports the
+interaction with the standardized leave-school-out share of authorized graduates in the same
+graduation month whose start falls more than 60 days after program end; its main effect is
+absorbed by graduation-month effects. Fixed effects for school by four-digit CIP, graduation
+month and country; standard errors two-way clustered by country and graduation month.
+\textit{Source:} SEVIS F-1 master's records, FY2014--22; IMF end-of-month exchange rates.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+A sharp depreciation is followed by fewer late starts. The share of authorized graduates
+starting more than 60 days after program end falls by \Vabs{fx/late15} points (SE
+\V{fx/late15-se}) against a mean of \V{fx/late-base} percent, and by \Vabs{fx/late15-cfy}
+points (SE \V{fx/late15-cfy-se}) with country-by-fiscal-year effects, which remove slow-moving
+differences between countries; at 20 percent the latter is \Vabs{fx/late20-cfy} (SE
+\V{fx/late20-cfy-se}). The shock dated twelve months later has no effect. The shock dated
+twelve months earlier, however, moves late starts the other way, by \V{fx/late15-lag} (SE
+\V{fx/late15-lag-se}) at 15 percent and \V{fx/late20-lag} (SE \V{fx/late20-lag-se}) at 20
+percent, so part of the contrast may reflect a currency's subsequent recovery rather than the
+shock itself. Filing dates are unobserved, so earlier filing is an interpretation of a shift
+in approval-dated starts, not a measurement. Take-up does not respond once country-by-year
+effects or country trends are included (\V{fx/take15-cfy}, SE \V{fx/take15-cfy-se};
+\V{fx/take15-tr}, SE \V{fx/take15-tr-se}), and the interaction with processing delays in
+column~(3) fails the lag placebo. For these reasons the evidence is suggestive and the main
+text does not rely on it.
+
+The sign is what condition~\eqref{eq:wait} predicts at a fee of a few hundred dollars, and it
+does not conflict with Proposition~\ref{prop:waiting}(c). The left side of
+\eqref{eq:wait}, the expected share of the fee an employer would bear and advance, is close to
+zero when the fee is \$410, so the filing date turns on the cost of waiting. A graduate whose
+family funds lose value can sustain fewer weeks without income, which raises that cost and
+moves filing earlier. Under a \$\V{pol/fee-init-nom},000 fee due before an offer the left side
+is large, and a graduate whose cash falls short of the fee cannot file at all: part~(c) applies,
+and she waits for an employer to advance it. The two predictions concern opposite ends of the
+fee schedule. The historical evidence speaks only to the first, and cannot measure how
+participation would respond to a fee of the proposed size.
+
 \subsection{Exchange-rate shocks and documented funds}\label{app:i20}
 
-Exchange rates are IMF end-of-month national-currency rates per dollar \citep{imfifs},
-matched to SEVIS citizenship. Currencies with multiple official rates or hyperinflation
+Exchange rates in Appendix~\ref{app:fx} are IMF end-of-month national-currency rates per
+dollar \citep{imfifs}, matched to SEVIS citizenship. Currencies with multiple official rates or hyperinflation
 (Venezuela, Iran, Lebanon, Zimbabwe, Syria, Sudan, South Sudan, Libya, Cuba, Myanmar and
 Turkmenistan) are excluded, together \V{fx/excl-pct} percent of programs; the Nigerian
 official rate understates its 2016--23 depreciation. Shocks are winsorized at $-30$ and $+100$
@@ -195,8 +267,12 @@ extraction specification, implemented in \texttt{theory/v2/task11\_conditional.p
 monthly entry wages from the STEM labor condition applications, winsorized at the
 \V{asm/winsor}th percentile because a few filings report wages in the wrong unit, and gives each
 draw a 36-month window with probability $r_x=\V{sevis/rx-stem}$ percent and 12 months otherwise.
-Continuation adds six years of the same flow surplus for each H-1B request, at the request rates
-of Table~\ref{tab:inputs}. For each combination of the offer share, the self-financing share and
+Continuation adds the value in equation~\eqref{eq:gamma}: the request rates of
+Table~\ref{tab:inputs}, scaled by the weighted-lottery selection ratio for the wage level of each
+draw and by the FY2025 approval rate, times six years of the same flow surplus discounted at 5
+percent a year to the start of OPT. A per-petition H-1B charge, when present, is paid at the end of
+OPT and a selected request is filed only if the discounted value of continued employment exceeds
+it. For each combination of the offer share, the self-financing share and
 the arrival probability it applies the filing rules of Propositions~\ref{prop:missing}
 and~\ref{prop:waiting}. Offers arrive uniformly over the five-month window, so a graduate who
 waits and receives one loses $\lambda_w w/2$ months of work, and one who files alone at the end
@@ -206,13 +282,17 @@ lose their share net of replacement, and the Treasury loses income tax on the wa
 that are not replaced.
 
 Two valuations are used. The baseline values months after tax at $\beta=\V{asm/beta}$ and
-$\gamma=\V{asm/gamma}$ and includes continuation. The floor valuation sets $\beta=0.75$ and
-$\gamma=0$, values months before tax, and takes the smaller of the floors with and without
-continuation; each choice lowers the floor. The specification requires five checks: the closed
-form of Table~\ref{tab:floor} at $\gamma=0$; the frontier $100(1-o)(1-\nu)(1-\pi_w)$ when every
-match clears the fee; equal net revenue for the deferred design with an MVPF of one when it
-excludes no one; monotonicity in the offer and self-financing shares; and the assumptions of
-Proposition~\ref{prop:bound}. All pass, and an independent script
+$\gamma=\V{asm/gamma}$ and includes the baseline continuation. The floor valuation sets
+$\beta=0.75$ and $\gamma=0$, values months before tax, and takes the smallest of the floors under
+three continuation accounts: none, the baseline, and six undiscounted years per request; each
+choice lowers the floor. The specification requires five checks: the closed form of
+Table~\ref{tab:floor} at $\gamma=0$; the frontier $100(1-o)(1-\nu)(1-\pi_w)$ plus price, hold-up
+and late-filing exclusion, which together stay below one percentage point at the baseline; equal
+net revenue for the deferred design with an MVPF of one when it excludes no one; monotonicity in
+the offer and self-financing shares; and the assumptions of Proposition~\ref{prop:bound}. With
+discounted continuation, a higher arrival probability can raise exclusion slightly among
+self-financing graduates, because more of them wait and some then miss the window; the rise is
+below a quarter of a percentage point. All pass, and an independent script
 (\texttt{scripts/task11/verify\_task11.py}) reproduces every reported output from the raw
 extracts without using the implementation. For the assumptions of Proposition~\ref{prop:bound},
 the 2008 entry response on institution-by-program cells observed in every year is

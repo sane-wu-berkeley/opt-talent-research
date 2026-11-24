@@ -37,7 +37,7 @@ expected OPT earnings. Collection capacity is the binding constraint. At a withh
 \V{asm/withhold} percent, the 36-month window covers the charge for \V{cond/d-cap36} percent of
 graduates, but a 12-month window covers it for \V{cond/d-cap12} percent. A deferred design
 therefore has to scale the charge with months worked or continue collection into H-1B
-employment. Every match clears the deferred charge at the baseline, so D excludes
+employment. At the baseline nearly every match clears the deferred charge, so D excludes
 \V{cond/d-access} percent of prospective users, against \V{cond/access-mid} percent under U.
 
 Table~\ref{tab:mvpf} reports the comparison. With foreign graduates' losses counted, D costs
@@ -85,9 +85,18 @@ Figure~\ref{fig:phistar} and Table~\ref{tab:phistar} report $\phi^*$ as a functi
 cost of a non-bona fide filing. If each costs \$100,000, upfront collection pays only if more than
 \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent of filings lack a bona fide job at the
 mid scenario; at \$500,000 the threshold is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{500}
-percent. Locating an actual design on these curves requires evidence that links an independently
-verified compliance outcome to the financing and collection event. Counts of early CPT cannot
-supply it.
+percent.
+
+Public compliance records bound the relevant share from above. In August 2013,
+\V{gao/noemp-pct} percent of OPT records in SEVIS (\V{gao/noemp-n} of \V{gao/records}) contained
+no employer name \citep{gao2014}. That count overstates non-bona fide filings: it includes
+graduates within their permitted unemployment, pre-completion OPT, and records left incomplete
+before SEVIS required the employer fields in 2015. Even if every such record were a filing
+without a bona fide job, upfront collection would have the lower social cost at the mid
+scenario only if each non-bona fide filing cost more than
+\$\Vexpr{\Vraw{cond/phi-LT-mid}*(100-\Vraw{gao/noemp-pct})/(\Vraw{gao/noemp-pct}*\Vraw{cond/phi-delta})}{0}
+thousand. Locating an actual design on these curves requires evidence that links an
+independently verified compliance outcome to the financing and collection event.
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}
