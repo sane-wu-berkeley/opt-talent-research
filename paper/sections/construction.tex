@@ -96,11 +96,15 @@ continuation; each choice lowers the floor. The specification requires five chec
 form of Table~\ref{tab:floor} at $\gamma=0$; the frontier $100(1-o)(1-\nu)(1-\pi_w)$ when every
 match clears the fee; equal net revenue for the deferred design with an MVPF of one when it
 excludes no one; monotonicity in the offer and self-financing shares; and the assumptions of
-Proposition~\ref{prop:bound}. For the last, the extraction re-estimates the 2008 entry response
-on institution-by-program cells observed in every year, which removes new programs and recoding
-into eligible codes, and compares nonresident with domestic awards in never-listed fields, which
-would reveal students switching fields. It also reports OPT take-up in both periods; if take-up
-fell, floors scale down by the ratio of take-up rates.
+Proposition~\ref{prop:bound}. All pass, and an independent script
+(\texttt{scripts/task11/verify\_task11.py}) reproduces every reported output from the raw
+extracts without using the implementation. For the assumptions of Proposition~\ref{prop:bound},
+the 2008 entry response on institution-by-program cells observed in every year is
+\V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}), which removes new programs and recoding into
+eligible codes together; nonresident relative to domestic awards in never-listed fields rose
+\V{hist/ctrl-dev} log points (SE \V{hist/ctrl-dev-se}) above their pre-2008 trend; and OPT take-up
+per 100 scheduled programs rose from \V{hist/takeup-08} to \V{hist/takeup-now}, so no rescaling for
+take-up is needed.
 
 An earlier plan anchored these computations at administrative proxies. The proxies were two
 shares of spells with a recorded start by, or within 30 days of, the authorization start,

@@ -102,6 +102,8 @@
 \newcommand\Shortfall[1]{\Vexpr{100*(1-(1-\Vraw{cond/access-#1}/100)*(1-\Vraw{cond/floor-#1}/100))}{0}}
 % headline floor rescaled to the ends of the 95% interval of the 2008 estimate
 \newcommand\FloorLo{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-lo}/\Vraw{hist/entry08}}{1}}
+% headline floor with the balanced-cell entry estimate
+\newcommand\FloorBal{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-bal}/\Vraw{hist/entry08}}{2}}
 \newcommand\FloorHi{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-hi}/\Vraw{hist/entry08}}{1}}
 % upper value of the 2008 extension per prospective OPT user ($k): #1 = gamma, #2 = 1 with continuation
 \newcommand\DVbar[2]{((1-(#1))*\Vraw{lca/stem-mean}*(\Vraw{asm/months-ext08}+(#2)*\Vraw{asm/months-h1b}*(\Vraw{sevis/cos-stem}-\Vraw{sevis/cos-twelve})/100))}
@@ -216,9 +218,9 @@
 
 % Task 2 detail (sevis_liquidity_buffer.csv, pooled row): percent of complete
 %   records with zero personal funds; medians of other funds and tuition, $k
-\setv{sevis/pf-zero}{83.830275}{0}
-\setv{sevis/other-p50}{52.094346}{1}
-\setv{sevis/tuition-p50}{30.176878}{1}
+\setv{sevis/pf-zero}{83.830275069614}{0}
+\setv{sevis/other-p50}{52.094346237591}{1}
+\setv{sevis/tuition-p50}{30.176877559813}{1}
 % ======================================================================
 %  C. HISTORICAL ESTIMATES AND MARGINS (final; duplicated from Tables
 %     tab:cohorts and tab:finance so the text can compute with them)
@@ -228,6 +230,16 @@
 \setv{hist/entry08-se}{0.0551}{4}
 \setv{hist/entry08-lo}{0.0189}{4}
 \setv{hist/entry08-hi}{0.2349}{4}
+% Same contrast on institution x CIP cells observed in every year 2004-14 (Task 11 input 6,
+%   calibration_v2/historical_inputs/balanced_entry_did.tsv)
+\setv{hist/entry08-bal}{0.0379}{4}
+\setv{hist/entry08-bal-se}{0.0514}{4}
+% OPT take-up per 100 scheduled F-1 master's programs, FY2007-14 and FY2015-22 (input 3)
+\setv{hist/takeup-08}{62.00}{1}
+\setv{hist/takeup-now}{65.26}{1}
+% Control fields: post-2008 deviation of ln(nonresident/domestic) awards from the 2004-07 trend (input 7)
+\setv{hist/ctrl-dev}{0.1288}{3}
+\setv{hist/ctrl-dev-se}{0.0475}{3}
 % Response to the 2016 duration extension (tab:cohorts, Panel A)
 \setv{hist/dur16}{0.0592}{4}
 \setv{hist/dur16-se}{0.0494}{4}
@@ -312,142 +324,142 @@
 
 \setv{inst/undefined-19}{3.191614452974}{1}
 
-\setvp{lca/stem-mean}{9.097412}{2}
+\setv{lca/stem-mean}{9.097412}{2}
 
-\setvp{sevis/rx-stem}{46.802143}{1}
+\setv{sevis/rx-stem}{46.802143}{1}
 
-\setvp{cond/access-lo}{36.867109}{1}
+\setv{cond/access-lo}{36.867109}{1}
 
-\setvp{cond/floor-lo}{8.864746}{1}
+\setv{cond/floor-lo}{8.864746}{1}
 
-\setvp{cond/w-lo-stu}{150.823685}{1}
+\setv{cond/w-lo-stu}{150.823685}{1}
 
-\setvp{cond/w-lo-emp}{16.927755}{1}
+\setv{cond/w-lo-emp}{16.927755}{1}
 
-\setvp{cond/w-lo-fe}{10.296974}{1}
+\setv{cond/w-lo-fe}{10.296974}{1}
 
-\setvp{cond/w-lo-rev}{48.011179}{1}
+\setv{cond/w-lo-rev}{48.011179}{1}
 
-\setvp{cond/phi-LT-lo}{130.037236}{1}
+\setv{cond/phi-LT-lo}{130.037236}{1}
 
-\setvp{cond/access-mid}{24.578073}{1}
+\setv{cond/access-mid}{24.578073}{1}
 
-\setvp{cond/floor-mid}{6.553907}{1}
+\setv{cond/floor-mid}{6.553907}{1}
 
-\setvp{cond/w-mid-stu}{120.828539}{1}
+\setv{cond/w-mid-stu}{120.828539}{1}
 
-\setvp{cond/w-mid-emp}{16.355024}{1}
+\setv{cond/w-mid-emp}{16.355024}{1}
 
-\setvp{cond/w-mid-fe}{6.864650}{1}
+\setv{cond/w-mid-fe}{6.864650}{1}
 
-\setvp{cond/w-mid-rev}{57.356722}{1}
+\setv{cond/w-mid-rev}{57.356722}{1}
 
-\setvp{cond/phi-LT-mid}{86.691490}{1}
+\setv{cond/phi-LT-mid}{86.691490}{1}
 
-\setvp{cond/wait-mid}{49.171224}{0}
+\setv{cond/wait-mid}{49.171224}{0}
 
-\setvp{cond/price-mid}{0.000000}{1}
+\setv{cond/price-mid}{0.000000}{1}
 
-\setvp{cond/holdup-mid}{0.000002}{1}
+\setv{cond/holdup-mid}{0.000002}{1}
 
-\setvp{cond/d-fd}{51.750167}{1}
+\setv{cond/d-fd}{51.750167}{1}
 
-\setvp{cond/d-stu}{40.393658}{1}
+\setv{cond/d-stu}{40.393658}{1}
 
-\setvp{cond/d-emp}{10.098414}{1}
+\setv{cond/d-emp}{10.098414}{1}
 
-\setvp{cond/d-fe}{0.000000}{1}
+\setv{cond/d-fe}{0.000000}{1}
 
-\setvp{cond/d-rev}{50.492072}{1}
+\setv{cond/d-rev}{50.492072}{1}
 
-\setvp{cond/d-access}{0.000000}{1}
+\setv{cond/d-access}{0.000000}{1}
 
-\setvp{cond/d-cap12}{0.000000}{0}
+\setv{cond/d-cap12}{0.000000}{0}
 
-\setvp{cond/d-cap36}{97.910093}{0}
+\setv{cond/d-cap36}{97.910093}{0}
 
-\setvp{cond/d-floor}{1.457324}{1}
+\setv{cond/d-floor}{1.457324}{1}
 
-\setvp{cond/access-mid-opt}{33.310403}{1}
+\setv{cond/access-mid-opt}{33.310403}{1}
 
-\setvp{cond/price-mid-opt}{8.761110}{1}
+\setv{cond/price-mid-opt}{8.761110}{1}
 
-\setvp{cond/holdup-mid-opt}{0.111738}{1}
+\setv{cond/holdup-mid-opt}{0.111738}{1}
 
-\setvp{cond/mvpf-mid-xi50}{3.207103}{2}
+\setv{cond/mvpf-mid-xi50}{3.207103}{2}
 
-\setvp{cond/mvpf-mid-xi90}{2.477383}{2}
+\setv{cond/mvpf-mid-xi90}{2.477383}{2}
 
-\setvp{cond/mvpf-mid-g0}{3.243877}{2}
+\setv{cond/mvpf-mid-g0}{3.243877}{2}
 
-\setvp{cond/mvpf-mid-g50}{2.190882}{2}
+\setv{cond/mvpf-mid-g50}{2.190882}{2}
 
-\setvp{cond/mvpf-mid-b75}{2.750286}{2}
+\setv{cond/mvpf-mid-b75}{2.750286}{2}
 
-\setvp{cond/mvpf-mid-b85}{2.687832}{2}
+\setv{cond/mvpf-mid-b85}{2.687832}{2}
 
-\setvp{cond/mvpf-mid-opt}{1.884275}{2}
+\setv{cond/mvpf-mid-opt}{1.884275}{2}
 
-\setvp{cond/access-hi}{12.289036}{1}
+\setv{cond/access-hi}{12.289036}{1}
 
-\setvp{cond/floor-hi}{4.243068}{1}
+\setv{cond/floor-hi}{4.243068}{1}
 
-\setvp{cond/w-hi-stu}{90.833392}{1}
+\setv{cond/w-hi-stu}{90.833392}{1}
 
-\setvp{cond/w-hi-emp}{15.782293}{1}
+\setv{cond/w-hi-emp}{15.782293}{1}
 
-\setvp{cond/w-hi-fe}{3.432325}{1}
+\setv{cond/w-hi-fe}{3.432325}{1}
 
-\setvp{cond/w-hi-rev}{66.702264}{1}
+\setv{cond/w-hi-rev}{66.702264}{1}
 
-\setvp{cond/phi-LT-hi}{43.345745}{1}
+\setv{cond/phi-LT-hi}{43.345745}{1}
 
-\setvp{cond/risk-lo}{0.564917}{1}
+\setv{cond/risk-lo}{0.564917}{1}
 
-\setvp{cond/risk-mid}{10.263725}{1}
+\setv{cond/risk-mid}{10.263725}{1}
 
-\setvp{cond/risk-hi}{22.362729}{1}
+\setv{cond/risk-hi}{22.362729}{1}
 
-\setvp{cond/fg-75-0-opt}{3.908818}{1}
+\setv{cond/fg-75-0-opt}{3.908818}{1}
 
-\setvp{cond/fg-75-0-cont}{1.932229}{1}
+\setv{cond/fg-75-0-cont}{1.932229}{1}
 
-\setvp{cond/fg-75-25-opt}{5.210207}{1}
+\setv{cond/fg-75-25-opt}{5.210207}{1}
 
-\setvp{cond/fg-75-25-cont}{2.576305}{1}
+\setv{cond/fg-75-25-cont}{2.576305}{1}
 
-\setvp{cond/fg-75-50-opt}{7.654255}{1}
+\setv{cond/fg-75-50-opt}{7.654255}{1}
 
-\setvp{cond/fg-75-50-cont}{3.864457}{1}
+\setv{cond/fg-75-50-cont}{3.864457}{1}
 
-\setvp{cond/fg-80-0-opt}{4.169368}{1}
+\setv{cond/fg-80-0-opt}{4.169368}{1}
 
-\setvp{cond/fg-80-0-cont}{2.061044}{1}
+\setv{cond/fg-80-0-cont}{2.061044}{1}
 
-\setvp{cond/fg-80-25-opt}{5.555501}{1}
+\setv{cond/fg-80-25-opt}{5.555501}{1}
 
-\setvp{cond/fg-80-25-cont}{2.748058}{1}
+\setv{cond/fg-80-25-cont}{2.748058}{1}
 
-\setvp{cond/fg-80-50-opt}{8.077437}{1}
+\setv{cond/fg-80-50-opt}{8.077437}{1}
 
-\setvp{cond/fg-80-50-cont}{4.122087}{1}
+\setv{cond/fg-80-50-cont}{4.122087}{1}
 
-\setvp{cond/fg-85-0-opt}{4.429870}{1}
+\setv{cond/fg-85-0-opt}{4.429870}{1}
 
-\setvp{cond/fg-85-0-cont}{2.189859}{1}
+\setv{cond/fg-85-0-cont}{2.189859}{1}
 
-\setvp{cond/fg-85-25-opt}{5.898382}{1}
+\setv{cond/fg-85-25-opt}{5.898382}{1}
 
-\setvp{cond/fg-85-25-cont}{2.919812}{1}
+\setv{cond/fg-85-25-cont}{2.919812}{1}
 
-\setvp{cond/fg-85-50-opt}{8.465684}{1}
+\setv{cond/fg-85-50-opt}{8.465684}{1}
 
-\setvp{cond/fg-85-50-cont}{4.379716}{1}
+\setv{cond/fg-85-50-cont}{4.379716}{1}
 
-\setvp{cond/floor-head}{1.932229}{2}
+\setv{cond/floor-head}{1.932229}{2}
 
-\setvp{cond/phi-delta}{0.983123}{3}
+\setv{cond/phi-delta}{0.983123}{3}
 
-\setvp{cond/wait-lo}{73.756835}{0}
+\setv{cond/wait-lo}{73.756835}{0}
 
-\setvp{cond/wait-hi}{24.585612}{0}
+\setv{cond/wait-hi}{24.585612}{0}

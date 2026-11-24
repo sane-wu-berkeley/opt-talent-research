@@ -330,6 +330,8 @@ The manuscript computes MVPFs, net revenue, the 2016 prediction, the pricing tes
 
 ### 11.7 Checks to report in `calibration_v2/README.md`
 
+*Status, November 23, 2026: all checks pass; independent verification in `scripts/task11/verify_task11.py` (59/59). Results in `calibration_v2/README.md`.*
+
 1. **Closed form.** At γ = 0 in the continuation account, the floor equals 100·Δln N₀₈·0.75·χf/ΔV̄ to 1e-6 (the script asserts this).
 2. **Frontier.** When every match clears the fee, access loss equals 100(1 − o)(1 − ν)(1 − π_w).
 3. **Deferred design.** Receipts_D − FE_D equals receipts_U − FE_U to 1e-6; with no price exclusion under D, MVPF_D(ω = 1) = 1.

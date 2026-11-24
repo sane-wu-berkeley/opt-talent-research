@@ -31,7 +31,7 @@ Every number the paper takes from the data extraction (`theory/v2/data_extractio
 
 - **Derived quantities are computed when the paper compiles**: net revenue, MVPFs, the 2016 prediction, the pricing test of Table 8, revenue shortfalls, the floor's interval and the break-even shares. Do not store them. The helper macros (`\NetRev`, `\MVPFg`, `\MVPFus`, `\MVPFDg`, `\MVPFDus`, `\Shortfall`, `\FloorLo`, `\FloorHi`, `\ChiF`) are defined in `v2_numbers.tex`.
 - **Conventions.** Losses are nonnegative. FE is the nonnegative loss of other government revenue, so net revenue is receipts minus FE.
-- **Red disappears once everything is final.** Block E is provisional until the Task 11 checks pass; then rerun the script with `--write --final`.
+- **Red disappears once everything is final.** Block E is final as of November 23, 2026 (`--write --final`).
 - **The audit script** lists undefined keys used in the text and every value still provisional:
 
 ```sh
@@ -69,4 +69,4 @@ The extraction showed that public records identify neither the offer share at re
 - **conditional results** over the full range of the two unobserved shares (Figure 2; Tables 10–12, 14–15; Figure 3);
 - a **pricing test** (Proposition 3(d), Table 8) under which unrationed logit pricing would value 17 months of work authorization at under $2,000, so programs are treated as rationed.
 
-Numbers in block E come from the reference implementation and stay red until the empirical team runs the Task 11 checks.
+All Task 11 checks pass and block E is final; only the author notes in `\thanks` and the Section 2 footnote print in red. With the balanced-cell entry estimate (0.0379) the headline floor is 0.58 percent; the paper reports both.

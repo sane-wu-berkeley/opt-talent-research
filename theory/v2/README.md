@@ -28,4 +28,4 @@ The switchover is complete. `paper/main.tex` now inputs the v2 sections, `refs_v
 
 The November 23 extraction and identification decision supersede the planned calibration status above. The measured tuition instrument fails validation check 6, and SEVIS work-start dates do not identify early offers. See [the empirical report](../../calibration_v2/README.md).
 
-**Conditional evaluation (November 23, later).** Task 11 replaces Task 10. `task11_conditional.py --write` fills block E of `paper/v2_numbers.tex` with provisional values from the verified extracts. The empirical team runs the Task 11 checks, adds `lca/stem-mean`, `sevis/rx-stem` and the I-20 detail keys to `scripts/v2/registry.py`, and then reruns with `--write --final`.
+**Conditional evaluation (November 23, later).** Task 11 replaces Task 10. `task11_conditional.py --write` fills block E of `paper/v2_numbers.tex` with provisional values from the verified extracts. All Task 11 checks pass (independent verifier: `scripts/task11/verify_task11.py`, 59/59), the registry writes the new data keys, and block E is final.

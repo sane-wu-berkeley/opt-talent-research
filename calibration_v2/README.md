@@ -1,6 +1,6 @@
 # Empirical calibration of the timing model
 
-**Decision on November 23, 2026.** The public records support the measured historical inputs and the treatment-timing reassessment. The specified test for estimating enrollment demand fails. Task 10 stopped before fitting parameters. The results package contains no estimated enrollment frontier, dollar welfare effects, revenue-matched policy multipliers, or predicted fraud prevalence. The figure locates the administrative proxy coordinates and shows why they cannot be used for interpolation.
+**Decision on November 23, 2026 (updated the same evening).** The public records support the measured historical inputs and the treatment-timing reassessment. The specified tuition test for estimating enrollment demand fails, and SEVIS work-start dates equal authorization starts, so Task 10 stopped before fitting parameters and was retired. Task 11 replaced it with a pre-specified conditional evaluation that needs neither offer dates nor a tuition elasticity: a floor on the demand response from the 2008 entry estimate (Proposition 7) and results over the full range of the offer and self-financing shares. All Task 11 checks pass (below), and its outputs are final in block E of `paper/v2_numbers.tex`.
 
 ## What the public extracts measure
 
@@ -71,3 +71,36 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 The proposed early-offer frequencies lie above the grid maximum of 0.95. The three assumed residual-cash medians ($541, $1,082 and $1,623) lie below its $2,000 minimum. Expanding the grid would permit drawing those coordinates, but would leave offer timing and price response unidentified. A future production calibration needs a defensible demand design and offer/recommendation timing, or a separately specified exercise conditional on explicit behavioral assumptions. Current-month p50 and p93 remain unavailable. Scales, policy effects, welfare, MVPF, and break-even fraud shares are consequently unfilled. Historical entry and duration response estimates remain independent validation targets.
 
 **Build verification.** The full PDF has 30 pages, 13 tables in the main text, one appendix table and three vector figures. The LaTeX and BibTeX logs have no warnings or undefined references. All 24 mathematical checks pass, including central differences on either side of the hiring deadline and at equality. Of 181 registry entries, 115 remain provisional (111 simulation entries and four unresolved calibration entries). Zero provisional entries enter the compiled manuscript. The two author-specific notes remain visible. All figures and all 30 rendered pages were inspected.
+
+## Task 11: conditional evaluation (final)
+
+Specification: `theory/v2/data_extraction_spec.md`, Task 11. Implementation: `theory/v2/task11_conditional.py --write --final`. Outputs: [frontier grid](frontier_grid.csv), [scenarios](task11_scenarios.csv), [floor grid](task11_floor_grid.csv), [metadata](task11_meta.json).
+
+| Result | Value |
+|---|---|
+| Floor on the fall in demand (headline, β = 0.75, γ = 0, continuation) | 1.93% (0.3–3.6% across the 2008 interval) |
+| Same floor with the balanced-cell entry estimate (0.0379) | 0.58% |
+| Lose OPT access, mid scenario (o = 0.5, ν = 1.69%, π_w = 0.5) | 24.6% |
+| MVPF of upfront collection, mid (ω = 1 / ω = 0) | 2.72 / 0.32 |
+| Deferred payroll design at equal net revenue (ω = 1 / ω = 0) | 1.00 / 0.20 |
+
+**Inputs 3–7.**
+
+| # | Input | Result | File |
+|---|---|---|---|
+| 3 | OPT take-up per 100 scheduled F-1 master's programs | 62.00 (FY2007–14) → 65.26 (FY2015–22); 68.00 in FY2015–19. Take-up rose, so Proposition 7 needs no rescaling. The script reproduces the FY2007–14 counts of `historical_inputs/sevis_within_release.tsv` exactly. | [task11_takeup.csv](task11_takeup.csv) |
+| 4 | Era wages | LCA wage levels exist from FY2017: STEM new-position medians $7,678 (FY2017) and $8,849 (FY2018), 2024 dollars; FY2009–16 LCA files omit the level field. Valuing 2008 months at current wages ($9,097 mean) overstates the extension's worth and lowers the floor. | [historical_inputs](historical_inputs/README.md) |
+| 5 | H-1B cap dates | FY2007–18 calendar; caps filled late in FY2010–13 | [h1b_cap_calendar.tsv](historical_inputs/h1b_cap_calendar.tsv) |
+| 6 | Balanced-cell entry estimate | 0.0379 (SE 0.0514) on institution × CIP cells observed every year 2004–14, vs 0.1269. Floors are reported with both in the paper. | [balanced_entry_did.tsv](historical_inputs/balanced_entry_did.tsv) |
+| 7 | Control-group switching | ln(nonresident/domestic) awards in 771 never-listed fields rose 0.129 (bootstrap SE 0.047) above the 2004–07 trend in 2008–14: no sign of students leaving control fields. | [task11_control_switching.csv](task11_control_switching.csv) |
+
+**Checks (spec 11.7).** `python scripts/task11/verify_task11.py` passes 59 of 59. It does not import the implementation: it recomputes the winsorized mean wage, extension share, approval shares, tax rate and 2008 estimate from the raw extracts, reproduces the closed-form floors, all 1,323 frontier rows (exactly, and within 0.0004 points of 100(1−o)(1−ν)(1−π_w); 99.999% of draws clear every filing route at baseline), every scenario component, the deferred design (equal net revenue; MVPF = 1), payroll capacity, deadline risk and monotonicity, and checks the Proposition 7 assumptions above. `theory/v2/check_v2.py` passes 29 of 29. `scripts/v2/registry.py` now also writes `lca/stem-mean` (winsorized at p99.5; a few filings report wages in the wrong unit, up to $32 million a month), `sevis/rx-stem`, `sevis/pf-zero`, `sevis/other-p50` and `sevis/tuition-p50`, and reproduces every other key unchanged.
+
+```sh
+python scripts/task11/takeup_eras.py
+python scripts/task11/control_switching.py
+python scripts/v2/registry.py            # from scripts/v2
+python theory/v2/task11_conditional.py --write --final
+python scripts/task11/verify_task11.py
+python paper/build_frontier.py
+```

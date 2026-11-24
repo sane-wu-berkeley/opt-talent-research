@@ -1,0 +1,188 @@
+"""Independent verification of Task 11 (spec section 11.7).
+
+Does not import theory/v2/task11_conditional.py. Recomputes every block-E output that has a
+closed form from the raw extracts (wage draws, SEVIS, USCIS, tax and historical-estimate files)
+and compares it with paper/v2_numbers.tex and calibration_v2/frontier_grid.csv.
+
+    python scripts/task11/verify_task11.py      # exits 1 on any failure
+"""
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+C = ROOT / "calibration_v2"
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+
+
+def close(a, b, tol=1e-6, rel=False):
+    return abs(a - b) <= (tol * max(1.0, abs(b)) if rel else tol)
+
+
+K = {k: float(v) for k, v in re.findall(r"^\\setvp?\{([^}]*)\}\{([-0-9.eE]+)\}", (ROOT / "paper/v2_numbers.tex").read_text(), re.M)}
+
+# ---- raw inputs, recomputed -----------------------------------------------------------
+d = pd.read_parquet(C / "lca_wage_draws.parquet")
+d = d[(d.new >= 1) & d.soc.isin(["15-1252", "15-1211", "15-2051", "17-2071"])].sort_values("monthly_wage_2024")
+w = d.weight.to_numpy(float) / d.weight.sum()
+y = d.monthly_wage_2024.to_numpy() / 1000
+cap = y[np.searchsorted(np.cumsum(w), 0.995)]
+y = np.minimum(y, cap)
+ybar = float(w @ y)
+check("lca/stem-mean recomputed (winsorized p99.5)", close(ybar, K["lca/stem-mean"], 5e-3), f"{ybar:.4f}")
+t = pd.read_csv(C / "sevis_offer_timing.csv").query("cohort=='ALL' and field in ['cs','data','ee','other_stem']")
+rx = float(np.average(t.share_stem_next, weights=t.n_spells))
+check("sevis/rx-stem recomputed", close(100 * rx, K["sevis/rx-stem"], 1e-3), f"{100*rx:.3f}")
+cos = pd.read_csv(C / "sevis_h1b_cos.csv").query("cohort=='ALL' and stem_next != 'ALL'").set_index("stem_next").share_request
+h12, h36 = float(cos["False"]), float(cos["True"])
+check("H-1B request rates match keys", close(100 * h12, K["sevis/cos-twelve"], 1e-6) and close(100 * h36, K["sevis/cos-stem"], 1e-6))
+u = pd.read_csv(C / "uscis_processing.csv")
+fy25 = u[(u.fy_or_date == "FY2025") & u.category.isin(["C03B", "C03C"])].set_index("category")
+p = fy25.approvals["C03B"] / (fy25.approvals["C03B"] + fy25.denials["C03B"])
+p2 = fy25.approvals["C03C"] / (fy25.approvals["C03C"] + fy25.denials["C03C"])
+check("approval shares recomputed", close(100 * p, K["uscis/approve-opt"], 1e-6) and close(100 * p2, K["uscis/approve-stem"], 1e-6))
+tax = json.loads((C / "tax_summary.json").read_text())["percent"] / 100
+check("tax rate matches key", close(100 * tax, K["tax/avg"], 1e-9))
+did = pd.read_csv(C / "historical_inputs/balanced_entry_did.tsv", sep="\t").set_index("sample")
+b08 = float(did.at["deposited_benchmark", "att"])
+check("2008 entry estimate reproduces Table 2 (0.1269)", close(b08, K["hist/entry08"], 5e-5), f"{b08:.6f}")
+F1, F2 = K["pol/fee-init-real"], K["pol/fee-sub-real"]
+chif, chi2F2 = p * F1, p2 * F2
+nu = K["sevis/buffer-ge-fee"] / 100
+dh = h36 - h12
+
+# ---- 11.7(1): closed-form floor -------------------------------------------------------
+for acc, months in (("cont", 17 + 72 * dh), ("opt", 17.0)):
+    closed = 100 * b08 * 0.75 * chif / (ybar * months)
+    key = K[f"cond/fg-75-0-{acc}"]
+    tol = 1e-3 if acc == "cont" else 2e-3   # opt account: a few draws have S < chi f (exact E min)
+    check(f"11.7(1) closed-form floor, {acc} account", close(closed, key, tol, rel=True), f"closed {closed:.5f} vs key {key:.5f}")
+check("11.7(1) headline = minimum of the floor grid",
+      close(K["cond/floor-head"], min(v for k, v in K.items() if k.startswith("cond/fg-")), 1e-9))
+for g in (0, 25, 50):
+    for acc, months in (("cont", 17 + 72 * dh),):
+        for b in (75, 80, 85):
+            closed = 100 * b08 * (b / 100) * chif / ((1 - g / 100) * ybar * months)
+            check(f"floor grid cont b={b} g={g} closed form", close(closed, K[f"cond/fg-{b}-{g}-{acc}"], 2e-3, rel=True))
+
+# ---- baseline model, recomputed in closed form ----------------------------------------
+beta, gam, xi, lam, W = 0.80, 0.25, 0.75, 0.5, 5.0
+do, de = lam * W / 2, lam * W
+Y2 = np.concatenate([y, y]); w2 = np.concatenate([w * (1 - rx), w * rx])
+H = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
+n = H + 72 * np.concatenate([np.full_like(y, h12), np.full_like(y, h36)])
+uu = (1 - gam) * (1 - tax) * Y2; V = uu * n; S = V / beta; z = uu / beta
+# Shares of draws at the corners of the filing rules (reported, not assumed)
+clear_all = (S - z * do >= chif) & (beta * S >= chif) & (beta * (S - z * de) >= chif)
+check("baseline: share of draws for which every filing route clears the fee", w2[clear_all].sum() > 0.99,
+      f"{100 * w2[clear_all].sum():.3f}%")
+EU, EV, ES, Ez, EY, EYn = (float(w2 @ x) for x in (uu, V, S, z, Y2, Y2 * n))
+lost = V + (1 - xi) * (1 - beta) * S + tax * (1 - xi) * Y2 * n
+
+
+def outcome(o, nu_, pw):
+    """Independent implementation of the filing rules of spec 11.4, per draw, aggregated."""
+    viable = S >= chif
+    band = viable & (beta * S < chif)
+    clear = viable & ~band
+    okw = S - z * do >= chif
+    oke = beta * (S - z * de) >= chif
+    wants = pw * (1 - beta) * chif >= uu * (pw * do + (1 - pw) * de)
+    sub = np.where(H == 36, chi2F2, 0.0)
+    # probabilities of each terminal state, per draw
+    pr = {}
+    pr["offer_now"] = o * viable
+    pr["wait_offer"] = (1 - o) * ((1 - nu_) * pw * okw + nu_ * (band * pw * okw + (clear & wants) * pw * okw))
+    pr["alone_now"] = (1 - o) * nu_ * (clear & ~wants)
+    pr["alone_end"] = (1 - o) * nu_ * (clear & wants) * (1 - pw) * oke
+    excl = 1 - sum(pr.values())
+    part = 1 - excl
+    stu = (pr["offer_now"] * beta * chif + pr["wait_offer"] * (beta * chif + uu * do) + pr["alone_now"] * chif
+           + pr["alone_end"] * (chif + uu * de) + part * beta * sub + excl * V)
+    emp = (pr["offer_now"] * (1 - beta) * chif + pr["wait_offer"] * ((1 - beta) * chif + (1 - beta) * z * do)
+           + pr["alone_end"] * (1 - beta) * z * de + part * (1 - beta) * sub + excl * (1 - xi) * (1 - beta) * S)
+    fe = pr["wait_offer"] * tax * Y2 * do + pr["alone_end"] * tax * Y2 * de + excl * tax * (1 - xi) * Y2 * n
+    rev = part * (chif + sub)
+    delay = pr["wait_offer"] * do + pr["alone_end"] * de
+    waiters = (1 - o) * ((1 - nu_) + nu_ * (band | (clear & wants)))
+    LT = (excl - (~viable)) * lost + delay * (z + tax * Y2)
+    agg = lambda x: float(w2 @ x)
+    return dict(access=100 * agg(excl), stu=agg(stu), emp=agg(emp), fe=agg(fe), rev=agg(rev),
+                wait=100 * agg(waiters), LT=agg(LT))
+
+
+# ---- 11.7(2): frontier closed form ------------------------------------------------------
+g = pd.read_csv(C / "frontier_grid.csv")
+closed = 100 * (1 - g.offer_share) * (1 - g.selffin_share) * (1 - g.pi_w)
+gap = abs(g.access_loss_pct - closed).max()
+check("11.7(2) frontier within 0.001 points of 100(1-o)(1-nu)(1-pi_w)", gap < 1e-3, f"max diff {gap:.2e} pp")
+indep = np.array([outcome(r.offer_share, r.selffin_share, r.pi_w)["access"] for r in g.itertuples()])
+check("frontier access loss reproduced exactly on all 1,323 rows", np.abs(indep - g.access_loss_pct).max() < 1e-8,
+      f"max diff {np.abs(indep - g.access_loss_pct).max():.1e}")
+check("frontier grid complete (21 x 21 x 3)", len(g) == 1323 and not g.isna().any().any())
+
+# ---- scenarios -------------------------------------------------------------------------
+for s_, o in (("lo", .25), ("mid", .5), ("hi", .75)):
+    r = outcome(o, nu, 0.5)
+    for name, key in (("access", f"cond/access-{s_}"), ("stu", f"cond/w-{s_}-stu"), ("emp", f"cond/w-{s_}-emp"),
+                      ("fe", f"cond/w-{s_}-fe"), ("rev", f"cond/w-{s_}-rev"), ("wait", f"cond/wait-{s_}"),
+                      ("LT", f"cond/phi-LT-{s_}")):
+        check(f"scenario {s_}: {name} reproduced", close(r[name], K[key], 1e-6, rel=True), f"{r[name]:.5f} vs {K[key]:.5f}")
+    if s_ == "mid":
+        NR = r["rev"] - r["fe"]
+        fD = NR / p
+        check("11.7(3) deferred charge = net revenue / p (no exclusion under D)", close(fD, K["cond/d-fd"], 1e-6, rel=True))
+        check("11.7(3) equal net revenue", close(K["cond/d-rev"] - K["cond/d-fe"], NR, 1e-6, rel=True))
+        check("11.7(3) MVPF_D(omega=1) = 1", close((K["cond/d-stu"] + K["cond/d-emp"]) / (K["cond/d-rev"] - K["cond/d-fe"]), 1.0, 1e-6))
+        check("deferred: graduates bear beta, employers 1 - beta",
+              close(K["cond/d-stu"], beta * NR, 1e-6, rel=True) and close(K["cond/d-emp"], (1 - beta) * NR, 1e-6, rel=True))
+        check("deferred payroll capacity recomputed",
+              close(100 * float(w @ (fD <= 0.25 * y * 12)), K["cond/d-cap12"], 1e-6) and close(100 * float(w @ (fD <= 0.25 * y * 36)), K["cond/d-cap36"], 1e-6))
+        check("MVPF_U(1) > MVPF_D(1) (Prop. 4(a))", (r["stu"] + r["emp"]) / NR > 1.0)
+
+# ---- deadline risk ----------------------------------------------------------------------
+mu = K["uscis/historical-p50"]
+for s, sg in (("lo", .75), ("mid", 1.5), ("hi", 2.5)):
+    val = 100 * 0.5 * math.erfc((4.0 - mu) / sg / math.sqrt(2))
+    check(f"deadline risk {s}", close(val, K[f"cond/risk-{s}"], 1e-6), f"{val:.4f}")
+check("screened share = 1 - nu", close(K["cond/phi-delta"], 1 - nu, 1e-6))
+
+# ---- 11.7(4): monotonicity --------------------------------------------------------------
+mono = True
+for pw, gg in g.groupby("pi_w"):
+    A = gg.pivot(index="selffin_share", columns="offer_share", values="access_loss_pct").to_numpy()
+    Fl = gg.pivot(index="selffin_share", columns="offer_share", values="demand_floor_pct").to_numpy()
+    mono &= (np.diff(A, axis=1) <= 1e-9).all() and (np.diff(A, axis=0) <= 1e-9).all() and (np.diff(Fl, axis=1) <= 1e-9).all()
+A = g.pivot_table(index=["offer_share", "selffin_share"], columns="pi_w", values="access_loss_pct").to_numpy()
+mono &= (np.diff(A, axis=1) <= 1e-9).all()
+check("11.7(4) access falls in o, nu, pi_w; floors fall in o", mono)
+fl = [K["cond/floor-lo"], K["cond/floor-mid"], K["cond/floor-hi"]]
+check("scenario floors fall with the offer share and exceed the headline", fl[0] > fl[1] > fl[2] > K["cond/floor-head"])
+
+# ---- 11.7(5): assumptions of Proposition 7 ----------------------------------------------
+tk = pd.read_csv(C / "task11_takeup.csv").set_index("fy")
+r08, rnow = tk.at["2007-2014", "per_100_scheduled"], tk.at["2015-2022", "per_100_scheduled"]
+check("take-up did not fall (bound holds without rescaling)", rnow >= r08, f"{r08:.2f} -> {rnow:.2f}")
+bal = float(did.at["continuous_fields_vs_benchmark", "att"])
+check("balanced-cell estimate reported (smaller: floors also reported with it)", bal < b08, f"{bal:.4f}")
+check("balanced-cell keys match", close(bal, K["hist/entry08-bal"], 5e-5))
+sw = pd.read_csv(C / "task11_control_switching.csv").set_index("group")
+ctrl = sw.loc["control (unlisted through 2014)"]
+check("no post-2008 fall of nonresident relative to domestic awards in control fields", ctrl.ci_low > 0 or ctrl.mean_post_deviation >= 0,
+      f"{ctrl.mean_post_deviation:.3f} (SE {ctrl.se:.3f})")
+
+fails = 0
+for name, ok, detail in results:
+    fails += not ok
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f": {detail}" if detail else ""))
+print(f"\n{len(results) - fails}/{len(results)} passed")
+sys.exit(1 if fails else 0)

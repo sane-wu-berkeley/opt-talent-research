@@ -46,6 +46,17 @@ def update():
     for col in ["p25", "p50", "p75"]:
         values["sevis/buffer-" + col] = (buffer[col] / 1000, 2)
     values["sevis/buffer-ge-fee"] = (buffer.share_buffer_ge_65 * 100, 2)
+    # Task 11 inputs: I-20 detail, STEM extension use, winsorized mean STEM wage
+    values["sevis/pf-zero"] = (100 * buffer.share_PF_zero, 0)
+    values["sevis/other-p50"] = (buffer.median_otherfund / 1000, 1)
+    values["sevis/tuition-p50"] = (buffer.median_tuition / 1000, 1)
+    stem_t = read("sevis_offer_timing").query(
+        "cohort == 'ALL' and field in ['cs', 'data', 'ee', 'other_stem']"
+    )
+    values["sevis/rx-stem"] = (
+        100 * np.average(stem_t.share_stem_next, weights=stem_t.n_spells),
+        1,
+    )
     cpt = read("sevis_cpt_trend").sort_values("fy").iloc[-1]
     values["sevis/cpt-schools"] = (cpt.flag_identified, 0)
     values["sevis/cpt-students"] = (100 * cpt.students_at_flag / cpt.n, 2)
@@ -59,6 +70,14 @@ def update():
         for i, col in [(1, "p25"), (2, "p50"), (3, "p75")]:
             if group == "stem" or col == "p50":
                 values[f"lca/{group}-{col}"] = (qs[i], 2)
+    stem = draws[draws.soc.isin(SOC[:4])].sort_values("monthly_wage_2024")
+    cum = stem.weight.cumsum().to_numpy() / stem.weight.sum()
+    cap = stem.monthly_wage_2024.to_numpy()[np.searchsorted(cum, 0.995)]
+    # A few filings report wages in the wrong unit (up to $32M a month); winsorize at p99.5.
+    values["lca/stem-mean"] = (
+        np.average(stem.monthly_wage_2024.clip(upper=cap), weights=stem.weight) / 1000,
+        2,
+    )
     fe = read("ipeds_tuition_elasticity").set_index("spec")
     for key, spec in [
         ("fe", "enrollment_FE"),
