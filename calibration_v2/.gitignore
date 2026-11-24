@@ -33,6 +33,8 @@
 !/frictions/p1_pretrend_tests.csv
 !/frictions/p2_liquidity_delay.csv
 !/frictions/p2_first_stage.csv
+!/frictions/rr_sensitivity.csv
+!/frictions/rr_summary.csv
 !/frictions/fx_delay.csv
 !/frictions/fx_citizen_currency_map.csv
 !/frictions/bench_opendoors_graduate_funding.csv

@@ -284,6 +284,7 @@ check("B4 wage scale = 6.25 / LCA median", close(sc, K["cond/x-w75-scale"], 1e-6
 defl = K["pol/fee-init-real"] / K["pol/fee-init-nom"]
 var = {"base": build(y, 0.0), "opt": build(y, 0.0, "opt"), "upper": build(y, 0.0, "upper"), "w75": build(y * sc, 0.0),
        "h100": build(y, 100 * defl), "h103": build(y, 103.265 * defl)}
+_sel = sel; sel = np.ones_like(sel); var["nosel"] = build(y, 0.0); sel = _sel   # cap-exempt bound
 r0 = outcome_x(var["base"], .5, nu, .5)
 check("sensitivity base row reproduces the mid scenario", close(r0["access"], K["cond/access-mid"], 1e-6, rel=True)
       and close((r0["stu"] + r0["emp"]) / (r0["rev"] - r0["fe"]), (K["cond/w-mid-stu"] + K["cond/w-mid-emp"]) /
@@ -298,6 +299,10 @@ for tag, A in var.items():
         key = K[f"cond/x-{tag}-{name}"]
         check(f"B4-B5 {tag}: {name} reproduced", close(val, key, max(digits_tol, 1e-6), rel=True) or abs(val - key) < 1e-6,
               f"{val:.6f} vs {key:.6f}")
+check("floor ratio = headline floor / (100 x 2008 estimate)",
+      close(K["cond/floor-ratio"], K["cond/floor-head"] / (100 * b08), 1e-4, rel=True))
+check("cap-exempt bound lies between the baseline and upper continuation (MVPF)",
+      K["cond/x-base-mvpf"] <= K["cond/x-nosel-mvpf"] <= K["cond/x-upper-mvpf"])
 check("OPT-only account: price exclusion and hold-up both bite", K["cond/x-opt-price"] > 1 and K["cond/x-opt-holdup"] > 0.05)
 check("upper account reproduces the earlier six-year valuation (MVPF in the sensitivity table)",
       close(K["cond/x-upper-mvpf"], K["cond/mvpf-mid-upper"], 1e-4, rel=True) and close(K["cond/x-opt-mvpf"], K["cond/mvpf-mid-opt"], 1e-4, rel=True))

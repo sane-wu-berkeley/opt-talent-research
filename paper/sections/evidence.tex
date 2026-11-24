@@ -107,8 +107,14 @@ nonresident share of an institution's master's awards by \V{inst/share14} (SE
 2004--19; at mean exposure the effect is \V{inst/share14-atmean}. Restricting to institutions
 with at least ten nonresident awards before 2008 gives \V{inst/share14-10} (SE
 \V{inst/share14-10-se}) and \V{inst/share19-10} (SE \V{inst/share19-10-se}). The share has
-flat pre-trends: the joint test of the 2004--06 coefficients gives $p=\V{inst/pre-p-share}$
-for all institutions and $p=\V{inst/pre-p-share10}$ for the larger ones.
+flat pre-trends by a conventional test: the joint test of the 2004--06 coefficients gives $p=\V{inst/pre-p-share}$
+for all institutions and $p=\V{inst/pre-p-share10}$ for the larger ones. Passing such a test
+is weak evidence of parallel trends. In a sensitivity analysis in the manner of
+\citet{rambachan2023more}, the average share effect over 2008--14, \V{rr/inst-avg}, stays
+significant only if post-period departures from parallel trends are smaller than
+\V{rr/inst-rm-brk} times the largest pre-period change, and extending a linear pre-trend gives a
+95 percent set of $[\V{rr/inst-sd0-lo},\V{rr/inst-sd0-hi}]$ (Appendix~\ref{app:rr}). The share
+response is therefore robust to only small violations of parallel trends.
 
 Counts rise but fail the same test. Over 2004--19, nonresident awards at fully exposed
 institutions rose by \V{inst/asinh19} (SE \V{inst/asinh19-se}) in asinh and \V{inst/ppml19}
@@ -204,9 +210,15 @@ crosswalks. \textit{Source:} Author's calculations from \citet{icpsr}.
 
 Table~\ref{tab:timing} reports the pooled group--time estimates. Fixing the merge alone cuts the
 domestic coefficient by more than half, from 0.144 to 0.063. Fixing both errors lowers it to 0.051
-(SE 0.031) under the historical lists, with a 95 percent interval of $[-0.009,0.111]$ that excludes
-the deposited-code estimate, and raises the nonresident coefficient from 0.135 to 0.167 (SE 0.041),
-or 0.168 when the workbooks are read literally. The two corrected codings differ by less than
+(SE 0.031) under the historical lists, with a 95 percent interval of $[-0.009,0.111]$, and moves
+the nonresident coefficient from 0.135 to 0.167 (SE 0.041), or 0.168 when the workbooks are read
+literally. The two codings use the same counts, so their estimates are correlated
+(\V{coding/both-dom-corr} for the domestic outcome). A paired bootstrap over fields, which
+accounts for that correlation, puts the change in the domestic coefficient at
+$-\Vabs{coding/both-dom}$ (SE \V{coding/both-dom-se}, $p=\V{coding/both-dom-p}$) when both errors
+are fixed and $-\Vabs{coding/merge-dom}$ (SE \V{coding/merge-dom-se}) for the merge alone; the
+change in the nonresident coefficient, \V{coding/both-nr} (SE \V{coding/both-nr-se}), is not
+significant. The two corrected codings differ by less than
 0.001 on every outcome, so the error lies in converting designation lists into treatment
 histories, not in the counts or the estimator.\footnote{The replication package includes the
 field-level first-eligibility years as coded and under each correction, the scripts that

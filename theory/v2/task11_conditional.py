@@ -368,6 +368,8 @@ def main():
     # 95 percent interval: the floor is linear in the 2008 estimate
     keys["cond/floor-head-lo"] = (head_val * K["hist/entry08-lo"] / b08, 2)
     keys["cond/floor-head-hi"] = (head_val * K["hist/entry08-hi"] / b08, 2)
+    # Proposition 7 delivers a ratio: floor = ratio x historical log-entry response
+    keys["cond/floor-ratio"] = (head_val / (100 * b08), 3)
     # B2: unrationed (constant-cost) limit with the fee absorbed by the school. The entry
     # surcharge moves log enrollment by (1-Lambda) chi f / m against (1-Lambda) dV / m in 2008,
     # so Lambda and m cancel; the full expected fee replaces beta*min(S, chi f).
@@ -435,8 +437,10 @@ def main():
             variants = {"base": (y, 0.0, "cont"), "opt": (y, 0.0, "opt"), "upper": (y, 0.0, "upper"),
                         "w75": (y * scale, 0.0, "cont")}
             variants.update({tag: (y, c * defl, "cont") for tag, c in H1B_CHARGES.items()})
+            variants["nosel"] = (y, 0.0, "cont")   # every request cap-exempt: no weighted lottery
             for tag, (yy, ch, acc) in variants.items():
-                m = MM(yy, **{**BASE, "account": acc}, h1b_charge=ch)
+                sv = np.ones_like(y) if tag == "nosel" else sel
+                m = Model(K, yy, wt, rx, sel=sv, **{**BASE, "account": acc}, h1b_charge=ch)
                 q = m.evaluate(o, nu_ref, PI_W)
                 nr = q["rev"] - q["fe"]
                 keys[f"cond/x-{tag}-access"] = (100 * q["ex"], 1)

@@ -25,8 +25,8 @@ the full range of the shares the records cannot reveal.
 Parameter & Symbol & Role & Source or values \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Not identified by public records; reported over their range}}\\
-Offer share at recommendation & $o$ & full range & $[0,1]$; benchmarks bracket $[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$; scenarios at 25, 50, 75 percent\\
-Self-financing share without an offer & $\nu$ & full range & $[0,1]$; benchmarks bracket $[\Vdataexpr{\Vraw{sevis/buffer-ge-fee}/100}{3},\Vdataexpr{\Vraw{bench/nu-hi}/100}{2}]$; I-20 reference \V{sevis/buffer-ge-fee} percent\\
+Offer share at recommendation & $o$ & full range & $[0,1]$; illustrative bracket $[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$; scenarios at 25, 50, 75 percent\\
+Self-financing share without an offer & $\nu$ & full range & $[0,1]$; illustrative bracket $[\Vdataexpr{\Vraw{sevis/buffer-ge-fee}/100}{3},\Vdataexpr{\Vraw{bench/nu-hi}/100}{2}]$; I-20 reference \V{sevis/buffer-ge-fee} percent\\
 Offer arrival during the wait & $\pi_w$ & grid & $\{0.25,0.5,0.75\}$\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Measured}}\\
 Entry wage, levels I--II & $Y_i$ & measured & LCA filings, FY2023--25 \citep{lca2025}; NSCG check \citep{nscg2023}\\
@@ -142,7 +142,8 @@ post-graduation employment rate, \V{bench/intl-emp} percent against \V{bench/dom
 domestic graduates, scales that to about
 \Vdataexpr{\Vraw{bench/nace-offer}*\Vraw{bench/intl-emp}/\Vraw{bench/dom-emp}}{0} percent
 \citep{interstride2025}. I therefore treat $o\in[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},
-\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$ as the bracket the evidence supports, shade it in
+\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$ as an illustrative scenario bracket, not an
+identified or statistical bound, shade it in
 Figure~\ref{fig:frontier}, and keep the scenarios at 0.25, 0.50 and 0.75; the low scenario lies
 just below the bracket. For the self-financing share, the documented buffer is a floor on
 paperwork, and family funding during study is a ceiling on what families could contribute:
@@ -153,7 +154,8 @@ rates around \V{bench/prodigy-apr} to \V{bench/mpower-apr} percent and lend agai
 for tuition and living costs, not for a fee due after the program ends
 \citep{mpower2026,prodigy2026}. The bracket for $\nu$,
 $[\Vdataexpr{\Vraw{sevis/buffer-ge-fee}/100}{3},\Vdataexpr{\Vraw{bench/nu-hi}/100}{2}]$, is
-wide, which is why the results are reported over all of it.
+wide and, like the bracket for $o$, illustrative rather than identified, which is why the
+results are reported over all of it.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}
@@ -189,7 +191,11 @@ The wage input uses four STEM occupations at H-1B prevailing-wage levels I and I
 filing contributes its offered wage floor, weighted by positions. The new-employment STEM
 median is \$\V{lca/stem-p50} thousand per month and the mean \$\V{lca/stem-mean} thousand,
 below the earlier PERM median of \$\V{lca/perm-p50} thousand. Both series concern sponsoring
-employers. With an outside option of $\gamma Y_i$ and Nash bargaining over a flow surplus
+employers. LCA filings describe jobs whose employers chose to sponsor an H-1B petition, a
+selected group: graduates who never reach a sponsoring employer, and OPT jobs that end without a
+petition, are absent, and if those jobs pay less, the wage input overstates the value of OPT
+employment for the marginal graduate. The NSCG row of Table~\ref{tab:sens-wage} shows the
+effect of a lower wage. With an outside option of $\gamma Y_i$ and Nash bargaining over a flow surplus
 $z_i$, the wage is $Y_i=\gamma Y_i+\beta z_i$. The graduate therefore gains $(1-\gamma)Y_i$
 per month of work, after tax at baseline, and $z_i=(1-\gamma)Y_i/\beta$.
 
@@ -216,10 +222,14 @@ the start of OPT, worth \V{cond/c-disc12} undiscounted months after a 12-month w
 \end{equation}
 averages \V{cond/c-months-cont} months per prospective user,
 \Vdataexpr{100*\Vraw{cond/c-ratio}}{0} percent of the \V{cond/c-months-upper} months that six
-undiscounted years per request would give. That upper value enters the demand floor, where a
+undiscounted years per request would give. That upper value enters the demand bound, where a
 larger value is conservative; the OPT window alone is the lower bound. The rates still reflect
 the generally higher selection probabilities the earlier cohorts faced, so even the baseline is
-generous to continuation. Months of OPT itself are not discounted. Income tax at LCA wages
+generous to continuation. The SEVIS records do not say whether the petitioning employer is
+cap-exempt; universities and affiliated nonprofits petition outside the lottery, so applying the
+weighted-lottery ratio to every request understates their continuation. I report the opposite
+extreme, every request cap-exempt, as a sensitivity (Table~\ref{tab:sens-wage}). Months of OPT
+itself are not discounted. Income tax at LCA wages
 averages \V{tax/avg} percent. The issuance probability is the FY2025 approval share,
 \V{uscis/approve-opt} percent, and the fee is refunded in full when no authorization issues,
 so the expected retained initial fee is $\chi f=\$\Vdataexpr{\ChiF}{1}$ thousand.

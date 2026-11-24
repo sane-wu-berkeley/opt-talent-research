@@ -2,6 +2,17 @@
 
 import hashlib
 
+
+def _file_digest(f, algo):
+    """hashlib.file_digest (Python 3.11+) with a fallback for older interpreters."""
+    if hasattr(hashlib, "file_digest"):
+        return hashlib.file_digest(f, algo)
+    h = hashlib.new(algo)
+    for chunk in iter(lambda: f.read(1 << 20), b""):
+        h.update(chunk)
+    return h
+
+
 import numpy as np
 import pandas as pd
 from dol_files import OUT, ROOT
@@ -30,7 +41,7 @@ def record_sources():
                 [
                     path.relative_to(ROOT),
                     path.stat().st_size,
-                    hashlib.file_digest(source, "sha256").hexdigest(),
+                    _file_digest(source, "sha256").hexdigest(),
                 ]
             )
     pd.DataFrame(entries, columns=["input", "bytes", "sha256"]).to_csv(

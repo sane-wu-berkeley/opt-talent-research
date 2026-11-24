@@ -1,0 +1,4 @@
+series,avg_post,ci,RM_breakdown,RM0_ci,SD_breakdown,SD0_ci,RM1_ci
+institution: log nonresident share,0.2559271882804056,"[0.075, 0.437]",0.1,"[0.078, 0.440]",0.0,"[-0.195, 0.613]","[-1.170, 1.649]"
+field 2008 cohort: asinh nonresident awards,0.1121490848381247,"[-0.020, 0.245]",0.0,"[-0.020, 0.245]",0.0,"[-0.140, 0.364]","[-0.701, 0.896]"
+field 2008 cohort: log nonresident awards (positive fields),0.14219306846587942,"[0.026, 0.259]",0.1,"[0.025, 0.258]",0.0,"[-0.015, 0.442]","[-0.586, 0.853]"

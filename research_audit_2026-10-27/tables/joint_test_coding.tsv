@@ -1,0 +1,16 @@
+coding	outcome	att	se	corr	lo	hi	p_boot	z
+coded	asin_nra_t	0.13505	0.038379	NA	NA	NA	NA	NA
+coded	asin_domestic_t	0.14436	0.0272699	NA	NA	NA	NA	NA
+coded	asin_total_t	0.148716	0.0265361	NA	NA	NA	NA	NA
+fix_update_merge	asin_nra_t	0.127735	0.04212	NA	NA	NA	NA	NA
+fix_update_merge	asin_domestic_t	0.0627181	0.0314232	NA	NA	NA	NA	NA
+fix_update_merge	asin_total_t	0.0703058	0.0310314	NA	NA	NA	NA	NA
+fix_both	asin_nra_t	0.167511	0.0396317	NA	NA	NA	NA	NA
+fix_both	asin_domestic_t	0.0513194	0.0311973	NA	NA	NA	NA	NA
+fix_both	asin_total_t	0.0607911	0.0306419	NA	NA	NA	NA	NA
+fix_update_merge minus coded	asin_nra_t	-0.00731479	0.0357657	0.608669	-0.0774156	0.062786	0.834835	-0.20452
+fix_update_merge minus coded	asin_domestic_t	-0.0816419	0.0256375	0.626546	-0.131891	-0.0313925	0.00500501	-3.18448
+fix_update_merge minus coded	asin_total_t	-0.0784103	0.0241878	0.657029	-0.125818	-0.0310023	0.003003	-3.24173
+fix_both minus coded	asin_nra_t	0.032461	0.040119	0.47142	-0.0461722	0.111094	0.398398	0.809119
+fix_both minus coded	asin_domestic_t	-0.0930407	0.0289331	0.51707	-0.14975	-0.0363318	0.004004	-3.21571
+fix_both minus coded	asin_total_t	-0.087925	0.0277935	0.535353	-0.1424	-0.0334497	0.00500501	-3.16351

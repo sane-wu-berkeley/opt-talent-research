@@ -104,6 +104,38 @@ for k, v, d in [("o-lo", 30, 0), ("o-hi", 75, 0), ("nu-hi", 60, 0), ("sed-tv", 7
                 ("mpower-apr", 15.57, 2), ("prodigy-apr", 13.1, 1), ("nscg-all", 75, 0), ("nscg-se", 110, 0),
                 ("nscg-eng", 107, 0), ("nscg-cm", 130, 0), ("nscg-cit-all", 60, 0)]:
     put(f"bench/{k}", v, d)
+# Proposition 7: alternative estimands of the historical entry response (entry_estimands.py)
+ee = pd.read_csv(ROOT / "calibration_v2/historical_inputs/entry_estimands.tsv", sep="\t")
+for tag, est in [("asinh", "asinh, all fields"), ("asinhpos", "asinh, positive fields"), ("log", "log, positive fields"),
+                 ("ppml", "PPML, all fields")]:
+    for ctag, coh in [("08", "2008 cohort"), ("pool", "pooled 2008-12")]:
+        x = ee[(ee.estimand == est) & (ee.cohorts == coh)].iloc[0]
+        for f in ("att", "se", "lo", "hi"):
+            put(f"hist/est-{tag}-{ctag}-{f}", x[f], 3)
+        put(f"hist/est-{tag}-{ctag}-treated", x.treated, 0); put(f"hist/est-{tag}-{ctag}-controls", x.controls, 0)
+# joint inference on the deposited vs corrected coding (research_audit .../joint_test_coding.py)
+jt = pd.read_csv(ROOT / "research_audit_2026-10-27/tables/joint_test_coding.tsv", sep="\t")
+for ctag, cod in [("merge", "fix_update_merge minus coded"), ("both", "fix_both minus coded")]:
+    for otag, out in [("dom", "asin_domestic_t"), ("nr", "asin_nra_t"), ("tot", "asin_total_t")]:
+        x = jt[(jt.coding == cod) & (jt.outcome == out)].iloc[0]
+        put(f"coding/{ctag}-{otag}", x.att, 3); put(f"coding/{ctag}-{otag}-se", x.se, 3)
+        put(f"coding/{ctag}-{otag}-p", x.p_boot, 3); put(f"coding/{ctag}-{otag}-corr", x["corr"], 2)
+# Rambachan-Roth sensitivity (rr_sensitivity.py)
+rr = pd.read_csv(F / "rr_sensitivity.csv")
+for tag, ser in [("inst", "institution: log nonresident share"), ("fasinh", "field 2008 cohort: asinh nonresident awards"),
+                 ("flog", "field 2008 cohort: log nonresident awards (positive fields)")]:
+    g = rr[rr.series == ser]
+    b0 = g[g.restriction == "none"].iloc[0]
+    put(f"rr/{tag}-avg", b0.lb, 3); put(f"rr/{tag}-lo", b0.ci_lo, 3); put(f"rr/{tag}-hi", b0.ci_hi, 3)
+    put(f"rr/{tag}-chi2", b0.pre_wald_chi2_3, 2)
+    for kind in ("RM", "SD"):
+        k = g[g.restriction == kind]
+        brk = k[k.ci_lo <= 0].param.min()
+        put(f"rr/{tag}-{kind.lower()}-brk", brk, 2 if kind == "RM" else 4)
+    sd0 = g[(g.restriction == "SD") & (g.param == 0)].iloc[0]
+    put(f"rr/{tag}-sd0-lo", sd0.ci_lo, 3); put(f"rr/{tag}-sd0-hi", sd0.ci_hi, 3)
+    rm1 = g[(g.restriction == "RM") & (g.param == 1.0)].iloc[0]
+    put(f"rr/{tag}-rm1-lo", rm1.ci_lo, 3); put(f"rr/{tag}-rm1-hi", rm1.ci_hi, 3)
 block = ["% ---- block F: frictions phase (scripts/frictions/export_keys.py) -------------"]
 block += [rf"\setv{{{k}}}{{{v:.6f}}}{{{d}}}" for k, (v, d) in keys.items()]
 block += ["% ---- end block F ------------------------------------------------------------"]

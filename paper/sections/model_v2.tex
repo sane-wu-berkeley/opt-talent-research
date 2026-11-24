@@ -95,11 +95,20 @@ Compare the proposed schedule, \emph{pre-offer collection}, with a
 $\chi f$ from the match once an employer is identified and work begins.
 
 \begin{proposition}[Two missing parties]\label{prop:missing}
-For a graduate with $\Sbar_i\ge\chi f$:
+Let the parties be risk neutral, ignore discounting between recommendation and work, and let
+$\Sbar_i$ for a graduate without an offer already price the search that follows filing. For a
+graduate with $\Sbar_i\ge\chi f$:
 \begin{enumerate}
 \item[(a)] Post-offer collection never excludes her.
 \item[(b)] Pre-offer collection with an offer in hand excludes her if and only if
-$\min\{\ell_i,\beta\Sbar_i/\chi\}+\theta_i\Sbar_i<f$.
+\[
+\min\{\ell_i,\beta\Sbar_i/\chi\}+\theta_i\Sbar_i<f
+\qquad\text{or}\qquad
+[\beta+(1-\eta)(1-\beta)]\,\Sbar_i<\chi f .
+\]
+The second condition binds only if $\eta>0$ and $\kappa>0$: enforceable repayment relaxes the
+cash constraint, but it is a transfer between the parties and cannot make a match whose expected
+joint value, net of reneging, falls short of the expected fee worth financing.
 \item[(c)] Pre-offer collection without an offer excludes her if and only if
 \[
 \underbrace{\ell_i<f}_{\text{missing co-financier}}
@@ -109,9 +118,15 @@ $\min\{\ell_i,\beta\Sbar_i/\chi\}+\theta_i\Sbar_i<f$.
 \item[(d)] A graduate without an offer who participates bears the full expected
 charge $\chi f$. Under post-offer collection she bears $\beta\chi f$, and
 the employer bears $(1-\beta)\chi f$ through the bargained wage.
-\item[(e)] If the eventual employer could be bound before the fee is due, or
-repayment from the match were fully enforceable, and cash did not bind, the
-two schedules would produce the same participation and payoffs.
+\item[(e)] For a graduate with an offer, the two schedules produce the same participation and
+payoffs if there is no reneging ($\eta=0$), the advance, its repayment and the wage are
+bargained together before the fee is sunk, and $\ell_i+\theta_i\Sbar_i\ge f$; enforceable
+repayment ($\kappa$ large) is what makes the last condition hold for cash-short graduates. With
+$\eta>0$ the equivalence fails for $\chi f\le\Sbar_i<\chi f/[\beta+(1-\eta)(1-\beta)]$, because
+pre-offer collection charges matches that later dissolve and post-offer collection does not.
+For a graduate without an offer there is no counterparty: even with unlimited cash and fully
+enforceable repayment she bears $\chi f$ rather than $\beta\chi f$ and faces the hold-up
+condition of (c). Enforceable repayment restores equivalence only once the employer is identified.
 \end{enumerate}
 \end{proposition}
 
@@ -155,8 +170,9 @@ Consider the graduate's choice of filing date within the window.
 \begin{enumerate}
 \item[(a)] Without a fee, every graduate files at the earliest date.
 \item[(b)] With a fee and $\ell_i\ge f$, suppose filing alone at the end of the
-window would still be worthwhile. A graduate without an offer then waits if
-and only if
+window would still be worthwhile and that an arriving match satisfies both conditions of
+Proposition~\ref{prop:missing}(b) at $\Sbar^w_i$, so that the fee is shared as in (d) of that
+proposition. A graduate without an offer then waits if and only if
 \begin{equation}
 \pi_w(1-\beta)\chi f\ \ge\ \beta\,C^w_i .\label{eq:wait}
 \end{equation}
@@ -165,18 +181,25 @@ before paying. The right side is her share of the surplus lost to delay. If
 filing alone at the end would not be worthwhile, waiting is more attractive
 still.
 \item[(c)] With a fee and $\ell_i<f$, filing immediately is infeasible. She
-waits, and participates with probability $\pi_w$ if
-$\min\{\ell_i,\beta\Sbar^w_i/\chi\}+\theta_i\Sbar^w_i\ge f$.
-\item[(d)] Relative to a model with a fixed filing date, the fee's exclusion
-falls by $\pi_w$ times the mass of cash-short graduates without an offer.
-It is replaced by the delay cost $C^w_i$ for those who wait.
+waits. She participates with probability $\pi_w$ if the arriving match satisfies both
+conditions of Proposition~\ref{prop:missing}(b) at $\Sbar^w_i$, and with probability zero
+otherwise.
+\item[(d)] Relative to a model with a fixed filing date, waiting lowers the fee's exclusion of
+cash-short graduates without an offer by $\pi_w$ times the mass of those whose delayed match
+satisfies the conditions in (c), not by $\pi_w$ times all of them, and replaces their exclusion
+by the delay cost $C^w_i$. Among self-financing graduates waiting can raise exclusion: a
+graduate who waits under (b) and receives no offer is excluded if filing alone at the end is no
+longer worthwhile. Exclusion therefore need not fall as $\pi_w$ rises.
 \end{enumerate}
 \end{proposition}
 
 Part (a) rationalizes current behavior: graduates request OPT early because
 waiting costs time and, without a fee, gains nothing. Part (c) matters
 quantitatively: a model with a fixed filing date treats every cash-short
-graduate without an offer as excluded. With waiting, the fee
+graduate without an offer as excluded. The quantitative model treats an arriving offer as
+financed whenever the delayed match covers the expected fee, as it does for offer holders, so
+it applies (c) with the cash condition relaxed and overstates the rescue that waiting provides
+when repayment terms are unenforceable. With waiting, the fee
 operates partly as a tax on time. The size of that tax depends on how
 quickly offers arrive after graduation, which employment start dates alone cannot identify
 (Section~\ref{sec:calib-data}). The fee also gives a new incentive to
@@ -223,7 +246,8 @@ passes through a fraction $\Lambda^*_u$ of a change in student value and a
 fraction $1-\Lambda^*_u$ of a change in the school's cost.
 \item[(c)] \emph{Absorption.} Let $r_u$ be the share of enrollees who would
 request OPT if it were free, and $\Delta v_u$ the expected private loss of an
-enrollee when the fee is passed on. An unrationed program absorbs the fee
+enrollee when the fee is passed on. Comparing full absorption with full pass-through (partial
+absorption is not considered), an unrationed program absorbs the fee
 rather than passing it on if and only if
 \begin{equation}
 \Delta v_u\ >\ \chi F\,r_u .\label{eq:absorb}
@@ -238,12 +262,12 @@ remaining $\Lambda^*_u\chi Fr_u$ comes out of the margin and is due in cash at
 recommendation. It must be covered by the operating margin or by resources
 the school can commit, $B_u$; a program whose students would gain from
 absorption but whose margin and $B_u$ fall short passes the fee on.
-\item[(d)] \emph{A test of unrationed pricing.} Under (b), a change $dv$ in
-student value moves log enrollment by $(1-\Lambda^*_u)\,dv/m_u$. An observed
+\item[(d)] \emph{A test of unrationed pricing.} Under (b), a small change $dv$ in
+student value moves log enrollment by $(1-\Lambda^*_u)\,dv/m_u$. To first order, an observed
 entry response $\Delta\ln N$ therefore implies a value change of
 $m_u\Delta\ln N/(1-\Lambda^*_u)$, whatever the value of $s$.
 \item[(e)] \emph{Convex seat costs.} Let the program choose tuition with seat
-cost $C_u$. Its margin over the marginal seat cost,
+cost $C_u$, with the second-order condition holding. Its margin over the marginal seat cost,
 $m_u\equiv T_u-k_u-C_u'(N_u)$, equals $s/(1-\Lambda_u)$, maximized profit depends on $v_u-k_u$
 only, so the absorption rule (c) is unchanged, and
 \begin{equation}
@@ -280,8 +304,11 @@ $[m_u+(1-\Lambda_u)N_uC_u'']\Delta\ln N/(1-\Lambda_u)$, at least the
 constant-cost value of (d). Curvature and value enter as a product, so the
 entry estimate identifies a relative demand response net of seat supply, not
 $C_u''$. The curvature factor multiplies the response to any small change in
-value, including the fee, so it cancels from the ratio on which the floor of
-Proposition~\ref{prop:bound} rests.
+value, including the fee, so it cancels from the ratio on which the bound of
+Proposition~\ref{prop:bound} rests, but only to first order and only if the factor is the same
+in 2008 and under the fee. Enrollment has roughly doubled since 2008; if programs now sit on a
+steeper part of their supply schedules, the same value change moves enrollment less today, and
+the bound on enrollment, as distinct from demand, can fail.
 
 % ----------------------------------------------------------------------
 \subsection{Collection designs and the value of public funds}\label{sec:model-designs}

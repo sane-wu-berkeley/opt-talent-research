@@ -260,6 +260,41 @@ school aid the estimates are \V{i20/ext} (SE \V{i20/ext-se}) and \V{i20/ext-lag}
 records report none. Because the lag placebo fails, these interactions are not used. The
 documented buffer measures what the I-20 requires, not the cash a graduate can raise.
 
+\subsection{Sensitivity to violations of parallel trends}\label{app:rr}
+
+I apply the restrictions of \citet{rambachan2023more} to three event studies with reference
+year 2007: the institution-level log nonresident share (all institutions, institution and
+state-by-year effects, standard errors clustered by institution) and the field-level 2008 cohort
+in asinh and in log counts (long differences to 2007 against comparison fields, covariance from
+field-level influence functions). The target is the average effect over 2008--14. Let $\delta$
+be the bias in the event-study coefficients, with $\delta_{2007}=0$ and $\delta_t$ equal to the
+coefficient in pre-period years. Under relative magnitudes, each post-period change
+$|\delta_{t+1}-\delta_t|$ is at most $\bar M$ times the largest pre-period change. Under
+smoothness, the post-period bias is a linear pre-trend, fitted by generalized least squares to
+the three pre-period coefficients, plus a deviation whose second differences are at most $M$;
+$M=0$ extends the pre-trend linearly. Both identified sets are intervals in closed form.
+Confidence sets take the 2.5th percentile of the lower bound and the 97.5th percentile of the
+upper bound over 20,000 draws from the joint normal distribution of the coefficients. This is a
+parametric approximation to the procedures of the HonestDiD package, which was not used, and its
+smoothness restriction does not constrain second differences within the pre-period.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Sensitivity of the 2008--14 average effect to violations of parallel trends}\label{tab:rr}
+\begin{tabular}{lrrrrr}\toprule
+& Estimate & 95\% interval & Linear trend & $\bar M=1$ & Breakdown\\\midrule
+Institution share & \V{rr/inst-avg} & $[\V{rr/inst-lo},\V{rr/inst-hi}]$ & $[\V{rr/inst-sd0-lo},\V{rr/inst-sd0-hi}]$ & $[\V{rr/inst-rm1-lo},\V{rr/inst-rm1-hi}]$ & \V{rr/inst-rm-brk}\\
+Field, asinh counts & \V{rr/fasinh-avg} & $[\V{rr/fasinh-lo},\V{rr/fasinh-hi}]$ & $[\V{rr/fasinh-sd0-lo},\V{rr/fasinh-sd0-hi}]$ & $[\V{rr/fasinh-rm1-lo},\V{rr/fasinh-rm1-hi}]$ & \V{rr/fasinh-rm-brk}\\
+Field, log counts & \V{rr/flog-avg} & $[\V{rr/flog-lo},\V{rr/flog-hi}]$ & $[\V{rr/flog-sd0-lo},\V{rr/flog-sd0-hi}]$ & $[\V{rr/flog-rm1-lo},\V{rr/flog-rm1-hi}]$ & \V{rr/flog-rm-brk}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Institution share: log nonresident share of master's awards, all
+institutions. Field rows: 2008 cohort. Columns 3--5 are 95 percent sets: under parallel trends, under smoothness
+with $M=0$, and under relative magnitudes with $\bar M=1$. The breakdown value is the smallest
+$\bar M$, on a grid of 0.05, at which the robust set contains zero; zero means the conventional
+interval already contains zero. Log counts use fields with nonresident awards in every year.
+\textit{Source:} scripts/frictions/rr\_sensitivity.py.
+\end{tablenotes}\end{threeparttable}\end{table}
+
 \subsection{Conditional evaluation}\label{app:simulation}
 
 The conditional evaluation follows a specification fixed before it was run (Task~11 of the

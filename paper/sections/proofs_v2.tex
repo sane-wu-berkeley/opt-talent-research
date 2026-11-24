@@ -26,13 +26,18 @@ collection nothing is due before the match produces. The expected charge
 $\chi f$ is deducted from surplus, and the remainder is split by
 bargaining. Participation therefore requires only $\Sbar\ge\chi f$.
 
-(b) With an identified employer, the graduate can advance at most $\ell$ in
-cash, and is willing to advance at most $\beta\Sbar/\chi$ because her ex post
-share is $\beta S$ whatever she paid. The employer advances at most
-$\theta\Sbar$ (Lemma~\ref{lem:advance}). The fee can be raised if and only if
-the sum of the two caps is at least $f$. Joint willingness,
-$[\beta+(1-\eta)(1-\beta)]\Sbar\ge\chi f$, reduces to $\Sbar\ge\chi f$ at
-$\eta=0$; $\kappa$ is a transfer between the parties and cancels.
+(b) With an identified employer, let the graduate pay $g\le\ell$ in cash, the employer
+advance $e=f-g$, and the graduate repay $R\le\kappa$. Her ex post share is $\beta S$ whatever
+she paid, so she participates if $\chi g+R\le\beta\Sbar$; the employer advances if
+$\chi e\le(1-\eta)(1-\beta)\Sbar+R$ (Lemma~\ref{lem:advance}). A contract exists if and only
+if some $g$ satisfies $\max\{0,f-\theta\Sbar\}\le g\le\min\{\ell,f,\beta\Sbar/\chi\}$ and some
+$R\in[0,\kappa]$ satisfies both participation constraints. The first requirement is
+$\min\{\ell,\beta\Sbar/\chi\}+\theta\Sbar\ge f$. Adding the two participation constraints
+eliminates $R$ and gives $[\beta+(1-\eta)(1-\beta)]\Sbar\ge\chi f$; conversely, when both
+requirements hold, $R=\max\{0,\chi e-(1-\eta)(1-\beta)\Sbar\}$ satisfies them. With $\kappa=0$
+the joint condition is implied by the first, because then $\theta\Sbar=(1-\eta)(1-\beta)\Sbar/\chi$;
+with $\kappa>0$ and $\eta>0$ it is not, since a large $\kappa$ satisfies the first requirement
+for any $\Sbar$.
 
 (c) With no identified employer, $e=0$, so the graduate must raise $f$
 alone, which requires $\ell\ge f$. Once she matches, the fee is sunk and
@@ -41,11 +46,14 @@ bargaining gives her $\beta S$, so she pays if and only if $\beta\Sbar\ge\chi f$
 (d) Follows from (c) and from the Nash split of $S-\chi f$ under post-offer
 collection.
 
-(e) If the employer can be bound ex ante, the case $O=0$ does not arise. If
-repayment is fully enforceable, $\kappa$ can be set so that $\theta\Sbar\ge f$.
-If cash does not bind, $\ell\ge f$. In each case only $\Sbar\ge\chi f$
-remains, and with transferable utility the split of the expected charge
-is set by bargaining, not by the statutory payer. \qed
+(e) With an offer, $\eta=0$ and $\ell+\theta\Sbar\ge f$, the contract in (b) exists whenever
+$\Sbar\ge\chi f$, the participation condition of post-offer collection. Bargaining over
+$(g,e,R)$ before the fee is sunk sets $\chi g+R=\beta\chi f$ and $\chi e-R=(1-\beta)\chi f$,
+which is feasible by the same inequalities, so payoffs are $\beta(\Sbar-\chi f)$ and
+$(1-\beta)(\Sbar-\chi f)$, as under post-offer collection. With $\eta>0$ the joint condition
+of (b) is stricter than $\Sbar\ge\chi f$, so participation differs on the stated interval.
+Without an offer no employer can be party to any contract, so (c) applies whatever $\ell$ and
+$\kappa$ are: she pays $\chi f$ and receives $\beta S$. \qed
 
 \paragraph{Proof of Proposition~\ref{prop:waiting}.} By
 Proposition~\ref{prop:timing}(c), $\Sbar$ is strictly decreasing in mean
@@ -66,13 +74,17 @@ If filing alone at the end would not be worthwhile, $V_W$ is weakly higher
 than this expression assumes.
 
 (c) Filing immediately is infeasible because $\ell<f$. Waiting yields a
-positive value whenever an offer arrives and the joint cash condition of
-Proposition~\ref{prop:missing}(b) holds at $\Sbar^w$.
+positive value if an offer arrives and both conditions of
+Proposition~\ref{prop:missing}(b) hold at $\Sbar^w$; otherwise she is excluded whether or not
+an offer arrives.
 
 (d) Under a fixed filing date, a cash-short graduate without an offer is
 excluded with probability one. With waiting, she participates with
-probability $\pi_w$ when the joint cash condition holds, and incurs
-$C^w$. \qed
+probability $\pi_w$ if her delayed match satisfies (c), and with probability zero otherwise, so
+exclusion falls by $\pi_w$ times the mass satisfying (c). A self-financing graduate who prefers
+to wait under (b) is excluded with probability $1-\pi_w$ if $\beta\Sbar^{w0}<\chi f$, an
+outcome that does not arise when she files at once; a higher $\pi_w$ makes waiting attractive
+to more such graduates, so exclusion is not monotone in $\pi_w$. \qed
 
 \subsection{Schools as statutory payers}
 
@@ -223,20 +235,22 @@ let $G_k$ be the distribution of $g$ in group $k$. A log demand shift $\delta$
 changes log enrollment by $h(g,\delta)=\min(g+\delta,0)-\min(g,0)$.
 
 \begin{proposition}[Queue absorption]\label{prop:queues}
-The group response $r_k=\E_{G_k}h(g,\delta_k)$ has slope $G_k(0)$ at
-$\delta=0$. For contractions, $-h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\ge0\}$
+Let $G_k$ weight programs by baseline enrollment. The group response
+$r_k=\E_{G_k}h(g,\delta_k)$ has slope $G_k(0)$ at $\delta=0$. For contractions, $-h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\ge0\}$
 is decreasing in $g$ and in $\delta$. If $G_W$ first-order dominates $G_M$ and
 $\delta_W\ge\delta_M$, the top group's share weakly rises.
 \end{proposition}
 
 \begin{proof}
 Dominated convergence gives the slope. The loss expression follows by
-cases. Monotonicity and first-order dominance give
-$\E_{G_W}[-h(g,\delta_W)]\le\E_{G_M}[-h(g,\delta_M)]$, so the ratio of group
-enrollments moves toward $W$.
+cases. Group enrollment changes by the factor $\E_{G_k}e^{h(g,\delta_k)}$,
+because $G_k$ is enrollment-weighted. Since $e^{h}$ is increasing in $g$ and in $\delta$,
+first-order dominance gives $\E_{G_W}e^{h(g,\delta_W)}\ge\E_{G_M}e^{h(g,\delta_M)}$, so the
+ratio of group enrollments moves toward $W$. With programs weighted equally the comparison
+can fail, because one large program without a queue can dominate a group's enrollment.
 \end{proof}
 
-\subsection{A floor on the demand response}\label{app:bound}
+\subsection{A bound on the demand response}\label{app:bound}
 
 A prospective student enrolls in a program with probability $\Lambda(x)$,
 $x=(v-T-c^e)/s$, as in Section~\ref{sec:model-schools}. For a prospective OPT
@@ -244,11 +258,13 @@ user, $v$ includes the private value of OPT, $\beta\Sbar_i$ without a fee, in
 expectation over the wage and the offer, cash and arrival states she will
 face. Let $r$ be the share of enrollees who would request OPT if it were free.
 
-\begin{proposition}[A floor on the demand response]\label{prop:bound}
-Suppose students bear the fee, OPT take-up $r$ and the logit index are the
-same in 2008--12 and under the fee, and $\overline{\Delta V}$ bounds from
-above the expected private gain from the 2008 extension per prospective OPT
-user. Then for every offer share $o$, every distribution of cash, every
+\begin{proposition}[A bound on the demand response]\label{prop:bound}
+Suppose (i) students bear the fee; (ii) applicants share a single logit index, with tuition
+held fixed or set by a program with constant seat cost as in
+Proposition~\ref{prop:schools}(b); (iii) OPT take-up $r$ is the same in 2008--12 and under the
+fee, and the enrollment probability $\Lambda$ under the fee is no higher than in 2008; and (iv)
+$\overline{\Delta V}$ bounds from above the expected private gain from the 2008 extension per
+prospective OPT user. Then for every offer share $o$, every distribution of cash, every
 arrival probability $\pi_w$ and every filing strategy:
 \begin{enumerate}
 \item[(a)] each prospective OPT user loses at least $\beta\min\{\Sbar_i,\chi f\}$
@@ -293,16 +309,36 @@ same steps apply to the expected loss at a given $(o,\nu,\pi_w)$.
 (c) The ratio $b/a$ contains neither $s$ nor $\Lambda$. With
 $N=\min(A,\bar N)$, an increase in $A$ raises $N$ in at most the same
 proportion.
+
+Under (ii) with constant-cost pricing, $d\ln A^*/dy=(1-\Lambda^*)^2/s$ with $y=v-c-k$, which
+falls as $y$ rises, so $\ln A^*$ is concave in $y$ and the two inequalities of (b) hold with
+$(1-\Lambda)^2/s$ in place of $(1-\Lambda)/s$; the ratio is unchanged. Under (iii), if the
+index differs between the two dates, the bound is multiplied by
+$(1-\Lambda_{\rm fee})/(1-\Lambda_{08})$, which is at least one when $\Lambda_{\rm fee}\le\Lambda_{08}$.
 \end{proof}
 
-With heterogeneous applicants the argument holds student by student, so the
-bound applies to the enrollment-weighted change in log enrollment
-probabilities, which equals the change in log demand to first order. The bound
-needs three things from the data: an upper value for the extension's worth,
-which I set generously in Section~\ref{sec:calib-demand}; the same OPT take-up
-in both periods; and an entry estimate that reflects entry rather than
-students switching between fields or programs moving into eligible codes.
-Appendix~\ref{app:simulation} lists the checks.
+The bound is exact under (i)--(iv). Three extensions hold only approximately. First, with
+convex seat costs the response to a value change is
+$(1-\Lambda)\,dv/[m+(1-\Lambda)NC'']$ (Proposition~\ref{prop:schools}(e)), and $\ln N$ need
+not be concave in $v$; the bound then holds to first order, and only if the curvature factor is
+the same at both dates. Second, with heterogeneous applicants the argument holds student by
+student if $\overline{\Delta V}$ bounds each student's gain. The aggregate change in log
+demand equals the enrollment-weighted mean of individual changes only to first order. The
+aggregate bound then requires $\overline{\Delta V}$ to bound the mean gain weighted by
+enrollment and by responsiveness $(1-\Lambda_i)/s_i$, and the fee loss not to be lower among
+students who responded more in 2008. In the calibration nearly every user's minimum loss is
+$\beta\chi f$, so the second requirement is close to automatic, and the first is what valuing
+months before tax, without an outside option and with six undiscounted years of continuation is
+meant to secure. Third, the bound concerns entry into the programs both shocks reach. If the
+2008 extension diverted students from comparison fields or institutions, a difference-in-differences
+estimate overstates $\Delta\ln A_{08}$ and the bound computed from it overstates the fee's effect.
+
+The bound therefore needs three things from the data: an upper value for the extension's
+worth (Section~\ref{sec:calib-demand}); the same OPT take-up in both periods; and an estimate
+of $\Delta\ln A_{08}$ that reflects entry rather than students switching between fields or
+programs moving into eligible codes, measured as a change in log demand rather than in a
+transformation of counts. Section~\ref{sec:quant-floor} reports how the bound varies across
+estimands of the historical response.
 
 \begin{corollary}[The 2016 extension]\label{cor:2016}
 Under the same index, the response to the 2016 extension satisfies

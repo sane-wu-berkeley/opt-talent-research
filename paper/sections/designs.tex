@@ -35,18 +35,24 @@ dollars requires a charge of \$\V{cond/d-fd} thousand per participant, about
 \Vexpr{100*\Vraw{cond/d-fd}/(\Vraw{lca/stem-mean}*(12+24*\Vraw{sevis/rx-stem}/100))}{0} percent of
 expected OPT earnings. Collection capacity is the binding constraint. At a withholding rate of
 \V{asm/withhold} percent, the 36-month window covers the charge for \V{cond/d-cap36} percent of
-graduates, but a 12-month window covers it for \V{cond/d-cap12} percent. A deferred design
-therefore has to scale the charge with months worked or continue collection into H-1B
-employment. At the baseline nearly every match clears the deferred charge, so D excludes
-\V{cond/d-access} percent of prospective users, against \V{cond/access-mid} percent under U.
+graduates, but a 12-month window covers it for \V{cond/d-cap12} percent. The payroll-capacity
+condition of Proposition~\ref{prop:designs} therefore fails for graduates without an extension.
+A deferred design has to scale the charge with months worked, which lowers revenue, or continue
+collection into H-1B employment, which requires enforceable repayment from graduates who leave
+the United States. Neither is in the proposal. The comparison below treats D as a frictionless
+benchmark in which the charge is collected in full; it measures what timing alone costs, not the
+cost of an implementable deferred schedule. Under that assumption nearly every match clears the
+deferred charge, so D excludes \V{cond/d-access} percent of prospective users, against
+\V{cond/access-mid} percent under U.
 
-Table~\ref{tab:mvpf} reports the comparison. With foreign graduates' losses counted, D costs
-affected parties \MVPFDg{} per dollar of net revenue, the cost of a pure transfer, against
+Table~\ref{tab:mvpf} reports the comparison. With foreign graduates' losses counted, the
+frictionless benchmark D costs affected parties \MVPFDg{} per dollar of net revenue, the cost
+of a pure transfer, against
 \MVPFg{mid} under U, as Proposition~\ref{prop:designs}(a) requires. The ranking for U.S.
 residents depends on condition~\eqref{eq:us-rank}. At the baseline U.S. residents lose
 \MVPFus{mid} per dollar under U and \MVPFDus{} under D, so the condition
 \Vif{\Vraw{cond/w-mid-emp}/(\Vraw{cond/w-mid-rev}-\Vraw{cond/w-mid-fe})>=\Vraw{cond/d-emp}/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{holds: D ranks first for U.S. residents as well}{fails: U ranks first for U.S. residents}.
-The demand floor under D, \V{cond/d-floor} percent, compares with \V{cond/floor-mid} percent under
+The demand bound under D, \V{cond/d-floor} percent, compares with \V{cond/floor-mid} percent under
 U at the same scenario.
 
 \begin{table}[htbp]\centering\small
@@ -66,7 +72,7 @@ MVPF, U.S. residents ($\omega=0$) & \MVPFus{mid} & \MVPFDus\\\bottomrule
 \item \textit{Notes:} Mid scenario of Table~\ref{tab:scenarios}, baseline valuation. Under U the
 charge is the expected retained initial fee; the subsequent charge for graduates who extend
 enters receipts. D sets one charge per participant, collected from payroll once work begins,
-so that receipts less forgone taxes match U. The demand floor under D holds gross receipts equal
+so that receipts less forgone taxes match U. The demand bound under D holds gross receipts equal
 at the floor valuation.
 \end{tablenotes}\end{threeparttable}\end{table}
 
@@ -87,15 +93,22 @@ cost of a non-bona fide filing. If each costs \$100,000, upfront collection pays
 mid scenario; at \$500,000 the threshold is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{500}
 percent.
 
-Public compliance records bound the relevant share from above. In August 2013,
+Public compliance records offer a reference point, not a bound. In August 2013,
 \V{gao/noemp-pct} percent of OPT records in SEVIS (\V{gao/noemp-n} of \V{gao/records}) contained
-no employer name \citep{gao2014}. That count overstates non-bona fide filings: it includes
-graduates within their permitted unemployment, pre-completion OPT, and records left incomplete
-before SEVIS required the employer fields in 2015. Even if every such record were a filing
-without a bona fide job, upfront collection would have the lower social cost at the mid
+no employer name \citep{gao2014}. The count includes graduates within their permitted
+unemployment, pre-completion OPT and records left incomplete before SEVIS required the employer
+fields in 2015, and it misses non-bona fide filings that name a nominal employer, so it bounds
+the share of interest in neither direction. For illustration only, if that share were
+\V{gao/noemp-pct} percent, upfront collection would have the lower social cost at the mid
 scenario only if each non-bona fide filing cost more than
 \$\Vexpr{\Vraw{cond/phi-LT-mid}*(100-\Vraw{gao/noemp-pct})/(\Vraw{gao/noemp-pct}*\Vraw{cond/phi-delta})}{0}
-thousand. Locating an actual design on these curves requires evidence that links an
+thousand. The threshold compares the designs at equal charges per filing, as in
+Proposition~\ref{prop:designs}(c). At equal net revenue the deferred charge is lower. That
+widens U's screening advantage, because D's value test then removes fewer non-bona fide filers,
+but it also adds U's extra price exclusion to the loss $\mathcal L^T$; the net effect on
+$\phi^*$ depends on the distribution of $v^{nb}$, which is unobserved, so the reported
+thresholds apply at equal charges only.
+Locating an actual design on these curves requires evidence that links an
 independently verified compliance outcome to the financing and collection event.
 
 \begin{figure}[htbp]\centering
