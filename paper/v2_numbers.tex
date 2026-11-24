@@ -1,6 +1,7 @@
 % ======================================================================
 %  v2_numbers.tex -- every number the manuscript takes from the v2 data
-%  extraction (theory/v2/data_extraction_spec.md) and the v2 simulation.
+%  extraction (theory/v2/data_extraction_spec.md, Tasks 1--9) and from the
+%  conditional evaluation (Task 11, theory/v2/task11_conditional.py).
 %
 %  HOW TO UPDATE (empirical team)
 %   * Each value is stored once:   \setv{key}{value}{digits}
@@ -13,6 +14,10 @@
 %     stored as percent (31 = 31 percent).  Money is thousands of 2024 USD.
 %   * Do NOT add totals, ratios or break-even shares: the manuscript computes
 %     them from the components below (\Vsum, \Vratio, \Vphistar, \Vexpr).
+%   * Losses are stored as nonnegative numbers.  FE (cond/...-fe) is the
+%     nonnegative loss of other government revenue: net revenue = rev - fe.
+%   * Task 11 keys (block E) are written by theory/v2/task11_conditional.py
+%     --write; they stay provisional until the checks in Task 11 pass.
 %   * Run  python paper/check_v2_numbers.py  to list undefined keys used in
 %     the text and every value still provisional.
 % ======================================================================
@@ -85,6 +90,23 @@
     \ifnum\fpeval{(#1)?1:0}=1 #2\else #3\fi
   \endgroup}
 \newcommand\authornote[1]{\textcolor{provcolor}{[#1]}}
+% ---- Task 11 helpers (computed at compile time; red while any input is provisional)
+% net revenue, MVPF (omega = 1 and 0) of upfront collection in scenario #1
+\newcommand\NetRev[1]{\Vexpr{\Vraw{cond/w-#1-rev}-\Vraw{cond/w-#1-fe}}{1}}
+\newcommand\MVPFg[1]{\Vexpr{(\Vraw{cond/w-#1-stu}+\Vraw{cond/w-#1-emp})/(\Vraw{cond/w-#1-rev}-\Vraw{cond/w-#1-fe})}{2}}
+\newcommand\MVPFus[1]{\Vexpr{\Vraw{cond/w-#1-emp}/(\Vraw{cond/w-#1-rev}-\Vraw{cond/w-#1-fe})}{2}}
+% deferred design (mid): MVPF at omega = 1 and 0
+\newcommand\MVPFDg{\Vexpr{(\Vraw{cond/d-stu}+\Vraw{cond/d-emp})/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{2}}
+\newcommand\MVPFDus{\Vexpr{\Vraw{cond/d-emp}/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{2}}
+% steady-state receipts below a static score, percent: 1-(1-access)(1-floor)
+\newcommand\Shortfall[1]{\Vexpr{100*(1-(1-\Vraw{cond/access-#1}/100)*(1-\Vraw{cond/floor-#1}/100))}{0}}
+% headline floor rescaled to the ends of the 95% interval of the 2008 estimate
+\newcommand\FloorLo{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-lo}/\Vraw{hist/entry08}}{1}}
+\newcommand\FloorHi{\Vexpr{\Vraw{cond/floor-head}*\Vraw{hist/entry08-hi}/\Vraw{hist/entry08}}{1}}
+% upper value of the 2008 extension per prospective OPT user ($k): #1 = gamma, #2 = 1 with continuation
+\newcommand\DVbar[2]{((1-(#1))*\Vraw{lca/stem-mean}*(\Vraw{asm/months-ext08}+(#2)*\Vraw{asm/months-h1b}*(\Vraw{sevis/cos-stem}-\Vraw{sevis/cos-twelve})/100))}
+% expected retained initial fee ($k)
+\newcommand\ChiF{(\Vraw{uscis/approve-opt}/100*\Vraw{pol/fee-init-real})}
 \makeatother
 
 % ======================================================================
@@ -154,17 +176,13 @@
 \setv{lca/nonstem-p50}{7.341666666667}{2}
 % Task 5. IPEDS tuition semi-elasticity of nonresident graduate enrollment,
 %   percent change per $1,000 of real tuition: fe = spec 1, es = spec 3,
-%   iv = spec 4.  lambda = program market share used to map eta to s, percent.
-%   markup-ratio = implied markup s/(1-Lambda) over observed two-year margin.
+%   iv = spec 4.  first-F: cluster-robust first-stage F of spec 4.
 \setv{ipeds/eta-fe}{-0.315040650143}{2}
 \setv{ipeds/eta-es}{0.263753698450}{2}
 \setv{ipeds/eta-iv}{3748.775527222896}{2}
-\setvp{ipeds/lambda}{30}{0}
-\setvp{ipeds/markup-ratio}{9}{0}
-% Task 6. USCIS (c)(3) processing percentiles (months) and approval rates (percent)
-\setvp{uscis/p50}{2.1}{1}
+% Task 6. USCIS (c)(3) processing (months) and FY2025 approval rates (percent);
+%   historical-p50 = FY2024-through-August median; p80 = current SCOPS display
 \setv{uscis/p80}{6.000000000000}{1}
-\setvp{uscis/p93}{3.6}{1}
 \setv{uscis/approve-opt}{97.568906709836}{2}
 \setv{uscis/approve-stem}{95.961417965709}{2}
 \setvt{uscis/retrieved}{Nov 23, 2026}
@@ -195,164 +213,94 @@
 \setv{inst/unc-newcell}{13.851793663263}{2}
 \setv{inst/unc-forprofit}{5.551191411364}{2}
 
+
+% Task 2 detail (sevis_liquidity_buffer.csv, pooled row): percent of complete
+%   records with zero personal funds; medians of other funds and tuition, $k
+\setv{sevis/pf-zero}{83.830275}{0}
+\setv{sevis/other-p50}{52.094346}{1}
+\setv{sevis/tuition-p50}{30.176878}{1}
 % ======================================================================
-%  C. SIMULATION OUTPUTS (v2 model; theory/v2/parameters_v2.yaml)
-%     Evaluated at beta = 0.8, xi = 0.75, lambda_w = 0.5 unless the key
-%     says otherwise.  Anchors: A = (offer-high, 0.75 x buffer-p50),
-%     B = (midpoint, 0.50 x buffer-p50), C = (offer-low, 0.25 x buffer-p50).
+%  C. HISTORICAL ESTIMATES AND MARGINS (final; duplicated from Tables
+%     tab:cohorts and tab:finance so the text can compute with them)
 % ======================================================================
-% Frontier anchors: percent of exposed graduates losing OPT access; percent
-%   change in enrollment; enrollment change with the filing date held fixed
-\setvp{sim/access-A}{24}{0}
-\setvp{sim/access-B}{32}{0}
-\setvp{sim/access-C}{42}{0}
-\setvp{sim/enroll-A}{-9}{0}
-\setvp{sim/enroll-B}{-13}{0}
-\setvp{sim/enroll-C}{-17}{0}
-\setvp{sim/enroll-fixed-A}{-15}{0}
-\setvp{sim/enroll-fixed-B}{-21}{0}
-\setvp{sim/enroll-fixed-C}{-27}{0}
-% Enrollment change if the fee is valued through the duration semi-elasticity
-\setvp{sim/duration-B}{-3}{0}
-% Logit scale implied by fitting the historical entry response instead ($k)
-\setvp{sim/s-duration-fit}{368.5}{1}
-% Waiting at anchor B: percent of graduates without an offer who delay filing;
-%   mean months of delay; joint surplus forgone per waiter ($k); percent of
-%   timing exclusions in the hold-up band; percent excluded on price
-\setvp{sim/wait-share-B}{46}{0}
-\setvp{sim/wait-months-B}{1.6}{1}
-\setvp{sim/delay-cost-B}{9.5}{1}
-\setvp{sim/holdup-share-B}{7}{0}
-\setvp{sim/price-excl-B}{0.4}{1}
-% Schools at anchor B, by group (top = capacity Q4, mid = Q1--Q3, unc =
-%   unclassified): percent of programs absorbing the fee; change in nonresident
-%   tuition ($k per student); percent change in nonresident enrollment
-\setvp{sim/absorb-top}{41}{0}
-\setvp{sim/absorb-mid}{12}{0}
-\setvp{sim/absorb-unc}{6}{0}
-\setvp{sim/tuition-top}{3.1}{1}
-\setvp{sim/tuition-mid}{-1.8}{1}
-\setvp{sim/tuition-unc}{-2.4}{1}
-\setvp{sim/enroll-top}{-6.3}{1}
-\setvp{sim/enroll-mid}{-15.2}{1}
-\setvp{sim/enroll-unc}{-19.6}{1}
-% Incidence of the expected fee, percent borne by graduates and employers
-%   (schools = remainder, computed)
-\setvp{sim/incid-stu}{71}{0}
-\setvp{sim/incid-emp}{17}{0}
-% CPT substitution: percentage points of the OPT access loss offset if
-%   10 / 25 / 50 percent of excluded graduates re-enroll at day-one CPT
-%   programs; percent of fee receipts lost at 50 percent
-\setvp{sim/cpt-ten}{0.8}{1}
-\setvp{sim/cpt-quarter}{2.0}{1}
-\setvp{sim/cpt-half}{4.1}{1}
-\setvp{sim/cpt-rev-half}{9}{0}
-% Out-of-sample predictions (asinh points): holdout entry (outcomes through
-%   2014), full-window master's entry, 2016 duration
-\setvp{sim/pred-holdout}{0.112}{3}
-\setvp{sim/pred-full}{0.118}{3}
-\setvp{sim/pred-2016}{0.048}{3}
-% Timing risk at the USCIS median: percent of authorized graduates who miss
-%   the deadline at sigma = 0.75 / 1.5 / 2.5 months; enrollment change (points)
-%   relative to sigma = 0.75
-\setvp{sim/miss-low}{0.0}{1}
-\setvp{sim/miss-mid}{2.7}{1}
-\setvp{sim/miss-high}{12.3}{1}
-\setvp{sim/risk-enroll-mid}{-0.4}{1}
-\setvp{sim/risk-enroll-high}{-2.2}{1}
-% Welfare at anchor B, $k per prospective student, policy minus no fee.
-%   w/<horizon>/<beta>/<component>; horizon opt = OPT window, h1b = with H-1B
-%   continuation; components: stu = graduates, emp = employers net of
-%   replacement, sch = schools, dom = domestic students, fe = income tax not
-%   collected (enter as negative), rev = fee receipts
-\setvp{w/opt/b75/stu}{-66}{0}
-\setvp{w/opt/b75/emp}{-11}{0}
-\setvp{w/opt/b75/sch}{-4}{0}
-\setvp{w/opt/b75/dom}{0}{0}
-\setvp{w/opt/b75/fe}{-6}{0}
-\setvp{w/opt/b75/rev}{45}{0}
-\setvp{w/opt/b80/stu}{-68}{0}
-\setvp{w/opt/b80/emp}{-9}{0}
-\setvp{w/opt/b80/sch}{-4}{0}
-\setvp{w/opt/b80/dom}{0}{0}
-\setvp{w/opt/b80/fe}{-6}{0}
-\setvp{w/opt/b80/rev}{45}{0}
-\setvp{w/opt/b85/stu}{-70}{0}
-\setvp{w/opt/b85/emp}{-7}{0}
-\setvp{w/opt/b85/sch}{-4}{0}
-\setvp{w/opt/b85/dom}{0}{0}
-\setvp{w/opt/b85/fe}{-6}{0}
-\setvp{w/opt/b85/rev}{45}{0}
-\setvp{w/h1b/b75/stu}{-106}{0}
-\setvp{w/h1b/b75/emp}{-19}{0}
-\setvp{w/h1b/b75/sch}{-4}{0}
-\setvp{w/h1b/b75/dom}{0}{0}
-\setvp{w/h1b/b75/fe}{-14}{0}
-\setvp{w/h1b/b75/rev}{45}{0}
-\setvp{w/h1b/b80/stu}{-110}{0}
-\setvp{w/h1b/b80/emp}{-15}{0}
-\setvp{w/h1b/b80/sch}{-4}{0}
-\setvp{w/h1b/b80/dom}{0}{0}
-\setvp{w/h1b/b80/fe}{-14}{0}
-\setvp{w/h1b/b80/rev}{45}{0}
-\setvp{w/h1b/b85/stu}{-114}{0}
-\setvp{w/h1b/b85/emp}{-11}{0}
-\setvp{w/h1b/b85/sch}{-4}{0}
-\setvp{w/h1b/b85/dom}{0}{0}
-\setvp{w/h1b/b85/fe}{-14}{0}
-\setvp{w/h1b/b85/rev}{45}{0}
-% Employer row with H-1B continuation at beta = 0.8 and xi = 0.5 / 0.9
-\setvp{w/xi50/emp}{-30}{0}
-\setvp{w/xi90/emp}{-6}{0}
-% Designs at equal net revenue (anchor B, with continuation, beta = 0.8).
-%   d/<design>/mult = rate multiplier on the proposed schedule;
-%   netrev = receipts less fiscal externality ($k per prospective student);
-%   wtp-g / wtp-us = willingness to pay to avoid the policy, omega = 1 / 0;
-%   enroll = enrollment per 100 no-fee enrollees.
-%   Designs: U upfront (proposed), D deferred payroll (hybrid where needed),
-%   E employer obligation at start, P university pool, Q delay refund.
-\setvp{d/U/mult}{1.00}{2}
-\setvp{d/U/netrev}{39.0}{1}
-\setvp{d/U/wtp-g}{81.0}{1}
-\setvp{d/U/wtp-us}{13.0}{1}
-\setvp{d/U/enroll}{87}{0}
-\setvp{d/D/mult}{0.45}{2}
-\setvp{d/D/netrev}{39.0}{1}
-\setvp{d/D/wtp-g}{43.0}{1}
-\setvp{d/D/wtp-us}{10.0}{1}
-\setvp{d/D/enroll}{99}{0}
-\setvp{d/E/mult}{0.46}{2}
-\setvp{d/E/netrev}{39.0}{1}
-\setvp{d/E/wtp-g}{44.0}{1}
-\setvp{d/E/wtp-us}{10.5}{1}
-\setvp{d/E/enroll}{99}{0}
-\setvp{d/P/mult}{0.47}{2}
-\setvp{d/P/netrev}{39.0}{1}
-\setvp{d/P/wtp-g}{47.0}{1}
-\setvp{d/P/wtp-us}{14.0}{1}
-\setvp{d/P/enroll}{97}{0}
-\setvp{d/Q/mult}{1.07}{2}
-\setvp{d/Q/netrev}{39.0}{1}
-\setvp{d/Q/wtp-g}{84.0}{1}
-\setvp{d/Q/wtp-us}{13.2}{1}
-\setvp{d/Q/enroll}{86}{0}
-% Payroll capacity of the work window, $k per filing: 12-month and 36-month OPT
-\setvp{d/rbar-twelve}{48}{0}
-\setvp{d/rbar-thirtysix}{180}{0}
-% U.S.-resident ranking, eq. (us-rank), $k per prospective student:
-%   fe-diff = FE_U - FE_D; lus-diff = L^US_U - L^US_D
-%   (foreign-incidence difference is computed from these and the WTP rows)
-\setvp{d/fe-diff}{5.0}{1}
-\setvp{d/lus-diff}{4.8}{1}
-% Break-even fraud share inputs: surplus lost per bona fide applicant to U's
-%   timing exclusion and delay relative to D or E ($k); extra share of
-%   non-bona fide filers screened out by the cash test (fraction), when their
-%   cash matches bona fide graduates, is halved, or is doubled
-\setvp{fr/LT-D}{36}{0}
-\setvp{fr/LT-E}{35}{0}
-\setvp{fr/delta-same}{0.65}{2}
-\setvp{fr/delta-poor}{0.75}{2}
-\setvp{fr/delta-rich}{0.45}{2}
+% Entry response to the 2008 extension, asinh points (tab:cohorts, Panel B)
+\setv{hist/entry08}{0.1269}{4}
+\setv{hist/entry08-se}{0.0551}{4}
+\setv{hist/entry08-lo}{0.0189}{4}
+\setv{hist/entry08-hi}{0.2349}{4}
+% Response to the 2016 duration extension (tab:cohorts, Panel A)
+\setv{hist/dur16}{0.0592}{4}
+\setv{hist/dur16-se}{0.0494}{4}
+\setv{hist/dur16-lo}{-0.0379}{4}
+\setv{hist/dur16-hi}{0.1564}{4}
+% Two-year margins by capacity quartile, $k (tab:finance): net and sticker
+\setv{inst/margin-net-q1}{9.53}{2}
+\setv{inst/margin-net-q2}{5.14}{2}
+\setv{inst/margin-net-q3}{6.58}{2}
+\setv{inst/margin-net-q4}{-1.94}{2}
+\setv{inst/margin-sticker-q1}{13.84}{2}
+\setv{inst/margin-sticker-q2}{13.84}{2}
+\setv{inst/margin-sticker-q3}{13.45}{2}
+\setv{inst/margin-sticker-q4}{10.72}{2}
+% ======================================================================
+%  D. PRE-SPECIFIED ASSUMPTIONS (Task 11; fixed before any run)
+% ======================================================================
+% Bargaining share: floor value, baseline, upper value
+\setv{asm/beta-lo}{0.75}{2}
+\setv{asm/beta}{0.80}{2}
+\setv{asm/beta-hi}{0.85}{2}
+% Outside option as a share of the wage (baseline; floors use zero)
+\setv{asm/gamma}{0.25}{2}
+% Replacement share of employer rent (baseline)
+\setv{asm/xi}{0.75}{2}
+% Filing window (months) and share of waiting time lost as lead time
+\setv{asm/wait-w}{5}{0}
+\setv{asm/lambda-w}{0.5}{2}
+% Offer arrival during the wait (scenarios)
+\setv{asm/pi-w}{0.5}{2}
+% Months added by the 2008 and 2016 extensions; months of H-1B per request
+\setv{asm/months-ext08}{17}{0}
+\setv{asm/months-ext16}{7}{0}
+\setv{asm/months-h1b}{72}{0}
+% Scenario offer shares at recommendation, percent
+\setv{asm/offer-lo}{25}{0}
+\setv{asm/offer-mid}{50}{0}
+\setv{asm/offer-hi}{75}{0}
+% Deadline (months from earliest filing to latest acceptable start) and
+%   processing dispersion grid (months)
+\setv{asm/deadline}{4}{0}
+\setv{asm/sigma-lo}{0.75}{2}
+\setv{asm/sigma-mid}{1.5}{1}
+\setv{asm/sigma-hi}{2.5}{1}
+% Payroll share available to a deferred charge, percent; wage winsorization
+\setv{asm/withhold}{25}{0}
+\setv{asm/winsor}{99.5}{1}
+% ======================================================================
+%  E. CONDITIONAL EVALUATION (Task 11; provisional until verified)
+%     Written by theory/v2/task11_conditional.py --write.  Units: percent,
+%     or $k per prospective OPT user.  Scenarios lo/mid/hi set the offer
+%     share at 25/50/75 percent; the self-financing share is the I-20
+%     reference (sevis/buffer-ge-fee); offer arrival pi_w = 0.5.
+%   lca/stem-mean   position-weighted mean STEM entry wage, monthly $k,
+%                   winsorized at asm/winsor
+%   sevis/rx-stem   percent of STEM post-completion spells with a later
+%                   STEM extension (FY2008--14 graduates)
+%   cond/access-*   percent of prospective OPT users who lose access (baseline)
+%   cond/floor-*    floor on the fall in demand, percent (floor valuation)
+%   cond/wait-mid   percent of prospective OPT users who delay filing
+%   cond/price-mid  percent excluded because the fee exceeds joint surplus
+%   cond/holdup-mid percent excluded by the hold-up band
+%   cond/w-*-{stu,emp,fe,rev}  losses of graduates and employers, FE (loss),
+%                   fee receipts; baseline valuation, continuation included
+%   cond/mvpf-mid-* MVPF of upfront collection (omega = 1) under one change
+%   cond/d-*        deferred payroll design at equal net revenue (mid):
+%                   charge, components, access loss, demand floor, and percent
+%                   of graduates whose 12/36-month payroll covers the charge
+%   cond/phi-LT-*   surplus lost to timing exclusion and delay per bona fide
+%                   applicant (phi* numerator)
+%   cond/risk-*     percent of authorizations arriving after the deadline at
+%                   sigma = asm/sigma-*
+% ======================================================================
 
 \setv{sevis/equal-dates}{290390.000000000000}{0}
 
@@ -363,3 +311,143 @@
 \setv{inst/undefined-14}{0.000000000000}{1}
 
 \setv{inst/undefined-19}{3.191614452974}{1}
+
+\setvp{lca/stem-mean}{9.097412}{2}
+
+\setvp{sevis/rx-stem}{46.802143}{1}
+
+\setvp{cond/access-lo}{36.867109}{1}
+
+\setvp{cond/floor-lo}{8.864746}{1}
+
+\setvp{cond/w-lo-stu}{150.823685}{1}
+
+\setvp{cond/w-lo-emp}{16.927755}{1}
+
+\setvp{cond/w-lo-fe}{10.296974}{1}
+
+\setvp{cond/w-lo-rev}{48.011179}{1}
+
+\setvp{cond/phi-LT-lo}{130.037236}{1}
+
+\setvp{cond/access-mid}{24.578073}{1}
+
+\setvp{cond/floor-mid}{6.553907}{1}
+
+\setvp{cond/w-mid-stu}{120.828539}{1}
+
+\setvp{cond/w-mid-emp}{16.355024}{1}
+
+\setvp{cond/w-mid-fe}{6.864650}{1}
+
+\setvp{cond/w-mid-rev}{57.356722}{1}
+
+\setvp{cond/phi-LT-mid}{86.691490}{1}
+
+\setvp{cond/wait-mid}{49.171224}{0}
+
+\setvp{cond/price-mid}{0.000000}{1}
+
+\setvp{cond/holdup-mid}{0.000002}{1}
+
+\setvp{cond/d-fd}{51.750167}{1}
+
+\setvp{cond/d-stu}{40.393658}{1}
+
+\setvp{cond/d-emp}{10.098414}{1}
+
+\setvp{cond/d-fe}{0.000000}{1}
+
+\setvp{cond/d-rev}{50.492072}{1}
+
+\setvp{cond/d-access}{0.000000}{1}
+
+\setvp{cond/d-cap12}{0.000000}{0}
+
+\setvp{cond/d-cap36}{97.910093}{0}
+
+\setvp{cond/d-floor}{1.457324}{1}
+
+\setvp{cond/access-mid-opt}{33.310403}{1}
+
+\setvp{cond/price-mid-opt}{8.761110}{1}
+
+\setvp{cond/holdup-mid-opt}{0.111738}{1}
+
+\setvp{cond/mvpf-mid-xi50}{3.207103}{2}
+
+\setvp{cond/mvpf-mid-xi90}{2.477383}{2}
+
+\setvp{cond/mvpf-mid-g0}{3.243877}{2}
+
+\setvp{cond/mvpf-mid-g50}{2.190882}{2}
+
+\setvp{cond/mvpf-mid-b75}{2.750286}{2}
+
+\setvp{cond/mvpf-mid-b85}{2.687832}{2}
+
+\setvp{cond/mvpf-mid-opt}{1.884275}{2}
+
+\setvp{cond/access-hi}{12.289036}{1}
+
+\setvp{cond/floor-hi}{4.243068}{1}
+
+\setvp{cond/w-hi-stu}{90.833392}{1}
+
+\setvp{cond/w-hi-emp}{15.782293}{1}
+
+\setvp{cond/w-hi-fe}{3.432325}{1}
+
+\setvp{cond/w-hi-rev}{66.702264}{1}
+
+\setvp{cond/phi-LT-hi}{43.345745}{1}
+
+\setvp{cond/risk-lo}{0.564917}{1}
+
+\setvp{cond/risk-mid}{10.263725}{1}
+
+\setvp{cond/risk-hi}{22.362729}{1}
+
+\setvp{cond/fg-75-0-opt}{3.908818}{1}
+
+\setvp{cond/fg-75-0-cont}{1.932229}{1}
+
+\setvp{cond/fg-75-25-opt}{5.210207}{1}
+
+\setvp{cond/fg-75-25-cont}{2.576305}{1}
+
+\setvp{cond/fg-75-50-opt}{7.654255}{1}
+
+\setvp{cond/fg-75-50-cont}{3.864457}{1}
+
+\setvp{cond/fg-80-0-opt}{4.169368}{1}
+
+\setvp{cond/fg-80-0-cont}{2.061044}{1}
+
+\setvp{cond/fg-80-25-opt}{5.555501}{1}
+
+\setvp{cond/fg-80-25-cont}{2.748058}{1}
+
+\setvp{cond/fg-80-50-opt}{8.077437}{1}
+
+\setvp{cond/fg-80-50-cont}{4.122087}{1}
+
+\setvp{cond/fg-85-0-opt}{4.429870}{1}
+
+\setvp{cond/fg-85-0-cont}{2.189859}{1}
+
+\setvp{cond/fg-85-25-opt}{5.898382}{1}
+
+\setvp{cond/fg-85-25-cont}{2.919812}{1}
+
+\setvp{cond/fg-85-50-opt}{8.465684}{1}
+
+\setvp{cond/fg-85-50-cont}{4.379716}{1}
+
+\setvp{cond/floor-head}{1.932229}{2}
+
+\setvp{cond/phi-delta}{0.983123}{3}
+
+\setvp{cond/wait-lo}{73.756835}{0}
+
+\setvp{cond/wait-hi}{24.585612}{0}

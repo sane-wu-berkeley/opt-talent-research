@@ -14,16 +14,24 @@ The bibliography uses the AER style. `aer.bst` is included unmodified because it
 
 ## Where the numbers live
 
-Every number the paper takes from the v2 data extraction (`theory/v2/data_extraction_spec.md`) or the v2 simulation is stored once, in **`v2_numbers.tex`**:
+Every number the paper takes from the data extraction (`theory/v2/data_extraction_spec.md`, Tasks 1–9) or the conditional evaluation (Task 11) is stored once, in **`v2_numbers.tex`**:
 
 ```tex
 \setv{key}{value}{digits}    % final value
-\setvp{key}{value}{digits}   % provisional placeholder: prints in red
+\setvp{key}{value}{digits}   % provisional: prints in red
 ```
 
-- **Totals and derived quantities are computed when the paper compiles.** These include the U.S.-resident and global rows of the welfare table, the MVPF ratios, the break-even fraud shares and their figure, post-fee market shares, and the anchor coordinates. Do not store them.
-- **Results-dependent wording is generated from the numbers.** A few sentences (for example, whether a share rises or falls, or whether a prediction is inside its interval) use `\Vif`.
-- **Red disappears once everything is final.** Red marks every provisional value and every quantity computed while any input is provisional. It goes away when no `\setvp` remains.
+| Block | Content | Written by |
+|---|---|---|
+| A | Policy values and prior facts | fixed |
+| B | Administrative inputs (Tasks 1–9) | `scripts/v2/registry.py` |
+| C | Historical estimates (`hist/`) and two-year margins (`inst/margin-`) | fixed; duplicates Tables 2 and 16 |
+| D | Pre-specified assumptions (`asm/`) | fixed before Task 11 ran |
+| E | Conditional evaluation (`cond/`, plus `lca/stem-mean`, `sevis/rx-stem`) | `python theory/v2/task11_conditional.py --write` |
+
+- **Derived quantities are computed when the paper compiles**: net revenue, MVPFs, the 2016 prediction, the pricing test of Table 8, revenue shortfalls, the floor's interval and the break-even shares. Do not store them. The helper macros (`\NetRev`, `\MVPFg`, `\MVPFus`, `\MVPFDg`, `\MVPFDus`, `\Shortfall`, `\FloorLo`, `\FloorHi`, `\ChiF`) are defined in `v2_numbers.tex`.
+- **Conventions.** Losses are nonnegative. FE is the nonnegative loss of other government revenue, so net revenue is receipts minus FE.
+- **Red disappears once everything is final.** Block E is provisional until the Task 11 checks pass; then rerun the script with `--write --final`.
 - **The audit script** lists undefined keys used in the text and every value still provisional:
 
 ```sh
@@ -35,16 +43,17 @@ python paper/check_v2_numbers.py --list
 | Figure | Source |
 |---|---|
 | `figures/historical_event.pdf` | `build_exhibits.py` (empirical event study) |
-| `figures/frontier.pdf` | `python paper/build_frontier.py` |
-| Break-even fraud share | Analytical relative-benefit curve drawn with pgfplots in the empirical build |
+| `figures/frontier.pdf` (Figure 2) | `python paper/build_frontier.py`, from `calibration_v2/frontier_grid.csv` (Task 11) |
+| Break-even share (Figure 3) | pgfplots, from block E |
 
-The frontier figure reads the production assessment and, for an estimated response surface, requires a complete verified grid.
+Figure 2 plots access loss over the offer share and the self-financing share, one panel per offer-arrival probability, with the I-20 share as a labeled reference line. It is stamped PROVISIONAL while block E is provisional. Without the grid file the script draws the closed form `100(1-o)(1-nu)(1-pi_w)`.
 
 ## Superseded files
 
 The paper no longer inputs these files. They remain for reference.
 
-- `sections/model.tex`, `sections/calibration.tex`, `sections/proofs.tex`, the v1 model.
+- `sections/quantitative_evidence.tex`, `sections/designs_evidence.tex`: the version without numerical counterfactuals, committed as `b5a370c` and kept as the fallback.
+- `sections/model.tex`, `sections/calibration.tex`, `sections/proofs.tex`: the v1 model.
 - `tables/window_welfare.tex` and `tables/escrow.tex`, the v1 simulation tables.
 - `figures/fee_experiment.pdf` and `figures/institutional_share.pdf`, the v1 figures.
 - `refs_v2.bib`, now merged into `refs.bib`.
@@ -52,8 +61,12 @@ The paper no longer inputs these files. They remain for reference.
 
 `model_v2_standalone.tex` builds Sections 3–4 and Appendix A on their own.
 
-## Empirical build, November 23, 2026
+## Conditional evaluation, November 23, 2026
 
-The published PDF uses the measured administrative inputs and the identification result in [the extraction report](../calibration_v2/README.md). The enrollment fixed-effects slope is negative. The public-institution IV slope is positive and its first stage has essentially no power. Task 5 validation check 6 stops the production calibration. The original simulation exhibition templates remain in `sections/quantitative.tex` and `sections/designs.tex` for a future validated fit. This build uses `quantitative_evidence.tex` and `designs_evidence.tex`, which contain the empirical support diagnostic, historical targets, accounting identities and conditional policy comparisons.
+The extraction showed that public records identify neither the offer share at recommendation (recorded work starts equal authorization starts in 290,390 of 290,397 spells) nor cash at that date (documented funds stop at the first-year requirement), and that tuition variation does not identify demand (validation check 6). Task 10 was retired. The paper now reports:
 
-`build_frontier.py` uses `calibration_v2/production_status.json`. With the present estimates it draws the domain and the three proxy coordinates. A simulated contour requires an executed production fit and a complete 19-by-50 grid. The registry deliberately retains unresolved source values and numerical template seeds as provisional. Only the two author notes may appear in red in this PDF. The empirical entries and historical target estimates are available independently of the numerical counterfactuals.
+- a **floor** on the fall in demand that holds for any offer share, cash distribution and arrival probability (Proposition 7, Table 9), from the 2008 entry response in ratio form, so the logit scale and market shares cancel;
+- **conditional results** over the full range of the two unobserved shares (Figure 2; Tables 10–12, 14–15; Figure 3);
+- a **pricing test** (Proposition 3(d), Table 8) under which unrationed logit pricing would value 17 months of work authorization at under $2,000, so programs are treated as rationed.
+
+Numbers in block E come from the reference implementation and stay red until the empirical team runs the Task 11 checks.

@@ -23,10 +23,10 @@ The operating-margin proxies join fiscal 2023 finance data to academic-year 2022
 \caption{Institutional financial capacity and tuition margins}\label{tab:finance}
 \begin{tabular}{lrrrrr}\toprule
 Quartile & Schools & Baseline capacity & Tuition share & Net margin & Sticker margin\\\midrule
-Q1 & 331 & 0.118 & 0.523 & 9.53 & 13.84\\
-Q2 & 330 & 0.456 & 0.400 & 5.14 & 13.84\\
-Q3 & 330 & 0.919 & 0.392 & 6.58 & 13.45\\
-Q4 & 330 & 2.121 & 0.266 & $-1.94$ & 10.72\\\bottomrule
+Q1 & 331 & 0.118 & 0.523 & \V{inst/margin-net-q1} & \V{inst/margin-sticker-q1}\\
+Q2 & 330 & 0.456 & 0.400 & \V{inst/margin-net-q2} & \V{inst/margin-sticker-q2}\\
+Q3 & 330 & 0.919 & 0.392 & \V{inst/margin-net-q3} & \V{inst/margin-sticker-q3}\\
+Q4 & 330 & 2.121 & 0.266 & \V{inst/margin-net-q4} & \V{inst/margin-sticker-q4}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Group medians among available observations for each item. Capacity is
@@ -72,20 +72,41 @@ School funding is recorded separately from personal and other funds. Consequentl
 buffer can coexist with adequate total documented funding, and a positive buffer can be
 exhausted by graduation.
 
-\subsection{Simulation, waiting, schools, and welfare}\label{app:simulation}
+\subsection{Conditional evaluation}\label{app:simulation}
 
-The proposed simulation couples the wage distribution to residual liquidity and evaluates
-each feasible filing date under the same realization of productivity and outside options.
-For a demand calibration the specified sign check requires negative coefficients in both
-the enrollment fixed-effects and the public instrumental-variables designs. The latter
-condition fails. As a result, no draws are mapped into enrollment changes or dollar welfare.
-The administrative proxy coordinates in Figure~\ref{fig:frontier} are calculated directly
-from recorded dates and the entry funding median. The earnings horizon, the fraction of
-rents recoverable by replacement, and the amount of school support would each need to be
-stated in a future simulation. In particular, late processing can either reduce or increase
-deadline losses at a fixed mean depending on the threshold's location relative to the
-distribution. A historical median combined with a contemporary percentile cannot test that
-prediction.
+The conditional evaluation follows a specification fixed before it was run (Task~11 of the
+extraction specification, implemented in \texttt{theory/v2/task11\_conditional.py}). It draws
+monthly entry wages from the STEM labor condition applications, winsorized at the
+\V{asm/winsor}th percentile because a few filings report wages in the wrong unit, and gives each
+draw a 36-month window with probability $r_x=\V{sevis/rx-stem}$ percent and 12 months otherwise.
+Continuation adds six years of the same flow surplus for each H-1B request, at the request rates
+of Table~\ref{tab:inputs}. For each combination of the offer share, the self-financing share and
+the arrival probability it applies the filing rules of Propositions~\ref{prop:missing}
+and~\ref{prop:waiting}. Offers arrive uniformly over the five-month window, so a graduate who
+waits and receives one loses $\lambda_w w/2$ months of work, and one who files alone at the end
+loses $\lambda_w w$. Offer holders are treated as financed whenever the match clears the fee,
+which understates exclusion. Excluded graduates lose the whole private value of OPT, employers
+lose their share net of replacement, and the Treasury loses income tax on the wages of matches
+that are not replaced.
+
+Two valuations are used. The baseline values months after tax at $\beta=\V{asm/beta}$ and
+$\gamma=\V{asm/gamma}$ and includes continuation. The floor valuation sets $\beta=0.75$ and
+$\gamma=0$, values months before tax, and takes the smaller of the floors with and without
+continuation; each choice lowers the floor. The specification requires five checks: the closed
+form of Table~\ref{tab:floor} at $\gamma=0$; the frontier $100(1-o)(1-\nu)(1-\pi_w)$ when every
+match clears the fee; equal net revenue for the deferred design with an MVPF of one when it
+excludes no one; monotonicity in the offer and self-financing shares; and the assumptions of
+Proposition~\ref{prop:bound}. For the last, the extraction re-estimates the 2008 entry response
+on institution-by-program cells observed in every year, which removes new programs and recoding
+into eligible codes, and compares nonresident with domestic awards in never-listed fields, which
+would reveal students switching fields. It also reports OPT take-up in both periods; if take-up
+fell, floors scale down by the ratio of take-up rates.
+
+An earlier plan anchored these computations at administrative proxies. The proxies were two
+shares of spells with a recorded start by, or within 30 days of, the authorization start,
+\V{sevis/offer-low} and \V{sevis/offer-high} percent, and fractions of the I-20 buffer. Because
+recorded starts equal authorization starts, the shares measure authorization rather than offers,
+and the retention fractions were assumptions. The plan was retired before any parameter was fit.
 
 \subsection{Data availability and reproducibility}
 
@@ -99,8 +120,8 @@ application disclosures \citep{lca2025}. USCIS processing times, decision counts
 registration statistics are published aggregates \citep{uscistimes,i765,reg}. No individual
 USCIS application or linked student--employer record outside the public releases is used.
 
-The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally construct the public administrative moments and apply the tuition validation test
-before fitting the enrollment equation. Employer records after FY2014 play no role in timing.
+The empirical comparison can be reproduced in three steps. First hold deposited award counts fixed and allow only the year of first eligibility to change. Next use the dated membership to estimate the historical entry and duration contrasts, preserving the years of support for each comparison; to reproduce the holdout, impose the 2014 cutoff before selecting balanced fields. Finally construct the public administrative moments and run the conditional evaluation, whose
+inputs, assumptions and checks are listed in the extraction specification. Employer records after FY2014 play no role in timing.
 Unmatched schools, missing dollar amounts, and indeterminate initial program shares retain
 their own missingness indicators. The accompanying extraction report records the spell losses,
 date coincidences, survey release coverage, price specifications and their denominators.

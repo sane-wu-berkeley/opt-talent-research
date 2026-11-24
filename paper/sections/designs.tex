@@ -1,160 +1,145 @@
-\section{Collection designs and the value of public funds}\label{sec:designs}
+% ======================================================================
+%  sections/designs.tex -- Section 6: collection designs at equal net revenue
+%  and the break-even non-bona fide share.  Numbers: v2_numbers.tex, block E.
+% ======================================================================
+\section{Collection design and the value of public funds}\label{sec:designs}
 
-The fee raises revenue and, by the proposal's account, holds schools accountable for filings
-without a bona fide job. This section compares five ways of collecting it on both grounds,
-using the marginal value of public funds of Section~\ref{sec:model-designs}: the willingness
-to pay of affected parties per dollar of net government revenue. All comparisons are at
-anchor B with H-1B continuation and $\beta=0.8$.
+Whether the fee is paid before recommendation, at employment, or over the payroll changes both
+who can participate and who bears the charge. A meaningful comparison holds net public revenue
+fixed. Table~\ref{tab:designs} lists five designs. I quantify the comparison at the heart of
+Proposition~\ref{prop:designs}, upfront collection (U) against deferred collection from producing
+matches (D), at the mid scenario.
 
-\subsection{Five ways to collect}\label{sec:designs-list}
-
-\emph{Upfront collection} (U) is the proposal: the full fee is due before the recommendation,
-with a refund only if no authorization is issued. \emph{Deferred payroll collection} (D)
-withholds a charge from each month worked, so nothing is due until a match produces.
-\emph{An employer obligation at start} (E) charges the employer when work begins, and the
-obligation attaches to each employer. \emph{A university pool} (P) has the school pay at
-recommendation and recover the cost through tuition at entry. \emph{Delay refunds} (Q) keep
-upfront payment but refund the fee in proportion to working months lost to processing, and in
-full if the hiring deadline passes.
-
-Each alternative is scaled to raise the same net revenue as the proposal: fee receipts less
-the income tax lost when matches fail. A design that preserves more matches has a larger base
-and needs a lower rate. Payroll collection is limited by what a work window can carry. A
-12-month OPT window can carry \$\V{d/rbar-twelve} thousand per filing, which
-\Vif{\Vraw{d/rbar-twelve}<\Vraw{pol/fee-init-real}}{falls short of}{covers} the initial fee
-of \$\V{pol/fee-init-real} thousand; a 36-month STEM window can carry
-\$\V{d/rbar-thirtysix} thousand. For graduates without the STEM extension, D therefore
-collects the remainder at the start of employment, as E does (Proposition~\ref{prop:designs}).
-
-\subsection{The cost of a dollar of revenue}\label{sec:designs-mvpf}
-
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{Collection designs at equal net revenue}\label{tab:mvpf}
-\begin{tabular}{lrrrrrrr}\toprule
-& Rate & Net & \multicolumn{2}{c}{Global ($\omega=1$)} & \multicolumn{2}{c}{U.S. ($\omega=0$)} & Enroll-\\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Design & multiplier & revenue & WTP & MVPF & WTP & MVPF & ment\\\midrule
-U: Upfront (proposed) & \V{d/U/mult} & \V{d/U/netrev} & \V{d/U/wtp-g} & \Vratio{d/U/wtp-g}{d/U/netrev}{2} & \V{d/U/wtp-us} & \Vratio{d/U/wtp-us}{d/U/netrev}{2} & \V{d/U/enroll}\\
-D: Deferred payroll & \V{d/D/mult} & \V{d/D/netrev} & \V{d/D/wtp-g} & \Vratio{d/D/wtp-g}{d/D/netrev}{2} & \V{d/D/wtp-us} & \Vratio{d/D/wtp-us}{d/D/netrev}{2} & \V{d/D/enroll}\\
-E: Employer at start & \V{d/E/mult} & \V{d/E/netrev} & \V{d/E/wtp-g} & \Vratio{d/E/wtp-g}{d/E/netrev}{2} & \V{d/E/wtp-us} & \Vratio{d/E/wtp-us}{d/E/netrev}{2} & \V{d/E/enroll}\\
-P: University pool & \V{d/P/mult} & \V{d/P/netrev} & \V{d/P/wtp-g} & \Vratio{d/P/wtp-g}{d/P/netrev}{2} & \V{d/P/wtp-us} & \Vratio{d/P/wtp-us}{d/P/netrev}{2} & \V{d/P/enroll}\\
-Q: Delay refund & \V{d/Q/mult} & \V{d/Q/netrev} & \V{d/Q/wtp-g} & \Vratio{d/Q/wtp-g}{d/Q/netrev}{2} & \V{d/Q/wtp-us} & \Vratio{d/Q/wtp-us}{d/Q/netrev}{2} & \V{d/Q/enroll}\\\bottomrule
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Collection designs and financing at the time payment is due}\label{tab:designs}
+\begin{tabular}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}p{.38\linewidth}@{}}\toprule
+Design & Collection event & Financing margin\\\midrule
+U. Upfront (proposed) & School recommendation & Graduate or school funds precede an employer commitment.\\
+D. Deferred payroll & Months of paid work & Payroll spreads payment over employment, subject to earnings.\\
+E. Employer payment & Start of employment & An identified firm can bargain over and advance the fee.\\
+P. University pool & School pays; students contribute at entry & Collection moves to students who may never use OPT.\\
+Q. Delay refund & Upfront, refunded if authorization is late & Refunds lower expected exposure but keep the cash test.\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Anchor B with H-1B continuation, $\beta=0.8$, $\xi=0.75$. The rate
-multiplier scales the initial and subsequent charges so that each design raises the net
-revenue of the proposal. Net revenue is fee receipts less income tax not collected. WTP is
-affected parties' willingness to pay to avoid the policy, in thousands of 2024 dollars per
-prospective student, with weight $\omega$ on foreign graduates. MVPF is WTP divided by net
-revenue. Enrollment is per 100 without a fee.
+\item \textit{Notes:} A revenue match requires fee receipts less forgone taxes to be equal across
+designs.
 \end{tablenotes}
-\end{threeparttable}
-\end{table}
+\end{threeparttable}\end{table}
 
-Table~\ref{tab:mvpf} reports the cost of a dollar of net revenue under each design. Counting
-everyone ($\omega=1$), upfront collection costs affected parties
-\$\Vratio{d/U/wtp-g}{d/U/netrev}{2} per dollar. Deferred payroll collection raises the same
-net revenue at \Vexpr{100*\Vraw{d/D/mult}}{0} percent of the proposed rates and costs
-\$\Vratio{d/D/wtp-g}{d/D/netrev}{2}. The ranking follows from
-Proposition~\ref{prop:designs}(a): a charge that falls due only when a match produces excludes
-no one for lack of cash or of an employer, so its cost is the transfer itself plus a price
-distortion. An employer obligation at start costs \$\Vratio{d/E/wtp-g}{d/E/netrev}{2}. It
-differs from payroll collection only in that its charge does not fall when a late start
-shortens the work window.
+% ----------------------------------------------------------------------
+\subsection{Collecting from producing matches}\label{sec:designs-deferred}
 
-For U.S. residents alone ($\omega=0$), the fee paid by foreign graduates is a gain, and
-upfront collection costs \$\Vratio{d/U/wtp-us}{d/U/netrev}{2} per dollar against
-\$\Vratio{d/D/wtp-us}{d/D/netrev}{2} for deferred collection. The comparison is the condition
-in~\eqref{eq:us-rank}. Deferred collection preserves \$\V{d/fe-diff} thousand of income tax and
-\$\V{d/lus-diff} thousand of U.S.-resident surplus per prospective student. It also lets
-foreign graduates without offers shift part of the fee to employers, which moves
-\$\Vexpr{\Vraw{d/fe-diff}+\Vraw{d/lus-diff}-(\Vraw{d/U/wtp-us}-\Vraw{d/D/wtp-us})}{1}
-thousand of incidence from foreign graduates to U.S. residents. On net, deferred collection is
-\Vif{\Vraw{d/D/wtp-us}<=\Vraw{d/U/wtp-us}}{the cheaper source of revenue for U.S. residents as
-well}{the more expensive source of revenue for U.S. residents, though the cheaper one for the
-world}. The university pool turns the fee into a tuition surcharge at entry, when students'
-documented funds are observed. Where the surcharge applies to all students, domestic students
-share it. Delay refunds require a higher face amount, \V{d/Q/mult} times the proposed fee, to
-fund the refunds, which tightens the cash constraint the refunds were meant to soften.
+Under D nothing is due before work begins, so neither the offer share nor the graduate's cash
+matters, and no one waits. Raising the mid scenario's net revenue of \NetRev{mid} thousand
+dollars requires a charge of \$\V{cond/d-fd} thousand per participant, about
+\Vexpr{100*\Vraw{cond/d-fd}/(\Vraw{lca/stem-mean}*(12+24*\Vraw{sevis/rx-stem}/100))}{0} percent of
+expected OPT earnings. Collection capacity is the binding constraint. At a withholding rate of
+\V{asm/withhold} percent, the 36-month window covers the charge for \V{cond/d-cap36} percent of
+graduates, but a 12-month window covers it for \V{cond/d-cap12} percent. A deferred design
+therefore has to scale the charge with months worked or continue collection into H-1B
+employment. Every match clears the deferred charge at the baseline, so D excludes
+\V{cond/d-access} percent of prospective users, against \V{cond/access-mid} percent under U.
 
-\subsection{Accountability and the break-even fraud share}\label{sec:designs-fraud}
+Table~\ref{tab:mvpf} reports the comparison. With foreign graduates' losses counted, D costs
+affected parties \MVPFDg{} per dollar of net revenue, the cost of a pure transfer, against
+\MVPFg{mid} under U, as Proposition~\ref{prop:designs}(a) requires. The ranking for U.S.
+residents depends on condition~\eqref{eq:us-rank}. At the baseline U.S. residents lose
+\MVPFus{mid} per dollar under U and \MVPFDus{} under D, so the condition
+\Vif{\Vraw{cond/w-mid-emp}/(\Vraw{cond/w-mid-rev}-\Vraw{cond/w-mid-fe})>=\Vraw{cond/d-emp}/(\Vraw{cond/d-rev}-\Vraw{cond/d-fe})}{holds: D ranks first for U.S. residents as well}{fails: U ranks first for U.S. residents}.
+The demand floor under D, \V{cond/d-floor} percent, compares with \V{cond/floor-mid} percent under
+U at the same scenario.
 
-Upfront collection has one advantage the other designs lack: it screens out filers who cannot
-pay. If some filings do not correspond to a bona fide job, that screen has value.
-Proposition~\ref{prop:designs}(c) gives the share of non-bona fide filings above which upfront
-collection has the lower social cost. When non-bona fide filers hold the same cash as bona
-fide graduates, the screen removes an additional \Vexpr{100*\Vraw{fr/delta-same}}{0} percent
-of them relative to deferred collection. It also destroys \$\V{fr/LT-D} thousand of surplus per bona fide applicant
-through timing exclusion and delay.
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Upfront and deferred collection at equal net revenue (mid scenario)}\label{tab:mvpf}
+\begin{tabular}{lrr}\toprule
+& Upfront (U) & Deferred (D)\\\midrule
+Charge per participant (\$1,000) & \Vdataexpr{\ChiF}{1} & \V{cond/d-fd}\\
+Net revenue (\$1,000 per prospective user) & \NetRev{mid} & \Vexpr{\Vraw{cond/d-rev}-\Vraw{cond/d-fe}}{1}\\
+Lose OPT access (\%) & \V{cond/access-mid} & \V{cond/d-access}\\
+Floor on the fall in demand (\%) & \V{cond/floor-mid} & \V{cond/d-floor}\\
+Graduates' loss (\$1,000) & \V{cond/w-mid-stu} & \V{cond/d-stu}\\
+Employers' loss (\$1,000) & \V{cond/w-mid-emp} & \V{cond/d-emp}\\
+MVPF, global ($\omega=1$) & \MVPFg{mid} & \MVPFDg\\
+MVPF, U.S. residents ($\omega=0$) & \MVPFus{mid} & \MVPFDus\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Mid scenario of Table~\ref{tab:scenarios}, baseline valuation. Under U the
+charge is the expected retained initial fee; the subsequent charge for graduates who extend
+enters receipts. D sets one charge per participant, collected from payroll once work begins,
+so that receipts less forgone taxes match U. The demand floor under D holds gross receipts equal
+at the floor valuation.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+% ----------------------------------------------------------------------
+\subsection{Accountability and the break-even share}\label{sec:designs-fraud}
+
+The rule's second rationale is accountability: an upfront charge should deter filings without a
+bona fide job. Proposition~\ref{prop:designs}(c) gives the share of such filings above which U has
+the lower social cost, $\phi^*=\mathcal L^T/(\mathcal L^T+c^{nb}\Delta^{nb})$. Here
+$\mathcal L^T$ is the surplus a bona fide applicant loses to U's timing exclusion and delay,
+\$\V{cond/phi-LT-mid} thousand at the mid scenario. $\Delta^{nb}$ is the extra share of
+non-bona fide filers that the cash test screens out. If they hold cash like bona fide graduates
+without an offer, $\Delta^{nb}=1-\nu=\V{cond/phi-delta}$ at the I-20 reference. A screen this
+broad removes nearly everyone without cash, genuine or not.
+Figure~\ref{fig:phistar} and Table~\ref{tab:phistar} report $\phi^*$ as a function of the social
+cost of a non-bona fide filing. If each costs \$100,000, upfront collection pays only if more than
+\Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent of filings lack a bona fide job at the
+mid scenario; at \$500,000 the threshold is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{500}
+percent. Locating an actual design on these curves requires evidence that links an independently
+verified compliance outcome to the financing and collection event. Counts of early CPT cannot
+supply it.
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}
-\begin{axis}[width=.8\linewidth,height=6.2cm,xmin=0,xmax=500,ymin=0,ymax=100,
-  xlabel={Social cost per non-bona fide filing, $c^{nb}$ (\$1,000)},
-  ylabel={Break-even share $\phi^*$ (percent)},
-  legend style={draw=none,fill=none,font=\footnotesize,at={(0.98,0.98)},anchor=north east},
-  tick label style={font=\footnotesize},label style={font=\small},
-  every axis plot/.append style={line width=0.9pt,samples=126,domain=0:500}]
-\addplot[black] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-same})};
-\addplot[black,dashed] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-poor})};
-\addplot[black,dotted] {100*\Vraw{fr/LT-D}/(\Vraw{fr/LT-D}+x*\Vraw{fr/delta-rich})};
-\legend{Same cash as bona fide graduates,Half the cash,Twice the cash}
-\node[font=\footnotesize,anchor=south east] at (axis cs:490,36) {Upfront collection preferred above};
-\node[font=\footnotesize,anchor=south west] at (axis cs:12,3) {Deferred collection preferred below};
+\begin{axis}[width=.78\linewidth,height=5.2cm,xmin=0,xmax=500,ymin=0,ymax=100,
+  xlabel={Social cost of a non-bona fide filing, $c^{nb}$ (\$1,000)},
+  ylabel={Break-even share $\phi^*$ (\%)},axis lines=left,
+  tick label style={font=\small},label style={font=\small},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.98)},anchor=north east},
+  legend cell align=left]
+\addplot[domain=0:500,samples=120,thick,color=black!45]
+  {100*\Vraw{cond/phi-LT-hi}/(\Vraw{cond/phi-LT-hi}+x*\Vraw{cond/phi-delta})};
+\addplot[domain=0:500,samples=120,very thick,color=black!80]
+  {100*\Vraw{cond/phi-LT-mid}/(\Vraw{cond/phi-LT-mid}+x*\Vraw{cond/phi-delta})};
+\addplot[domain=0:500,samples=120,thick,dashed,color=black!80]
+  {100*\Vraw{cond/phi-LT-lo}/(\Vraw{cond/phi-LT-lo}+x*\Vraw{cond/phi-delta})};
+\legend{High offer share (75\%),Mid (50\%),Low offer share (25\%)}
 \ifvprovisional
-\node[text=provcolor,opacity=0.3,font=\bfseries\LARGE,rotate=12] at (rel axis cs:0.27,0.56) {PROVISIONAL};
+\node[rotate=10,text=red!70,opacity=0.35,font=\Large\bfseries] at (rel axis cs:0.42,0.32) {PROVISIONAL};
 \fi
 \end{axis}
 \end{tikzpicture}
 \caption{Break-even share of non-bona fide filings}\label{fig:phistar}
-\figurenotes{Smallest share of non-bona fide filings at which upfront collection (U) has a
-lower social cost than deferred payroll collection (D), as a function of the social cost of
-each non-bona fide filing, from equation~\eqref{eq:phistar}. The three curves vary the cash of
-non-bona fide filers relative to bona fide graduates. Anchor B, equal charges per filing.}
+\figurenotes{Upfront collection has the lower social cost when the share of non-bona fide filings
+exceeds the curve (Proposition~\ref{prop:designs}(c)). Curves use the surplus lost to timing
+exclusion and delay per bona fide applicant at the three scenarios of
+Table~\ref{tab:scenarios}, and a screened share of $1-\nu$ at the I-20 reference.}
 \end{figure}
 
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{Break-even share of non-bona fide filings (percent)}\label{tab:phistar}
-\begin{tabular}{rcccc}\toprule
-& \multicolumn{3}{c}{Upfront versus deferred payroll} & Upfront versus\\
-\cmidrule(lr){2-4}
-Cost per filing & Same cash & Half the cash & Twice the cash & employer at start\\\midrule
-\$25,000 & \Vphistar{fr/LT-D}{fr/delta-same}{25} & \Vphistar{fr/LT-D}{fr/delta-poor}{25} & \Vphistar{fr/LT-D}{fr/delta-rich}{25} & \Vphistar{fr/LT-E}{fr/delta-same}{25}\\
-\$100,000 & \Vphistar{fr/LT-D}{fr/delta-same}{100} & \Vphistar{fr/LT-D}{fr/delta-poor}{100} & \Vphistar{fr/LT-D}{fr/delta-rich}{100} & \Vphistar{fr/LT-E}{fr/delta-same}{100}\\
-\$250,000 & \Vphistar{fr/LT-D}{fr/delta-same}{250} & \Vphistar{fr/LT-D}{fr/delta-poor}{250} & \Vphistar{fr/LT-D}{fr/delta-rich}{250} & \Vphistar{fr/LT-E}{fr/delta-same}{250}\\
-\$500,000 & \Vphistar{fr/LT-D}{fr/delta-same}{500} & \Vphistar{fr/LT-D}{fr/delta-poor}{500} & \Vphistar{fr/LT-D}{fr/delta-rich}{500} & \Vphistar{fr/LT-E}{fr/delta-same}{500}\\\bottomrule
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Break-even share of non-bona fide filings (percent)}\label{tab:phistar}
+\begin{tabular}{lrrr}\toprule
+Social cost per filing (\$1,000) & Low & Mid & High\\\midrule
+25 & \Vphistar{cond/phi-LT-lo}{cond/phi-delta}{25} & \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{25} & \Vphistar{cond/phi-LT-hi}{cond/phi-delta}{25}\\
+100 & \Vphistar{cond/phi-LT-lo}{cond/phi-delta}{100} & \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} & \Vphistar{cond/phi-LT-hi}{cond/phi-delta}{100}\\
+250 & \Vphistar{cond/phi-LT-lo}{cond/phi-delta}{250} & \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{250} & \Vphistar{cond/phi-LT-hi}{cond/phi-delta}{250}\\
+500 & \Vphistar{cond/phi-LT-lo}{cond/phi-delta}{500} & \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{500} & \Vphistar{cond/phi-LT-hi}{cond/phi-delta}{500}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Equation~\eqref{eq:phistar}. Upfront collection has the lower social
-cost when the share of non-bona fide filings exceeds the entry. Cash columns scale the cash
-of non-bona fide filers relative to bona fide graduates. Anchor B, equal charges per filing.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\item \textit{Notes:} $\phi^*=\mathcal L^T/(\mathcal L^T+c^{nb}\Delta^{nb})$, equation~\eqref{eq:phistar}.
+Surplus lost per bona fide applicant: \$\V{cond/phi-LT-lo}, \$\V{cond/phi-LT-mid} and
+\$\V{cond/phi-LT-hi} thousand at the low, mid and high offer shares; $\Delta^{nb}=\V{cond/phi-delta}$.
+\end{tablenotes}\end{threeparttable}\end{table}
 
-Figure~\ref{fig:phistar} and Table~\ref{tab:phistar} report the threshold. If non-bona fide
-filers hold the same cash as bona fide graduates, upfront collection is preferable only if
-more than \Vphistar{fr/LT-D}{fr/delta-same}{100} percent of filings lack a bona fide job at a
-social cost of \$100,000 each, or more than \Vphistar{fr/LT-D}{fr/delta-same}{500} percent at
-\$500,000. The threshold falls if such filers are poorer than bona fide graduates, because
-the cash test then targets them, and rises if they are richer. A cash test screens on wealth,
-not on whether a job is real, so it removes bona fide and non-bona fide filers alike. A
-screen attached to the job would collect only from reported employment: payroll records, an
-employer's start-date obligation, or verification of the work the authorization was granted
-for. It would therefore remove non-bona fide filers without excluding graduates who simply
-have not yet found an employer.
+% ----------------------------------------------------------------------
+\subsection{Delay refunds and employer payment}\label{sec:designs-other}
 
-\subsection{Delay refunds and processing}\label{sec:designs-delay}
-
-Refunding the fee for months lost to processing insures graduates against the agency's
-delays and makes the government's receipts fall when processing slows. Both are attractive.
-At equal net revenue, however, the refunds must be financed by a higher face amount due at
-recommendation, which excludes more graduates without an offer or the cash. In the central
-calibration the delay refund costs \$\Vratio{d/Q/wtp-g}{d/Q/netrev}{2} per dollar of net
-revenue, \Vif{\Vraw{d/Q/wtp-g}>\Vraw{d/U/wtp-g}}{more}{less} than upfront collection without
-refunds. Processing reforms serve the same goal without raising the cash due at
-recommendation: the deadline risk in Section~\ref{sec:quant-risk} falls with the dispersion
-of processing times, and a payroll-based charge already stops when work does.
+A refund when authorization arrives late (Q) lowers the expected charge but keeps the cash test at
+recommendation, so it leaves timing exclusion in place; it removes only part of the processing
+risk of Section~\ref{sec:quant-waiting}. Payment by the employer at the start of employment (E)
+has the participation properties of D whenever firms can pay at hiring: no graduate is excluded
+for lack of cash, and the charge is shared through the bargained wage. A university pool (P)
+moves collection to entry, when I-20 rules already require documented funds, and spreads it over
+students who may never use OPT. Its incidence depends on queues: a rationed program can pass the
+contribution on in tuition without losing seats.
 \FloatBarrier

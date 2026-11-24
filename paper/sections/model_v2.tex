@@ -18,9 +18,9 @@ for an offer. Section~\ref{sec:model-schools} lets schools, the statutory
 payers, choose how much of the fee to pass on and how to price
 enrollment. Section~\ref{sec:model-designs} evaluates collection designs by
 their marginal value of public funds.
-Appendix~\ref{app:proofs} contains the proofs and the comparative statics
-in duration, mean processing time and processing dispersion that underlie
-the calibration.
+Appendix~\ref{app:proofs} contains the proofs, the comparative statics
+in duration, mean processing time and processing dispersion, and the floor
+on the demand response that Section~\ref{sec:quant} reports.
 
 % ----------------------------------------------------------------------
 \subsection{Environment}\label{sec:model-env}
@@ -107,8 +107,10 @@ With $\beta$ in the empirical range, the two channels differ greatly in
 size. The hold-up band $\chi f\le\Sbar_i<\chi f/\beta$ has relative width
 $(1-\beta)/\beta\in[0.18,0.33]$. For graduates in high-surplus occupations
 it contains little mass. The missing co-financier affects every graduate
-without an offer whose cash is below $f$. This is why the calibration
-examines administrative proxies for offer timing and cash (Section~\ref{sec:calib-data}).
+without an offer whose cash is below $f$. Public records observe neither
+the share of graduates holding an offer at recommendation nor their cash at
+that date (Section~\ref{sec:calib-data}), so Section~\ref{sec:quant}
+reports exclusion over the full range of both.
 
 % ----------------------------------------------------------------------
 \subsection{Waiting for an offer}\label{sec:model-waiting}
@@ -127,6 +129,7 @@ expected surplus forgone by waiting is
 $C^w_i\equiv\Sbar_i-\pi_w\Sbar^w_i-(1-\pi_w)\Sbar^{w0}_i\ge0$.
 
 \begin{proposition}[Filing date]\label{prop:waiting}
+Consider the graduate's choice of filing date within the window.
 \begin{enumerate}
 \item[(a)] Without a fee, every graduate files at the earliest date.
 \item[(b)] With a fee and $\ell_i\ge f$, suppose filing alone at the end of the
@@ -162,60 +165,77 @@ outside its scope. Section~\ref{sec:quant-cpt} describes this margin.
 \subsection{Schools as statutory payers}\label{sec:model-schools}
 
 Under the proposal the school owes the fee. Each school chooses how much of
-it to absorb and what to charge for enrollment. Consider a program facing a
-pool of $M_u$ prospective students with logit demand
-$A_u=M_u\Lambda(x_u)$, where $x_u=(v_u-T_u-c^e)/s$, $\Lambda(x)=e^x/(1+e^x)$,
-$v_u$ is the expected value of the program including the OPT option, $T_u$
-is tuition, and $s$ is the dispersion of tastes. The program's marginal
-instructional cost is $c_u$, and $k_u$ is the expected fee cost it bears per
-enrollee. If its seats are not rationed, it chooses $T_u$ to maximize
-$(T_u-c_u-k_u)A_u$.
+it to absorb and what to charge for enrollment. Consider a program with
+$\bar N_u$ seats facing a pool of $M_u$ prospective students with logit
+demand $A_u=M_u\Lambda(x_u)$, where $x_u=(v_u-T_u-c^e)/s$,
+$\Lambda(x)=e^x/(1+e^x)$, $v_u$ is the expected value of the program
+including the OPT option, $T_u$ is tuition, and $s$ is the dispersion of
+tastes. The program's marginal instructional cost is $c_u$, and $k_u$ is the
+expected fee cost it bears per enrollee. Enrollment is
+$N_u=\min(A_u,\bar N_u)$, and $g_u=\ln(A_u/\bar N_u)$ is its queue. I take
+rationed programs as the default for nonresident graduate enrollment. Part
+(d) below, applied in Section~\ref{sec:calib-demand}, explains why: at
+observed margins, unrationed pricing would imply that seventeen additional
+months of work authorization were worth a few thousand dollars to a student,
+unless programs enroll nearly all of their potential applicants.
 
 \begin{proposition}[University incidence]\label{prop:schools}
-For a program whose seats are not rationed:
+Consider program $u$ with queue $g_u$.
 \begin{enumerate}
-\item[(a)] Maximized profit depends on $v_u-c_u-k_u$ only and rises one for one
-with enrollment: $\partial\Pi^*_u/\partial v_u=-\partial\Pi^*_u/\partial k_u=A^*_u$.
-\item[(b)] Tuition passes through a fraction $\Lambda^*_u$ of a change in student
-value and a fraction $1-\Lambda^*_u$ of a change in the school's cost.
-\item[(c)] Let $r_u$ be the share of enrollees who would request OPT if it were
-free, and $\Delta v_u$ the expected private loss of an enrollee when the fee is
-passed on. The school absorbs the fee rather than passing it on if and only
-if
+\item[(a)] \emph{Rationed programs.} A program whose tuition is below the
+level that clears its seats, $g_u>0$, passes the fee on. It keeps its tuition
+and enrollment as long as the fee lowers log demand by no more than $g_u$,
+and it bears none of the fee. Beyond that point its log enrollment falls one
+for one with log demand. A program that instead sets tuition to clear its
+seats keeps its enrollment by cutting tuition and bears the whole change in
+student value.
+\item[(b)] \emph{Unrationed programs.} If seats are not rationed and the
+program chooses $T_u$ to maximize $(T_u-c_u-k_u)A_u$, its margin is
+$m_u=s/(1-\Lambda_u)$. Maximized profit depends on $v_u-c_u-k_u$ only and
+rises one for one with enrollment:
+$\partial\Pi^*_u/\partial v_u=-\partial\Pi^*_u/\partial k_u=A^*_u$. Tuition
+passes through a fraction $\Lambda^*_u$ of a change in student value and a
+fraction $1-\Lambda^*_u$ of a change in the school's cost.
+\item[(c)] \emph{Absorption.} Let $r_u$ be the share of enrollees who would
+request OPT if it were free, and $\Delta v_u$ the expected private loss of an
+enrollee when the fee is passed on. An unrationed program absorbs the fee
+rather than passing it on if and only if
 \begin{equation}
 \Delta v_u\ >\ \chi F\,r_u .\label{eq:absorb}
 \end{equation}
-When a passed-on fee excludes no one, $\Delta v_u=\chi F r_u[o\beta+(1-o)]\le
-\chi F r_u$, with strict inequality when some graduates have offers, because
+When a passed-on fee excludes no one, $\Delta v_u=\chi Fr_u[o\beta+(1-o)]\le
+\chi Fr_u$, with strict inequality when some graduates have offers, because
 only a passed-on fee can be shared with employers. When it excludes
 graduates, each excluded graduate loses her whole share $\beta\Sbar_i$, which
-can far exceed $\chi F$, and the inequality can reverse.
-\item[(d)] Absorption raises tuition by $(1-\Lambda^*_u)\chi F r_u$ per enrollee,
-collected at entry. The remaining $\Lambda^*_u\chi F r_u$ per enrollee comes
-out of the program's margin, and the cash is due at recommendation. It must
-be covered by the operating margin or by resources the school can commit,
-$B_u$. A program whose students would gain from absorption but whose margin
-and $B_u$ fall short passes the fee on.
+can far exceed $\chi F$, and the inequality can reverse. Absorption raises
+tuition by $(1-\Lambda^*_u)\chi Fr_u$ per enrollee, collected at entry. The
+remaining $\Lambda^*_u\chi Fr_u$ comes out of the margin and is due in cash at
+recommendation. It must be covered by the operating margin or by resources
+the school can commit, $B_u$; a program whose students would gain from
+absorption but whose margin and $B_u$ fall short passes the fee on.
+\item[(d)] \emph{A test of unrationed pricing.} Under (b), a change $dv$ in
+student value moves log enrollment by $(1-\Lambda^*_u)\,dv/m_u$. An observed
+entry response $\Delta\ln N$ therefore implies a value change of
+$m_u\Delta\ln N/(1-\Lambda^*_u)$, whatever the value of $s$.
 \end{enumerate}
-A program with a queue at a tuition below the market-clearing level keeps
-its enrollment as long as the queue covers the excluded applicants, and its
-incidence is zero. A program that sets tuition to clear its seats instead
-bears the whole fee through lower tuition.
 \end{proposition}
 
-Part (c) is a test schools can run with
-their own data. A school whose graduates mostly hold offers early should
-pass the fee on, because part of it then falls on employers. A school whose
+Part (a) is the benchmark. A program with a waitlist loses nothing by
+passing the fee on, so the fee falls on students and, through bargaining,
+on employers. Enrollment losses concentrate at programs without queues, so
+the institutions with the deepest applicant pools gain share
+(Proposition~\ref{prop:queues}). Part (c) remains a test schools can run with
+their own data. A school whose graduates mostly hold offers early should pass
+the fee on, because part of it then falls on employers. A school whose
 graduates are cash-short and search after graduation should absorb it,
-because the fee would otherwise destroy matches its students value above
-the fee. Part (d) explains why the schools that should absorb are often
-those that cannot: tuition-dependent programs serve the graduates for whom
-absorption is most valuable and have the least committable funds. Absorption
-also turns the fee into a tuition surcharge paid at entry. That is when
-I-20 rules require documented funds, so a school-financed fee moves the
-liquidity requirement to a date at which it is observed. Seat rationing,
-queue refilling and reallocation across institutions are treated in
-Appendix~\ref{app:queues}.
+because the fee would otherwise destroy matches its students value above the
+fee. Those are often the tuition-dependent programs with the least money to
+commit. Absorption also turns the fee into a tuition surcharge paid at
+entry. That is when I-20 rules require documented funds, so a
+school-financed fee moves the liquidity requirement to a date at which it is
+observed. Part (d) disciplines the choice between (a) and (b). It ties an
+observed enrollment response to observed margins without any estimate of the
+taste dispersion $s$.
 
 % ----------------------------------------------------------------------
 \subsection{Collection designs and the value of public funds}\label{sec:model-designs}
@@ -232,9 +252,10 @@ The numerator is the willingness to pay to avoid the policy:
 students' losses with welfare weight $\omega\in[0,1]$ on foreign students,
 employers' losses net of replacement hiring, schools' lost profit, and any
 effect on domestic students and workers. The denominator is fee receipts
-$\mathcal R_d$ less the fiscal externality $\mathrm{FE}_d$, the loss of
+$\mathcal R_d$ less the fiscal externality $\mathrm{FE}_d\ge0$, the loss of
 other government revenue (chiefly income tax on OPT wages that are not
-replaced). Designs with a lower MVPF raise revenue more cheaply. I report
+replaced), so the denominator is net revenue. Designs with a lower MVPF
+raise revenue more cheaply. I report
 $\omega=1$ (global) and $\omega=0$ (U.S. residents).
 
 Employers' losses net of replacement are central. When an OPT match fails,

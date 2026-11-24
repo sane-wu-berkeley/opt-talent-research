@@ -1,95 +1,136 @@
 # parameters_v2.yaml -- revision 2: new and changed parameters only.
 # Everything not listed here keeps its entry in theory/calibration_map.yaml.
-# Money: thousand 2024 USD. Time: months.  status: ok | MEASURE (from
-# data_extraction_spec.md, output file named) | GRID (report over values).
+# Money: thousand 2024 USD. Time: months.
+# status: ok | EXTRACTED / MEASURED_AT_ENTRY / STATUTORY_APPROXIMATION (from
+#   data_extraction_spec.md, file named) | GRID (report over values) |
+#   UNIDENTIFIED_RANGE (report over the full range) | NOT_USED.
+# Sign convention: losses are nonnegative; FE is the nonnegative loss of other
+#   government revenue, so net revenue = receipts - FE and
+#   MVPF(omega) = (omega*L_stu + L_emp + L_sch + L_dom) / (R - FE).
 
 changed:
   beta:
     old: 0.5
     grid: [0.75, 0.80, 0.85]
     baseline: 0.80
+    floor: 0.75
     basis: "beta = eps/(1+eps), firm-level labor supply elasticity eps in [3, 5.7] (Card et al. 2018)"
-  z_formula: "z = (w - w0)/beta  -> employer rent (1-beta)z = 0.25 x worker gain at beta = 0.8"
+  z_formula: "z = (w - w0)/beta with w0 = gamma*w  -> employer rent (1-beta)z = 0.25 x worker gain at beta = 0.8"
   wage_source:
     old: "PERM FY2024 offers (selected green-card sponsors)"
     new: "H-1B LCA FY2023-25, PW levels I-II, certified, full-time"
     status: EXTRACTED
-    file: calibration_v2/lca_entry_wages.csv
+    file: calibration_v2/lca_wage_draws.parquet
+    mean: "position-weighted, winsorized at the weighted 99.5th percentile (unit errors in a few filings)"
   entry_target:
     old: 0.1913      # full window, overlaps the 2015 increase
-    new_role: "out-of-sample test, not fitted"
-    test_target: {estimate: 0.1269, se: 0.0551, sample: "outcomes through 2014, 764 fields"}
+    estimate: {value: 0.1269, se: 0.0551, ci: [0.0189, 0.2349], sample: "outcomes through 2014, 764 fields"}
+    role: "disciplines demand in ratio form (Prop. 7, eq. bound); no longer an out-of-sample test"
+    check: {value: 0.0592, se: 0.0494, ci: [-0.0379, 0.1564], role: "weak consistency check, Cor. 1: prediction = 0.1269 x 7/17"}
+    robustness: "balanced institution x CIP cells; control-group switching check (Task 11, inputs 6-7)"
   risk:
     old: "CARA, RRA 1/2/4 at W_ref = 200"
-    new: "expected dollars; report Pr(miss deadline); CRRA over lifetime-earnings PV as robustness"
+    new: "expected dollars; report Pr(miss deadline)"
   logit_scale_s:
     old: 368.5
-    new: "s = -(1 - Lambda) / eta_T for the signed log-enrollment slope"
-    status: UNIDENTIFIED
-    assessment: "Validation 6 fails. See calibration_v2/production_status.json."
+    status: NOT_USED
+    assessment: >-
+      Validation 6 failed (calibration_v2/production_status.json). s and Lambda cancel in the
+      ratio form of Prop. 7. Prop. 3(d) rejects unrationed pricing: margins x 0.1269 imply the
+      2008 extension was worth $1.4-1.8k at Lambda -> 0 (twice that at Lambda = 0.5).
     file: calibration_v2/ipeds_tuition_elasticity.csv
-    consistency_check: "pricing FOC T - c - k = s/(1 - Lambda) vs IPEDS margins (tab:finance); if violated use rho_T grid"
 
 new:
-  offer_at_filing_o:
-    status: PROXY_ONLY
-    assessment: "The two proposed timing statistics describe work starts. They cannot bound offers at recommendation without an additional restriction."
-    definition_lower: "Pr(first employer start <= OPT authorization start)"
-    definition_upper: "Pr(first employer start <= OPT authorization start + 30 days)"
+  offer_share_o:
+    status: UNIDENTIFIED_RANGE
+    grid: "0 to 1 in steps of 0.05"
+    scenarios: {lo: 0.25, mid: 0.50, hi: 0.75}
+    assessment: >-
+      SEVIS work-start dates equal the authorization start in 290,390 of 290,397 spells, so the
+      two proposed start-date shares (99.999 percent) describe authorization, not offers.
     file: calibration_v2/sevis_offer_timing.csv
-  offer_hazard_alpha:
-    status: PROXY_ONLY
-    assessment: "Kaplan-Meier describes time to recorded work. Arrival of offers is unobserved."
-    definition: "hazard of first employer start, months after program end; pi_w = 1 - S(w)"
-    file: calibration_v2/sevis_offer_survival.csv
+  offer_arrival_pi_w:
+    status: UNIDENTIFIED_RANGE
+    grid: [0.25, 0.5, 0.75]
+    scenarios: 0.5
+    timing: "offers arrive uniformly over the window; a waiter with an offer loses lambda_w*w/2 months, one who files alone at the end loses lambda_w*w"
+  selffin_share_nu:
+    status: UNIDENTIFIED_RANGE
+    definition: "Pr(cash at recommendation >= f | no offer)"
+    grid: "0 to 1 in steps of 0.05"
+    reference: "sevis/buffer-ge-fee = 1.69 percent of I-20 records document funds net of first-year costs >= the real initial fee; a labeled reference line, not a bound"
   wait_max_w:
     value: 5.0
     basis: "filing allowed from 90 days before program end to 60 days after"
   lead_time_loss_lambda_w:
     grid: [0.25, 0.5, 1.0]
     baseline: 0.5
+  outside_option_gamma:
+    grid: [0.0, 0.25, 0.5]
+    baseline: 0.25
+    floor: 0.0
+    definition: "graduate's outside option as a share of the U.S. entry wage"
   liquidity_buffer:
     status: MEASURED_AT_ENTRY
-    assessment: "Graduation cash and the cash-to-productivity dependence remain unidentified. Retention fractions are assumptions."
+    role: "reference line for nu only; retention fractions retired"
+    assessment: "Documentation is required only up to first-year costs: 84 percent of records list zero personal funds. Graduation cash is unidentified."
     definition: "I-20 personal + other funds - tuition - cost of attendance (earliest nonconflicting program record, off-campus living costs excluding tuition)"
-    depletion_grid: [0.25, 0.5, 0.75]   # share of buffer remaining at recommendation
     file: calibration_v2/sevis_liquidity_buffer.csv
+  stem_extension_use_rx:
+    status: EXTRACTED
+    definition: "share of STEM post-completion spells (cs, data, ee, other_stem) with a later STEM extension, FY2008-14 graduates"
+    file: calibration_v2/sevis_offer_timing.csv
+    key: sevis/rx-stem
+  continuation_h:
+    status: EXTRACTED
+    definition: "H-1B change-of-status request rate: 12-month spells (sevis/cos-twelve), spells with a STEM extension (sevis/cos-stem)"
+    months_per_request: 72
+    note: "upper value: no denials, no lottery losses, no discounting"
   replacement_xi:
     grid: [0.5, 0.75, 0.9]
     baseline: 0.75
     basis: "Doran, Gelber and Isen (2022): lottery wins have small firm-level effects with crowd-out"
-  tuition_passthrough_rho_T:
-    grid: [0.0, 0.5, 1.0]
-    use: "only if the logit pricing condition fails"
-  school_absorption:
-    rule: "absorb iff Delta_v > chi*F*r and Lambda*chi*F*r*N <= operating margin + B_u"
-  B_u_committable:
-    grid_share_of_endowment_payout: [0.0, 0.1, 0.25]
-    payout_rate: 0.045
+  schools:
+    default: "rationed programs (Prop. 3(a)): pass the fee on, keep tuition and enrollment while the demand shift is within the queue"
+    unrationed: "special case (Prop. 3(b)-(c)); absorb iff Delta_v > chi*F*r and Lambda*chi*F*r*N <= operating margin + B_u"
+    tuition_passthrough_rho_T: NOT_USED
   income_tax_t:
     status: STATUTORY_APPROXIMATION
     definition: "federal + state average income tax at LCA wage, single filer, no FICA (F-1 nonresident alien)"
     file: calibration_v2/tax_rates.csv
   welfare_weight_omega: [0.0, 1.0]
   fraud:
-    phi_grid: [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
-    c_nb_grid: [0, 25, 50, 100, 250, 500]
-    v_nb: "draw from the bona fide private-value distribution (benchmark); x0.5 and x2"
-    cash_nb: ["same as bona fide", "x0.5", "x2"]
+    c_nb_grid: [25, 100, 250, 500]
+    delta_nb: "1 - nu_ref (non-bona fide filers value filing above chi*f and share the documented cash distribution)"
   cpt_substitution:
     status: OBSERVED_VOLUME_ONLY
     definition: "share of master's students with CPT starting <= 30 days after program start, by school"
     file: calibration_v2/sevis_cpt_day1.csv
-    bound: "fraction of excluded graduates able to re-enroll in a day-one CPT program; cost = that program's tuition"
   processing:
     status: PARTIAL
-    assessment: "Current SCOPS p80 is six months. Current p50 and p93 are unreported. FY2022-25 decisions are available by category."
-    definition: "USCIS (c)(3) processing percentiles (50/80/93), current official tool; FY approvals by category"
+    mean: "uscis/historical-p50 = 2.1 months (FY2024 through August)"
+    sigma_grid: [0.75, 1.5, 2.5]
+    deadline: 4.0
+    assessment: "Current SCOPS p80 is six months; current p50 and p93 are unreported. FY2022-25 decisions are available by category."
     file: calibration_v2/uscis_processing.csv
 
+task11:
+  reference_implementation: theory/v2/task11_conditional.py
+  spec: "theory/v2/data_extraction_spec.md, Task 11"
+  population: "STEM LCA wage draws (new employment), split into 12- and 36-month branches by r_x"
+  valuations:
+    baseline: {beta: 0.80, gamma: 0.25, after_tax: true, account: continuation, xi: 0.75, lambda_w: 0.5, subsequent_fee: true}
+    floor: {beta: 0.75, gamma: 0.0, after_tax: false, account: "min over OPT window and continuation", subsequent_fee: false}
+  extension_value_upper: "Delta V = (1-gamma) * mean wage * (17 + 72 * (h36 - h12) * 1{continuation})"
+  refund_rho: 1.0
+  scenarios: {offer_share: [0.25, 0.5, 0.75], selffin_share: sevis/buffer-ge-fee, pi_w: 0.5}
+  frontier_grid: {offer_share: "0:1:0.05", selffin_share: "0:1:0.05", pi_w: [0.25, 0.5, 0.75]}
+  deferred_design: "per-participant payroll charge, equal net revenue; capacity at 25 percent of 12- and 36-month payroll"
+  outputs: [calibration_v2/frontier_grid.csv, calibration_v2/task11_scenarios.csv, calibration_v2/task11_floor_grid.csv, calibration_v2/task11_meta.json, "paper/v2_numbers.tex block E"]
+
 outputs_required:
-  - "Contour of enrollment loss over (o, liquidity depletion) with the SEVIS estimates marked"
-  - "Average MVPF of the proposed schedule (omega = 0, 1) and marginal MVPF by design at equal net revenue"
-  - "phi*(c_nb) curves, U vs D and U vs E"
-  - "School absorption map by capacity quartile and tuition dependence"
-  - "Pr(miss deadline) by sigma_tau at fixed mu_tau"
+  - "Floor on the demand response over beta x gamma x account; headline = minimum"
+  - "Access loss over (o, nu) for pi_w in {0.25, 0.5, 0.75}, with the I-20 reference line"
+  - "Scenario welfare and MVPF of upfront collection (omega = 0, 1); deferred design at equal net revenue"
+  - "phi*(c_nb) for the three scenarios"
+  - "Pr(miss deadline) by sigma_tau at the FY2024 mean"

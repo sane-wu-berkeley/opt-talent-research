@@ -17,3 +17,7 @@
 !/uscis_processing.csv
 !/sevis_cpt_day1.csv
 !/sevis_unitid_crosswalk.csv
+# Task 11 conditional evaluation: aggregate outputs only
+!/frontier_grid.csv
+!/task11_scenarios.csv
+!/task11_floor_grid.csv

@@ -1,260 +1,214 @@
-\section{The proposed schedule}\label{sec:quant}
+% ======================================================================
+%  sections/quantitative.tex -- Section 5: floors and conditional results.
+%  Numbers: v2_numbers.tex, block E (Task 11).  Figure 2: build_frontier.py.
+% ======================================================================
+\section{What the fee does over the range of the unobserved shares}\label{sec:quant}
 
-This section evaluates the proposed fees for the exposed population: prospective
-nonresident students in STEM master's programs whose graduates enter the four occupations of
-Section~\ref{sec:cal}. Each outcome compares the economy under the proposed fees with the
-same economy without them. Enrollment without the fee is normalized to 100, so enrollment
-changes are percentages. Money is in thousands of 2024 dollars per prospective student.
-Unless stated otherwise, outcomes use a worker bargaining share $\beta=0.8$, a replacement
-share $\xi=0.75$, and a lost-lead-time share $\lambda_w=0.5$.
+This section reports two kinds of result. \emph{Floors} hold for every offer share, every
+distribution of cash and every arrival probability; they combine the measured inputs with
+assumptions chosen to make them small. \emph{Conditional results} trace the fee's effects
+over the two shares that public records cannot reveal, the offer share at recommendation $o$
+and the self-financing share $\nu$, at the baseline of Table~\ref{tab:parameters-v2}. No
+result uses an administrative proxy for offers. All amounts are in 2024 dollars per
+prospective OPT user in STEM master's programs.
 
-\subsection{The frontier}\label{sec:quant-frontier}
+% ----------------------------------------------------------------------
+\subsection{A floor on the demand response}\label{sec:quant-floor}
 
-The fee's effect depends on two inputs above all others: the probability that a graduate
-holds an offer when the fee is due, and her residual cash. Figure~\ref{fig:frontier} reports
-the enrollment effect over both. The dashed rectangle is the region the administrative
-records support. Its horizontal extent runs from the share of graduates whose first employer
-started on or before their authorization, \V{sevis/offer-low} percent, to the share whose
-first employer started within 30 days of it, \V{sevis/offer-high} percent. Its vertical extent
-scales the median documented I-20 buffer, \$\V{sevis/buffer-p50} thousand, by remaining
-shares of one quarter to three quarters. Anchor A pairs the most offers with the most cash,
-anchor C the fewest with the least, and anchor B lies at the center.
+By Proposition~\ref{prop:bound}, the proposed schedule lowers demand for STEM master's
+programs among prospective OPT users by at least \V{cond/floor-head} percent. The interval
+around the 2008 estimate carries over in proportion: the floor runs from \FloorLo{} to
+\FloorHi{} percent across its 95 percent interval. The floor holds for any offer share, any
+distribution of cash and any arrival probability, because it charges each graduate only the
+share of the fee she would bear with an offer in hand and values the 2008 extension as
+generously as the data allow. Table~\ref{tab:floor} shows how it moves with the assumptions.
+Valuing only the extension's months of work roughly doubles it; so does an outside option
+worth half the U.S. wage. The headline is the smallest entry.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Floor on the fall in demand (percent)}\label{tab:floor}
+\begin{tabular}{llrrr}\toprule
+& & \multicolumn{3}{c}{Worker bargaining share $\beta$}\\\cmidrule(lr){3-5}
+Value of the 2008 extension & Outside option $\gamma$ & 0.75 & 0.80 & 0.85\\\midrule
+Months of work only & 0 & \V{cond/fg-75-0-opt} & \V{cond/fg-80-0-opt} & \V{cond/fg-85-0-opt}\\
+& 0.25 & \V{cond/fg-75-25-opt} & \V{cond/fg-80-25-opt} & \V{cond/fg-85-25-opt}\\
+& 0.5 & \V{cond/fg-75-50-opt} & \V{cond/fg-80-50-opt} & \V{cond/fg-85-50-opt}\\\addlinespace
+With H-1B continuation & 0 & \V{cond/fg-75-0-cont} & \V{cond/fg-80-0-cont} & \V{cond/fg-85-0-cont}\\
+& 0.25 & \V{cond/fg-75-25-cont} & \V{cond/fg-80-25-cont} & \V{cond/fg-85-25-cont}\\
+& 0.5 & \V{cond/fg-75-50-cont} & \V{cond/fg-80-50-cont} & \V{cond/fg-85-50-cont}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Each entry is $100\times\Delta\ln N_{08}\times\beta\,\E\min\{\Sbar_i,\chi f\}/
+\overline{\Delta V}$ (Proposition~\ref{prop:bound}), with $\Delta\ln N_{08}=\V{hist/entry08}$
+and $\overline{\Delta V}=(1-\gamma)\bar Y\,[17+72\,\Delta h\cdot\ind\{\text{continuation}\}]$,
+where $\bar Y$ is the mean STEM entry wage and $\Delta h$ the difference in H-1B request rates
+between spells with and without a STEM extension. Months are valued before tax and without
+discounting. Every graduate's surplus exceeds the expected fee in the continuation account, so
+the minimum loss there is $\beta\chi f$.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+The 2016 extension offers a check that also needs no estimate of $s$. By
+Corollary~\ref{cor:2016}, valuing seven additional months like the seventeen of 2008 predicts a
+response of \Vdataexpr{\Vraw{hist/entry08}*\Vraw{asm/months-ext16}/\Vraw{asm/months-ext08}}{3}
+(\Vdataexpr{\Vraw{hist/entry08-lo}*\Vraw{asm/months-ext16}/\Vraw{asm/months-ext08}}{3} to
+\Vdataexpr{\Vraw{hist/entry08-hi}*\Vraw{asm/months-ext16}/\Vraw{asm/months-ext08}}{3} across
+the 2008 interval). The estimate is \V{hist/dur16}, with an interval from \V{hist/dur16-lo} to
+\V{hist/dur16-hi}. The prediction lies inside it, but an interval that includes zero makes this a
+weak test.
+
+% ----------------------------------------------------------------------
+\subsection{Exclusion over the unobserved shares}\label{sec:quant-frontier}
+
+Figure~\ref{fig:frontier} plots the share of prospective OPT users who lose access over the unit
+square of $o$ and $\nu$, for three arrival probabilities. At the baseline every match clears the
+expected fee once continuation is counted, so price exclusion and the hold-up band are empty and
+the surface is $100(1-o)(1-\nu)(1-\pi_w)$. Exclusion is the mass of graduates who reach the end
+of the filing window with neither an offer nor the cash. Along the I-20 reference line, half of
+the graduates without an offer at recommendation lose access when $\pi_w=0.5$. Raising $\nu$ to
+one-half halves exclusion; raising $\pi_w$ to $0.75$ halves it again. Without the continuation
+value, the fee also prices out graduates whose year of OPT is worth less than the fee: at the mid
+scenario, \V{cond/price-mid-opt} percent of prospective users are excluded on price and total
+exclusion rises to \V{cond/access-mid-opt} percent.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.84\linewidth]{figures/frontier.pdf}
-\caption{Enrollment effect of the proposed fees over offer timing and residual cash}\label{fig:frontier}
-\figurenotes{Percent change in enrollment of prospective nonresident STEM master's students
-under the proposed fees relative to no fee. The dashed rectangle spans the SEVIS bounds on
-the probability of an offer when the fee is due (horizontal) and 25 to 75 percent of the
-median documented I-20 buffer (vertical). Anchors A, B and C are defined in
-Table~\ref{tab:anchors}. Other parameters at their baseline values.}
+\includegraphics[width=\linewidth]{figures/frontier.pdf}
+\caption{OPT access lost over the offer share and the self-financing share}\label{fig:frontier}
+\figurenotes{Percent of prospective OPT users in STEM master's programs who lose access under
+the proposed schedule, by the share holding an offer at recommendation ($o$), the share of the
+rest who can pay the fee themselves ($\nu$), and the probability that an offer arrives during
+the filing window ($\pi_w$). Baseline valuation; offer holders are treated as financed, which
+understates exclusion (Proposition~\ref{prop:missing}(b)). The dashed line is the share of I-20
+records that document funds net of first-year costs above the fee, \V{sevis/buffer-ge-fee}
+percent, shown as a reference rather than an estimate. Circles mark the scenarios of
+Table~\ref{tab:scenarios}. Source: calibration\_v2/frontier\_grid.csv.}
 \end{figure}
 
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{The proposed fees at the administrative anchors}\label{tab:anchors}
-\begin{tabular}{lrrrrr}\toprule
-& Offer when & Median & Lose OPT & \multicolumn{2}{c}{Enrollment change (\%)}\\
-\cmidrule(lr){5-6}
-Anchor & fee due (\%) & cash (\$1,000) & access (\%) & Baseline & Filing date fixed\\\midrule
-A & \V{sevis/offer-high} & \Vexpr{0.75*\Vraw{sevis/buffer-p50}}{1} & \V{sim/access-A} & \V{sim/enroll-A} & \V{sim/enroll-fixed-A}\\
-B & \Vexpr{(\Vraw{sevis/offer-low}+\Vraw{sevis/offer-high})/2}{1} & \Vexpr{0.5*\Vraw{sevis/buffer-p50}}{1} & \V{sim/access-B} & \V{sim/enroll-B} & \V{sim/enroll-fixed-B}\\
-C & \V{sevis/offer-low} & \Vexpr{0.25*\Vraw{sevis/buffer-p50}}{1} & \V{sim/access-C} & \V{sim/enroll-C} & \V{sim/enroll-fixed-C}\\\bottomrule
+Table~\ref{tab:scenarios} fixes $\nu$ at the I-20 reference and $\pi_w$ at one-half, and varies
+the offer share. Exclusion runs from \V{cond/access-hi} percent when three quarters of graduates
+hold offers to \V{cond/access-lo} percent when a quarter do. The demand floor at each scenario
+replaces the minimum loss in Proposition~\ref{prop:bound} by the expected loss, including the
+whole value of OPT for excluded graduates. It rises from \V{cond/floor-hi} to
+\V{cond/floor-lo} percent. Together the two margins put steady-state receipts well below a static
+score. DHS scores annual transfers of \$\V{pol/dhs-primary} billion with no behavioral response
+\citep{ice2026}. At the mid scenario, receipts fall \Shortfall{mid} percent short of such a
+score once entry adjusts; even at the floor, with no exclusion, they fall short by
+\V{cond/floor-head} percent.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Conditional scenarios}\label{tab:scenarios}
+\begin{tabular}{lrrr}\toprule
+& Low & Mid & High\\\midrule
+Offer share at recommendation (\%) & \V{asm/offer-lo} & \V{asm/offer-mid} & \V{asm/offer-hi}\\
+Lose OPT access (\%) & \V{cond/access-lo} & \V{cond/access-mid} & \V{cond/access-hi}\\
+Floor on the fall in demand (\%) & \V{cond/floor-lo} & \V{cond/floor-mid} & \V{cond/floor-hi}\\
+Delay filing (\%) & \V{cond/wait-lo} & \V{cond/wait-mid} & \V{cond/wait-hi}\\
+Receipts below a static score (\%) & \Shortfall{lo} & \Shortfall{mid} & \Shortfall{hi}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} ``Lose OPT access'' is the percent of exposed graduates who do not
-obtain a recommendation under the fee but would without it. ``Filing date fixed'' removes
-the option to wait for an offer (Proposition~\ref{prop:waiting}). Enrollment is relative to
-100 without the fee.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\item \textit{Notes:} Conditional on the self-financing share at the I-20 reference,
+\V{sevis/buffer-ge-fee} percent, and an arrival probability of \V{asm/pi-w}. Percentages of
+prospective OPT users. Access and delay use the baseline valuation; floors use the floor
+valuation of Table~\ref{tab:floor}, minimized over the two accounts. Receipts compare steady-state
+fee revenue with a score that holds participation and enrollment fixed:
+$1-(1-\text{access loss})(1-\text{demand floor})$.
+\end{tablenotes}\end{threeparttable}\end{table}
 
-Within the anchored region the fee removes OPT access for \Vabs{sim/access-A} to
-\Vabs{sim/access-C} percent of exposed graduates and reduces enrollment by
-\Vabs{sim/enroll-A} to \Vabs{sim/enroll-C} percent (Table~\ref{tab:anchors}). Enrollment
-falls less than access because some graduates still value the degree without U.S.\ work and
-enroll before they know whether they will have an offer. Price exclusion, the loss of
-matches whose expected surplus is below the expected fee, accounts for only
-\V{sim/price-excl-B} percent of graduates at anchor B, against \V{sim/access-B} percent who
-lose access in total. The rest of the loss comes from the timing of the payment.
+% ----------------------------------------------------------------------
+\subsection{Waiting and authorization risk}\label{sec:quant-waiting}
 
-Two counterfactuals isolate the model's mechanisms. If graduates could not wait for an offer,
-enrollment at anchor B would fall by \Vabs{sim/enroll-fixed-B} percent rather than
-\Vabs{sim/enroll-B}; waiting recovers about
-\Vexpr{100*(\Vraw{sim/enroll-B}-\Vraw{sim/enroll-fixed-B})/(-\Vraw{sim/enroll-fixed-B})}{0}
-percent of the loss. If the fee were valued as a lower return to the degree, through the
-response to historical extensions of OPT, enrollment would fall by only
-\Vabs{sim/duration-B} percent. That calculation omits the cash and offer margins, which the
-historical extensions never activated (Appendix~\ref{app:proofs}).
+At the mid scenario, \V{cond/wait-mid} percent of prospective OPT users delay filing. Almost
+all are graduates without an offer and without the cash, for whom waiting is the only way to
+participate (Proposition~\ref{prop:waiting}(c)). A graduate who can pay files at once at the
+baseline: with half of the waiting time lost as lead time, the delay costs her more than the
+expected hold-up wedge it would remove. The fee therefore works mostly as a tax on time for
+graduates without money, and as a direct charge for those with it.
 
-\subsection{Waiting for an offer}\label{sec:quant-wait}
+Waiting also moves filing toward the employer's deadline. If processing takes the FY2024 median
+of \V{uscis/historical-p50} months and the latest acceptable start falls \V{asm/deadline} months
+after the earliest filing date, the share of authorizations that arrive late is
+\V{cond/risk-lo}, \V{cond/risk-mid} and \V{cond/risk-hi} percent at dispersions of
+\V{asm/sigma-lo}, \V{asm/sigma-mid} and \V{asm/sigma-hi} months. Because that deadline lies after
+the mean, dispersion raises the risk (Appendix~\ref{app:timing}). If the median were still
+\V{uscis/historical-p50} months, the current 80th percentile of \V{uscis/p80} months would imply
+more dispersion than the top of this grid; the two USCIS figures cover different periods, so I do
+not combine them.
 
-Waiting pays only if offers arrive soon after graduation. Among graduates without employment at the end of their program, \V{sevis/piw-one},
-\V{sevis/piw-two}, and \V{sevis/piw-five} percent start with an employer within one, two, and
-five months. At anchor B, \V{sim/wait-share-B} percent of graduates without an offer at the
-earliest filing date choose to wait, for \V{sim/wait-months-B} months on average. Each forgoes
-\$\V{sim/delay-cost-B} thousand of joint surplus to lost lead time. Waiting succeeds when an
-offer arrives before the window closes. The rest of the timing exclusion comes from
-graduates whose offer comes too late and whose cash falls short. The hold-up band of
-Proposition~\ref{prop:missing}, matches worth more than the fee but less than the fee
-divided by $\beta$, accounts for \V{sim/holdup-share-B} percent of timing exclusions. The
-missing co-financier accounts for the remainder.
+% ----------------------------------------------------------------------
+\subsection{Schools and seat allocation}\label{sec:quant-schools}
 
-\subsection{Schools and the distribution of enrollment}\label{sec:quant-schools}
+Under the rationed benchmark, a program with a waitlist passes the fee on, keeps its tuition and
+fills its seats (Proposition~\ref{prop:schools}(a)). The fee then falls on graduates and, through
+bargaining, on employers: at the mid scenario graduates bear
+\Vexpr{100*\Vraw{cond/w-mid-stu}/(\Vraw{cond/w-mid-stu}+\Vraw{cond/w-mid-emp})}{0} percent of the
+private losses. Lost enrollment concentrates at programs without queues, so the institutions with
+the deepest applicant pools gain share (Proposition~\ref{prop:queues}). The 2014--19 expansion
+moved share the other way, from the top financial-capacity quartile toward lower-capacity and
+unclassified institutions (Table~\ref{tab:capacity}); a fee-induced contraction would reverse
+the mechanism. Absorption matters only at programs whose
+seats are not rationed, and it requires cash at recommendation that the thinnest margins in
+Table~\ref{tab:finance} cannot supply. The Unclassified group includes established public
+institutions as well as new program cells, so assigning it a single financing capacity would
+conflate missing historical data with financial distress.
 
-Each program chooses whether to absorb the fee by the rule of
-Proposition~\ref{prop:schools}: absorb when its students' expected loss under pass-through
-exceeds the expected cost and its margin and committable funds cover the cash due at
-recommendation. Absorption raises tuition at entry; pass-through lowers it.
-Table~\ref{tab:schools} reports the result by institutional group.
-
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{School responses and the distribution of nonresident enrollment}\label{tab:schools}
-\begin{tabular}{lrrrrr}\toprule
-& 2019 share & Programs & Tuition change & Enrollment & Post-fee\\
-Group & (\%) & absorbing (\%) & (\$1,000) & change (\%) & share (\%)\\\midrule
-Top capacity (Q4) & \V{inst/share19-top} & \V{sim/absorb-top} & \V{sim/tuition-top} & \V{sim/enroll-top} &
-\Vexpr{100*\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)/(\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)+\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)+\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100))}{2}\\
-Q1--Q3 & \V{inst/share19-mid} & \V{sim/absorb-mid} & \V{sim/tuition-mid} & \V{sim/enroll-mid} &
-\Vexpr{100*\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)/(\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)+\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)+\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100))}{2}\\
-Unclassified & \V{inst/share19-unc} & \V{sim/absorb-unc} & \V{sim/tuition-unc} & \V{sim/enroll-unc} &
-\Vexpr{100*\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100)/(\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)+\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)+\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100))}{2}\\\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Anchor B. Groups as in Table~\ref{tab:capacity}; 2019 shares are
-observed. ``Programs absorbing'' is the enrollment-weighted share of programs that pay the
-fee rather than pass it on. Tuition change is the change in nonresident tuition per student.
-Post-fee shares apply the enrollment changes to the 2019 shares.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-Of the expected fee, graduates bear \V{sim/incid-stu} percent, employers \V{sim/incid-emp}
-percent through bargained wages, and schools
-\Vexpr{100-\Vraw{sim/incid-stu}-\Vraw{sim/incid-emp}}{0} percent through absorbed fees and
-lower tuition. The top-capacity share
-\Vif{100*\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)/(\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)+\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)+\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100))>\Vraw{inst/share19-top}}{rises from 34.3 percent, reversing the direction of the
-2014--19 shift,}{falls from 34.3 percent, continuing the 2014--19 shift,}
-and \Vif{100*\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)/(\Vraw{inst/share19-top}*(1+\Vraw{sim/enroll-top}/100)+\Vraw{inst/share19-mid}*(1+\Vraw{sim/enroll-mid}/100)+\Vraw{inst/share19-unc}*(1+\Vraw{sim/enroll-unc}/100))<38.31}{remains below}{exceeds} its 2014 level of 38.3 percent. Two forces drive the reallocation. Rationed programs refill from their queues
-(Proposition~\ref{prop:queues}), and programs whose students would lose most from
-pass-through absorb the fee where they can. The finance interactions of
-Section~\ref{sec:evidence} bound how much of this the data can attribute to budgets.
-
+% ----------------------------------------------------------------------
 \subsection{Curricular practical training}\label{sec:quant-cpt}
 
-The proposal leaves CPT outside its scope. In SEVIS, \V{sevis/cpt-any} percent of master's
-students hold a CPT authorization at some point, and \V{sevis/cpt-schools} schools, enrolling
-\V{sevis/cpt-students} percent of master's students, start most of their students on CPT
-within a month of enrollment. A graduate excluded from OPT by the fee can enroll at such a
-school and work under CPT, paying tuition instead of the fee. If 10, 25, or 50 percent of
-excluded graduates do so, the loss of U.S. work authorization shrinks by
-\V{sim/cpt-ten}, \V{sim/cpt-quarter}, and \V{sim/cpt-half} percentage points, and at
-50 percent the Treasury loses \V{sim/cpt-rev-half} percent of fee receipts. The fee
-would shift work authorization toward the channel the proposal identifies as historically
-prone to fraud.
+The fee raises the return to enrolling in a further program that authorizes work through CPT
+from its first weeks. In FY2022, \V{sevis/cpt-any} percent of observed master's school
+memberships included an active CPT authorization. At \V{sevis/cpt-schools} matched schools at
+least half the memberships have a CPT start within 30 days of program entry; together they
+account for \V{sevis/cpt-students} percent of recorded memberships, and six unmatched campuses
+also meet the threshold. CPT requires a curricular basis, and the indicator includes legitimate
+placements, so it carries no inference about fraud. Predicting how many displaced graduates
+would enroll in such a program would also require its admissions decisions, price, capacity and
+curricular eligibility. The proposed rule discusses monitoring CPT but supplies no estimate of
+this substitution \citep{ice2026}.
 
-\subsection{Out-of-sample tests}\label{sec:quant-validation}
-
-No parameter is fitted to the historical eligibility reforms, so they test the model.
-Table~\ref{tab:validation} compares its predictions with the estimates of
-Section~\ref{sec:evidence}. The primary test is the entry estimate measured with awards
-through 2014, which predates the 2015 increase. The model's prediction lies
-\Vif{abs(\Vraw{sim/pred-holdout}-0.1269)<=1.96*0.0551}{inside}{outside} its 95 percent
-interval.
-
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{Out-of-sample tests against the historical reforms}\label{tab:validation}
-\begin{tabular}{lrrc}\toprule
-Historical response & Estimate (SE) & Model & Within 95\% interval\\\midrule
-Entry, awards through 2014 (primary) & 0.1269 (0.0551) & \V{sim/pred-holdout} &
-\Vif{abs(\Vraw{sim/pred-holdout}-0.1269)<=1.96*0.0551}{Yes}{No}\\
-Entry, master's, full window & 0.1913 (0.0580) & \V{sim/pred-full} &
-\Vif{abs(\Vraw{sim/pred-full}-0.1913)<=1.96*0.0580}{Yes}{No}\\
-2016 duration extension & 0.0592 (0.0494) & \V{sim/pred-2016} &
-\Vif{abs(\Vraw{sim/pred-2016}-0.0592)<=1.96*0.0494}{Yes}{No}\\\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Estimates from Table~\ref{tab:cohorts} and, for the full-window
-master's entry estimate, the deposit-based pooled contrast under historical timing. Model
-predictions use the taste dispersion identified from tuition and are computed as changes in
-log enrollment between the corresponding work horizons.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-The pricing condition of Proposition~\ref{prop:schools} provides a further check. The tuition
-semi-elasticity of \V{ipeds/eta-es} percent per \$1,000 implies a taste dispersion of
-\$\Vexpr{(1-\Vraw{ipeds/lambda}/100)/(-\Vraw{ipeds/eta-es}/100)}{0} thousand and a
-profit-maximizing markup \V{ipeds/markup-ratio} times the observed two-year margin.
-Fitting the dispersion to the historical response instead would give
-\$\V{sim/s-duration-fit} thousand and markups larger still.
-\Vif{\Vraw{ipeds/markup-ratio}>1.5}{Schools do not price nonresident seats as unconstrained
-profit maximizers, so the results report tuition pass-through over the range in
-Section~\ref{sec:calib-demand} rather than at the logit value alone.}{The logit pricing
-condition holds approximately, so the results use the logit pass-through.}
-
-\subsection{Timing risk}\label{sec:quant-risk}
-
-At the USCIS median processing time of \V{uscis/p50} months, raising the standard deviation
-of processing time from 0.75 to 1.5 and 2.5 months raises the probability that an authorized
-graduate misses her employer's deadline from \V{sim/miss-low} to \V{sim/miss-mid} and
-\V{sim/miss-high} percent. Enrollment falls by a further \Vabs{sim/risk-enroll-mid} and
-\Vabs{sim/risk-enroll-high} points. Under the proposed rule this risk is borne by whoever
-paid the fee, because an authorization that arrives too late is not refunded.
-
+% ----------------------------------------------------------------------
 \subsection{Welfare}\label{sec:quant-welfare}
 
-Table~\ref{tab:welfare} reports welfare at anchor B as changes in expected dollars per
-prospective student, by constituency. Panel~A counts only the OPT work window; Panel~B adds
-the continuation value of matches that move to H-1B status. The U.S.-resident total is the
-sum of the employer, school, domestic, tax, and receipts rows. The global total adds
-graduates. The fee itself is a transfer: what graduates and employers pay appears again as
-receipts.
+Table~\ref{tab:welfare} reports the welfare accounts at the three scenarios. At the mid scenario,
+each dollar of net revenue costs affected parties \MVPFg{mid} dollars when foreign graduates'
+losses count fully, and U.S. residents \MVPFus{mid} dollars when they do not. The global figure
+falls to \MVPFg{hi} when three quarters of graduates hold offers and rises to \MVPFg{lo} when a
+quarter do, because exclusion destroys the whole value of a match while revenue comes only from
+participants. Table~\ref{tab:sens} varies one assumption at a time. Valuing only the OPT window
+gives the smallest cost, \V{cond/mvpf-mid-opt}; a lower replacement share or a zero outside option
+gives the largest. Every entry exceeds one, the cost of a lump-sum transfer.
 
-\begin{table}[htbp]\centering
-\begin{threeparttable}
-\caption{Welfare effects of the proposed fees}\label{tab:welfare}
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Welfare accounts of the proposed schedule (\$1,000 per prospective OPT user)}\label{tab:welfare}
 \begin{tabular}{lrrr}\toprule
-Worker bargaining share $\beta$ & 0.75 & 0.80 & 0.85\\\midrule
-\multicolumn{4}{@{}l}{\emph{A. OPT work window}}\\
-(1) Graduates & \V{w/opt/b75/stu} & \V{w/opt/b80/stu} & \V{w/opt/b85/stu}\\
-(2) Employers, net of replacement & \V{w/opt/b75/emp} & \V{w/opt/b80/emp} & \V{w/opt/b85/emp}\\
-(3) Schools & \V{w/opt/b75/sch} & \V{w/opt/b80/sch} & \V{w/opt/b85/sch}\\
-(4) Domestic students & \V{w/opt/b75/dom} & \V{w/opt/b80/dom} & \V{w/opt/b85/dom}\\
-(5) Income tax not collected & \V{w/opt/b75/fe} & \V{w/opt/b80/fe} & \V{w/opt/b85/fe}\\
-(6) Fee receipts & \V{w/opt/b75/rev} & \V{w/opt/b80/rev} & \V{w/opt/b85/rev}\\
-U.S. residents, (2)--(6) &
-\Vsum{0}{w/opt/b75/emp,w/opt/b75/sch,w/opt/b75/dom,w/opt/b75/fe,w/opt/b75/rev} &
-\Vsum{0}{w/opt/b80/emp,w/opt/b80/sch,w/opt/b80/dom,w/opt/b80/fe,w/opt/b80/rev} &
-\Vsum{0}{w/opt/b85/emp,w/opt/b85/sch,w/opt/b85/dom,w/opt/b85/fe,w/opt/b85/rev}\\
-Global, (1)--(6) &
-\Vsum{0}{w/opt/b75/stu,w/opt/b75/emp,w/opt/b75/sch,w/opt/b75/dom,w/opt/b75/fe,w/opt/b75/rev} &
-\Vsum{0}{w/opt/b80/stu,w/opt/b80/emp,w/opt/b80/sch,w/opt/b80/dom,w/opt/b80/fe,w/opt/b80/rev} &
-\Vsum{0}{w/opt/b85/stu,w/opt/b85/emp,w/opt/b85/sch,w/opt/b85/dom,w/opt/b85/fe,w/opt/b85/rev}\\\addlinespace
-\multicolumn{4}{@{}l}{\emph{B. With H-1B continuation}}\\
-(1) Graduates & \V{w/h1b/b75/stu} & \V{w/h1b/b80/stu} & \V{w/h1b/b85/stu}\\
-(2) Employers, net of replacement & \V{w/h1b/b75/emp} & \V{w/h1b/b80/emp} & \V{w/h1b/b85/emp}\\
-(3) Schools & \V{w/h1b/b75/sch} & \V{w/h1b/b80/sch} & \V{w/h1b/b85/sch}\\
-(4) Domestic students & \V{w/h1b/b75/dom} & \V{w/h1b/b80/dom} & \V{w/h1b/b85/dom}\\
-(5) Income tax not collected & \V{w/h1b/b75/fe} & \V{w/h1b/b80/fe} & \V{w/h1b/b85/fe}\\
-(6) Fee receipts & \V{w/h1b/b75/rev} & \V{w/h1b/b80/rev} & \V{w/h1b/b85/rev}\\
-U.S. residents, (2)--(6) &
-\Vsum{0}{w/h1b/b75/emp,w/h1b/b75/sch,w/h1b/b75/dom,w/h1b/b75/fe,w/h1b/b75/rev} &
-\Vsum{0}{w/h1b/b80/emp,w/h1b/b80/sch,w/h1b/b80/dom,w/h1b/b80/fe,w/h1b/b80/rev} &
-\Vsum{0}{w/h1b/b85/emp,w/h1b/b85/sch,w/h1b/b85/dom,w/h1b/b85/fe,w/h1b/b85/rev}\\
-Global, (1)--(6) &
-\Vsum{0}{w/h1b/b75/stu,w/h1b/b75/emp,w/h1b/b75/sch,w/h1b/b75/dom,w/h1b/b75/fe,w/h1b/b75/rev} &
-\Vsum{0}{w/h1b/b80/stu,w/h1b/b80/emp,w/h1b/b80/sch,w/h1b/b80/dom,w/h1b/b80/fe,w/h1b/b80/rev} &
-\Vsum{0}{w/h1b/b85/stu,w/h1b/b85/emp,w/h1b/b85/sch,w/h1b/b85/dom,w/h1b/b85/fe,w/h1b/b85/rev}\\\bottomrule
+& Low & Mid & High\\\midrule
+Offer share at recommendation (\%) & \V{asm/offer-lo} & \V{asm/offer-mid} & \V{asm/offer-hi}\\\addlinespace
+Graduates' loss & \V{cond/w-lo-stu} & \V{cond/w-mid-stu} & \V{cond/w-hi-stu}\\
+Employers' loss, net of replacement & \V{cond/w-lo-emp} & \V{cond/w-mid-emp} & \V{cond/w-hi-emp}\\
+Fee receipts & \V{cond/w-lo-rev} & \V{cond/w-mid-rev} & \V{cond/w-hi-rev}\\
+Other revenue lost (FE) & \V{cond/w-lo-fe} & \V{cond/w-mid-fe} & \V{cond/w-hi-fe}\\
+Net revenue & \NetRev{lo} & \NetRev{mid} & \NetRev{hi}\\\addlinespace
+MVPF, global ($\omega=1$) & \MVPFg{lo} & \MVPFg{mid} & \MVPFg{hi}\\
+MVPF, U.S. residents ($\omega=0$) & \MVPFus{lo} & \MVPFus{mid} & \MVPFus{hi}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Anchor B, replacement share $\xi=0.75$. Policy-minus-no-fee changes in
-expected thousands of 2024 dollars per prospective student. Rows (1)--(3) include fees paid
-and tuition changes; row (5) is income tax on OPT and H-1B wages that is not collected net of
-taxes paid by replacement workers; row (6) is gross fee receipts. Totals are sums of the
-displayed rows.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\item \textit{Notes:} Baseline valuation: $\beta=\V{asm/beta}$, $\gamma=\V{asm/gamma}$,
+$\xi=\V{asm/xi}$, $\lambda_w=\V{asm/lambda-w}$, after-tax worker values, continuation included,
+subsequent charge for graduates who extend. Self-financing share at the I-20 reference and
+$\pi_w=\V{asm/pi-w}$. Losses are nonnegative; FE is the loss of other government revenue. Schools
+and domestic students bear no loss under rationing. The MVPF rows are computed from the rows
+above.
+\end{tablenotes}\end{threeparttable}\end{table}
 
-Replacement hiring limits what employers lose when a graduate is excluded. With H-1B
-continuation and $\beta=0.8$, the employer loss is \Vabs{w/h1b/b80/emp} thousand per
-prospective student; with replacement shares of 0.5 and 0.9 it is \Vabs{w/xi50/emp} and
-\Vabs{w/xi90/emp} thousand. The burden falls on graduates, who pay most of the fee and lose
-the surplus of the matches it prevents, and on the Treasury, which forgoes
-\Vabs{w/h1b/b80/fe} thousand of income tax per prospective student against \V{w/h1b/b80/rev}
-thousand of receipts. For U.S. residents the fee is mainly a transfer from foreign graduates
-net of lost taxes and rents, and their welfare
-\Vif{\Vraw{w/h1b/b80/emp}+\Vraw{w/h1b/b80/sch}+\Vraw{w/h1b/b80/dom}+\Vraw{w/h1b/b80/fe}+\Vraw{w/h1b/b80/rev}>0}{rises}{falls}
-by
-\Vexpr{abs(\Vraw{w/h1b/b80/emp}+\Vraw{w/h1b/b80/sch}+\Vraw{w/h1b/b80/dom}+\Vraw{w/h1b/b80/fe}+\Vraw{w/h1b/b80/rev})}{0}
-thousand per prospective student. Whether that transfer is a cheap way to raise revenue is
-the question of Section~\ref{sec:designs}. For scale, the proposal's own static scoring puts
-annual transfers at \$\V{pol/dhs-low} to \$\V{pol/dhs-high} billion, with a primary
-estimate of \$\V{pol/dhs-primary} billion. That scoring holds participation fixed in its
-upper scenario, while the participation response measured here is what turns the transfer
-into a welfare cost.
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{Sensitivity of the global MVPF at the mid scenario}\label{tab:sens}
+\begin{tabular}{lr@{\hspace{2.5em}}lr}\toprule
+Change from baseline & MVPF & Change from baseline & MVPF\\\midrule
+None & \MVPFg{mid} & Outside option $\gamma=0$ & \V{cond/mvpf-mid-g0}\\
+Replacement $\xi=0.5$ & \V{cond/mvpf-mid-xi50} & Outside option $\gamma=0.5$ & \V{cond/mvpf-mid-g50}\\
+Replacement $\xi=0.9$ & \V{cond/mvpf-mid-xi90} & Bargaining $\beta=0.75$ & \V{cond/mvpf-mid-b75}\\
+OPT window only & \V{cond/mvpf-mid-opt} & Bargaining $\beta=0.85$ & \V{cond/mvpf-mid-b85}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} MVPF of upfront collection with $\omega=1$, changing one assumption at a
+time from the baseline of Table~\ref{tab:welfare}.
+\end{tablenotes}\end{threeparttable}\end{table}
 \FloatBarrier

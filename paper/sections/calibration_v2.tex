@@ -1,50 +1,63 @@
 % ======================================================================
-%  sections/calibration_v2.tex -- calibration and welfare accounting.
-%  Data construction: theory/v2/data_extraction_spec.md.  Every number
-%  produced by that specification is stored in v2_numbers.tex.
+%  sections/calibration_v2.tex -- Section 4: what the records measure, what
+%  is assumed, and what the historical response disciplines.
+%  Data: theory/v2/data_extraction_spec.md (Tasks 1--9).  Conditional
+%  evaluation: Task 11 (theory/v2/task11_conditional.py).  Every number is
+%  stored in v2_numbers.tex.
 % ======================================================================
-\section{Calibration and welfare accounting}\label{sec:cal}
+\section{Measurement, assumptions, and the historical response}\label{sec:cal}
 
-The public records measure wages offered, funds documented, and authorization outcomes.
-Mapping these quantities into offer arrival, available credit, and enrollment demand requires
-additional restrictions. Tables~\ref{tab:parameters-v2} and~\ref{tab:inputs} distinguish
-the observed quantities from the behavioral parameters they were intended to discipline.
+The model's effects run through three objects: whether a graduate holds an
+offer when the fee falls due, whether she can pay it without one, and how
+strongly enrollment responds to the value of a U.S. degree. Public records
+measure none of them directly. This section reports what the records do
+measure (Table~\ref{tab:inputs}), states the assumptions that take the place of
+the missing measurements (Table~\ref{tab:parameters-v2}), and shows how the
+response to the 2008 extension disciplines enrollment without an estimate of
+price sensitivity. Section~\ref{sec:quant} then reports results that hold over
+the full range of the shares the records cannot reveal.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}
 \caption{Parameters, sources, and roles}\label{tab:parameters-v2}
-\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}llp{0.12\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
 \toprule
-Parameter & Symbol & Role & Source \\
+Parameter & Symbol & Role & Source or values \\
 \midrule
-Offer at earliest filing date & $o$ & proxy & SEVIS first employer start relative to OPT start, FY2006--14 \citep{optobservatory}\\
-Offer arrival during the window & $\pi_w$ & proxy & SEVIS hazard of first employer start after program end\\
-Lead time lost by waiting & $\lambda_w$ & bounded & SEVIS gaps; grid $\{0.25,0.5,1\}$\\
-Cash at recommendation & $\ell$ & anchored & SEVIS I-20 funds net of tuition and cost of attendance\\
-Entry wage, levels I--II & $w$ & measured & H-1B labor condition applications, FY2023--25 \citep{lca2025}\\
-Worker bargaining share & $\beta$ & external & $\varepsilon/(1+\varepsilon)$ with $\varepsilon\in[3,5.7]$, so $\beta\in[0.75,0.85]$\\
-Replacement share & $\xi$ & bounded & \citet{doran2022effects}; grid $\{0.5,0.75,0.9\}$\\
-Taste dispersion & $s$ & unresolved & IPEDS nonresident enrollment and tuition \citep{ipeds}\\
-Program share in its market & $\Lambda_u$ & conditional & Pricing condition $T_u-c_u-k_u=s/(1-\Lambda_u)$\\
-Committable school funds & $B_u$ & bounded & IPEDS endowment payout and operating margins\\
-Processing time & $\mu_\tau,\sigma_\tau$ & partial & USCIS (c)(3) service time \citep{uscistimes}\\
-Issuance probability & $p$ & measured & USCIS I-765 decisions by category \citep{i765}\\
-H-1B selection & $\lambda$ & projected & Registrations and selections; FY2027 weights \citep{reg,weighted}\\
-Income tax on OPT wages & $t$ & modeled & Federal and state rates at LCA wages, FICA-exempt \citep{policyengine}\\
-Non-bona fide share & $\phi$ & frontier & Reported as $\phi^*(c^{nb})$\\
+\multicolumn{4}{@{}l}{\emph{Not identified by public records; reported over their range}}\\
+Offer share at recommendation & $o$ & full range & $[0,1]$; scenarios at 25, 50, 75 percent\\
+Self-financing share without an offer & $\nu$ & full range & $[0,1]$; I-20 reference \V{sevis/buffer-ge-fee} percent\\
+Offer arrival during the wait & $\pi_w$ & grid & $\{0.25,0.5,0.75\}$\\\addlinespace
+\multicolumn{4}{@{}l}{\emph{Measured}}\\
+Entry wage, levels I--II & $Y_i$ & measured & LCA filings, FY2023--25 \citep{lca2025}\\
+STEM extension use & $r_x$ & measured & SEVIS, FY2008--14 graduates \citep{optobservatory}\\
+H-1B continuation & $h$ & measured & SEVIS change-of-status requests; 72 months each\\
+Issuance probability & $p$ & measured & USCIS FY2025 decisions \citep{decision2025}\\
+Mean processing time & $\mu_\tau$ & measured & USCIS FY2024 median \citep{usmedian}\\
+Income tax on OPT wages & $t$ & statutory & Federal and state rates at LCA wages \citep{policyengine}\\\addlinespace
+\multicolumn{4}{@{}l}{\emph{Disciplined by the historical response}}\\
+Entry response to the 2008 extension & $\Delta\ln N_{08}$ & estimated & Table~\ref{tab:cohorts}, Panel~B\\
+Response to the 2016 extension & $\Delta\ln N_{16}$ & check & Table~\ref{tab:cohorts}, Panel~A\\
+Taste dispersion, market share & $s,\Lambda$ & not needed & Cancel in Proposition~\ref{prop:bound}\\\addlinespace
+\multicolumn{4}{@{}l}{\emph{Assumed}}\\
+Worker bargaining share & $\beta$ & external & $[0.75,0.85]$, from labor supply elasticities in $[3,5.7]$\\
+Outside option, share of wage & $\gamma$ & grid & $\{0,0.25,0.5\}$; floors use $0$\\
+Replacement share & $\xi$ & external & $\{0.5,0.75,0.9\}$ \citep{doran2022effects}\\
+Lead time lost by waiting & $\lambda_w$ & grid & $\{0.25,0.5,1\}$; window $w=5$ months\\
+Processing dispersion & $\sigma_\tau$ & grid & $\{0.75,1.5,2.5\}$ months\\
+Non-bona fide share & $\phi$ & break-even & Reported as $\phi^*(c^{nb})$\\
 Welfare weight on foreign students & $\omega$ & reported & $\{0,1\}$\\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Money in 2024 dollars. Measured parameters are computed from the files
-listed in the data-extraction specification. Sensitivity parameters have the candidate values
-shown. The range of firm-level labor supply elasticities behind $\beta$ follows the
-evidence discussed by \citet{card2018firms}.
+\item \textit{Notes:} Money in 2024 dollars. Baseline values are $\beta=\V{asm/beta}$,
+$\gamma=\V{asm/gamma}$, $\xi=\V{asm/xi}$, $\lambda_w=\V{asm/lambda-w}$ and
+$\pi_w=\V{asm/pi-w}$. Measured inputs appear in Table~\ref{tab:inputs}. The range of
+firm-level labor supply elasticities behind $\beta$ follows \citet{card2018firms}. All grids
+were fixed before the conditional evaluation was run (Appendix~\ref{app:simulation}).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
-
-Table~\ref{tab:inputs} reports the administrative inputs.
 
 \begin{table}[htbp]\centering\footnotesize
 \begin{threeparttable}
@@ -52,104 +65,176 @@ Table~\ref{tab:inputs} reports the administrative inputs.
 \begin{tabular}{@{}lr@{\hspace{1.4em}}lr@{}}\toprule
 \multicolumn{2}{@{}l}{\emph{SEVIS, post-completion OPT, master's, FY2006--14}} & \multicolumn{2}{l}{\emph{Entry wages, monthly (\$1,000)}}\\
 Spells & \V{sevis/spells} & STEM, 25th percentile & \V{lca/stem-p25}\\
-Employer start by OPT start (\%) & \V{sevis/offer-low} & STEM, median & \V{lca/stem-p50}\\
-Employer start within 30 days (\%) & \V{sevis/offer-high} & STEM, 75th percentile & \V{lca/stem-p75}\\
-Missing work-start date (\%) & \V{sevis/no-employer} & Non-STEM, median & \V{lca/nonstem-p50}\\
-Program end to OPT start, median days & \V{sevis/gap-auth} & PERM offers, median & \V{lca/perm-p50}\\
-OPT start to employer, median days & \V{sevis/gap-emp} & & \\\addlinespace
-\multicolumn{2}{@{}l}{\emph{Employer start after program end (\%)}} & \multicolumn{2}{l}{\emph{USCIS, (c)(3)}}\\
-Within 1 month & \V{sevis/piw-one} & FY2024 to Aug., median (mo.) & \V{uscis/historical-p50}\\
-Within 2 months & \V{sevis/piw-two} & Processing, 80th percentile & \V{uscis/p80}\\
-Within 5 months & \V{sevis/piw-five} & Current 93rd percentile & Unreported\\
-& & Implied $\sigma_\tau$ (months) & Unidentified\\
-\multicolumn{2}{@{}l}{\emph{I-20 funds buffer at entry (\$1,000)}} & Approval rate, OPT (\%) & \V{uscis/approve-opt}\\
-25th percentile & \V{sevis/buffer-p25} & Approval rate, STEM extension (\%) & \V{uscis/approve-stem}\\
-Median & \V{sevis/buffer-p50} & Retrieved & \V{uscis/retrieved}\\\addlinespace
-75th percentile & \V{sevis/buffer-p75} & \multicolumn{2}{l}{\emph{Selection, taxes, and demand}}\\
-At least the initial fee (\%) & \V{sevis/buffer-ge-fee} & H-1B selection, level I (\%) & \V{h1b/lambda-one}\\\addlinespace
-\multicolumn{2}{@{}l}{\emph{CPT and change of status (\%)}} & H-1B selection, level II (\%) & \V{h1b/lambda-two}\\
-Master's students with any CPT & \V{sevis/cpt-any} & Average income tax (\%) & \V{tax/avg}\\
-Students at day-one CPT schools & \V{sevis/cpt-students} & Tuition slope, FE & \V{ipeds/eta-fe}\\
-Day-one CPT schools (number) & \V{sevis/cpt-schools} & Event study & \V{ipeds/eta-es}\\
-H-1B request, 12-month OPT & \V{sevis/cos-twelve} & Public IV slope & \V{ipeds/eta-iv}\\
-H-1B request, with STEM extension & \V{sevis/cos-stem} & Implied $s$ (\$1,000) & Unidentified\\\bottomrule
+Work start equals authorization start & \V{sevis/equal-dates} & STEM, median & \V{lca/stem-p50}\\
+Missing work-start date (\%) & \V{sevis/no-employer} & STEM, 75th percentile & \V{lca/stem-p75}\\
+Program end to authorization, median days & \V{sevis/gap-auth} & STEM, mean & \V{lca/stem-mean}\\
+Later STEM extension, STEM fields (\%) & \V{sevis/rx-stem} & Non-STEM, median & \V{lca/nonstem-p50}\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{Recorded start after program end (\%)}} & PERM offers, median & \V{lca/perm-p50}\\
+Within 1 month & \V{sevis/piw-one} & & \\
+Within 2 months & \V{sevis/piw-two} & \multicolumn{2}{l}{\emph{USCIS, (c)(3)}}\\
+Within 5 months & \V{sevis/piw-five} & FY2024 to Aug., median (mo.) & \V{uscis/historical-p50}\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{I-20 funds net of first-year costs (\$1,000)}} & Current 80th percentile (mo.) & \V{uscis/p80}\\
+25th percentile & \V{sevis/buffer-p25} & Approval rate, OPT (\%) & \V{uscis/approve-opt}\\
+Median & \V{sevis/buffer-p50} & Approval rate, STEM extension (\%) & \V{uscis/approve-stem}\\
+75th percentile & \V{sevis/buffer-p75} & Retrieved & \V{uscis/retrieved}\\
+At least the initial fee (\%) & \V{sevis/buffer-ge-fee} & & \\
+No personal funds listed (\%) & \V{sevis/pf-zero} & & \\\addlinespace
+\multicolumn{2}{@{}l}{\emph{CPT and change of status (\%)}} & \multicolumn{2}{l}{\emph{Selection, taxes, and tuition}}\\
+Master's students with any CPT & \V{sevis/cpt-any} & H-1B selection, level I (\%) & \V{h1b/lambda-one}\\
+Students at day-one CPT schools & \V{sevis/cpt-students} & H-1B selection, level II (\%) & \V{h1b/lambda-two}\\
+Day-one CPT schools (number) & \V{sevis/cpt-schools} & Average income tax (\%) & \V{tax/avg}\\
+H-1B request, 12-month OPT & \V{sevis/cos-twelve} & Tuition slope, FE & \V{ipeds/eta-fe}\\
+H-1B request, with STEM extension & \V{sevis/cos-stem} & Tuition slope, event study & \V{ipeds/eta-es}\\
+& & Tuition slope, public IV & \V{ipeds/eta-iv}\\
+& & First-stage $F$, public IV & \V{ipeds/first-F}\\\bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Start intervals refer to recorded work. Cumulative starts after program end
-condition on no recorded start by day zero. USCIS processing figures concern different periods
-and cannot be combined to infer dispersion \citep{usmedian,uscistimes}. Approval shares use FY2025 decisions \citep{decision2025}. Wage quartiles
-weight certified positions in filings with new employment. CPT measures use FY2022 school
-memberships. Tuition slopes are 100 times log points per \$1,000. The event slope scales the
-event-year change by the tuition differential. Reported H-1B shares are projected selection rates.
+\item \textit{Notes:} Recorded work starts coincide with authorization starts, so the
+cumulative shares after program end describe the timing of authorization, not of job offers;
+they condition on no recorded start by program end. USCIS figures concern different periods
+and cannot be combined to infer dispersion \citep{usmedian,uscistimes}. Approval shares use
+FY2025 decisions \citep{decision2025}. Wage quartiles weight certified positions in filings
+with new employment; the mean is winsorized at the \V{asm/winsor}th percentile because a few
+filings report wages in the wrong unit. CPT measures use FY2022 school memberships. Tuition
+slopes are 100 times log points per \$1,000 of annual charges. H-1B selection shares are
+projected rates.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
 % ----------------------------------------------------------------------
-\subsection{Offer timing and cash from SEVIS}\label{sec:calib-data}
+\subsection{What the records measure}\label{sec:calib-data}
 
-\paragraph{Employment dates.} The clean employer-linkage window yields \V{sevis/spells}
-post-completion spells. In \V{sevis/equal-dates} the earliest recorded start equals the
-authorization start. The median interval from program end to authorization start is
-\V{sevis/gap-auth} days. For graduates without recorded work by program end, the probability
-of starting within two months is \V{sevis/piw-two} percent. This survival estimate describes
-work under historical rules. It contains neither the recommendation date nor the offer date.
-An early offer followed by a scheduled start and a last-minute offer can generate the same
-observations. Thus neither $o$ nor the offer-arrival function $\pi_w$ is identified from
-these dates alone.
+\paragraph{Offers.} The clean employer-linkage window yields \V{sevis/spells}
+post-completion spells. In \V{sevis/equal-dates} of them the earliest recorded work start is
+the authorization start date. The median interval from program end to authorization is
+\V{sevis/gap-auth} days, and among graduates without a recorded start by program end,
+\V{sevis/piw-two} percent record one within two months. These figures describe the pace of
+authorization, not of hiring. An offer accepted months before graduation and one accepted on
+the eve of work leave the same record. The offer share at recommendation, $o$, and the
+arrival probability during the wait, $\pi_w$, are therefore not identified, and no public
+administrative source records offer dates. I report results over the full range of both.
 
-\paragraph{Funds.} I subtract annual tuition, fees and off-campus living costs from personal
-and other documented funds, retaining negative balances. The interquartile range is
-\$\V{sevis/buffer-p25} to \$\V{sevis/buffer-p75} thousand. Only \V{sevis/buffer-ge-fee}
-percent meet the proposed initial payment in 2024 purchasing power on this measure. The
-denominator consists of complete program records. School grants and campus employment are
-reported separately. The construction observes neither credit nor subsequent household
-transfers. Applying a lognormal distribution to these signed balances would also discard
-part of the very distribution that matters for the financing constraint.
+\paragraph{Cash.} I subtract tuition, fees and off-campus living costs from personal and
+other documented funds, retaining negative balances. The median balance is
+\$\V{sevis/buffer-p50} thousand, the interquartile range runs from \$\V{sevis/buffer-p25} to
+\$\V{sevis/buffer-p75} thousand, and \V{sevis/buffer-ge-fee} percent document enough to cover
+the initial fee in 2024 dollars. These balances describe paperwork sized to a requirement.
+Students must document their first-year costs; \V{sevis/pf-zero} percent of complete records
+list no personal funds, and the median of other documented funds, \$\V{sevis/other-p50}
+thousand, roughly matches median tuition of \$\V{sevis/tuition-p50} thousand plus living
+costs. The measure shows where documentation stops, not what a graduate could raise at
+recommendation from savings, family, earnings or credit, and it bounds neither. I use the
+documented share only as a labeled reference point for $\nu$, the share of graduates without
+an offer who can pay the fee themselves, and report results for every $\nu$.
 
-\subsection{Surplus, demand, and schools}\label{sec:calib-demand}
-The wage input uses four STEM occupations and four comparison occupations at H-1B
-prevailing-wage levels I and II. Each filing contributes its offered wage floor, weighted by
-positions. The new-employment STEM median is \$\V{lca/stem-p50} thousand per month, below the
-earlier PERM median of \$\V{lca/perm-p50} thousand. Both series concern sponsoring employers.
-Neither measures wage offers to the graduates who would leave the market under the proposed fee.
+% ----------------------------------------------------------------------
+\subsection{Surplus, continuation, and taxes}\label{sec:calib-surplus}
 
-The tuition regressions require three baseline surveys and an average of at least 20
-nonresident graduate students in 2010--12. With institution and state--year fixed effects,
-the coefficient on a \$1,000 increase in prior-year out-of-state graduate charges is
-$-0.00315$ (SE 0.00344) across 7,282 observations at 751 institutions. Two-year-ahead
-master's awards give $0.00021$ (SE 0.00424). Conditioning on a first annual increase of at
-least ten percent gives an event-year slope of $0.00264$ (SE 0.00703). Stage one for the
-public-school appropriations instrument gives $F=\V{ipeds/first-F}$ across 336 schools.
-The IV slope, 37.49 (SE 2,046.75), is extremely unstable. Appropriations may also change
-instructional quality directly. The data cannot establish a price response suitable for
-extrapolation to the proposed fee.
+The wage input uses four STEM occupations at H-1B prevailing-wage levels I and II. Each
+filing contributes its offered wage floor, weighted by positions. The new-employment STEM
+median is \$\V{lca/stem-p50} thousand per month and the mean \$\V{lca/stem-mean} thousand,
+below the earlier PERM median of \$\V{lca/perm-p50} thousand. Both series concern sponsoring
+employers. With an outside option of $\gamma Y_i$ and Nash bargaining over a flow surplus
+$z_i$, the wage is $Y_i=\gamma Y_i+\beta z_i$. The graduate therefore gains $(1-\gamma)Y_i$
+per month of work, after tax at baseline, and $z_i=(1-\gamma)Y_i/\beta$.
 
-For an unconstrained logit program, the signed slope $\eta=\partial\log N/\partial T$
-implies $s=-(1-\Lambda)/\eta$. Taking the descriptive fixed-effects slope literally implies
-a markup of about \$317,000. Table~\ref{tab:finance} gives two-year net margins ranging from
-negative \$1,940 in Q4 to \$9,530 in Q1. Differences in price horizon, aid and instructional
-cost prevent treating the discrepancies as an estimate of pass-through. Identification
-would require variation in net price that students face and a credible exclusion from the
-demand and capacity equations.
+Among STEM graduates of FY2008--14, \V{sevis/rx-stem} percent later requested a STEM
+extension. I give each graduate the 36-month window with that probability and 12 months
+otherwise. Continuation enters through H-1B change-of-status requests, which appear in
+\V{sevis/cos-twelve} percent of spells without a later extension and \V{sevis/cos-stem}
+percent of spells with one. I value each request at six years of the same flow surplus. That
+is an upper value: it ignores denials, lottery losses and discounting. Income tax at LCA wages
+averages \V{tax/avg} percent. The issuance probability is the FY2025 approval share,
+\V{uscis/approve-opt} percent, and the fee is refunded in full when no authorization issues,
+so the expected retained initial fee is $\chi f=\$\Vdataexpr{\ChiF}{1}$ thousand.
 
+% ----------------------------------------------------------------------
+\subsection{Demand without a price elasticity}\label{sec:calib-demand}
+
+\paragraph{Tuition does not identify demand.} With institution and state--year fixed
+effects, the coefficient of log nonresident graduate enrollment on a \$1,000 increase in
+prior-year out-of-state charges is $-0.00315$ (SE 0.00344), across 7,282 observations at
+751 institutions. Two-year-ahead master's awards give 0.00021 (SE 0.00424), and the stacked
+tuition-jump design gives 0.00264 (SE 0.00703). The public-university appropriations
+instrument has a first-stage $F$ of \V{ipeds/first-F}, so its estimate, 37.49 (SE 2,046.75),
+carries no information. The fixed-effects slope has the expected sign but is small and
+imprecise; the instrumented specification fails the prespecified sign check. No tuition design
+supports extrapolation to a \$\V{pol/fee-init-nom},000 fee.
+
+\paragraph{Margins reject unrationed pricing.} Proposition~\ref{prop:schools}(d) supplies a
+test that needs no price elasticity. Under unrationed logit pricing, a program's margin times
+its entry response equals the value change that produced the response, scaled by
+$1/(1-\Lambda)$. Table~\ref{tab:pricing} applies the test to the 2008 extension. At the
+sticker margins of Table~\ref{tab:finance}, the entry response of \V{hist/entry08} implies that
+seventeen additional months of work authorization were worth between
+\$\Vdataexpr{1000*\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{0} and
+\$\Vdataexpr{1000*\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{0} to a student as
+$\Lambda\to0$, and twice that at $\Lambda=0.5$. Valued at the mean entry wage with an outside
+option of half that wage, the same months are worth about
+\$\Vexpr{\Vraw{asm/months-ext08}*0.5*(1-\Vraw{tax/avg}/100)*\Vraw{lca/stem-mean}}{0} thousand
+after tax. Reconciling the two requires programs to enroll nearly all of their potential
+applicants. The descriptive fixed-effects slope points the same way: read literally, it
+implies a markup of about \$\Vdataexpr{100/abs(\Vraw{ipeds/eta-fe})}{0},000 per year of
+charges. I therefore treat nonresident graduate programs as rationed
+(Proposition~\ref{prop:schools}(a)).
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}\caption{What unrationed pricing implies about the 2008 extension}\label{tab:pricing}
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Two-year margin (\$1,000)} & \multicolumn{2}{c}{Implied value of 17 months (\$1,000)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Capacity quartile & Net & Sticker & $\Lambda\to0$ & $\Lambda=0.5$\\\midrule
+Q1 & \V{inst/margin-net-q1} & \V{inst/margin-sticker-q1} & \Vdataexpr{\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2}\\
+Q2 & \V{inst/margin-net-q2} & \V{inst/margin-sticker-q2} & \Vdataexpr{\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q2}*\Vraw{hist/entry08}}{2}\\
+Q3 & \V{inst/margin-net-q3} & \V{inst/margin-sticker-q3} & \Vdataexpr{\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q3}*\Vraw{hist/entry08}}{2}\\
+Q4 & \V{inst/margin-net-q4} & \V{inst/margin-sticker-q4} & \Vdataexpr{\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q4}*\Vraw{hist/entry08}}{2}\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} By Proposition~\ref{prop:schools}(d), an unrationed program's margin
+$m$ and entry response $\Delta\ln N$ imply a value change of $m\Delta\ln N/(1-\Lambda)$. The
+response is the 2008 entry estimate, \V{hist/entry08}; the implied values use sticker margins.
+Net margins imply smaller values, and a negative margin is inconsistent with any positive
+markup. Margins are group medians from Table~\ref{tab:finance}. For comparison, seventeen months
+at the mean entry wage are worth \$\Vexpr{\Vraw{asm/months-ext08}*\Vraw{lca/stem-mean}}{0}
+thousand before tax with no outside option.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\paragraph{The historical response as a sufficient statistic.}
+Proposition~\ref{prop:bound} puts the 2008 response to a different use. Under a common logit
+index, the fee and the extension both shift the value of a program, and the ratio of their
+effects on log demand equals the ratio of the value changes, so $s$ and $\Lambda$ cancel.
+Every prospective OPT user loses at least $\beta\min\{\Sbar_i,\chi f\}$ whatever her offer,
+cash or waiting. An upper value for the extension's worth therefore turns the 2008 estimate
+into a floor on the fee's effect. I set that upper value generously. The extension's
+seventeen months are valued at the full pre-tax mean wage with no outside option; the
+continuation account adds six years for every additional H-1B request associated with the
+extension, \Vdataexpr{\Vraw{sevis/cos-stem}-\Vraw{sevis/cos-twelve}}{1} percentage points,
+without discounting. Each choice lowers the floor. The bound requires that the 2008 estimate
+measure entry rather than students switching fields or programs moving into eligible codes;
+Appendix~\ref{app:simulation} lists the checks. Using the estimate to discipline demand
+consumes it as a test. The 2016 extension supplies a weak check: its estimate,
+\V{hist/dur16} (SE \V{hist/dur16-se}), has a 95 percent interval that includes zero.
+
+% ----------------------------------------------------------------------
 \subsection{Welfare accounting}\label{sec:calib-welfare}
 
-All welfare is in expected 2024 dollars per prospective student in the exposed cohort;
-there are no certainty equivalents over multi-year payoffs. Each policy-minus-baseline change
-is split into the components of \eqref{eq:mvpf}:
+All welfare is in expected 2024 dollars per prospective OPT user; there are no certainty
+equivalents over multi-year payoffs. I record each component as a nonnegative loss,
+$\mathcal L^{\rm stu}=-\Delta U^{\rm stu}$ and so on, so that \eqref{eq:mvpf} reads
+$\mathrm{MVPF}_d(\omega)=(\omega\mathcal L^{\rm stu}_d+\mathcal L^{\rm emp}_d+\mathcal L^{\rm sch}_d
++\mathcal L^{\rm dom}_d)/(\mathcal R_d-\mathrm{FE}_d)$, with
 \begin{align*}
-\Delta U^{\rm stu}&=\textstyle\sum_i\big[\beta\,\Delta\Sbar_i^{\rm realized}
--\text{fee borne by }i-\Delta T_i\big],\\
-\Delta\Pi^{\rm emp}&=\textstyle\sum_i\big[(1-\xi)(1-\beta)\,\Delta\Sbar_i^{\rm realized}
--\text{fee borne by the employer}\big],\\
-\Delta\Pi^{\rm sch}&=\textstyle\sum_u\big[\Delta T_uN_u+(T_u-c_u)\Delta N_u-\text{fee absorbed}\big],\\
-\mathrm{FE}&=-\textstyle t\,(1-\xi)\sum_i\Delta(\text{OPT wage bill})_i+\text{continuation tax loss}.
+\mathcal L^{\rm stu}&=\textstyle\E\big[\text{fee borne by the graduate}+\beta z\,\delta
++\beta\Sbar\,\ind\{\text{excluded}\}\big],\\
+\mathcal L^{\rm emp}&=\textstyle\E\big[\text{fee borne by the employer}+(1-\beta)z\,\delta
++(1-\xi)(1-\beta)\Sbar\,\ind\{\text{excluded}\}\big],\\
+\mathrm{FE}&=\textstyle t\,\E\big[Y\delta+(1-\xi)\,Y n\,\ind\{\text{excluded}\}\big]\ \ge0,
 \end{align*}
-Here $\Delta\Sbar^{\rm realized}$ includes surplus lost to exclusion and to waiting. Domestic
-students enter $\Delta U^{\rm dom}$ only through tuition surcharges under school absorption
-or pooling and through seats released or closed at rationed programs. The sign convention is policy minus
-baseline for component accounts. In the willingness-to-pay numerator each component loss
-is the negative of that change. Fiscal losses reduce net revenue once. Keeping the OPT
-window and the continuation term separate permits a comparison under either welfare boundary.
-The numerical comparison remains open when the mass of affected graduates is unidentified.
+where $\delta$ is months of delay and $n$ counts months of OPT and, in the continuation
+account, expected H-1B months. Fee receipts $\mathcal R$ are the expected retained charges
+$\chi f$ from participants, plus the subsequent charge for those who extend. Net revenue is
+$\mathcal R-\mathrm{FE}$. Under rationing, schools with queues bear none of the fee and
+domestic students are unaffected, so $\mathcal L^{\rm sch}=\mathcal L^{\rm dom}=0$ at
+baseline. Worker values are after tax at baseline. The floors of Proposition~\ref{prop:bound}
+value months before tax, which overstates the extension's worth and so lowers the floor.

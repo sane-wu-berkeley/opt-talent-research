@@ -76,39 +76,39 @@ $C^w$. \qed
 
 \subsection{Schools as statutory payers}
 
-\paragraph{Proof of Proposition~\ref{prop:schools}.} Write $m=T-c-k$ for the
-margin and $y=v-c-k$. Then $x=(y-m-c^e)/s$ and profit is
-$\Pi=m\,M\Lambda((y-m-c^e)/s)$, which depends on $(y,m)$ only. Its maximum
-$\Pi^*(y)$ therefore depends on $v-c-k$ only. Using $\Lambda'=\Lambda(1-\Lambda)$,
-the first-order condition is $M\Lambda-mM\Lambda(1-\Lambda)/s=0$, so
-$m^*=s/(1-\Lambda^*)$. By the envelope theorem,
-$d\Pi^*/dy=m^*M\Lambda^*(1-\Lambda^*)/s=M\Lambda^*=A^*$, which proves (a).
+\paragraph{Proof of Proposition~\ref{prop:schools}.} (a) Enrollment is
+$N=\min(A,\bar N)$. If $g>0$ and tuition is held, a fee that lowers $\ln A$ by
+$\delta\le g$ leaves $A\ge\bar N$, so $N$, $T$ and profit are unchanged, and
+absorbing would only add cost. For $\delta>g$, $\ln N=\ln A$ falls by
+$\delta-g$. If tuition clears the seats, $A(v-T)=\bar N$ fixes $v-T$, so
+$dT=dv$ and the program bears the whole change in value.
 
-For (b), differentiate $G\equiv m(1-\Lambda(x))-s=0$ with $dx=(dy-dm)/s$:
+(b) Write $m=T-c-k$ for the margin and $y=v-c-k$. Then $x=(y-m-c^e)/s$ and
+profit is $\Pi=m\,M\Lambda((y-m-c^e)/s)$, which depends on $(y,m)$ only. Its
+maximum $\Pi^*(y)$ therefore depends on $v-c-k$ only. Using
+$\Lambda'=\Lambda(1-\Lambda)$, the first-order condition is
+$M\Lambda-mM\Lambda(1-\Lambda)/s=0$, so $m^*=s/(1-\Lambda^*)$. By the envelope
+theorem, $d\Pi^*/dy=m^*M\Lambda^*(1-\Lambda^*)/s=M\Lambda^*=A^*$. For
+pass-through, differentiate $G\equiv m(1-\Lambda(x))-s=0$ with $dx=(dy-dm)/s$:
 $(1-\Lambda)dm-m\Lambda(1-\Lambda)(dy-dm)/s=0$, so
 $dm/dy=(m\Lambda/s)/(1+m\Lambda/s)$. Substituting $m^*\Lambda/s=\Lambda/(1-\Lambda)$
 gives $dm/dy=\Lambda$. Since $T=m+c+k$ and $dy/dv=1$, $dT/dv=\Lambda$. Since
 $dy/dk=-1$, $dT/dk=1-dm/dy=1-\Lambda$.
 
-For (c), absorbing the fee leaves student value at its no-fee level $v^0$ and
+(c) Absorbing the fee leaves student value at its no-fee level $v^0$ and
 raises the school's cost by $k=\chi F r$. Passing it on leaves $k=0$ and
-lowers value to $v^0-\Delta v$. By (a), profit is increasing in
-$y=v-c-k$, so the school absorbs if and only if
-$v^0-c-\chi F r>v^0-\Delta v-c$. When the passed-on fee excludes no one, each
-requester loses $\beta\chi F$ with an offer and $\chi F$ without one, by
-Proposition~\ref{prop:missing}(d). Hence
-$\Delta v=r\chi F[o\beta+(1-o)]\le r\chi F$. An excluded graduate instead
-loses $\beta\Sbar_i$.
+lowers value to $v^0-\Delta v$. By (b), profit is increasing in $y=v-c-k$, so
+the school absorbs if and only if $v^0-c-\chi F r>v^0-\Delta v-c$. When the
+passed-on fee excludes no one, each requester loses $\beta\chi F$ with an
+offer and $\chi F$ without one, by Proposition~\ref{prop:missing}(d). Hence
+$\Delta v=r\chi F[o\beta+(1-o)]\le r\chi F$. An excluded graduate instead loses
+$\beta\Sbar_i$. Applying the pass-through result to $dk=\chi F r$ gives the
+tuition increase $(1-\Lambda)\chi Fr$ at entry; the school's cash outlay at
+recommendation is $\chi Fr$ per enrollee.
 
-For (d), apply (b) to $dk=\chi F r$. The school's cash outlay at recommendation
-is $\chi F r$ per enrollee, of which $(1-\Lambda)\chi F r$ was collected as
-higher tuition at entry.
-
-For rationed programs, if tuition is below the clearing level, enrollment
-equals capacity as long as the remaining admissible applicants exceed it,
-so neither tuition nor enrollment changes. If tuition clears the market,
-$v-T$ is fixed by $A(v-T)=\bar N$, so $dT=dv$ and the school bears the full
-change in value. \qed
+(d) By (b), $dT=\Lambda\,dv$, so $dx=(1-\Lambda)dv/s$ and
+$d\ln A=(1-\Lambda)dx=(1-\Lambda)^2dv/s=(1-\Lambda)dv/m^*$, using
+$m^*=s/(1-\Lambda)$. Seats are not rationed, so $d\ln N=d\ln A$. \qed
 
 The proposition assumes a homogeneous applicant pool within a program. With
 heterogeneous $\Delta v_i$, aggregate demand is no longer a function of a
@@ -221,12 +221,76 @@ $\E_{G_W}[-h(g,\delta_W)]\le\E_{G_M}[-h(g,\delta_M)]$, so the ratio of group
 enrollments moves toward $W$.
 \end{proof}
 
-\subsection{Extrapolating from duration}
+\subsection{A floor on the demand response}\label{app:bound}
 
-A duration change that raises $\Sbar$ by $\Delta V$ moves the value threshold
-by the same amount as a fee increase of $\Delta V/\chi$. The fee also raises
-the cash needed by a graduate without an offer by $\Delta V/\chi$, and lowers
-her private value by $\Delta V$ rather than $\beta\Delta V$. With positive
-density at these margins, the fee's participation response is larger. This is
-why the revised calibration identifies price sensitivity from tuition and uses
-duration only as a test.
+A prospective student enrolls in a program with probability $\Lambda(x)$,
+$x=(v-T-c^e)/s$, as in Section~\ref{sec:model-schools}. For a prospective OPT
+user, $v$ includes the private value of OPT, $\beta\Sbar_i$ without a fee, in
+expectation over the wage and the offer, cash and arrival states she will
+face. Let $r$ be the share of enrollees who would request OPT if it were free.
+
+\begin{proposition}[A floor on the demand response]\label{prop:bound}
+Suppose students bear the fee, OPT take-up $r$ and the logit index are the
+same in 2008--12 and under the fee, and $\overline{\Delta V}$ bounds from
+above the expected private gain from the 2008 extension per prospective OPT
+user. Then for every offer share $o$, every distribution of cash, every
+arrival probability $\pi_w$ and every filing strategy:
+\begin{enumerate}
+\item[(a)] each prospective OPT user loses at least $\beta\min\{\Sbar_i,\chi f\}$
+in private value;
+\item[(b)] the fee lowers log demand by at least
+\begin{equation}
+-\Delta\ln A_{\rm fee}\ \ge\
+\frac{\beta\,\E\min\{\Sbar_i,\chi f\}}{\overline{\Delta V}}\;\Delta\ln A_{08},
+\label{eq:bound}
+\end{equation}
+where $\Delta\ln A_{08}$ is the response of log demand to the extension, and
+the same inequality holds with the expected loss at any given $(o,\nu,\pi_w)$
+in place of its minimum;
+\item[(c)] neither $s$ nor $\Lambda$ enters \eqref{eq:bound}, and if programs
+ration seats, the measured entry response satisfies
+$\Delta\ln N_{08}\le\Delta\ln A_{08}$, so \eqref{eq:bound} holds with
+$\Delta\ln N_{08}$ on the right.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Without a fee a graduate files at once and receives $\beta\Sbar$
+(Proposition~\ref{prop:waiting}(a)). With the fee, an offer holder who is
+financed receives $\beta(\Sbar-\chi f)$ if $\Sbar\ge\chi f$ and nothing
+otherwise, a loss of $\beta\min\{\Sbar,\chi f\}$; if she cannot be financed
+she loses $\beta\Sbar$. A graduate without an offer who files alone receives
+$\beta\Sbar-\chi f$, a loss of $\chi f\ge\beta\chi f$. If she waits she receives
+at most $\max\{\beta(\Sbar^w-\chi f)^+,(\beta\Sbar^{w0}-\chi f)^+\}\le
+\beta(\Sbar-\chi f)^+$, because $\Sbar^{w0}\le\Sbar^w\le\Sbar$ and
+$\beta\Sbar-\chi f\le\beta(\Sbar-\chi f)$. Her loss is therefore at least
+$\beta\Sbar-\beta(\Sbar-\chi f)^+=\beta\min\{\Sbar,\chi f\}$. An excluded
+graduate loses $\beta\Sbar$. A subsequent charge only adds to each loss.
+
+(b) The fee lowers $v$ by $b\ge r\beta\E\min\{\Sbar_i,\chi f\}$ and the extension
+raised it by $a\le r\overline{\Delta V}$. Since $\ln\Lambda$ is concave with
+slope $1-\Lambda$,
+$\ln\Lambda(x)-\ln\Lambda(x-b/s)\ge(1-\Lambda(x))b/s$ and
+$\ln\Lambda(x+a/s)-\ln\Lambda(x)\le(1-\Lambda(x))a/s$. Dividing gives
+$-\Delta\ln A_{\rm fee}\ge(b/a)\Delta\ln A_{08}$ at the common index $x$. The
+same steps apply to the expected loss at a given $(o,\nu,\pi_w)$.
+
+(c) The ratio $b/a$ contains neither $s$ nor $\Lambda$. With
+$N=\min(A,\bar N)$, an increase in $A$ raises $N$ in at most the same
+proportion.
+\end{proof}
+
+With heterogeneous applicants the argument holds student by student, so the
+bound applies to the enrollment-weighted change in log enrollment
+probabilities, which equals the change in log demand to first order. The bound
+needs three things from the data: an upper value for the extension's worth,
+which I set generously in Section~\ref{sec:calib-demand}; the same OPT take-up
+in both periods; and an entry estimate that reflects entry rather than
+students switching between fields or programs moving into eligible codes.
+Appendix~\ref{app:simulation} lists the checks.
+
+\begin{corollary}[The 2016 extension]\label{cor:2016}
+Under the same index, the response to the 2016 extension satisfies
+$\Delta\ln A_{16}=(\Delta V_{16}/\Delta V_{08})\Delta\ln A_{08}$ to first order.
+Valuing only months of work at a common wage, $\Delta V_{16}/\Delta V_{08}=7/17$.
+\end{corollary}

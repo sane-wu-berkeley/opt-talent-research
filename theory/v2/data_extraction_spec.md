@@ -15,7 +15,8 @@ This document says exactly which files to read, which records to keep, what to c
 | 7. Proposed rule: CPT scope | `rule_cpt_mentions.md` | CPT bound |
 | 8. Income tax on OPT wages | `tax_rates.csv` | fiscal externality |
 | 9. IPEDS institutional breakdown | `ipeds_breakdown.csv` | Table 5 (`tab:breakdown`) |
-| 10. v2 simulation outputs | `frontier_grid.csv` + entries in `paper/v2_numbers.tex` | Sections 5--6 |
+| 10. v2 simulation outputs | **Retired** (see Task 11) | — |
+| 11. Conditional evaluation | `frontier_grid.csv`, `task11_*.csv`, block E of `paper/v2_numbers.tex` | Sections 5–6 |
 
 ---
 
@@ -241,48 +242,100 @@ universe as Table 4), 2014 and 2019, all institutions.
 Copy the shares into the `inst/...` keys of `paper/v2_numbers.tex`. Each block must sum to 100
 within a year.
 
-## 10. v2 simulation outputs
+## 10. v2 simulation outputs (retired)
 
-Run the v2 model (`theory/v2/parameters_v2.yaml`; reference closed forms in
-`theory/v2/check_v2.py`) with all Section-B inputs of `paper/v2_numbers.tex` set to the
-measured values. Unless a key says otherwise, evaluate at β = 0.8, ξ = 0.75, λ_w = 0.5, and
-anchor B.
+Retired on November 23, 2026, after the extraction. Its anchors came from two SEVIS start-date shares that equal the authorization date in 290,390 of 290,397 spells, scaled by assumed retention fractions of the I-20 buffer, and its demand block needed a tuition-identified logit scale that failed validation check 6. Neither input measures what the anchors were meant to measure, so filling its keys would mean inventing anchor values. The 111 `sim/`, `w/`, `d/` and `fr/` keys have been removed from `paper/v2_numbers.tex`. The original text is in commit `416459a`. Task 11 replaces it.
 
-**Anchors.** Use these points in (offer probability, median residual cash):
-- A = (`sevis/offer-high`, 0.75 × `sevis/buffer-p50`)
-- B = (midpoint of the offer bounds, 0.50 × `sevis/buffer-p50`)
-- C = (`sevis/offer-low`, 0.25 × `sevis/buffer-p50`)
+## 11. Conditional evaluation (replaces Task 10)
 
-**Frontier grid.** Write `calibration_v2/frontier_grid.csv` with columns
-`offer_prob, median_cash_k, enroll_change_pct, access_loss_pct`.
-- Use a complete rectangular grid: offer probability 0.05–0.95 in steps of 0.05, and median
-  cash $2k–$100k in steps of $2k. All other parameters stay at baseline.
-- Then run `python paper/build_frontier.py --print`.
+**Status.** Pre-specified on November 23, 2026, before any run. To change a value, edit this section and the `task11` block of `theory/v2/parameters_v2.yaml`, and record the change and its reason in `calibration_v2/README.md`.
 
-**Keys to fill** (the comment above each block in `v2_numbers.tex` gives its definition and
-units):
+**What it computes.** Two kinds of result. *Floors* hold for every offer share, every distribution of cash and every offer-arrival probability (Proposition 7). *Conditional results* trace the fee's effects as functions of the offer share `o`, the self-financing share `ν` among graduates without an offer, and the arrival probability `π_w`. Nothing in Task 11 uses the SEVIS offer proxies, the buffer retention fractions or a tuition-based logit scale.
 
-| Key family | Content |
-|---|---|
-| `sim/access-*`, `sim/enroll-*`, `sim/enroll-fixed-*` | Anchors A–C; `enroll-fixed` disables waiting |
-| `sim/duration-B` | Fee valued through the duration semi-elasticity (Corollary, Appendix A) |
-| `sim/s-duration-fit` | Logit scale that fits the historical entry response without cash/offer margins |
-| `sim/wait-*`, `sim/delay-cost-B`, `sim/holdup-share-B`, `sim/price-excl-B` | Waiting and exclusion decomposition at B |
-| `sim/absorb-*`, `sim/tuition-*`, `sim/enroll-{top,mid,unc}` | School responses by group |
-| `sim/incid-stu`, `sim/incid-emp` | Incidence shares (schools = remainder) |
-| `sim/cpt-*` | CPT substitution at ψ = 0.1, 0.25, 0.5 |
-| `sim/pred-*` | Out-of-sample predictions (holdout, full window, 2016) |
-| `sim/miss-*`, `sim/risk-enroll-*` | Deadline risk at σ_τ = 0.75, 1.5, 2.5 |
-| `w/{opt,h1b}/{b75,b80,b85}/{stu,emp,sch,dom,fe,rev}` | Welfare components; `fe` is negative |
-| `w/xi50/emp`, `w/xi90/emp` | Employer row at ξ = 0.5 and 0.9 |
-| `d/{U,D,E,P,Q}/{mult,netrev,wtp-g,wtp-us,enroll}` | Designs at equal net revenue |
-| `d/rbar-*`, `d/fe-diff`, `d/lus-diff` | Payroll capacity; terms of eq. (us-rank) |
-| `fr/LT-D`, `fr/LT-E`, `fr/delta-{same,poor,rich}` | Break-even fraud-share inputs |
+**Reference implementation.** `theory/v2/task11_conditional.py` implements every step below. Run it from the repository root. If you reimplement, match its outputs to 1e-6.
 
-**Rules:**
-- Do not store totals, ratios, or break-even shares; the manuscript computes them.
-- Replace `\setvp` by `\setv` as each value becomes final.
-- Run `python paper/check_v2_numbers.py --list` before rebuilding the paper.
+### 11.1 New inputs (empirical team)
+
+| # | Input | Definition | Destination |
+|---|---|---|---|
+| 1 | Mean STEM entry wage | Position-weighted mean of `monthly_wage_2024` for the four STEM SOCs with `new >= 1`, winsorized at the weighted 99.5th percentile. The draws contain a few unit errors (maximum about $32 million a month); the quartiles are unaffected. | `lca/stem-mean`, add to `scripts/v2/registry.py` |
+| 2 | STEM extension use | Share of STEM post-completion spells (`cs`, `data`, `ee`, `other_stem`, FY2008–14 graduates) with a later STEM extension, weighted by spells (`share_stem_next` in `sevis_offer_timing.csv`). | `sevis/rx-stem`, registry |
+| 3 | OPT take-up | Share of F-1 master's completers with a post-completion OPT authorization, for FY2007–14 and the latest years the files allow. | README. Proposition 7 assumes equal take-up; see check 5. |
+| 4 | Era wages | Level I–II STEM LCA medians and winsorized means for FY2009–12 and FY2016–18, if DOL disclosure files exist for those years. | README; sensitivity for the 2016 check |
+| 5 | H-1B cap conditions | Date the regular cap was reached, or that a lottery was run, for FY2009–FY2019, from USCIS announcements. | README; context for the continuation term |
+| 6 | Balanced-cell entry estimate | The pooled 2004–14 entry contrast of Table `tab:cohorts`, Panel B, re-estimated on institution × 6-digit CIP cells observed in every year 2004–14, summed to fields. | README; robustness of 0.1269 to new programs and recoding |
+| 7 | Control-group check | Nonresident relative to domestic master's awards in never-listed fields, 2004–14, event time around 2008. | README; switching between fields |
+| 8 | I-20 detail | Share of complete records with zero personal funds; medians of other funds and of tuition (already in `sevis_liquidity_buffer.csv`). | `sevis/pf-zero`, `sevis/other-p50`, `sevis/tuition-p50`, registry |
+
+### 11.2 Fixed inputs and assumptions
+
+Verified keys: `pol/fee-init-real` (F₁), `pol/fee-sub-real` (F₂), `uscis/approve-opt` (p), `uscis/approve-stem` (p₂), `uscis/historical-p50` (μ_τ), `sevis/cos-twelve` (h₁₂), `sevis/cos-stem` (h₃₆), `sevis/buffer-ge-fee` (ν reference), `tax/avg` (t), `hist/entry08` (Δln N₀₈).
+
+| Assumption | Value | Key |
+|---|---|---|
+| Full refund if no authorization issues (ρ = 1) | χ = p | — |
+| Bargaining share β | 0.80 baseline; 0.75 in floors; grid 0.75, 0.80, 0.85 | `asm/beta*` |
+| Outside option as a share of the wage γ | 0.25 baseline; 0 in floors; grid 0, 0.25, 0.5 | `asm/gamma` |
+| Replacement share ξ | 0.75; grid 0.5, 0.9 | `asm/xi` |
+| Filing window w; lead time lost λ_w | 5 months; 0.5 (grid 0.25, 1) | `asm/wait-w`, `asm/lambda-w` |
+| Offer arrival π_w | 0.5 in scenarios; 0.25, 0.5, 0.75 in the frontier | `asm/pi-w` |
+| Months added in 2008 and 2016 | 17 and 7 | `asm/months-ext08`, `asm/months-ext16` |
+| Continuation per H-1B request | 72 months, no denials, no discounting | `asm/months-h1b` |
+| Scenario offer shares | 25, 50, 75 percent | `asm/offer-*` |
+| Latest acceptable start; processing dispersion | 4 months after earliest filing; σ_τ = 0.75, 1.5, 2.5 months | `asm/deadline`, `asm/sigma-*` |
+| Payroll share for a deferred charge | 25 percent | `asm/withhold` |
+
+### 11.3 Population and valuation
+
+- **Draws.** STEM wage draws from input 1 (winsorized), weighted by positions. Each draw splits into a 12-month branch (weight 1 − r_x) and a 36-month branch (weight r_x), with r_x from input 2.
+- **Months valued.** n = H in the OPT-window account and n = H + 72h in the continuation account, with h = h₁₂ or h₃₆ by branch.
+- **Values.** The worker's private gain per month of work is u = (1 − γ)(1 − t)Y. Her value of OPT is V = un, joint surplus is S = V/β and the joint flow surplus is z = u/β. The expected retained fee is χf = pF₁. In the baseline, 36-month participants also pay p₂F₂ once employed, shared β : (1 − β).
+- **Baseline valuation.** β = 0.8, γ = 0.25, after tax, continuation account, ξ = 0.75, λ_w = 0.5, subsequent charge included.
+- **Floor valuation.** β = 0.75, γ = 0, before tax (t = 0 in u only), subsequent charge excluded. Compute both accounts and keep the smaller floor. Each choice lowers the floor: Proposition 7 divides a minimum loss by an upper value of the 2008 extension.
+
+### 11.4 Filing states under the proposal (design U)
+
+At recommendation a share o hold offers. Among the rest, a share ν can pay f; the others cannot. Offers arrive during the window with probability π_w, uniformly in time, so a waiter who gets an offer loses λ_w·w/2 months of work and one who files alone at the end loses λ_w·w.
+
+- **Offer holder.** Participates if and only if S ≥ χf. She is treated as financed, which is conservative for exclusion because Proposition 1(b) can exclude an offer holder with little cash. She bears βχf; the employer bears (1 − β)χf.
+- **No offer, cash-short (1 − ν).** Waits. With probability π_w an offer arrives and she participates if S − z·λ_w·w/2 ≥ χf. Otherwise she is excluded.
+- **No offer, self-financing (ν).** Excluded if S < χf. In the hold-up band (βS < χf ≤ S) she waits as above. Otherwise she waits if and only if π_w(1 − β)χf ≥ u·λ_w·w·(π_w/2 + 1 − π_w) (Proposition 2(b)); if no offer arrives she files alone at the end when β(S − z·λ_w·w) ≥ χf, and is excluded otherwise. If she does not wait she files alone at once and bears χf.
+- **Excluded graduate.** Worker loses V; employer loses (1 − ξ)(1 − β)S; FE = t(1 − ξ)Yn.
+- **Delay of δ months.** Worker loses uδ; employer loses (1 − β)zδ; FE = tYδ.
+- **Receipts.** χf per participant, plus p₂F₂ for 36-month participants in the baseline.
+
+All quantities are per prospective OPT user, in thousands of 2024 dollars. Losses are nonnegative; FE is the nonnegative loss of other government revenue, so net revenue is receipts − FE.
+
+### 11.5 Outputs
+
+| Item | Definition | Keys or file |
+|---|---|---|
+| (a) Floor grid | For β ∈ {0.75, 0.80, 0.85}, γ ∈ {0, 0.25, 0.5} and each account: 100 · Δln N₀₈ · E[loss at o = 1] / ΔV̄, where ΔV̄ = (1 − γ)·Ȳ·(17 + 72Δh·1{continuation}) and Δh = (h₃₆ − h₁₂). Losses at the floor valuation with that β and γ. | `cond/fg-{75,80,85}-{0,25,50}-{opt,cont}`; `cond/floor-head` = minimum; `task11_floor_grid.csv` |
+| (b) Frontier | o, ν ∈ {0, 0.05, …, 1}; π_w ∈ {0.25, 0.5, 0.75}. Access loss (percent of prospective OPT users, baseline) and demand floor (floor valuation, minimum over accounts). | `calibration_v2/frontier_grid.csv`: `offer_share, selffin_share, pi_w, access_loss_pct, demand_floor_pct` |
+| (c) Scenarios | lo, mid, hi: o = 0.25, 0.5, 0.75; ν = `sevis/buffer-ge-fee`/100; π_w = 0.5. Access loss, demand floor, share who delay filing, welfare components (baseline), and L^T, the global surplus lost to timing exclusion and delay net of price exclusion. At mid, also price and hold-up exclusion, and the OPT-window versions. | `cond/access-*`, `cond/floor-*`, `cond/wait-*`, `cond/w-*-{stu,emp,fe,rev}`, `cond/phi-LT-*`, `cond/{price,holdup}-mid`, `cond/{access,price,holdup}-mid-opt`; `task11_scenarios.csv` |
+| (d) MVPF sensitivity | MVPF of U (ω = 1) at mid with one change each: ξ = 0.5, 0.9; γ = 0, 0.5; β = 0.75, 0.85; OPT-window account. | `cond/mvpf-mid-{xi50,xi90,g0,g50,b75,b85,opt}` |
+| (e) Deferred design D | At mid, a charge f_D per participant collected from payroll once work begins, solving p·f_D·Pr(S ≥ p·f_D) − FE_D = receipts_U − FE_U. Report the charge, components and access loss; the percent of draws with f_D ≤ 25% × Y × 12 and × 36; and D's demand floor at the floor valuation with equal gross receipts. | `cond/d-{fd,stu,emp,fe,rev,access,cap12,cap36,floor}` |
+| (f) Deadline risk | 100·[1 − Φ((4 − μ_τ)/σ_τ)] for σ_τ = 0.75, 1.5, 2.5. | `cond/risk-{lo,mid,hi}` |
+| (g) Screening share | Δ^nb = 1 − ν_ref: non-bona fide filers value filing above χf and share the documented cash distribution. | `cond/phi-delta` |
+
+The manuscript computes MVPFs, net revenue, the 2016 prediction, the pricing test, revenue shortfalls and φ* from these keys. Do not store them.
+
+### 11.6 Reporting rules
+
+1. Every number in the abstract and introduction is a floor or a statement over the full range of (o, ν).
+2. Scenario values are labeled conditional, with (o, ν, π_w) in the caption.
+3. No anchor points come from administrative proxies. The I-20 share appears only as a labeled reference line.
+4. Write keys with `python theory/v2/task11_conditional.py --write` (provisional). After the checks in 11.7 pass, rerun with `--write --final`.
+5. Never write `sim/`, `w/`, `d/` or `fr/` keys.
+
+### 11.7 Checks to report in `calibration_v2/README.md`
+
+1. **Closed form.** At γ = 0 in the continuation account, the floor equals 100·Δln N₀₈·0.75·χf/ΔV̄ to 1e-6 (the script asserts this).
+2. **Frontier.** When every match clears the fee, access loss equals 100(1 − o)(1 − ν)(1 − π_w).
+3. **Deferred design.** Receipts_D − FE_D equals receipts_U − FE_U to 1e-6; with no price exclusion under D, MVPF_D(ω = 1) = 1.
+4. **Monotonicity.** Access loss falls in o, ν and π_w; floors fall in o.
+5. **Assumptions of Proposition 7.** If input 6 gives a smaller entry estimate, report floors with it as well. If OPT take-up fell between 2008–12 and the latest years, scale floors by the ratio of take-up rates and report both. If input 7 shows a post-2008 fall in nonresident awards in control fields, report it as evidence of switching.
+6. **Theory.** `python theory/v2/check_v2.py` passes all 29 checks.
 
 ## Validation checks to report in `calibration_v2/README.md`
 
@@ -291,7 +344,7 @@ units):
 3. **Median `A0 − E` between 0 and 60 days**; flag any cohort outside that range.
 4. **Liquidity buffer:** the median should be non-negative given the I-20 rule. A negative median signals a living-cost or units problem; investigate before using it.
 5. **LCA medians** for 15-1252 at levels I and II should sit below the PERM medians in the current draft ($8,333 / $10,500 / $12,010 quartiles). Report the gap.
-6. **Tuition semi-elasticity:** the sign must be negative in at least specifications 1 and 4. If not, stop and report before calibrating.
+6. **Tuition semi-elasticity:** the sign must be negative in at least specifications 1 and 4. If not, stop and report before calibrating. *(Fired on November 23, 2026: specification 4 has the wrong sign and no first stage. Demand is now disciplined by the historical response, Task 11.)*
 
 ## What not to do
 
@@ -299,3 +352,6 @@ units):
 - Do not impute recommendation, filing, or offer dates.
 - Do not merge SEVIS records across years on `INDIVIDUAL_KEY`.
 - Do not commit raw or expanded SEVIS files.
+- Do not use the SEVIS start-date shares or the I-20 buffer as anchor points, and do not apply retention fractions to the buffer.
+- Do not estimate the logit scale s, or import a tuition elasticity to compute it; Task 11 does not need it.
+- Do not fill retired `sim/`, `w/`, `d/` or `fr/` keys.

@@ -4,9 +4,10 @@
   python check_v2.py      -> prints PASS/FAIL per claim, exits 1 on failure
 
 Checks: Lemma 1 (advance share), Prop 1 (participation sets),
-Prop 2 (waiting rule), Prop 3 (logit pricing: pass-through, envelope,
-absorption rule), Prop 4 (equal-net-revenue identity, phi*),
-Prop A.1(d) sign of d Sbar / d sigma.
+Prop 2 (waiting rule), Prop 3 (rationed incidence; logit pricing: pass-through,
+envelope, absorption rule; the margin test of part (d)), Prop 4 (phi*),
+Prop 5(d) sign of d Sbar / d sigma, deadline risk, and Prop 7 (floor on the
+demand response: loss bound, concavity of the log-logit, rationing).
 """
 import math
 
@@ -85,8 +86,8 @@ T0, P0, L0 = opt(v, c, 0.0)
 h = 1e-3
 T1, P1, _ = opt(v + h, c, 0.0)
 T2, P2, _ = opt(v, c, h)
-add("Prop 3(a): markup = s/(1-Lambda)", abs((T0 - c) - s / (1 - L0)) < 1e-4, f"Lambda={L0:.3f}")
-add("Prop 3(a): dPi/dv = A = M Lambda", abs((P1 - P0) / h - M * L0) < 1e-3, f"{(P1-P0)/h:.4f} vs {M*L0:.4f}")
+add("Prop 3(b): markup = s/(1-Lambda)", abs((T0 - c) - s / (1 - L0)) < 1e-4, f"Lambda={L0:.3f}")
+add("Prop 3(b): dPi/dv = A = M Lambda", abs((P1 - P0) / h - M * L0) < 1e-3, f"{(P1-P0)/h:.4f} vs {M*L0:.4f}")
 add("Prop 3(b): dT/dv = Lambda", abs((T1 - T0) / h - L0) < 1e-3, f"{(T1-T0)/h:.4f}")
 add("Prop 3(b): dT/dk = 1 - Lambda", abs((T2 - T0) / h - (1 - L0)) < 1e-3, f"{(T2-T0)/h:.4f}")
 _, PA, _ = opt(v, c, 0.0 + 8.0)          # absorb: cost 8 per enrollee
@@ -96,7 +97,66 @@ add("Prop 3(c): absorb iff Delta_v > chi F r (exact)", PA > PB and PA < PC,
     f"absorb {PA:.3f}; pass(10) {PB:.3f}; pass(6) {PC:.3f}")
 _, Pk, _ = opt(v, c + 5, 3)
 _, Pv, _ = opt(v - 3, c + 5, 0)
-add("Prop 3(a): profit depends on v - c - k only", abs(Pk - Pv) < 1e-6)
+add("Prop 3(b): profit depends on v - c - k only", abs(Pk - Pv) < 1e-6)
+
+# Prop 3(d): with re-optimized tuition, d ln A / dv = (1 - Lambda) / m
+T3, _, L3 = opt(v + h, c, 0.0)
+lnA0 = math.log(M * L0)
+lnA1 = math.log(M / (1 + math.exp(-((v + h) - T3 - ce) / s)))
+m0 = T0 - c
+add("Prop 3(d): d ln N/dv = (1-Lambda)/m under unrationed pricing",
+    abs((lnA1 - lnA0) / h - (1 - L0) / m0) < 1e-4, f"{(lnA1-lnA0)/h:.5f} vs {(1-L0)/m0:.5f}")
+
+# Prop 3(a): a rationed program keeps enrollment while the demand shift is within its queue
+rng = np.random.default_rng(7)
+ok = True
+for _ in range(2000):
+    Nbar = rng.uniform(50, 150)
+    g = rng.uniform(0.0, 1.0)
+    A = Nbar * math.exp(g)
+    d = rng.uniform(0.0, 2.0)
+    N1 = min(A * math.exp(-d), Nbar)
+    expect = 0.0 if d <= g else d - g
+    ok &= abs((math.log(Nbar) - math.log(N1)) - expect) < 1e-9
+add("Prop 3(a): rationed enrollment falls by (shift - queue)^+", ok)
+
+# Prop 7(a): every filing state loses at least beta*min(S, chi f)
+ok = True
+for _ in range(20000):
+    b = rng.uniform(0.6, 0.95)
+    S = rng.uniform(5, 400)
+    cf = rng.uniform(5, 150)
+    Sw = S * rng.uniform(0.5, 1.0)
+    Sw0 = Sw * rng.uniform(0.5, 1.0)
+    pi = rng.uniform(0, 1)
+    floor = b * min(S, cf)
+    base = b * S
+    losses = [base - b * max(S - cf, 0.0),                     # offer holder, financed
+              base,                                            # excluded
+              base - (b * S - cf) if b * S >= cf else base,    # files alone now (or excluded)
+              base - (pi * b * max(Sw - cf, 0.0) + (1 - pi) * max(b * Sw0 - cf, 0.0))]  # waits
+    ok &= min(losses) >= floor - 1e-9
+add("Prop 7(a): loss >= beta*min(S, chi f) in every state", ok)
+
+# Prop 7(b): concavity of log-logit gives -dlnA_fee >= (b/a) dlnA_08 at a common index
+def lnL(x):
+    return -math.log1p(math.exp(-x))
+
+
+ok = True
+for _ in range(20000):
+    x = rng.uniform(-6, 6)
+    a = rng.uniform(0.001, 3.0)
+    bb = rng.uniform(0.001, 3.0)
+    lhs = lnL(x) - lnL(x - bb)
+    rhs = (bb / a) * (lnL(x + a) - lnL(x))
+    ok &= lhs >= rhs - 1e-12
+add("Prop 7(b): log-logit concavity bound", ok)
+
+# Prop 7(c): rationing never amplifies an increase in demand
+ok = all(math.log(min(A * math.exp(dd), 100.0)) - math.log(min(A, 100.0)) <= dd + 1e-12
+         for A in (60.0, 95.0, 100.0, 130.0) for dd in (0.01, 0.1, 0.5))
+add("Prop 7(c): Delta ln N <= Delta ln A when seats are rationed", ok)
 
 # Prop 4(c): phi* rearrangement
 for L in (5.0, 40.0):
@@ -107,12 +167,12 @@ for L in (5.0, 40.0):
             rhs = (1 - ps) * L
             add(f"Prop 4(c): phi* indifference (L={L},c={cnb},D={dnb})", abs(lhs - rhs) < 1e-9, f"phi*={ps:.3f}")
 
-# Prop A.1(d): sign of dSbar/dsigma
+# Prop 5(d): sign of dSbar/dsigma
 hh = 1e-4
 neg = all((Sbar(m, sg + hh) - Sbar(m, sg - hh)) < 0 for m in (1.0, 2.0, 3.0, 3.5) for sg in (0.5, 1, 1.5, 2.5))
 pos = all((Sbar(m, sg + hh, d=1, D=2.5) - Sbar(m, sg - hh, d=1, D=2.5)) > 0 for m in (3.0, 5.0) for sg in (0.5, 1.5, 2.5))
-add("Prop A.1(d): dS/dsigma < 0 when mu <= (d+D)/2", neg)
-add("Prop A.1(d): dS/dsigma > 0 when mu > D", pos)
+add("Prop 5(d): dS/dsigma < 0 when mu <= (d+D)/2", neg)
+add("Prop 5(d): dS/dsigma > 0 when mu > D", pos)
 
 # Deadline risk conditional on issuance is 1 - Pi. Increasing dispersion
 # can either raise or reduce it, depending on which side of the mean D falls.

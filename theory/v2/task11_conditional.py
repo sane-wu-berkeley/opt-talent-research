@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Task 11: conditional evaluation of the proposed OPT fee (reference implementation).
+
+Run from the repository root:
+
+    python theory/v2/task11_conditional.py           # compute, write calibration_v2/task11_*.csv
+                                                     # and calibration_v2/frontier_grid.csv, print keys
+    python theory/v2/task11_conditional.py --write   # also store the keys in paper/v2_numbers.tex
+                                                     # as provisional (\\setvp)
+    python theory/v2/task11_conditional.py --write --final   # same, as final (\\setv), after checks
+
+Specification: theory/v2/data_extraction_spec.md, Task 11. Every assumption is a named
+constant below and appears in theory/v2/parameters_v2.yaml (block task11).
+
+Inputs (verified extracts only):
+  paper/v2_numbers.tex                    policy, USCIS, SEVIS, tax and historical keys
+  calibration_v2/lca_wage_draws.parquet   position-weighted LCA wage draws
+  calibration_v2/sevis_offer_timing.csv   later STEM-extension share by field
+
+Conventions: money in thousands of 2024 dollars per prospective OPT user; time in months.
+Losses are nonnegative. FE is the nonnegative loss of other government revenue, so net
+revenue is receipts minus FE and MVPF(omega) = (omega*stu + emp + sch + dom) / (rev - FE).
+"""
+
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+NUMBERS = ROOT / "paper" / "v2_numbers.tex"
+OUT = ROOT / "calibration_v2"
+
+# ---- pre-specified assumptions (Task 11) ------------------------------------
+STEM_SOC = ["15-1252", "15-1211", "15-2051", "17-2071"]
+WINSOR = 0.995            # winsorize wage draws at the weighted 99.5th percentile
+WAIT_W = 5.0              # filing window: 90 days before to 60 days after program end
+LAMBDA_W = 0.5            # share of waiting time lost as lead time (grid 0.25, 0.5, 1)
+H1B_MONTHS = 72.0         # continuation: six years of H-1B employment per request
+EXT08, EXT16 = 17.0, 7.0  # months added by the 2008 and 2016 extensions
+BASE = dict(beta=0.80, gamma=0.25, after_tax=True, account="cont", xi=0.75, sub_fee=True)
+FLOOR = dict(beta=0.75, gamma=0.0, after_tax=False, xi=0.75, sub_fee=False)
+SCEN = {"lo": 0.25, "mid": 0.50, "hi": 0.75}   # offer share at recommendation
+PI_W = 0.5                # offer arrival during the wait (grid 0.25, 0.5, 0.75)
+DEADLINE = 4.0            # months from earliest filing to the latest acceptable start
+SIGMA = {"lo": 0.75, "mid": 1.5, "hi": 2.5}
+WITHHOLD = 0.25           # payroll share available to a deferred charge
+GRID = np.round(np.arange(0, 1.0001, 0.05), 2)
+PI_GRID = (0.25, 0.5, 0.75)
+
+
+def read_keys(path=NUMBERS):
+    pat = re.compile(r"^\\setvp?\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}", re.M)
+    out = {}
+    for key, val, _ in pat.findall(path.read_text()):
+        try:
+            out[key] = float(val)
+        except ValueError:
+            pass
+    return out
+
+
+def wage_draws():
+    d = pd.read_parquet(OUT / "lca_wage_draws.parquet")
+    d = d[(d.new >= 1) & d.soc.isin(STEM_SOC)]
+    y = d.monthly_wage_2024.to_numpy() / 1000.0
+    w = d.weight.to_numpy().astype(float)
+    order = np.argsort(y)
+    cum = np.cumsum(w[order]) / w.sum()
+    cap = y[order][np.searchsorted(cum, WINSOR)]
+    return np.minimum(y, cap), w / w.sum(), cap
+
+
+def stem_extension_share():
+    t = pd.read_csv(OUT / "sevis_offer_timing.csv")
+    t = t[(t.cohort == "ALL") & t.field.isin(["cs", "data", "ee", "other_stem"])]
+    return float(np.average(t.share_stem_next, weights=t.n_spells))
+
+
+class Model:
+    """Expected outcomes per prospective OPT user, by group, for one valuation."""
+
+    KEYS = ("ex", "stu", "emp", "fe", "rev", "delay")
+
+    def __init__(self, K, y, wt, rx, beta, gamma, after_tax, xi, sub_fee, account="cont",
+                 lam_w=LAMBDA_W):
+        self.K = K
+        tax = K["tax/avg"] / 100.0
+        self.t_fe = tax                                  # FE always uses the statutory rate
+        t_val = tax if after_tax else 0.0
+        self.chif = K["uscis/approve-opt"] / 100.0 * K["pol/fee-init-real"]
+        self.sub = (K["uscis/approve-stem"] / 100.0 * K["pol/fee-sub-real"]) if sub_fee else 0.0
+        h12, h36 = K["sevis/cos-twelve"] / 100.0, K["sevis/cos-stem"] / 100.0
+        # two branches per draw: 12 months (no extension) and 36 months (extension)
+        self.Y = np.concatenate([y, y])
+        self.w = np.concatenate([wt * (1 - rx), wt * rx])
+        H = np.concatenate([np.full_like(y, 12.0), np.full_like(y, 36.0)])
+        h = np.concatenate([np.full_like(y, h12), np.full_like(y, h36)])
+        self.H36 = (H == 36.0).astype(float)
+        self.n = H + (H1B_MONTHS * h if account == "cont" else 0.0)
+        self.beta, self.xi = beta, xi
+        self.u = (1 - gamma) * (1 - t_val) * self.Y     # worker's private gain per month
+        self.V = self.u * self.n                         # worker's private value of OPT
+        self.S = self.V / beta                           # joint surplus
+        self.z = self.u / beta                           # joint flow surplus
+        self.do, self.de = lam_w * WAIT_W / 2.0, lam_w * WAIT_W   # lead time lost
+
+    def _excluded(self):
+        b, xi = self.beta, self.xi
+        return dict(ex=1.0, stu=self.V, emp=(1 - xi) * (1 - b) * self.S,
+                    fe=self.t_fe * (1 - xi) * self.Y * self.n, rev=0.0, delay=0.0)
+
+    def _participate(self, own_share, delay):
+        b, cf = self.beta, self.chif
+        stu = own_share * cf + self.u * delay + b * self.sub * self.H36
+        emp = (1 - own_share) * cf + (1 - b) * self.z * delay + (1 - b) * self.sub * self.H36
+        return dict(ex=0.0, stu=stu, emp=emp, fe=self.t_fe * self.Y * delay,
+                    rev=cf + self.sub * self.H36, delay=delay)
+
+    def _mix(self, parts):
+        """parts: list of (probability vector, outcome dict) -> expected outcome vectors."""
+        return {k: sum(p * np.broadcast_to(o[k], p.shape) for p, o in parts) for k in self.KEYS}
+
+    def groups(self, pi_w):
+        b, cf = self.beta, self.chif
+        one = np.ones_like(self.S)
+        viable = (self.S >= cf).astype(float)            # joint surplus covers the fee
+        band = viable * (b * self.S < cf)                # hold-up band
+        clear = viable - band
+        ok_wait = (self.S - self.z * self.do >= cf).astype(float)
+        ok_end = (b * (self.S - self.z * self.de) >= cf).astype(float)
+        exc = self._excluded()
+        off_now = self._participate(b, 0.0)
+        off_wait = self._participate(b, self.do)
+        alone_now = self._participate(1.0, 0.0)
+        alone_end = self._participate(1.0, self.de)
+        # Offer holders: financed whenever the match is viable (conservative for exclusion).
+        O = self._mix([(viable, off_now), (1 - viable, exc)])
+        # Cash-short without an offer: wait; join an employer if one arrives (Prop. 2(c)).
+        N0 = self._mix([(pi_w * ok_wait, off_wait), (one - pi_w * ok_wait, exc)])
+        # Self-financing without an offer: Prop. 2(b) outside the band, wait inside it.
+        cost_wait = self.u * (pi_w * self.do + (1 - pi_w) * self.de)
+        wants_wait = (pi_w * (1 - b) * cf >= cost_wait).astype(float)
+        cw, cn = clear * wants_wait, clear * (1 - wants_wait)
+        N1 = self._mix([
+            (cn, alone_now),
+            (cw * pi_w * ok_wait, off_wait),
+            (cw * (1 - pi_w) * ok_end, alone_end),
+            (cw * (pi_w * (1 - ok_wait) + (1 - pi_w) * (1 - ok_end)), exc),
+            (band * pi_w * ok_wait, off_wait),
+            (band * (1 - pi_w * ok_wait), exc),
+            (1 - viable, exc),
+        ])
+        info = dict(viable=viable, band=band, wait_clear=cw, ok_wait=ok_wait)
+        return O, N1, N0, info
+
+    def _cache(self, pi_w):
+        """Weighted group expectations for one arrival probability (outcomes are linear in o, nu)."""
+        if not hasattr(self, "_memo"):
+            self._memo = {}
+        if pi_w not in self._memo:
+            O, N1, N0, info = self.groups(pi_w)
+            b, xi, w = self.beta, self.xi, self.w
+            lost = self.V + (1 - xi) * (1 - b) * self.S + self.t_fe * (1 - xi) * self.Y * self.n
+            per_month = self.z + self.t_fe * self.Y
+            c = {}
+            for name, G in (("O", O), ("N1", N1), ("N0", N0)):
+                c[name] = {k: float(np.sum(w * G[k])) for k in self.KEYS}
+                c[name]["lost"] = float(np.sum(w * G["ex"] * lost))
+                c[name]["delay_loss"] = float(np.sum(w * G["delay"] * per_month))
+            c["price"] = float(np.sum(w * (1 - info["viable"])))
+            c["price_lost"] = float(np.sum(w * (1 - info["viable"]) * lost))
+            c["band_out"] = float(np.sum(w * info["band"] * (1 - pi_w * info["ok_wait"])))
+            c["wait_share"] = float(np.sum(w * (info["wait_clear"] + info["band"])))
+            self._memo[pi_w] = c
+        return self._memo[pi_w]
+
+    @staticmethod
+    def _mixgroups(c, o, nu, k):
+        return o * c["O"][k] + (1 - o) * (nu * c["N1"][k] + (1 - nu) * c["N0"][k])
+
+    def evaluate(self, o, nu, pi_w):
+        c = self._cache(pi_w)
+        out = {k: self._mixgroups(c, o, nu, k) for k in self.KEYS}
+        out["price"] = c["price"]
+        out["holdup"] = (1 - o) * nu * c["band_out"]
+        out["waiters"] = (1 - o) * ((1 - nu) + nu * c["wait_share"])
+        return out
+
+    def timing_loss(self, o, nu, pi_w):
+        """L^T: global surplus lost to timing exclusion and delay, per bona fide applicant.
+
+        Price exclusion (joint surplus below the expected fee) is common to U and to D at
+        equal charges, so it is netted out."""
+        c = self._cache(pi_w)
+        return (self._mixgroups(c, o, nu, "lost") - c["price_lost"]
+                + self._mixgroups(c, o, nu, "delay_loss"))
+
+
+def deferred(model, target):
+    """Deferred payroll charge f_D with equal net revenue; returns outcome dict."""
+    p = model.K["uscis/approve-opt"] / 100.0
+
+    def outcomes(f):
+        viable = (model.S >= p * f).astype(float)
+        rev = np.sum(model.w * p * f * viable)
+        fe = np.sum(model.w * model.t_fe * (1 - model.xi) * model.Y * model.n * (1 - viable))
+        return viable, rev, fe
+
+    lo, hi = 0.0, 1000.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        _, rev, fe = outcomes(mid)
+        if rev - fe < target:
+            lo = mid
+        else:
+            hi = mid
+    f = 0.5 * (lo + hi)
+    viable, rev, fe = outcomes(f)
+    b, xi = model.beta, model.xi
+    stu = np.sum(model.w * (b * p * f * viable + model.V * (1 - viable)))
+    emp = np.sum(model.w * ((1 - b) * p * f * viable + (1 - xi) * (1 - b) * model.S * (1 - viable)))
+    return dict(f=f, stu=float(stu), emp=float(emp), fe=float(fe), rev=float(rev),
+                access=float(100 * np.sum(model.w * (1 - viable))))
+
+
+def norm_sf(x):
+    return 0.5 * math.erfc(x / math.sqrt(2.0))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--final", action="store_true")
+    args = ap.parse_args()
+
+    K = read_keys()
+    y, wt, cap = wage_draws()
+    rx = stem_extension_share()
+    ybar = float(np.sum(wt * y))
+    nu_ref = K["sevis/buffer-ge-fee"] / 100.0
+    b08 = K["hist/entry08"]
+    dh = (K["sevis/cos-stem"] - K["sevis/cos-twelve"]) / 100.0
+    chif = K["uscis/approve-opt"] / 100.0 * K["pol/fee-init-real"]
+    dV = {"opt": ybar * EXT08, "cont": ybar * (EXT08 + H1B_MONTHS * dh)}   # floor valuation
+
+    keys = {"lca/stem-mean": (ybar, 2), "sevis/rx-stem": (100 * rx, 1)}
+
+    base = Model(K, y, wt, rx, **BASE)
+    floors = {acc: Model(K, y, wt, rx, account=acc, **FLOOR) for acc in ("opt", "cont")}
+
+    def floor_pct(o, nu, pi_w):
+        vals = []
+        for acc, m in floors.items():
+            dv = m.evaluate(o, nu, pi_w)["stu"]
+            vals.append(100 * b08 * dv / dV[acc])
+        return min(vals)
+
+    # floor grid: beta x gamma x account, exact E[beta*min(S, chi f)] (offer share 1 is the
+    # least harmful state, Proposition 7(a)); the headline is the minimum over the grid
+    fgrid = []
+    for b in (0.75, 0.80, 0.85):
+        for g in (0.0, 0.25, 0.5):
+            for acc in ("opt", "cont"):
+                m = Model(K, y, wt, rx, **{**FLOOR, "beta": b, "gamma": g, "account": acc})
+                dv_acc = (1 - g) * ybar * (EXT08 + (H1B_MONTHS * dh if acc == "cont" else 0.0))
+                val = 100 * b08 * m.evaluate(1.0, 0.0, PI_W)["stu"] / dv_acc
+                keys[f"cond/fg-{int(round(100*b))}-{int(round(100*g))}-{acc}"] = (val, 1)
+                fgrid.append(dict(beta=b, gamma=g, account=acc, floor_pct=val))
+    pd.DataFrame(fgrid).to_csv(OUT / "task11_floor_grid.csv", index=False)
+    keys["cond/floor-head"] = (min(r["floor_pct"] for r in fgrid), 2)
+    keys["cond/phi-delta"] = (1 - nu_ref, 3)
+
+    # headline floor (scenario-free) and its check at o = 1
+    head = {acc: 100 * b08 * FLOOR["beta"] * chif / dV[acc] for acc in dV}
+    assert abs(floor_pct(1.0, 0.0, PI_W) - min(head.values())) < 1e-9, "floor check at o=1"
+
+    rows = []
+    for s, o in SCEN.items():
+        r = base.evaluate(o, nu_ref, PI_W)
+        fl = floor_pct(o, nu_ref, PI_W)
+        LT = base.timing_loss(o, nu_ref, PI_W)
+        keys[f"cond/access-{s}"] = (100 * r["ex"], 1)
+        keys[f"cond/floor-{s}"] = (fl, 1)
+        for comp in ("stu", "emp", "fe", "rev"):
+            keys[f"cond/w-{s}-{comp}"] = (r[comp], 1)
+        keys[f"cond/phi-LT-{s}"] = (LT, 1)
+        mv1 = (r["stu"] + r["emp"]) / (r["rev"] - r["fe"])
+        mv0 = r["emp"] / (r["rev"] - r["fe"])
+        rows.append(dict(scenario=s, offer_share=o, selffin_share=nu_ref, pi_w=PI_W,
+                         access_loss_pct=100 * r["ex"], demand_floor_pct=fl,
+                         price_excl_pct=100 * r["price"], holdup_pct=100 * r["holdup"],
+                         waiters_pct=100 * r["waiters"], stu=r["stu"], emp=r["emp"],
+                         fe=r["fe"], rev=r["rev"], mvpf_global=mv1, mvpf_us=mv0, LT=LT))
+        keys[f"cond/wait-{s}"] = (100 * r["waiters"], 0)
+        if s == "mid":
+            keys["cond/price-mid"] = (100 * r["price"], 1)
+            keys["cond/holdup-mid"] = (100 * r["holdup"], 1)
+            target = r["rev"] - r["fe"]
+            d = deferred(base, target)
+            keys.update({"cond/d-fd": (d["f"], 1), "cond/d-stu": (d["stu"], 1),
+                         "cond/d-emp": (d["emp"], 1), "cond/d-fe": (d["fe"], 1),
+                         "cond/d-rev": (d["rev"], 1), "cond/d-access": (d["access"], 1)})
+            keys["cond/d-cap12"] = (100 * float(np.sum(wt * (d["f"] <= WITHHOLD * y * 12))), 0)
+            keys["cond/d-cap36"] = (100 * float(np.sum(wt * (d["f"] <= WITHHOLD * y * 36))), 0)
+            # deferred design under the floor valuation: equal gross receipts
+            fu = floors["cont"].evaluate(o, nu_ref, PI_W)
+            p = K["uscis/approve-opt"] / 100.0
+            fD = fu["rev"] / p
+            keys["cond/d-floor"] = (min(100 * b08 * FLOOR["beta"] * p * fD / dV[a] for a in dV), 1)
+            # OPT-window account (no continuation value): access, price and hold-up exclusion
+            mo = Model(K, y, wt, rx, **{**BASE, "account": "opt"}).evaluate(o, nu_ref, PI_W)
+            keys["cond/access-mid-opt"] = (100 * mo["ex"], 1)
+            keys["cond/price-mid-opt"] = (100 * mo["price"], 1)
+            keys["cond/holdup-mid-opt"] = (100 * mo["holdup"], 1)
+            # sensitivity of the MVPF of upfront collection (global) at mid
+            for tag, change in [("xi50", dict(xi=0.5)), ("xi90", dict(xi=0.9)),
+                                ("g0", dict(gamma=0.0)), ("g50", dict(gamma=0.5)),
+                                ("b75", dict(beta=0.75)), ("b85", dict(beta=0.85)),
+                                ("opt", dict(account="opt"))]:
+                m = Model(K, y, wt, rx, **{**BASE, **change})
+                q = m.evaluate(o, nu_ref, PI_W)
+                keys[f"cond/mvpf-mid-{tag}"] = ((q["stu"] + q["emp"]) / (q["rev"] - q["fe"]), 2)
+
+    mu = K["uscis/historical-p50"]
+    for s, sg in SIGMA.items():
+        keys[f"cond/risk-{s}"] = (100 * norm_sf((DEADLINE - mu) / sg), 1)
+
+    # frontier grid
+    grid = []
+    for pw in PI_GRID:
+        for o in GRID:
+            for nu in GRID:
+                r = base.evaluate(o, nu, pw)
+                grid.append(dict(offer_share=o, selffin_share=nu, pi_w=pw,
+                                 access_loss_pct=100 * r["ex"],
+                                 demand_floor_pct=floor_pct(o, nu, pw)))
+    pd.DataFrame(grid).to_csv(OUT / "frontier_grid.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT / "task11_scenarios.csv", index=False)
+    meta = dict(wage_cap_k=float(cap), ybar_k=ybar, rx=rx, dh=dh, chif=chif, dV=dV,
+                headline_floor_pct=head, nu_ref=nu_ref)
+    (OUT / "task11_meta.json").write_text(json.dumps(meta, indent=2))
+
+    for k, (v, dgt) in keys.items():
+        print(f"\\setvp{{{k}}}{{{v:.6f}}}{{{dgt}}}")
+    print(json.dumps(meta, indent=2), flush=True)
+
+    if args.write:
+        text = NUMBERS.read_text()
+        macro = "setv" if args.final else "setvp"
+        for k, (v, dgt) in keys.items():
+            entry = rf"\{macro}{{{k}}}{{{v:.6f}}}{{{dgt}}}"
+            pat = rf"^\\setvp?\{{{re.escape(k)}\}}\{{[^}}]*\}}\{{\d+\}}"
+            text, n = re.subn(pat, lambda _: entry, text, flags=re.M)
+            if not n:
+                text += "\n" + entry + "\n"
+        NUMBERS.write_text(text)
+
+
+if __name__ == "__main__":
+    main()
