@@ -108,7 +108,7 @@ means no strictly positive lower bound is established, not that demand would ris
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{Bound on the fall in log demand at the headline estimate (log points)}\label{tab:floor}
-\begin{tabular}{llrrr}\toprule
+\begin{tabular}{ll*{3}{>{\centering\arraybackslash}p{3em}}}\toprule
 & & \multicolumn{3}{c}{Worker bargaining share $\beta$}\\\cmidrule(lr){3-5}
 Value of the 2008 extension & Outside option $\gamma$ & 0.75 & 0.80 & 0.85\\\midrule
 Months of work only & 0 & \V{cond/fg-75-0-opt} & \V{cond/fg-80-0-opt} & \V{cond/fg-85-0-opt}\\
@@ -196,10 +196,13 @@ whole value of OPT for excluded graduates, at the headline historical estimate. 
 A fall in demand is not a fall in enrollment. A program whose queue is longer than the fall in
 log demand keeps its enrollment (Proposition~\ref{prop:schools}(a)), so the demand bound reduces
 receipts only where queues are exhausted. I consider two illustrative institutional regimes,
-not bounds on the shortfall. DHS scores annual transfers of
-\$\V{pol/dhs-primary} billion with no behavioral response \citep{ice2026}. If every program has
-an unexhausted queue, enrollment is unchanged and receipts fall short of such a score only by
-the share of prospective users excluded, \V{cond/access-mid} percent at the mid scenario. If
+not bounds on the shortfall. DHS puts annual fee collections at \$\V{pol/dhs-high} billion if
+recommendations do not change and at \$\V{pol/dhs-low} billion if schools recommend only students
+eligible for the STEM extension; its primary estimate, \$\V{pol/dhs-primary} billion, averages the
+two, and DHS states that it cannot predict the fall in participation \citep{ice2026}. Call a
+score that holds participation and enrollment fixed, like the first of these, a static score. If
+every program has an unexhausted queue, enrollment is unchanged and receipts fall short of a
+static score only by the share of prospective users excluded, \V{cond/access-mid} percent at the mid scenario. If
 instead the fall in demand passes fully into enrollment, the shortfall is \Shortfall{mid} percent,
 combining the access loss with the percentage fall in demand,
 $100(1-e^{-x/100})$ for a bound of $x$ log points. Table~\ref{tab:scenarios} reports both.
@@ -272,9 +275,10 @@ on Proposition~\ref{prop:schools}(c): a passed-on fee costs a prospective OPT us
 \$\V{cond/w-mid-stu} thousand at the mid scenario, more than the expected fee of
 \$\Vdataexpr{\ChiF}{1} thousand, because a passed-on fee excludes graduates and exclusion destroys
 the whole match. An unrationed program whose students would request OPT therefore absorbs the fee
-if it can finance it. It raises tuition at entry by the share $1-\Lambda$ of the expected fee and
-pays the rest from its margin at recommendation, so no graduate is excluded at that date and the
-liquidity requirement moves to admission, where the I-20 rules already measure it. Enrollment then
+if it can finance it. It pays the fee at recommendation, so no graduate is excluded at that date;
+to first order, it recovers the share $1-\Lambda$ of the expected fee through tuition at entry and
+pays the rest from its margin, so the liquidity requirement moves to admission, where the I-20
+rules already measure it. Enrollment then
 falls by the absorbed fee relative to the value of the 2008 extension, with $\Lambda$ and $m$
 entering as in Proposition~\ref{prop:bound}: by at least \V{cond/x-unr-floor} log points, or
 \V{cond/x-unr-floor-bal} log points on continuously reported programs, more than the floor under
@@ -300,7 +304,10 @@ dollars when they do not. The global figure falls to \MVPFg{hi} when three quart
 hold offers and rises to \MVPFg{lo} when a quarter do, because exclusion destroys the whole value
 of a match while revenue comes only from participants. These are ratios of total cost to total
 net revenue for a discrete fee introduced from zero, not the marginal cost of a small change in
-the fee, which also depends on how many matches a marginal dollar of fee excludes. Across the
+the fee, which also depends on how many matches a marginal dollar of fee excludes. The accounts give every
+financed offer holder her Nash share of the fee (Proposition~\ref{prop:bound}(v)); where her cash
+and an enforceable repayment cannot carry that share, the employer bears more, which leaves the
+global ratio unchanged and raises the U.S.-resident ratio. Across the
 illustrative external bracket
 $o\in[\Vdataexpr{\Vraw{bench/o-lo}/100}{2},\Vdataexpr{\Vraw{bench/o-hi}/100}{2}]$ the global MVPF
 runs from \V{cond/band-hi-mvpf} to \V{cond/band-lo-mvpf}, and the U.S.-resident MVPF from

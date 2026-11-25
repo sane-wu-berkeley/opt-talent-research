@@ -14,8 +14,9 @@ condition holds with equality.
 worker can move, so any wage below her Nash share is renegotiated up to it.
 An employer that advances cash $e$ therefore recovers at most its own share
 $(1-\beta)$ of realized surplus plus the enforceable amount $\kappa$. With
-probability $\eta$ the worker reneges before starting and the employer
-recovers nothing; the fee itself is paid to the Treasury through the school
+probability $\eta$ the worker reneges before starting; the employer then loses its share of
+surplus but can still enforce repayment up to $\kappa$, which the formula treats as collected in
+every state. The fee itself is paid to the Treasury through the school
 and is not transferable. Refunds are returned pro rata, so the advance costs
 $e\chi$ in expectation. The employer advances $e$ if and only if
 $e\chi\le(1-\eta)(1-\beta)\Sbar+\kappa$. An employer that has not been
@@ -51,7 +52,12 @@ the employer bears $\chi f-B$, and the joint surplus $\Sbar-\chi f$ does not dep
 instruments allow $0\le B\le\bar B\equiv\chi\min\{\ell,f\}+\kappa$, and the employer participates
 if $\chi f-B\le(1-\beta)\Sbar$. A contract exists if and only if $\chi f-\bar B\le(1-\beta)\Sbar$,
 which is $\ell+\theta\Sbar\ge f$ when $\ell<f$, and always holds when $\ell\ge f$ and $\Sbar\ge\chi f$;
-participation then coincides with post-offer collection. The generalized Nash product
+participation then coincides with post-offer collection. The wage is not an instrument: it is
+renegotiated to the Nash split after authorization, so $B$ is the only term the parties set.
+Disagreement payoffs are the outside options, zero. Her option to pay the whole fee herself and
+start without an agreement yields $\beta\Sbar-\chi f<\beta(\Sbar-\chi f)$, below her Nash payoff,
+so by the outside-option principle it does not bind; the employer has no option that forces her
+to pay. The generalized Nash product
 $(\beta\Sbar-B)^{\beta}\,(\,(1-\beta)\Sbar-\chi f+B)^{1-\beta}$ has a logarithm that is concave in $B$
 and is maximized without constraints at $B=\beta\chi f$, so the constrained solution is $B^*=\min\{\beta\chi f,\bar B\}$ (the employer's
 constraint holds at $B^*$ whenever a contract exists, since $\chi f-\beta\chi f\le(1-\beta)\Sbar$).
@@ -120,7 +126,7 @@ the school absorbs if and only if $v^0-c-\chi F r>v^0-\Delta v-c$. When the
 passed-on fee excludes no one, each requester loses $\beta\chi F$ with an
 offer and $\chi F$ without one, by Proposition~\ref{prop:missing}(d). Hence
 $\Delta v=r\chi F[o\beta+(1-o)]\le r\chi F$. An excluded graduate instead loses
-$\beta\Sbar_i$. Applying the pass-through result to $dk=\chi F r$ gives the
+$\beta\Sbar_i$. Applying the pass-through result to $dk=\chi F r$ gives, to first order, the
 tuition increase $(1-\Lambda)\chi Fr$ at entry; the school's cash outlay at
 recommendation is $\chi Fr$ per enrollee.
 
@@ -162,9 +168,13 @@ revenue gives $\mathcal R_U-\mathcal R_D=\mathrm{FE}_U-\mathrm{FE}_D$.
 (a) Hence
 $\mathrm{WTP}_U-\mathrm{WTP}_D=(\mathrm{FE}_U-\mathrm{FE}_D)+(\mathcal L_U-\mathcal L_D)$.
 Under D nothing is paid before production, so there is no timing exclusion
-and no incentive to wait. Equal net revenue requires a weakly lower expected
-charge under D, so its price exclusion is weakly smaller. Hence
-$\mathcal L_U\ge\mathcal L_D$. Fewer lost matches also mean less lost tax,
+and no incentive to wait. Let $\mathrm{NR}_D(c)$ be D's net revenue at an expected charge $c$ per
+producing match; it is continuous in $c$ when $\Sbar$ has a continuous distribution. At $c=0$ it
+is zero. At $c=\chi f$, D excludes exactly the matches U prices out and none that U excludes by
+timing, so it collects from at least as many matches and loses no more tax, and
+$\mathrm{NR}_D(\chi f)\ge\mathrm{NR}_U$. By continuity some $c\le\chi f$ raises
+$\mathrm{NR}_U$; the smallest such $c$ is the rate in the proposition. At that rate D's price
+exclusion is contained in U's, so $\mathcal L_U\ge\mathcal L_D$. Fewer lost matches also mean less lost tax,
 so $\mathrm{FE}_U\ge\mathrm{FE}_D$. Strictness follows when either loss
 set has positive mass.
 
@@ -241,19 +251,27 @@ let $G_k$ be the distribution of $g$ in group $k$. A log demand shift $\delta$
 changes log enrollment by $h(g,\delta)=\min(g+\delta,0)-\min(g,0)$.
 
 \begin{proposition}[Queue absorption]\label{prop:queues}
-Let $G_k$ weight programs by baseline enrollment. The group response
-$r_k=\E_{G_k}h(g,\delta_k)$ has slope $G_k(0)$ at $\delta=0$. For contractions, $-h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\ge0\}$
+Let $G_k$ weight programs by baseline enrollment. If $G_k$ has no atom at $g=0$, the group
+response $r_k=\E_{G_k}h(g,\delta_k)$ has slope $G_k(0)$ at $\delta=0$; with mass at capacity,
+$g=0$, its left and right derivatives at $\delta=0$ are $G_k(0)$ and $G_k(0^-)$. For contractions,
+$\delta\le0$, $-h(g,\delta)=|\delta|\ind\{g<0\}+(|\delta|-g)^+\ind\{g\ge0\}$
 is decreasing in $g$ and in $\delta$. If $G_W$ first-order dominates $G_M$ and
-$\delta_W\ge\delta_M$, the top group's share weakly rises.
+$\delta_M\le\delta_W\le0$, the top group's share weakly rises.
 \end{proposition}
 
 \begin{proof}
-Dominated convergence gives the slope. The loss expression follows by
+For $g\ne0$, $h(g,\cdot)$ is differentiable at $\delta=0$ with derivative $\ind\{g<0\}$, and
+$|h(g,\delta)|\le|\delta|$, so dominated convergence gives the slope when $G_k$ has no atom at
+zero; at $g=0$, $h(0,\delta)=\min\{\delta,0\}$ has left derivative one and right derivative zero,
+which gives the one-sided derivatives. The loss expression follows by
 cases. Group enrollment changes by the factor $\E_{G_k}e^{h(g,\delta_k)}$,
-because $G_k$ is enrollment-weighted. Since $e^{h}$ is increasing in $g$ and in $\delta$,
+because $G_k$ is enrollment-weighted. For $\delta\le0$, $e^{h}$ is increasing in $g$ and in
+$\delta$, and
 first-order dominance gives $\E_{G_W}e^{h(g,\delta_W)}\ge\E_{G_M}e^{h(g,\delta_M)}$, so the
 ratio of group enrollments moves toward $W$. With programs weighted equally the comparison
-can fail, because one large program without a queue can dominate a group's enrollment.
+can fail, because one large program without a queue can dominate a group's enrollment. The
+claim is specific to contractions: for $\delta>0$, $h$ is decreasing in $g$ on $(-\delta,0)$ and
+programs at capacity cannot expand, so deeper queues lower a group's expansion.
 \end{proof}
 
 \subsection{A bound on the demand response}\label{app:bound}
@@ -319,8 +337,8 @@ $\ln\Lambda(x_{08}+a/s_{08})-\ln\Lambda(x_{08})\le(1-\Lambda_{08})a/s_{08}$. Div
 \[
 -\Delta\ln A_{\rm fee}\ \ge\ \frac{b}{a}\cdot\frac{(1-\Lambda_{\rm fee})/s_{\rm fee}}{(1-\Lambda_{08})/s_{08}}\cdot\Delta\ln A_{08},
 \]
-and the cross-period factor is at least one under (iii). It equals one only if the index and the
-taste dispersion are the same at both dates; neither cancels otherwise. The
+and the cross-period factor is at least one under (iii). It equals one when the index and the
+taste dispersion are the same at both dates and need not equal one otherwise. The
 same steps apply to the expected loss at a given $(o,\nu,\pi_w)$.
 
 (c) Under (iii) the ratio $b/a$ is the bound, and it contains neither $s$ nor $\Lambda$; without (iii) it must be multiplied by the cross-period factor in (b). With
@@ -347,7 +365,7 @@ $(\beta,\gamma)$ grid attains its minimum at the upper value, where it equals th
 coefficient (the two agree to five decimals).
 \end{proof}
 
-The bound is exact under (i)--(iv). Three extensions hold only approximately. First, with
+The bound holds exactly under (i)--(v). Three extensions hold only approximately. First, with
 convex seat costs the response to a value change is
 $(1-\Lambda)\,dv/[m+(1-\Lambda)NC'']$ (Proposition~\ref{prop:schools}(e)), and $\ln N$ need
 not be concave in $v$; the bound then holds to first order, and only if the curvature factor is

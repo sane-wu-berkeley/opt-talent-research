@@ -66,8 +66,8 @@ The paper no longer inputs these files. They remain for reference.
 
 The extraction showed that public records identify neither the offer share at recommendation (recorded work starts equal authorization starts in 290,390 of 290,397 spells) nor cash at that date (documented funds stop at the first-year requirement), and that tuition variation does not identify demand (validation check 6). Task 10 was retired. The paper now reports:
 
-- a **floor** on the fall in demand that holds for any offer share, cash distribution and arrival probability (Proposition 7, Table 9), from the 2008 entry response in ratio form, so the logit scale and market shares cancel;
+- a model-conditional **bound** on the fall in log demand that holds for any offer share, cash distribution and arrival probability under the assumptions of Proposition 7 (Tables 9 and 10), from the 2008 entry response in ratio form; the logit scale and market shares need not be estimated only because Proposition 7(iii) assumes the demand semi-elasticity did not fall since 2008;
 - **conditional results** over the full range of the two unobserved shares (Figure 2; Tables 10–12, 14–15; Figure 3);
 - a **pricing test** (Proposition 3(d), Table 8) under which unrationed logit pricing would value 17 months of work authorization at under $2,000, so programs are treated as rationed.
 
-All Task 11 checks pass and block E is final; only the author notes in `\thanks` and the Section 2 footnote print in red. With the balanced-cell entry estimate (0.0379) the headline floor is 0.58 percent; the paper reports both.
+All Task 11 checks pass and block E is final; only the author notes in `\thanks` and the Section 2 footnote print in red. With the balanced-cell entry estimate (0.0379) the headline bound is 0.58 log points; the paper reports both. Demand bounds are 100 × Δln demand (log points); the percent fall is 100(1 − e^(−x/100)).

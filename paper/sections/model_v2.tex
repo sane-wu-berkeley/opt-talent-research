@@ -67,14 +67,16 @@ can advance about 18 cents per dollar of expected surplus.
 The enforceable term $\kappa$ is the legal content of a sign-on advance with a
 repayment agreement. An employer holding a signed offer can pay the fee as a
 signing bonus that the graduate repays if she quits early; enforceability is
-what lets it advance more than its own rent. That margin is narrowing.
+what lets it advance more than its own rent. State law now regulates that margin.
 California's AB~692 voids most repayment terms in employment contracts. Its
-sign-on exception requires a separate agreement, repayment only after a
-voluntary quit or misconduct within two years, proration and no interest, and
-AB~1697 postponed the statute to agreements made from January 1, 2027
-\citep{cal_ab692,cal_ab1697}. New York's Trapped at Work Act, as amended in
-February 2026, allows repayment of a sign-on bonus only after termination for
-misconduct or misrepresented duties \citep{ny_trapped}. Federal restraint has
+exception for discretionary bonuses requires a separate agreement, repayment only after a
+voluntary quit or misconduct within at most two years, proration and no interest; AB~1697 made
+the statute inoperative in 2026, applied it to agreements made from January 1, 2027, and extended
+the exception to bonuses paid after the start of employment \citep{cal_ab692,cal_ab1697}. New
+York's Trapped at Work Act, as amended in February 2026, applies to agreements made from December
+19, 2026; it permits repayment of a signing bonus after a resignation or a termination for
+misconduct, but not after other terminations or where the job was misrepresented
+\citep{ny_trapped}. Federal restraint has
 receded: the NLRB general counsel withdrew the 2024 memorandum that treated such
 terms as unlawful, and the FTC acceded to the vacatur of its noncompete rule
 \citep{nlrb2025,ftc2025}. Once a graduate holds an H-1B, labor-condition rules
@@ -118,9 +120,11 @@ joint value, net of reneging, falls short of the expected fee worth financing.
 \item[(d)] A graduate without an offer who participates bears the full expected
 charge $\chi f$. Under post-offer collection she bears $\beta\chi f$, and
 the employer bears $(1-\beta)\chi f$ through the bargained wage.
-\item[(e)] Let a graduate with an offer bargain with the employer over the advance, its repayment
-and the wage before the fee is sunk, by Nash bargaining subject to her cash and to the
-repayment cap, and let $\eta=0$. \emph{Participation} is the same under the two schedules if
+\item[(e)] Let a graduate with an offer bargain with the employer over the advance and its
+repayment before the fee is sunk, by generalized Nash bargaining with weights $\beta$ and
+$1-\beta$, disagreement payoffs of zero, and subject to her cash and to the repayment cap; the
+wage is renegotiated to the Nash split once she is authorized, as in Lemma~\ref{lem:advance}. Let
+$\eta=0$. \emph{Participation} is the same under the two schedules if
 $\ell_i+\theta_i\Sbar_i\ge f$. \emph{Payoffs} are the same, with her bearing $\beta\chi f$, if in
 addition she can bear that share with the instruments available,
 \[
@@ -263,10 +267,10 @@ When a passed-on fee excludes no one, $\Delta v_u=\chi Fr_u[o\beta+(1-o)]\le
 \chi Fr_u$, with strict inequality when some graduates have offers, because
 only a passed-on fee can be shared with employers. When it excludes
 graduates, each excluded graduate loses her whole share $\beta\Sbar_i$, which
-can far exceed $\chi F$, and the inequality can reverse. Absorption raises
-tuition by $(1-\Lambda^*_u)\chi Fr_u$ per enrollee, collected at entry. The
+can far exceed $\chi F$, and the inequality can reverse. To first order, absorption raises
+tuition by $(1-\Lambda^*_u)\chi Fr_u$ per enrollee, collected at entry, and the
 remaining $\Lambda^*_u\chi Fr_u$ comes out of the margin and is due in cash at
-recommendation. It must be covered by the operating margin or by resources
+recommendation; for a fee this large the exact split also depends on the curvature of $\Lambda$. It must be covered by the operating margin or by resources
 the school can commit, $B_u$; a program whose students would gain from
 absorption but whose margin and $B_u$ fall short passes the fee on.
 \item[(d)] \emph{A test of unrationed pricing.} Under (b), a small change $dv$ in
@@ -357,8 +361,8 @@ Proposition~\ref{prop:missing}.
 \begin{proposition}[Collection designs]\label{prop:designs}
 Compare upfront collection (U) with deferred collection from producing
 matches (D), with rates set so that both raise the same net revenue
-$\mathcal R_d-\mathrm{FE}_d$ and the deferred rate is within the payroll
-capacity of the work window. At equal net revenue, the MVPF ranking is the
+$\mathcal R_d-\mathrm{FE}_d$, the deferred rate being the smallest that does so and within the
+payroll capacity of the work window. At equal net revenue, the MVPF ranking is the
 ranking of willingness to pay.
 \begin{enumerate}
 \item[(a)] With $\omega=1$ and $\phi=0$, $\mathrm{MVPF}_D\le\mathrm{MVPF}_U$,

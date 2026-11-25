@@ -143,8 +143,8 @@ two.
 
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}\caption{What unrationed pricing implies about the 2008 extension}\label{tab:pricing}
-\begin{tabular}{lrrrr}\toprule
-& \multicolumn{2}{c}{Two-year margin (\$1,000)} & \multicolumn{2}{c}{Implied value of 17 months (\$1,000)}\\
+\begin{tabular}{l*{4}{>{\centering\arraybackslash}p{3.6em}}}\toprule
+& \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Two-year margin\\(\$1,000)\end{tabular}} & \multicolumn{2}{c}{\begin{tabular}[b]{@{}c@{}}Implied value of\\17 months (\$1,000)\end{tabular}}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Capacity quartile & Net & Sticker & $\Lambda\to0$ & $\Lambda=0.5$\\\midrule
 Q1 & \V{inst/margin-net-q1} & \V{inst/margin-sticker-q1} & \Vdataexpr{\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2} & \Vdataexpr{2*\Vraw{inst/margin-sticker-q1}*\Vraw{hist/entry08}}{2}\\
@@ -332,8 +332,8 @@ the offer and self-financing shares; and the assumptions of Proposition~\ref{pro
 discounted continuation, a higher arrival probability can raise exclusion slightly among
 self-financing graduates, because more of them wait and some then miss the window; the rise is
 below a quarter of a percentage point. All pass, and an independent script
-(\texttt{scripts/task11/verify\_task11.py}) reproduces every reported output from the raw
-extracts without using the implementation. For the assumptions of Proposition~\ref{prop:bound},
+(\texttt{scripts/task11/verify\_task11.py}) recomputes the inputs, the bound, the frontier and
+the scenario accounts from the raw extracts without using the implementation. For the assumptions of Proposition~\ref{prop:bound},
 the 2008 entry response on institution-by-program cells observed in every year is
 \V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}), which removes new programs and recoding into
 eligible codes together; nonresident relative to domestic awards in never-listed fields rose

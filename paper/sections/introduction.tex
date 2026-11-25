@@ -111,13 +111,15 @@ deferred collection, is high: at the mid scenario, with a social cost of \$100,0
 is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent at equal charges per filing. No
 public record measures the share of such filings.
 
-Along the way the paper corrects the treatment timing in the leading estimate of OPT's effect on
-degree production. The replication code of \citet{amuedo2026} contains two coding errors in dating
-eligibility. A six-digit merge with Stata's \texttt{update} option keeps the zeros that a
+Along the way the paper re-examines the treatment timing in the leading estimate of OPT's effect on
+degree production. Two steps in the replication code of \citet{amuedo2026} date eligibility
+differently from the designation lists. A six-digit merge with Stata's \texttt{update} option keeps the zeros that a
 family-level merge writes for earlier years, which assigns 154 balanced fields eligible from 2008 or
-soon after to first eligibility in 2016. Separately, the code reads the bare numbers 15 and 41,
-which stand for the general codes 15.0000 and 41.0000, as whole two-digit families, which marks 13
-fields that appear on no list as eligible from 2008. Fixing the merge alone cuts the domestic
+soon after to first eligibility in 2016. Separately, the code reads the bare numbers 15 and 41 in the
+authors' workbooks, where the official lists contain the general codes 15.0000 and 41.0000, as whole
+two-digit families, which marks 13 fields that appear on no list as eligible from 2008. The first
+step is established by the deposited code and lists; the second also rests on reading the bare
+numbers as the general codes. Fixing the merge alone cuts the domestic
 coefficient by more than half, from 0.144 to 0.063. Fixing both moves it to 0.051 and the
 nonresident coefficient from 0.135 to 0.167 under the historical lists (0.168 when the authors'
 workbooks are read literally). Accounting for the correlation between the two estimates, the fall

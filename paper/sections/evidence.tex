@@ -7,7 +7,9 @@ related to her field. A designated school official (DSO) recommends the student 
 Student and Exchange Visitor Information System (SEVIS). The student then applies to U.S.
 Citizenship and Immigration Services (USCIS) for an employment authorization document. She
 may apply from 90 days before her program ends until 60 days after, and she may not work
-before the authorization arrives. The school observes the program and the graduation date;
+before the authorization arrives. A July 2026 rule would have cut the post-completion period to
+30 days; a federal court enjoined it in September and set it aside on November 16, 2026, so the
+60-day window applies, subject to appeal \citep{dhs2026ds,presidents2026}. The school observes the program and the graduation date;
 the government adjudicates; the employer decides whether a position is still open when the
 graduate can start. Nothing requires an offer before the recommendation, and a graduate may
 be recommended while still searching.
@@ -29,7 +31,9 @@ student and may decline to pay. A school may request a refund only if no authori
 issued. Delay is not a ground for a refund, and an authorization that arrives after the
 employer has moved on does not restore the fee. The proposal leaves curricular practical
 training (CPT) untouched, although the same document describes fraud in CPT as historically
-prevalent. A graduate who can enroll in a further program that authorizes work through CPT
+prevalent. Separate SEVP guidance of August 2026 limited CPT to training required of every
+student in a program; a federal court stayed it nationwide on November 17, 2026
+\citep{aau2026}. A graduate who can enroll in a further program that authorizes work through CPT
 therefore has a partial substitute for OPT, which the welfare analysis represents through the
 outside-option share $\gamma$ (Section~\ref{sec:quant-welfare}). I analyze the path on which
 post-completion OPT is the first recommendation and the STEM extension the second.
@@ -37,10 +41,12 @@ post-completion OPT is the first recommendation and the STEM extension the secon
 The value of OPT also depends on what follows it. A 2025 proclamation imposed a \$100,000
 payment on certain new H-1B petitions; USCIS guidance exempted petitions approved for a change
 of status inside the United States, the route an OPT graduate ordinarily takes, and a federal
-court vacated the guidance implementing the payment in June 2026, with a stay pending appeal
-denied in July \citep{proc2025,uscis2025h1b,dmass2026}. Separately, an August 2026 proposal
-would charge \$103,265 on every cap-subject H-1B petition, changes of status included
-\citep{h1bnprm2026}; it is not final. The baseline therefore leaves the H-1B continuation
+court vacated the agency policy implementing the payment in June 2026, with a stay pending appeal
+denied in July \citep{proc2025,uscis2025h1b,dmass2026}. A September 2026 proclamation extended the
+payment through September 21, 2027 \citep{proc2026}; the vacatur remained in force pending appeal
+in November 2026. Separately, an August 2026 proposal
+would charge \$103,265 on every cap-subject H-1B petition, with no exception for changes of
+status in the proposed text \citep{h1bnprm2026}; it is not final. The baseline therefore leaves the H-1B continuation
 unpenalized, and Section~\ref{sec:quant-welfare} reports both charges as sensitivities.
 
 \subsection{Entry at the institution level}\label{sec:inst}
@@ -172,17 +178,21 @@ designation lists name both individual degrees and entire families, and a family
 its descendants eligible from the listing date. Appendix~\ref{app:data} documents taxonomy
 changes and ambiguous lineages.
 
-The deposited code contains two coding errors in dating eligibility. The first is a merge.
+Two steps in the deposited code date eligibility differently from the designation lists. The
+first is a merge.
 Electrical and electronics engineering, CIP 14.1001, is listed explicitly in 2008; by 2016 all of
 family 14 is listed. The program first merges the family record, which carries zeros for the
 earlier years, and then merges the six-digit record with Stata's \texttt{update} option, which
 fills only missing values. The zeros survive, and a degree eligible since 2008 enters the panel as
 first eligible in 2016. The same operation affects families 26, 27 and 40, and in the balanced
 sample it assigns 154 fields eligible from 2008 or soon after to first eligibility in 2016. The
-second is a reading error. The workbooks store the general codes 15.0000 and 41.0000 as the bare
-numbers 15 and 41, and the program reads them as whole two-digit families, so 13 fields that appear
-on no list, such as 15.1701, are coded as eligible from 2008. Reading the authors' own workbooks
-literally corrects both errors and leaves no field first eligible in 2016; dating eligibility from
+second is a reading step. Where the official lists contain the general codes 15.0000 and 41.0000,
+the deposited workbooks contain the bare numbers 15 and 41, and the program reads them as whole
+two-digit families, which no list designates; 13 fields that appear on no list, such as 15.1701,
+are then coded as eligible from 2008. The first step is programming behavior that the deposited
+code and lists establish. The second rests in addition on reading the bare numbers as the general
+codes, which the official lists support but the workbooks do not state. Reading the authors' own workbooks
+literally resolves both discrepancies and leaves no field first eligible in 2016; dating eligibility from
 the historical lists gives the same result.
 
 \begin{table}[htbp]\centering
@@ -210,20 +220,20 @@ crosswalks. \textit{Source:} Author's calculations from \citet{icpsr}.
 \end{table}
 
 Table~\ref{tab:timing} reports the pooled group--time estimates. Fixing the merge alone cuts the
-domestic coefficient by more than half, from 0.144 to 0.063. Fixing both errors lowers it to 0.051
+domestic coefficient by more than half, from 0.144 to 0.063. Correcting both steps lowers it to 0.051
 (SE 0.031) under the historical lists, with a 95 percent interval of $[-0.009,0.111]$, and moves
 the nonresident coefficient from 0.135 to 0.167 (SE 0.041), or 0.168 when the workbooks are read
 literally. The two codings use the same counts, so their estimates are correlated
 (\V{coding/both-dom-corr} for the domestic outcome). A paired bootstrap over fields, which
 accounts for that correlation, puts the change in the domestic coefficient at
-$-\Vabs{coding/both-dom}$ (SE \V{coding/both-dom-se}, $p=\V{coding/both-dom-p}$) when both errors
-are fixed and $-\Vabs{coding/merge-dom}$ (SE \V{coding/merge-dom-se}) for the merge alone; the
+$-\Vabs{coding/both-dom}$ (SE \V{coding/both-dom-se}, $p=\V{coding/both-dom-p}$) when both steps
+are corrected and $-\Vabs{coding/merge-dom}$ (SE \V{coding/merge-dom-se}) for the merge alone; the
 change in the nonresident coefficient, \V{coding/both-nr} (SE \V{coding/both-nr-se}), is not
 significant. The two corrected codings differ by less than
-0.001 on every outcome, so the error lies in converting designation lists into treatment
+0.001 on every outcome, so the discrepancy lies in converting designation lists into treatment
 histories, not in the counts or the estimator.\footnote{The replication package includes the
 field-level first-eligibility years as coded and under each correction, the scripts that
-decompose the two errors using only the deposited files, and the comparison of all 27 count
+decompose the two steps using only the deposited files, and the comparison of all 27 count
 outcomes.}
 After both corrections the nonresident coefficient remains positive and statistically
 significant, while the domestic coefficient no longer provides statistically significant

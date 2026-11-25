@@ -78,9 +78,9 @@ Specification: `theory/v2/data_extraction_spec.md`, Task 11. Implementation: `th
 
 | Result | Value |
 |---|---|
-| Floor on the fall in demand (headline, β = 0.75, γ = 0, six undiscounted years per H-1B request) | 1.93% (95% interval 0.29–3.58) |
-| Same floor under the baseline continuation / OPT window only | 2.43% / 3.91% |
-| Same floor with the balanced-cell entry estimate (0.0379) | 0.58% |
+| Floor on the fall in demand (headline, β = 0.75, γ = 0, six undiscounted years per H-1B request) | 1.93 log points, a 1.91% fall (95% interval 0.29–3.58 log points) |
+| Same floor under the baseline continuation / OPT window only | 2.43 / 3.91 log points |
+| Same floor with the balanced-cell entry estimate (0.0379) | 0.58 log points |
 | Lose OPT access, mid scenario (o = 0.5, ν = 1.69%, π_w = 0.5) | 24.6% (price 0.01%) |
 | Lose OPT access over the benchmark bracket o ∈ [0.30, 0.75] | 34.4% to 12.3% |
 | MVPF of upfront collection, mid (ω = 1 / ω = 0) | 2.36 / 0.30 |
@@ -100,7 +100,7 @@ Specification: `theory/v2/data_extraction_spec.md`, Task 11. Implementation: `th
 | 6 | Balanced-cell entry estimate | 0.0379 (SE 0.0514) on institution × CIP cells observed every year 2004–14, vs 0.1269. Floors are reported with both in the paper. | [balanced_entry_did.tsv](historical_inputs/balanced_entry_did.tsv) |
 | 7 | Control-group switching | ln(nonresident/domestic) awards in 771 never-listed fields rose 0.129 (bootstrap SE 0.047) above the 2004–07 trend in 2008–14: no sign of students leaving control fields. | [task11_control_switching.csv](task11_control_switching.csv) |
 
-**Checks (spec 11.7).** `python scripts/task11/verify_task11.py` passes 135 of 135. It does not import the implementation: it recomputes the winsorized mean wage, extension share, approval shares, tax rate and 2008 estimate from the raw extracts, reproduces the closed-form floors, all 1,323 frontier rows (exactly, and within 0.0004 points of 100(1−o)(1−ν)(1−π_w); 99.999% of draws clear every filing route at baseline), every scenario component, the deferred design (equal net revenue; MVPF = 1), payroll capacity, deadline risk and monotonicity, and checks the Proposition 7 assumptions above. `theory/v2/check_v2.py` passes 29 of 29. `scripts/v2/registry.py` now also writes `lca/stem-mean` (winsorized at p99.5; a few filings report wages in the wrong unit, up to $32 million a month), `sevis/rx-stem`, `sevis/pf-zero`, `sevis/other-p50` and `sevis/tuition-p50`, and reproduces every other key unchanged.
+**Checks (spec 11.7).** `python scripts/task11/verify_task11.py` passes 146 of 146. It does not import the implementation: it recomputes the winsorized mean wage, extension share, approval shares, tax rate and 2008 estimate from the raw extracts, reproduces the closed-form floors, all 1,323 frontier rows (exactly, and within 0.0004 points of 100(1−o)(1−ν)(1−π_w); 99.999% of draws clear every filing route at baseline), every scenario component, the deferred design (equal net revenue; MVPF = 1), payroll capacity, deadline risk and monotonicity, and checks the Proposition 7 assumptions above. `theory/v2/check_v2.py` passes 47 of 47. `scripts/v2/registry.py` now also writes `lca/stem-mean` (winsorized at p99.5; a few filings report wages in the wrong unit, up to $32 million a month), `sevis/rx-stem`, `sevis/pf-zero`, `sevis/other-p50` and `sevis/tuition-p50`, and reproduces every other key unchanged.
 
 ```sh
 python scripts/task11/takeup_eras.py

@@ -34,7 +34,7 @@ STEM extension use & $r_x$ & measured & SEVIS, FY2008--14 graduates \citep{optob
 H-1B continuation & $h$ & measured & SEVIS change-of-status requests, weighted by selection and approval, six years discounted at 5\% \citep{weighted,uscishub}\\
 Issuance probability & $p$ & measured & USCIS FY2025 decisions \citep{decision2025}\\
 Mean processing time & $\mu_\tau$ & measured & USCIS FY2024 median \citep{usmedian}\\
-Income tax on OPT wages & $t$ & statutory & Federal and state rates at LCA wages \citep{policyengine}\\\addlinespace
+Income tax on OPT wages & $t$ & statutory & Federal and state rates at LCA wages (Section~\ref{sec:calib-surplus})\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Disciplined by the historical response}}\\
 Entry response to the 2008 extension & $\Delta\ln N_{08}$ & estimated & Table~\ref{tab:cohorts}, Panel~B\\
 Response to the 2016 extension & $\Delta\ln N_{16}$ & check & Table~\ref{tab:cohorts}, Panel~A\\
@@ -230,9 +230,15 @@ cap-exempt; universities and affiliated nonprofits petition outside the lottery,
 weighted-lottery ratio to every request understates their continuation. I report the opposite
 extreme, every request cap-exempt, as a sensitivity (Table~\ref{tab:sens-wage}). Months of OPT
 itself are not discounted. Income tax at LCA wages
-averages \V{tax/avg} percent. The issuance probability is the FY2025 approval share,
-\V{uscis/approve-opt} percent, and the fee is refunded in full when no authorization issues,
-so the expected retained initial fee is $\chi f=\$\Vdataexpr{\ChiF}{1}$ thousand.
+averages \V{tax/avg} percent: the 2024 federal schedule for a single nonresident, with no standard
+deduction and no FICA \citep{irs2023,irs515}, plus state tax from PolicyEngine \citep{policyengine}.
+The issuance probability is the FY2025 approval share,
+\V{uscis/approve-opt} percent. The proposal lets a school request a refund of the initial fee if
+the student receives no employment authorization, decided case by case and never after an
+authorization issues \citep{ice2026}; I assume the refund is granted in full, so the expected
+retained initial fee is $\chi f=\$\Vdataexpr{\ChiF}{1}$ thousand. Without refunds $\chi f$ would
+be the full \$\V{pol/fee-init-real} thousand, the proposed \$\V{pol/fee-init-nom},000 deflated by the CPI-U
+\citep{bls}.
 
 % ----------------------------------------------------------------------
 \subsection{Demand without a price elasticity}\label{sec:calib-demand}

@@ -1,3 +1,169 @@
+# Revision log: release-blocker resolution (November 25, 2026)
+
+Scope: close the R4 release blockers. No new research. Details are in `FINAL_AUDIT.md`
+(Addendum R5) and in `SOURCE_VERIFICATION.md` §§1, 7–9.
+
+## R5.1 Primary-source verification (no input changed)
+
+| Input | Official source | Value |
+|---|---|---|
+| OPT (C03B) approval share, FY2025 decisions | USCIS I-765 workbooks FY2025 Q1–Q4 (byte-identical) | 97.5689% (unchanged) |
+| STEM OPT (C03C) approval share | same | 95.9614% (unchanged) |
+| H-1B new-employment approval, FY2025 | USCIS H-1B Employer Data Hub export | 97.20% (unchanged) |
+| Average income tax | policyengine-us 2.153.1 rerun; IRS 2024 Schedule X | 20.5052% (unchanged) |
+| LCA wage extract | 12 DOL disclosure files (byte-identical); independent rebuild | identical rows and moments |
+| SEVIS spells | IFP Drive file (same size and folder); independent recount | 290,394 vs 290,397 (tie-breaking) |
+| IPEDS / ICPSR | 202 NCES files (byte-identical); deposit cells equal NCES `_rv` | verified |
+| Processing-time median | USCIS NAFSA Q&A, Answer 7 | 2.1 months (unchanged) |
+
+## R5.2 Manuscript changes
+
+* **§1 (introduction).** "Corrects" became "re-examines". Added: "The first step is established
+  by the deposited code and lists; the second also rests on reading the bare numbers as the
+  general codes." No author endorsement is stated or implied.
+* **§4.2.** The tax rate is now described as the 2024 federal schedule for a single nonresident,
+  with no standard deduction and no FICA (`irs2023`, `irs515`), plus state tax from PolicyEngine.
+* **Table 6.** The tax row points to §4.2.
+* **Bibliography.** Added `irs2023` (Rev. Proc. 2023-34) and `irs515` (IRS Pub. 515).
+* **Pages.** 54 → 55 (the references end on p. 40). No number changed.
+
+## R5.3 Reproducibility files
+
+* **New scripts:**
+  * `scripts/audit/uscis_rates.py`
+  * `scripts/audit/tax_check.py`
+  * `scripts/audit/lca_rebuild.py`
+  * `scripts/audit/sevis_counts.py`
+* **Checksum record:** `scripts/audit/primary_source_checksums.tsv`, 223 official files with
+  URLs and SHA-256s.
+
+## R5.4 Verification
+
+All of the following were run after the final build:
+
+* `check_v2` 47/47; `verify_task11` 146/146; `verify.py` OK; `verify_merge_bug` OK.
+* `check_v2_numbers`: 615 / 449 / 0 provisional.
+* `independent_recompute`: 35/35. `rr_lp_check`: all agree.
+* LaTeX: no warnings.
+* PDF SHA-256: `49830dea86777a15727422bf4302f4ac7b30c98231e804599402cfcbe34a48a9`.
+
+## R5.5 Release
+
+* Committed locally and tagged `v1.0-working-paper` (annotated).
+* Not pushed: the audit environment has no SSH access to the private remote.
+
+---
+
+# Revision log: final pre-publication audit (November 25, 2026)
+
+Scope: audit corrections only, with no new data, specifications or mechanisms. Baseline:
+`9d296b6`. Evidence and severity for each item are in `FINAL_AUDIT.md`, and source records are
+in `SOURCE_VERIFICATION.md`. Policy and legal status is as of November 25, 2026. No headline
+number changed.
+
+## R4.1 Mathematics
+
+| Result | Problem | Change |
+|---|---|---|
+| Prop. 1(e) | Listed the wage as a bargaining instrument, although Lemma 1 renegotiates it after authorization. The disagreement point and the self-pay option were unspecified. | The advance and its repayment, B = χg + R, are the only bargained terms. Generalized Nash with weights (β, 1−β) and disagreement payoffs (0, 0). Her self-pay option gives βS̄ − χf < β(S̄ − χf) and does not bind. B* = min{βχf, B̄}. |
+| Prop. 3(c) | The tuition/margin split of an absorbed fee was stated as exact. | "To first order", with a curvature caveat, in the statement, the proof and §5.4. §5.4 now separates the exact part (the school pays at recommendation) from the first-order split. |
+| Prop. 4(a) | Existence of the equal-revenue deferred rate was not shown. | Intermediate-value argument: NR_D(0) = 0, NR_D(χf) ≥ NR_U, and the smallest such c ≤ χf is the rate. Its price exclusion is nested in U's. |
+| Prop. 6 | Ignored the atom of programs at capacity; the share result was stated for expansions too. | No-atom condition; one-sided derivatives G_k(0) and G_k(0⁻); contractions only (δ_M ≤ δ_W ≤ 0). The proof shows the failure for δ > 0. |
+| Lemma 1, Prop. 7, A.6 | Wording. | κ is collected in every state, including after reneging. The cross-period factor "equals one when … and need not equal one otherwise". "(i)–(v)". "The bound holds exactly". |
+
+## R4.2 Policy and law
+
+* **DHS revenue (§5.2).** The text said DHS scored $12.4 billion "with no behavioral response".
+  It now reports $16.5 billion (no change in recommendations), $8.4 billion (STEM-eligible only)
+  and the primary $12.4 billion as their average. DHS cannot predict the fall in participation.
+  "Static score" is defined.
+* **Refund (§4.2).** Schools may *request* a refund if no EAD issues, decided case by case and
+  never after an EAD issues. Full refund is labelled as an assumption; the no-refund χf is
+  reported.
+* **New York (§3).** The Trapped at Work Act applies to agreements from Dec. 19, 2026.
+  Signing-bonus repayment is allowed after a resignation or a termination for misconduct, and not
+  after other terminations or where the job was misrepresented. Source: NY DOL guidance.
+* **California (§3).** AB 1697 made AB 692 inoperative in 2026, applied it from Jan. 1, 2027,
+  and widened the bonus exception.
+* **§2.1, status updates.**
+  * July 2026 D/S rule: enjoined Sept. 14 and set aside Nov. 16, 2026.
+  * August 2026 CPT guidance: stayed Nov. 17, 2026.
+  * $100,000 payment: the implementing *policy* was vacated June 8, 2026, the stay was denied
+    July 24, and the payment was extended to Sept. 21, 2027.
+  * $103,265 NPRM: no change-of-status exception in the proposed text.
+* **Regulatory citation.** 20 CFR 655.731(c)(10)(i)–(ii).
+
+## R4.3 Replication wording
+
+* The abstract, §1 and §2.3 no longer call both coding steps "errors".
+* The merge step is described as programming behavior that the deposit establishes. The reading
+  of bare entries 15 and 41 is described as an interpretation that the official lists support.
+* The abstract now says the replication "aligns two steps of the deposited eligibility coding
+  with the official designation lists".
+
+## R4.4 Numbers, tables and text
+
+* **Control-field SE.** Printed 0.048 because of double rounding (stored 0.0475, source
+  0.047457). It now prints 0.047 (§4.3, App. B.10).
+* **Table layout.** Tables 10 and 20 have equal column widths; Table 20 headers are on two
+  lines.
+* **Deflator.** §4.2 states that the proposed nominal fees are deflated by the CPI-U, citing BLS
+  USDL-26-1685: October 2026 = 337.511; 2024 average 313.689.
+* **App. B.10.** The verifier claim is narrowed. It previously said "reproduces every reported
+  output"; it now says the verifier "recomputes the inputs, the bound, the frontier and the
+  scenario accounts".
+* **U.S.-resident MVPF (§5.5).** A note on Nash incidence was added.
+
+## R4.5 References
+
+* Added DOIs and full Federal Register citations (pages, documents, dockets, RINs).
+* New entries: `dhs2026ds`, `presidents2026`, `aau2026`, `proc2026`; `bls` is now cited.
+* The NY entry now cites NY DOL guidance. The openICPSR deposit shows its DOI URL.
+* Reference-list punctuation: the year is no longer run into a preceding date or number, as in
+  "September 5, 2025 2025". The bib fields were changed; the licensed `aer.bst` was not.
+
+## R4.6 Reproducibility files
+
+* `scripts/audit/independent_recompute.py` now has 35 checks, adding Table 13 and the low/high
+  scenarios. New: `scripts/audit/rr_lp_check.py`, which checks the RR identified sets by linear
+  programming.
+* `calibration_v2/README.md`: check count 47.
+* `paper/.gitignore`: `.fls` and `.fdb_latexmk` added.
+
+## R4.7 Every affected number
+
+Only the control-field standard error changed (0.048 → 0.047). The following are unchanged:
+
+* the coefficient 0.152 (0.152264 grid / 0.152263 analytic);
+* 1.93 log points = 1.91%, with interval 0.29–3.58 log points;
+* access 24.6% (12.3–34.4%);
+* MVPF 2.36 / 0.30, range 1.55–3.35 / 0.24–0.37;
+* the deferred benchmark 1.00 / 0.20;
+* the shortfall 29% and φ* 42%;
+* the domestic change −0.093 (SE 0.029, p = 0.004) and the corrected coefficient 0.051 (SE
+  0.031).
+
+The paper has 54 pages before and after.
+
+## R4.8 Verification
+
+All of the following were run after the last numerical edit:
+
+* `check_v2.py` 47/47; `verify_task11.py` 146/146; `historical_inputs/verify.py` OK;
+  `verify_merge_bug.py` OK.
+* `check_v2_numbers.py`: 615 / 449 / 0 provisional.
+* `entry_estimands.py`, `joint_test_coding.py` (seed 20261124) and `rr_sensitivity.py` (seed
+  7) reproduced exactly.
+* `rr_lp_check.py`: all agree. `independent_recompute.py`: 35/35.
+* LaTeX: no warnings and no box errors.
+
+## R4.9 Release status
+
+Not committed, tagged or pushed. Material inputs remain unverified against the original files
+(`SOURCE_VERIFICATION.md` §5), and the SSH remote is not reachable from the audit environment.
+
+---
+
 # Revision log: final pre-circulation technical corrections (November 24, 2026)
 
 Scope: correctness only. No new data, no general-equilibrium extension, no optimal mechanism.
