@@ -1,3 +1,5 @@
+> **December 11, 2026 update.** The November record below describes the archived v1.0 working paper. On November 30, the original authors confirmed both coding issues after rerunning their analysis. The December revision reports their interpretation separately from Wu’s independent estimates. The earlier correspondence status, file hashes and build details apply only to v1.0. See [December submission materials](SSRN_submission.md) for the revised draft.
+
 # Final pre-publication audit: *Paying before the Job Offer* (v1.0 working paper)
 
 Audit dates: November 24–25, 2026. Policy and legal status is as of November 25, 2026.

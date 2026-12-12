@@ -1,55 +1,43 @@
 \section{Introduction}\label{sec:intro}
 
-Governments screen high-skilled immigrants with fees, and they choose when to collect them. A
-fee can fall due before a job offer exists, at a school's recommendation or a visa filing, or it
-can be withheld from the payroll that the job produces. The two dates raise the same revenue from
-a graduate who would work either way. They differ for everyone else. This paper asks when upfront
-collection is worse, by how much, and for whom, when graduates are short of cash and authorization
-itself is uncertain.
+A fee collected when a university recommends a graduate for work authorization can come due
+before the graduate has a job offer. At that point even an employer willing to cover the entire
+fee cannot help a student it has yet to meet. Collection after employment begins allows the
+employer and graduate to finance the fee out of the income the job generates. It also forgoes
+revenue from applicants who never start work. How much does the collection date matter if the
+government aims to raise the same revenue under either design?
 
-The question has a live application. On October 8, 2026, U.S.\ Immigration and Customs
-Enforcement proposed that schools pay \$\V{pol/fee-init-nom},000 before recommending a student for
-initial Optional Practical Training (OPT) and \$\V{pol/fee-sub-nom},000 before each subsequent
-recommendation \citep{ice2026}. A school recommends a graduate before she files for work
-authorization, and often before she has accepted a job. The fee therefore falls due at the one
-point in the transition from study to work when the party that would profit from the graduate's
-employment does not yet exist.
+On October 8, 2026, U.S.\ Immigration and Customs Enforcement proposed charging schools
+\$\V{pol/fee-init-nom},000 before a first recommendation for Optional Practical Training (OPT)
+and \$\V{pol/fee-sub-nom},000 before each subsequent recommendation \citep{ice2026}.
+Schools make the recommendation before graduates apply for work authorization. Graduates can
+apply while still searching for an employer.
 
-Collecting a fee at that date removes two parties from the transaction. The first is a co-bearer.
-A fee paid before the employer is identified is sunk by the time the wage is bargained, so the
-graduate weighs the whole fee against her own share of the match surplus. This is the hold-up
-problem of \citet{grout1984investment}, applied to a mandated payment rather than a chosen
-investment. The second is a co-financier. An employer that has made an offer can advance cash
-against the rent it expects to earn, much as firms finance general training when labor-market
-frictions give them a stake in the worker \citep{acemoglu1999structure}, and it can lend more when
-a repayment agreement binds the worker to stay. Before the offer no such employer exists, and a
-graduate who cannot borrow against an uncertain U.S.\ job must pay from her own resources
-\citep{lochner2011nature}. With worker bargaining shares in the range implied by firm-level labor
-supply elasticities, the hold-up wedge is narrow; the financing constraint is not. A graduate
-without an offer and without the cash is excluded however valuable her eventual job would be.
+The sequence creates two distinct costs. First, a graduate who finances the fee before meeting an
+employer treats it as sunk in later wage negotiations. She compares the entire fee with her own
+share of the match surplus. A match that could cover the fee from its joint surplus may therefore
+never form, an instance of the hold-up problem studied by \citet{grout1984investment}. Second,
+even a graduate willing to pay may be unable to borrow against an uncertain job
+\citep{lochner2011nature}. An employer that has already made an offer can advance cash against its
+expected return, much as firms sometimes finance transferable training \citep{acemoglu1999structure}.
+At the calibrated worker bargaining shares, the model attributes most baseline exclusions to
+the financing constraint.
 
-Graduates and schools respond. A graduate may file until 60 days after her program ends. Without
-a fee, everyone files as early as possible. With the fee, a graduate without an offer gains from
-waiting, because an offer that arrives before she files brings an employer to share and finance
-the charge; part of the fee becomes a tax on time. Schools, the statutory payers, choose whether to
-absorb the fee or pass it on. A program with a waitlist passes it on and still fills its seats. A
-program that prices its seats absorbs it whenever passing it on would exclude its graduates, and
-then the cash requirement moves to admission.
+Waiting for an offer can bring an employer into the transaction, but the graduate risks delaying
+the start of work and losing the job. Universities also face a choice. A school with a long
+enough waitlist can pass on the fee and fill its seats. A school with spare capacity may prefer
+to absorb the fee if doing so preserves enough value for prospective enrollees and its budget
+covers the payment.
 
-Section~\ref{sec:evidence} assembles the U.S.\ evidence on demand. Aggregating master's awards
-to the institution, so that relabeling programs between codes within a school cancels, the
-nonresident share of an exposed institution's master's awards rose after the 2008 extension by
-\V{inst/share14} log points at full exposure (SE \V{inst/share14-se}), with flat pre-trends by a
-conventional test.
-Nonresident counts rose as well, by \V{inst/asinh19} to \V{inst/asinh19-10} in asinh terms
-through 2019, but exposed institutions were already losing both nonresident and domestic students
-before 2008, which the share differences out and the counts do not. At institutions with
-established nonresident programs the share gain is a gain in nonresident awards rather than a
-domestic decline. The share passes a conventional pre-trend test, but an exploratory sensitivity
-analysis inspired by \citet{rambachan2023more} suggests it is robust to only small departures from
-parallel trends. Evidence on timing is more limited: at historical fees, home-currency depreciations
-before graduation are followed by fewer late OPT starts, consistent with earlier filing, but a
-placebo fails, so I report it in Appendix~\ref{app:fx} as suggestive.
+I use earlier expansions of STEM OPT to measure how master's degree production responds to the
+prospect of more time to work. Across institutions, moving from zero to full baseline exposure
+to the 2008 expansion predicts an increase of \V{inst/share14} log units in the nonresident
+share of master's awards through 2014 (SE \V{inst/share14-se}). Moving a program between field
+codes within a school leaves this share unchanged. Exposed schools had different pre-2008 trends
+in the numbers of both domestic and nonresident awards. The joint pre-trend test for the share
+does not reject, although an exploratory sensitivity analysis indicates that small departures
+from parallel trends could change the conclusion. A separate exercise on exchange rates and
+OPT starts fails a placebo test (Appendix~\ref{app:fx}).
 
 The records do not reveal the two quantities that govern the fee's effect: how many graduates hold
 an offer when it falls due, and how many of the rest could pay it. In the historical OPT spells
@@ -62,8 +50,7 @@ benchmarks suggest an illustrative bracket for the offer share, between
 \Vdataexpr{\Vraw{bench/o-lo}/100}{2} and \Vdataexpr{\Vraw{bench/o-hi}/100}{2}, but leave the
 self-financing share wide; neither is a statistical bound.
 
-I therefore separate what holds for any value of these quantities from what depends on them, and
-two results lead. The first is a ratio. Because the fee and the 2008 extension both act on the
+The model delivers a bound on relative demand responses. Because the fee and the 2008 extension both act on the
 value of a U.S.\ degree, under a single logit index the ratio of their effects on log demand is
 at least the ratio of the value changes, provided the semi-elasticity of demand is no lower under
 the fee than it was in 2008; neither the dispersion of tastes nor schools' market shares then has
@@ -76,10 +63,11 @@ effect on log entry, for any offer share, any distribution of cash, any rate at 
 arrive and any continuation value up to that upper value. The coefficient is model-conditional
 and calibrated, and over the bargaining shares and outside options it is the minimum among the
 specified calibration scenarios. Turning the ratio into a level requires the historical
-response, and that response is not robustly identified. The headline field-level estimate
-implies a bound of \V{cond/floor-head} log points, a \LogPct{cond/floor-head} percent fall in
+response, and that response is not robustly identified. As a proxy for log entry, I pool the 2008, 2011 and 2012 cohorts using
+inverse-hyperbolic-sine counts. The 2008 cohort alone gives an interval that includes zero.
+The pooled proxy implies a bound of \V{cond/floor-head} log points, a \LogPct{cond/floor-head} percent fall in
 demand (95 percent interval \V{cond/floor-head-lo} to \V{cond/floor-head-hi} log points); log
-counts imply \Bnd{hist/est-log-pool-att} log points, a Poisson specification that keeps zero
+counts on continuously positive fields imply \Bnd{hist/est-log-pool-att} log points, a Poisson specification that keeps zero
 counts implies \Bnd{hist/est-ppml-pool-att} log points with an interval that includes zero,
 and sensitivity sets that allow modest departures from parallel trends include zero. The level is
 therefore a model-conditional calibration, not an identified lower bound.
@@ -92,14 +80,14 @@ statement about the offer and self-financing shares rather than an estimate. Acr
 illustrative bracket for the offer share, \V{cond/band-hi-access} to \V{cond/band-lo-access}
 percent of prospective OPT users lose access, and each dollar of net revenue costs affected
 parties \V{cond/band-hi-mvpf} to \V{cond/band-lo-mvpf} dollars, or \V{cond/band-hi-mvpfus} to
-\V{cond/band-lo-mvpfus} counting only U.S.\ residents. At the illustrative midpoint, half of
-graduates holding an offer and the rest having the documented share of cash, \V{cond/access-mid}
+\V{cond/band-lo-mvpfus} counting only U.S.\ residents. When half hold offers and
+\V{sevis/buffer-ge-fee} percent of the rest can self-finance, \V{cond/access-mid}
 percent lose access and the cost is \MVPFg{mid} dollars, or \MVPFus{mid}. Collecting the same net
 revenue from producing matches, as a frictionless benchmark that assumes the charge can be
 collected in full, excludes almost no one and costs \MVPFDg{} and \MVPFDus{}; at a quarter of
 payroll, a 12-month window could not collect it. These are ratios of total cost to net revenue
 for a discrete fee, not marginal costs. When OPT is worth less, the model's other margins bite.
-Valuing only the OPT window, a valuation sensitivity, \V{cond/x-opt-price} percent of prospective users are priced out, the
+When only the OPT window counts, \V{cond/x-opt-price} percent of prospective users are priced out, the
 hold-up band excludes another \V{cond/x-opt-holdup} percent, \V{cond/x-opt-access} percent lose
 access in all, and the cost is still \V{cond/x-opt-mvpf} dollars per dollar. It stays well above
 one at the median wage of young non-citizen graduates, \V{cond/x-w75-mvpf}, and with a six-figure
@@ -111,34 +99,26 @@ deferred collection, is high: at the mid scenario, with a social cost of \$100,0
 is \Vphistar{cond/phi-LT-mid}{cond/phi-delta}{100} percent at equal charges per filing. No
 public record measures the share of such filings.
 
-Along the way the paper re-examines the treatment timing in the leading estimate of OPT's effect on
-degree production. Two steps in the replication code of \citet{amuedo2026} date eligibility
-differently from the designation lists. A six-digit merge with Stata's \texttt{update} option keeps the zeros that a
-family-level merge writes for earlier years, which assigns 154 balanced fields eligible from 2008 or
-soon after to first eligibility in 2016. Separately, the code reads the bare numbers 15 and 41 in the
-authors' workbooks, where the official lists contain the general codes 15.0000 and 41.0000, as whole
-two-digit families, which marks 13 fields that appear on no list as eligible from 2008. The first
-step is established by the deposited code and lists; the second also rests on reading the bare
-numbers as the general codes. Fixing the merge alone cuts the domestic
-coefficient by more than half, from 0.144 to 0.063. Fixing both moves it to 0.051 and the
-nonresident coefficient from 0.135 to 0.167 under the historical lists (0.168 when the authors'
-workbooks are read literally). Accounting for the correlation between the two estimates, the fall
-in the domestic coefficient is significant ($p=\V{coding/both-dom-p}$); the change in the
-nonresident coefficient is not. The corrected nonresident coefficient remains positive and
-statistically significant, while the corrected domestic coefficient no longer provides
-statistically significant evidence of a positive spillover at the 5 percent level.
+Reconstructing the historical expansions also revises the estimated spillover to domestic
+students in \citet{amuedo2026}. The original replication package assigns 154 fields to first
+eligibility in 2016 even though they qualified earlier. It also treats two individual program
+codes as designations for entire families. Correcting both steps reduces the pooled domestic
+coefficient from 0.144 to 0.051 (SE 0.031). The nonresident coefficient rises from 0.135 to
+0.167 (SE 0.041). The corrections weaken the evidence of a pooled domestic gain while preserving
+the finding of higher nonresident degree production. Section~\ref{sec:fields} reports the
+estimates by degree and the authors' interpretation of their rerun.
 
 The paper contributes to public finance on the timing and incidence of collection, applying the
-marginal value of public funds \citep{hendren2020unified} to a fee levied largely on people who are
-not U.S.\ residents, so the definition of the beneficiary population enters the comparison
+marginal value of public funds \citep{hendren2020unified} to a fee charged to schools and potentially borne by
+foreign graduates, so the definition of the beneficiary population enters the comparison
 explicitly. Its mechanism joins the theory of hold-up \citep{grout1984investment} with the limits
 of pledgeable income \citep{tirole2006} in a labor market where, as in other entry-level markets,
 the timetable determines who is available to contract \citep{roth1991}. It adds to work on how
 universities finance international enrollment \citep{bound2020,shih2017}, how international
 students enter the U.S.\ skilled labor supply \citep{beine2023,demirci2019}, and how OPT affects
 degree production and local labor markets \citep{amuedo2026,kwon2026}. Methodologically, it shows
-how a historical response can bound a policy's effect when the parameters that would ordinarily
-translate one into the other are not identified.
+which assumptions permit a historical response to discipline a fee counterfactual and how the
+choice of historical estimate affects its magnitude.
 
 Section~\ref{sec:evidence} sets out the institutions and the evidence. Section~\ref{sec:model}
 develops the model. Section~\ref{sec:cal} states what the records measure, what external benchmarks

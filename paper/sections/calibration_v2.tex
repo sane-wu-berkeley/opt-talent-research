@@ -36,7 +36,7 @@ Issuance probability & $p$ & measured & USCIS FY2025 decisions \citep{decision20
 Mean processing time & $\mu_\tau$ & measured & USCIS FY2024 median \citep{usmedian}\\
 Income tax on OPT wages & $t$ & statutory & Federal and state rates at LCA wages (Section~\ref{sec:calib-surplus})\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Disciplined by the historical response}}\\
-Entry response to the 2008 extension & $\Delta\ln N_{08}$ & estimated & Table~\ref{tab:cohorts}, Panel~B\\
+Entry response, 2008--12 cohorts & $\Delta\ln N_{08}$ & proxy & Table~\ref{tab:cohorts}, Panel~B\\
 Response to the 2016 extension & $\Delta\ln N_{16}$ & check & Table~\ref{tab:cohorts}, Panel~A\\
 Taste dispersion, market share & $s,\Lambda$ & not needed & Stability assumed, Prop.~\ref{prop:bound}(iii)\\\addlinespace
 \multicolumn{4}{@{}l}{\emph{Assumed}}\\
@@ -96,7 +96,7 @@ and cannot be combined to infer dispersion \citep{usmedian,uscistimes}. Approval
 FY2025 decisions \citep{decision2025}. Wage quartiles weight certified positions in filings
 with new employment; the mean is winsorized at the \V{asm/winsor}th percentile because a few
 filings report wages in the wrong unit. CPT measures use FY2022 school memberships. Tuition
-slopes are 100 times log points per \$1,000 of annual charges. H-1B selection shares are
+slopes are 100 times the change in log enrollment per \$1,000 of annual charges. H-1B selection shares are
 DHS projections under weighted selection, against \V{h1b/lambda-rand} percent under random
 selection at the same registration volume \citep{weighted}.
 \end{tablenotes}
@@ -160,7 +160,7 @@ results are reported over all of it.
 \begin{table}[htbp]\centering\small
 \begin{threeparttable}
 \caption{External benchmarks for the unobserved shares and entry wages}\label{tab:bench}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}r@{}}\toprule
+\begin{NoHyper}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}r@{}}\toprule
 Benchmark & Population & Value\\\midrule
 \multicolumn{3}{@{}l}{\emph{Offer share at recommendation, $o$}}\\
 Definite commitment at graduation \citep{sed2024} & Temporary-visa research doctorates, 2024 (2019) & \V{bench/sed-tv} (\V{bench/sed-tv-19})\\
@@ -174,7 +174,7 @@ APR without a U.S.\ cosigner \citep{mpower2026,prodigy2026} & Enrolled internati
 \multicolumn{3}{@{}l}{\emph{Entry wage, \$1,000 per year}}\\
 LCA levels I--II, STEM, median \citep{lca2025} & New H-1B positions, FY2023--25 & \Vdataexpr{12*\Vraw{lca/stem-p50}}{0}\\
 Median salary, full-time \citep{nscg2023} & Non-citizens aged $\le29$: all / S\&E / engineers & \V{bench/nscg-all} / \V{bench/nscg-se} / \V{bench/nscg-eng}\\\bottomrule
-\end{tabular}
+\end{tabular}\end{NoHyper}
 \begin{tablenotes}[flushleft]\footnotesize
 \item \textit{Notes:} Percent unless stated. Doctorate commitments include postdoctoral
 positions. Non-citizens in the NSCG include permanent residents and all degree levels; the
@@ -286,7 +286,7 @@ estimated. That stability is an assumption: the records cannot check it, and if 
 dispersed today than in 2008 the bound must be scaled down by the cross-period factor in the
 proof of Proposition~\ref{prop:bound}. If offer holders bear their Nash share of the fee
 (Proposition~\ref{prop:missing}(e)), every prospective OPT user loses at least
-$\beta\min\{\Sbar_i,\chi f\}$ whatever her offer, cash or waiting. An upper value for the extension's worth therefore turns the 2008 estimate
+$\beta\min\{\Sbar_i,\chi f\}$ whatever her offer, cash or waiting. An upper value for the extension's worth therefore turns a historical response estimate
 into a floor on the fee's effect. I set that upper value generously. The extension's
 seventeen months are valued at the full pre-tax mean wage with no outside option; the
 upper continuation account adds six undiscounted years for every additional H-1B request
@@ -296,7 +296,7 @@ both periods and an entry estimate that reflects entry rather than students swit
 programs moving into eligible codes. Take-up rose, from \V{hist/takeup-08} authorizations per
 100 scheduled F-1 master's programs in FY2007--14 to \V{hist/takeup-now} in FY2015--22, so
 equal take-up errs toward a smaller floor. In never-listed fields, nonresident relative to
-domestic awards rose \V{hist/ctrl-dev} log points (SE \V{hist/ctrl-dev-se}) above their 2004--07
+domestic awards rose \V{hist/ctrl-dev} log units (SE \V{hist/ctrl-dev-se}) above their 2004--07
 trend after 2008, which gives no sign that students left those fields for newly eligible ones.
 Recoding is harder to rule out; Section~\ref{sec:quant-floor} reports the floor on continuously
 reported programs as well. Using the estimate to discipline demand

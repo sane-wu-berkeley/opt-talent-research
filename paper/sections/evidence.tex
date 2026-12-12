@@ -22,7 +22,7 @@ a 29-month horizon, and a field already eligible in 2016 moved from 29 to 36 mon
 are different treatments with different comparison groups \citep{ice2008,ice2016}.
 
 The 2026 proposal changes the price of the recommendation and the date at which it is paid
-\citep{ice2026}. It was published on October 8, 2026; comments closed on November 9, and DHS
+\citep{ice2026}. It was published on October 8, 2026; general comments closed on November 9 and paperwork comments on December 7. DHS
 proposes that a final rule take effect 60 days after publication. The school must pay
 \$\V{pol/fee-init-nom},000 before the DSO enters a first recommendation and
 \$\V{pol/fee-sub-nom},000 before each later one, including the STEM extension. It may pass the
@@ -235,10 +235,18 @@ histories, not in the counts or the estimator.\footnote{The replication package 
 field-level first-eligibility years as coded and under each correction, the scripts that
 decompose the two steps using only the deposited files, and the comparison of all 27 count
 outcomes.}
-After both corrections the nonresident coefficient remains positive and statistically
-significant, while the domestic coefficient no longer provides statistically significant
-evidence of a positive spillover at the 5 percent level. The interval does not rule out a
-spillover of the size the merge-only coding implies.
+
+The pooled result masks a distinction between an increase in domestic awards and the absence
+of detectable crowding out. With historical eligibility, the nonresident coefficients are
+0.2097 (SE 0.0531) for bachelor's degrees and 0.1913 (SE 0.0580) for master's degrees.
+The domestic coefficients fall from 0.1598 to 0.0648 (SE 0.0333) and from 0.1403 to 0.0514
+(SE 0.0417), respectively. The two-sided normal approximation gives $p\simeq 0.052$ for the bachelor's estimate. Neither domestic estimate shows a statistically detectable
+decline, although both intervals admit some displacement. The separate estimates alone do
+not establish a difference between degree levels.\footnote{In correspondence on November 30,
+2026, Amuedo-Dorantes reported that Shih had rerun the code and confirmed both coding issues.
+The authors interpreted their rerun as showing international gains, domestic gains at the
+bachelor's level only, and no evidence of crowding out. They indicated plans to update the
+deposit. The estimates and standard errors here are my independent calculations using version 1.}
 
 \begin{table}[htbp]\centering
 \begin{threeparttable}
@@ -268,9 +276,8 @@ from IPEDS and dated STEM lists.
 Table~\ref{tab:cohorts} estimates each event on the harmonized panel. Full windows through
 2019 overlap a break: stacking nonresident and other counts by institution and field, a
 Poisson event study shows relative nonresident awards in 2008-eligible fields rising by 0.161
-log points in 2015 (SE 0.031) and 0.338 in 2016 (SE 0.054), with pre-2014 coefficients jointly
-different from the reference ($\chi^2(3)=59.79$; Figure~\ref{fig:event}). Panel~B removes the
-break by using awards through 2014: entry raised nonresident master's awards by
+log units in 2015 (SE 0.031) and 0.338 in 2016 (SE 0.054), with pre-2014 coefficients jointly
+different from the reference ($\chi^2(3)=59.79$; Figure~\ref{fig:event}). Panel~B ends in 2014. The pooled entry coefficient for nonresident master's awards is
 \V{hist/entry08} (SE 0.055).
 
 \begin{figure}[htbp]\centering
@@ -281,15 +288,16 @@ never-eligible comparison. The open diamond marks the 2014 reference. The dashed
 separates the 2015 and 2016 award years. Counts refer to first majors.}
 \end{figure}
 
-Program turnover reconciles the field and institution estimates. Restricting the 2004--14
-comparison to the 18,080 institution--field cells reported in every year lowers the entry
-estimate to \V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}): within continuing cells, the
-count response is small and imprecise. Much of the field-level change therefore came through
-programs that opened or were first reported under eligible codes after 2008. That margin is
-part of the entry response, since new programs enroll real students, but it is also where
-relabeling would appear. The institution-level estimate settles which reading holds: relabeling
-within a school cannot move an institution's nonresident share, and that share rose. Later
-growth followed the same pattern. Continuing institution--field cells account for 91 percent
+How much of the response survives within continuously reported programs? Restricting the
+2004--14 comparison to the 18,080 institution--field cells reported every year lowers the
+inverse-hyperbolic-sine coefficient to \V{hist/entry08-bal} (SE \V{hist/entry08-bal-se}).
+Dropping 56 fields accounts for 0.0264 of the decline and removing intermittent cells within
+the remaining fields accounts for 0.0626. Pairing the two estimates by field gives a change
+of $-0.0890$ (95 percent interval $[-0.1862,0.0083]$, $p=0.073$). The restriction selects
+on continued reporting after treatment. It removes genuine openings and closures along with
+some code changes, and cannot isolate strategic relabeling. Relabeling alone cannot explain
+the increase in the institution-wide nonresident share, which is invariant to changes in
+field codes. The contribution of continuing cells also varies with the horizon. Continuing institution--field cells account for 91 percent
 of the 2014--15 nonresident gain in eligible fields but only 54 percent of the 2014--19 gain
 (Table~\ref{tab:cells}), and the top financial-capacity quartile lost national share as
 lower-capacity and unclassified institutions, including new programs, gained

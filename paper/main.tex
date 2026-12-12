@@ -12,7 +12,7 @@
 \usepackage{xfp}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usepackage[hidelinks,pdfauthor={Sane Wu},pdftitle={Paying before the Job Offer}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Sane Wu},pdftitle={Paying before the Job Offer: Timing Frictions, Liquidity, and the Design of High-Skilled Visa Fees},pdfkeywords={Optional Practical Training, STEM OPT, liquidity, employer financing, fee incidence}]{hyperref}
 \linespread{1.105}
 \setlength{\emergencystretch}{1.4em}
 \setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
@@ -39,39 +39,35 @@
 \large Timing Frictions, Liquidity, and the Design of High-Skilled Visa Fees}
 \author{Sane Wu\thanks{University of California, Berkeley. Email: \href{mailto:sane_wu@berkeley.edu}{\texttt{sane\_wu@berkeley.edu}}.
 All errors are my own.}}
-\date{November 2026}
+\date{First draft November 2026 \quad Revised December 11, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}\noindent
-When should a government collect a screening fee before a job offer exists rather than from the
-payroll the job produces? An October 2026 proposal would require U.S.\ universities to pay
-\$\V{pol/fee-init-nom},000 before recommending a graduate for Optional Practical Training (OPT)
-and \$\V{pol/fee-sub-nom},000 before each later recommendation. At that date no employer exists to
-share the fee through the wage or to advance the cash, so a graduate without an offer must pay
-from her own resources, wait for an offer, or forgo authorization. Public records reveal neither
-how many graduates hold offers when the fee falls due nor how many of the rest could pay, so I
-separate what holds for any values of both from what depends on them. Because the fee and the 2008 OPT
-extension act on the same value of a U.S.\ degree, a ratio of value changes bounds the fee's
-effect on demand relative to the extension's: in the calibrated model, whatever the shares, the
-fee lowers log demand by at least \V{cond/floor-ratio} times the extension's effect on log entry.
-That coefficient is model-conditional, resting on the model's bargaining and demand assumptions and
-on a calibrated upper value of the extension. The historical response that would turn it into a
-level is not robustly identified: the headline estimate implies \V{cond/floor-head} log points, a
-\LogPct{cond/floor-head} percent fall in demand, but specifications that keep zero counts or allow
-modest departures from parallel trends do not establish a strictly positive lower bound. Over an illustrative range of offer shares,
-\V{cond/band-hi-access} to \V{cond/band-lo-access} percent of prospective users lose access, and
-each dollar of net revenue costs affected parties \$\V{cond/band-hi-mvpf} to
-\$\V{cond/band-lo-mvpf}, against \$\MVPFDg{} if the same revenue could be collected in full from
-producing matches. The replication of the leading estimate of OPT's effect on degree production
-also aligns two steps of the deposited eligibility coding with the official designation lists,
-after which the domestic coefficient no longer provides
-statistically significant evidence of a positive spillover at the 5 percent level.
+Can a fee prevent a profitable match simply because it comes due before the parties meet?
+An October 2026 U.S.\ proposal would charge universities \$\V{pol/fee-init-nom},000 before a first
+recommendation for Optional Practical Training (OPT) and \$\V{pol/fee-sub-nom},000 for each subsequent
+recommendation. I model how graduates finance the fee, wait for offers, and bargain with employers.
+The timing of collection matters most for graduates who cannot borrow against a future job.
+Among STEM master's graduates who would otherwise use OPT, simulated losses of access range from
+\V{cond/band-hi-access} to \V{cond/band-lo-access} percent as the share holding offers falls from
+\V{bench/o-hi} to \V{bench/o-lo} percent. These scenarios assume that \V{sevis/buffer-ge-fee} percent
+of graduates without offers can self-finance and half receive an offer while waiting.
+Collecting equivalent revenue from payroll would preserve nearly all matches under full collection,
+but a short work authorization can leave too little payroll to tax.
+Historical expansions provide a separate check on degree demand. Correcting eligibility dates and
+field coverage in a published replication package preserves the estimated nonresident gains and
+weakens the evidence for pooled domestic gains. Sensitivity to program turnover and preexisting
+trends precludes a strictly positive empirical lower bound on the loss of degree demand.
 \end{abstract}
-\noindent\small\textit{JEL codes:} F22, H21, I23, J24, J61, K37.\quad
-\textit{Keywords:} international students, work authorization, liquidity, hold-up,
-marginal value of public funds.\normalsize
+\noindent\small\textit{JEL codes:} F22, H21, I23, J24, J61, K37.\par
+\noindent\textit{Keywords:} Optional Practical Training, STEM OPT, international students,
+liquidity, employer financing, fee incidence.\par
+\medskip\noindent\footnotesize\textit{AI disclosure.} I used OpenAI's ChatGPT and Codex and
+Anthropic's Claude to assist with literature searches, model development and proof checks,
+data preparation, programming, analysis, figures, drafting, and revision. I take responsibility
+for the paper's claims and any errors.\normalsize
 
 \ifvprovisional
 \par\medskip\noindent
@@ -80,6 +76,7 @@ Draft for internal review. Numbers in red come from the conditional evaluation (
 stay provisional until its checks pass; computed totals turn black when every input is final.}}
 \fi
 
+\clearpage
 \input{sections/introduction}
 \input{sections/evidence}
 \input{sections/model_v2}
